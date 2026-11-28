@@ -5,6 +5,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildIndex } from '../../worker/ask-ai-kit/build-index.mjs';
 
 async function htmlFiles(dir) {
   const out = [];
@@ -102,6 +103,8 @@ export default function sitemap({ site }) {
       'astro:build:done': async ({ dir, logger }) => {
         const entries = await buildSitemap(fileURLToPath(dir), site.replace(/\/$/, ''));
         logger.info(`sitemap.xml + llms.txt: ${entries.length} indexable pages`);
+        const index = await buildIndex(fileURLToPath(dir), site);
+        logger.info(`Ask AI: ${index.pages} public pages, ${index.chunks} excerpts`);
       },
     },
   };

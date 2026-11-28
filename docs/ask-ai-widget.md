@@ -1,6 +1,6 @@
 # Ask AI on Zavient
 
-The lower-right launcher is added by `src/layouts/Base.astro`. Change starter questions, button labels, or the diagnostic link there. It uses current page text and `llms.txt` in index mode, which matches Zavient's file-style Astro pages.
+The lower-right launcher is added by `src/layouts/Base.astro`. Change starter questions, button labels, or the diagnostic link there. The chat searches the full published site on the server and shows links to the excerpts that support the answer. The browser keeps the existing `llms.txt` handoff for external AI links.
 
 ## Update the widget
 
@@ -17,6 +17,12 @@ The installer refreshes `public/assets/ask-ai-widget.{js,css}`, `worker/ask-ai-k
 - Set `ASK_AI_SYSTEM_PROMPT` in Worker configuration to replace the default style from the kit's `server/prompt.mjs`. Keep instructions about Zavient in the site's configuration so the kit stays portable.
 - Change `ASK_AI_SITE_SCOPE` in `wrangler.jsonc` to revise which subjects the assistant can answer. Relevant business workflows, data, role and goals are in scope. Test an unrelated question and an ambiguous one along with the new intended topics.
 - Edit discovery questions, suggested actions, and SVG flow behavior in the kit. The answer contract lives in `server/reply.mjs`.
+
+## Search coverage
+
+The Astro build hook in `src/integrations/sitemap.mjs` rebuilds `dist/_ask-ai-index.json` from the public pages automatically. Publish a new or updated page through the normal site build and it will be available to chat at the same time. The site tests verify that every sitemap page is indexed. Drafts and non-canonical pages are omitted. Add `data-ask-ai-skip` to repeated promotional blocks that duplicate primary content.
+
+The `ASSETS` binding serves the index to the Worker. `ASK_AI_REQUIRE_INDEX=true` prevents an answer if the index is missing. `ASK_AI_MODEL` controls the model separately from the answer style and topic scope. Use fresh eval questions for release checks, and keep hand-written reference answers out of the model input.
 
 ## Cloudflare production setup
 

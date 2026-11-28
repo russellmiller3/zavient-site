@@ -25,6 +25,8 @@
       apiEndpoint: cfg.apiEndpoint || '/api/ask',
       emailEndpoint: cfg.emailEndpoint || cfg.leadEndpoint || '/api/ask-lead',
       contentMode: cfg.contentMode === 'index' ? 'index' : 'markdown',
+      serverSearch: cfg.serverSearch === true,
+      getCtaHref: typeof cfg.getCtaHref === 'function' ? cfg.getCtaHref : null,
       llmsPath: cfg.llmsPath || '/llms.txt',
       collectContext: typeof cfg.collectContext === 'function' ? cfg.collectContext : null,
       storageName: cfg.storageName || 'ask_ai_widget_db',
@@ -676,20 +678,22 @@
         submit.disabled = true;
 
         try {
-          const context = cfg.collectContext
+          const context = cfg.serverSearch ? {} : cfg.collectContext
             ? await cfg.collectContext([q, selected].filter(Boolean).join(' '))
             : await gatherContext(cfg, q);
-          const { contextText, sources } = context;
-          const fallbackLinks = buildProviderUrls(cfg, visitorText, document.title, location.pathname,
-            sources.map((source) => cfg.contentMode === 'index' ? cfg.siteOrigin + source.path : pageMarkdownUrl(cfg.siteOrigin, source.path)));
-          for (const provider of ['chatgpt', 'claude', 'perplexity']) {
-            backdrop.querySelector('#ask-ai-' + provider).href = fallbackLinks[provider];
-          }
+          const updateFallbackLinks = (sources) => {
+            const urls = buildProviderUrls(cfg, visitorText, document.title, location.pathname,
+              sources.map((source) => cfg.contentMode === 'index' ? cfg.siteOrigin + source.path : pageMarkdownUrl(cfg.siteOrigin, source.path)));
+            for (const provider of ['chatgpt', 'claude', 'perplexity']) {
+              backdrop.querySelector('#ask-ai-' + provider).href = urls[provider];
+            }
+          };
+          updateFallbackLinks(context.sources || []);
           botMsg.textContent = 'Thinking...';
           const res = await fetch(cfg.apiEndpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question: q, context: contextText, selection: selected, page: location.pathname || '/', history: history.slice(-6), conversationId, turnId })
+            body: JSON.stringify({ question: q, context: context.contextText, selection: selected, page: location.pathname || '/', history: history.slice(-6), conversationId, turnId })
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || !data.answer) throw new Error(data.error || 'AI unavailable');
@@ -700,8 +704,10 @@
           emailAvailable = data.emailAvailable === true;
           renderContact();
           voice.answer(data.answer, true);
-          footerCta.href = ctaHref = context.ctaHref || cfg.ctaHref;
+          const sources = Array.isArray(data.sources) ? data.sources : context.sources || [];
+          footerCta.href = ctaHref = (cfg.getCtaHref?.(q) || context.ctaHref || cfg.ctaHref);
           renderSources(sources);
+          updateFallbackLinks(sources);
         } catch {
           const err = 'On-page AI could not answer right now. Try opening in ChatGPT, Claude, or Perplexity below.';
           renderReply(botMsg, { text: err, actions: [{ label: 'Try again', question: q }] });

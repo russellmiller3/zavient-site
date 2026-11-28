@@ -4,7 +4,7 @@
 // data-cta="consulting" and mailto:hello@zavient.com are enforced by tests/site.test.mjs.
 const { job = 'this work', heading = '', ask = '', spot = '' } = Astro.props;
 ---
-<section class="article-cta" id="diagnostic" data-cta="consulting" data-diag={spot || undefined}>
+<section class="article-cta" id="diagnostic" data-cta="consulting" data-ask-ai-skip data-diag={spot || undefined}>
   <div class="wrap">
     <div class="label">Free diagnostic</div>
     <h2>{heading || `Not sure how to approach ${job}? Get a free diagnostic`}</h2>

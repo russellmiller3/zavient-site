@@ -141,6 +141,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
       siteName: 'Zavient',
       title: 'Ask Zavient',
       contentMode: 'index',
+      serverSearch: true,
       ctaLabel: 'Have an AI workflow in mind?',
       ctaText: 'Book a free diagnostic',
       ctaHref: '/#diagnostic',
@@ -151,7 +152,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
       ]
     };
   </script>
-  <script is:inline src="/assets/ask-ai-widget.js?v=3" defer></script>
+  <script is:inline src="/assets/ask-ai-widget.js?v=4" defer></script>
   {cfBeacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeacon })}></script>}
 </body>
 </html>

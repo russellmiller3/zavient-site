@@ -66,7 +66,7 @@ test('the schema refuses an indexed AI-work page with no verdict', () => {
   // 3+ sources. Fails if someone flips index to true on a thin page.
   const tmp = mkdtempSync(join(tmpdir(), 'zavient-gate-'));
   try {
-    for (const p of ['src', 'public', 'astro.config.mjs', 'package.json']) cpSync(join(root, p), join(tmp, p), { recursive: true });
+    for (const p of ['src', 'public', 'worker/ask-ai-kit', 'astro.config.mjs', 'package.json']) cpSync(join(root, p), join(tmp, p), { recursive: true });
     symlinkSync(join(root, 'node_modules'), join(tmp, 'node_modules'));
     // A real page with its verdict removed (rag-chatbot.json, the old thin example, was archived 26 Nov 2026).
     const { verdict, ...thin } = JSON.parse(readFileSync(join(root, 'src/content/ai-work/ai-credit-scoring.json'), 'utf8'));
@@ -254,6 +254,11 @@ test('Cloudflare config keeps .html addresses, serves the home page, handles /ap
   // also a built page means the page can never be reached, so fail the build.
   for (const [from] of cf) assert.ok(from.includes('*') || from === '/' || !existsSync(join(root, 'dist', from)), `redirect hides a live page: ${from}`);
   assert.ok(existsSync(join(dist, 'llms.txt')), 'llms.txt missing from dist');
+  const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  const publishedPaths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+  const searchIndex = JSON.parse(readFileSync(join(dist, '_ask-ai-index.json'), 'utf8'));
+  const indexedPaths = new Set(searchIndex.pages.map(([path]) => path));
+  assert.deepEqual(publishedPaths.filter((path) => !indexedPaths.has(path)), [], 'Ask AI must index every published sitemap page');
   assert.ok(existsSync(join(dist, 'og-card.png')), 'og-card.png missing from dist');
   assert.ok(existsSync(join(dist, '404.html')), '404.html missing from dist');
 });
