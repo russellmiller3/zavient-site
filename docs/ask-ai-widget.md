@@ -32,6 +32,8 @@ The Worker reads its own `ASSETS` binding and verifies that the index was built 
 4. The Worker declares Workers AI, a rate limit for questions and leads, and a dedicated `ASK_AI_EMAIL` binding restricted to the verified sender. The Worker also exports the private `AskAiTranscriptEmail` entrypoint used by the Zarlent Pages widget. It applies the email rate limit and has no public route. The sender is `tracking@alerts.zavient.com`, the verified domain address already used by Zavient tracking alerts. For a sender change, update the binding allowlist and `ASK_AI_EMAIL_FROM` together.
 5. Deploy through the site's normal Cloudflare Workers workflow. Verify the widget with a site question, unrelated question, highlighted passage, generated diagram and suggested question. Verify an anonymous chat appears in the private owner archive. Use an authorized test recipient for **Email me this chat** and verify delivery goes only to that address.
 
+The layout enables `/api/ask-voice`. Apply the kit's third D1 migration before deploying voice. The microphone adds an editable transcription after recording stops. Read replies uses Deepgram Aura-2 Draco. See Hosted voice in the kit's maintainer guide.
+
 A missing D1 binding or migration leaves chat available without the archive, usage counts or visitor email. Missing email settings disable the contact form. Failed delivery or D1 writes appear as named Ask AI events in Worker logs.
 
 ## View usage

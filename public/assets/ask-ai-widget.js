@@ -24,6 +24,7 @@
       siteOrigin: origin,
       apiEndpoint: cfg.apiEndpoint || '/api/ask',
       emailEndpoint: cfg.emailEndpoint || cfg.leadEndpoint || '/api/ask-lead',
+      voiceEndpoint: cfg.voiceEndpoint || '',
       contentMode: cfg.contentMode === 'index' ? 'index' : 'markdown',
       serverSearch: cfg.serverSearch === true,
       getCtaHref: typeof cfg.getCtaHref === 'function' ? cfg.getCtaHref : null,
@@ -249,7 +250,164 @@
     return svg;
   }
 
-  function configureVoice(dialog, input) {
+  function configureHostedVoice(dialog, input, endpoint) {
+    const mic = dialog.querySelector('#ask-ai-mic');
+    const read = dialog.querySelector('#ask-ai-read');
+    const status = dialog.querySelector('#ask-ai-voice-status');
+    const AudioContext = root.AudioContext || root.webkitAudioContext;
+    let recording;
+    let playback;
+    let context;
+    let latest;
+    let readReplies = false;
+
+    mic.hidden = !root.navigator?.mediaDevices?.getUserMedia || !root.MediaRecorder;
+    read.hidden = !AudioContext;
+
+    function stopPlayback() {
+      playback?.controller.abort();
+      playback?.source?.stop();
+      playback = null;
+    }
+
+    async function speak() {
+      if (!readReplies || !latest?.turnId || !latest.conversationId || dialog.hidden || recording || !context) return;
+      stopPlayback();
+      const job = { controller: new AbortController() };
+      playback = job;
+      status.textContent = 'Preparing spoken reply…';
+      try {
+        await context.resume();
+        if (playback !== job) return;
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(latest),
+          signal: job.controller.signal,
+        });
+        if (!response.ok) throw new Error('Speech request failed');
+        const buffer = await context.decodeAudioData(await response.arrayBuffer());
+        if (playback !== job) return;
+        job.source = context.createBufferSource();
+        job.source.buffer = buffer;
+        job.source.connect(context.destination);
+        job.source.onended = () => { if (playback === job) playback = null; };
+        job.source.start();
+        status.textContent = '';
+      } catch {
+        if (playback !== job) return;
+        playback = null;
+        status.textContent = 'The reply could not play. Turn Read replies off and on to retry.';
+      }
+    }
+
+    function releaseRecording(job) {
+      clearTimeout(job.timer);
+      job.stream?.getTracks().forEach((track) => track.stop());
+      mic.setAttribute('aria-pressed', 'false');
+    }
+
+    async function finishRecording(job, chunks, mimeType) {
+      if (recording !== job) return;
+      releaseRecording(job);
+      mic.disabled = true;
+      status.textContent = 'Transcribing recording…';
+      try {
+        const audio = new Blob(chunks, { type: mimeType || chunks[0]?.type || 'audio/webm' });
+        if (!audio.size) { status.textContent = 'Nothing was recorded. Try again.'; return; }
+        const response = await fetch(endpoint, { method: 'POST', body: audio, signal: job.controller.signal });
+        if (!response.ok) throw new Error('Dictation request failed');
+        const { transcript } = await response.json();
+        if (recording !== job || dialog.hidden) return;
+        if (!transcript) { status.textContent = 'No speech detected. Try again.'; return; }
+        input.value = [input.value.trim(), transcript].filter(Boolean).join(' ').slice(0, input.maxLength);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+        status.textContent = 'Dictation added. Review it before sending.';
+      } catch {
+        if (recording === job) status.textContent = 'Could not transcribe the recording. Try again or type your question.';
+      } finally {
+        if (recording === job) {
+          recording = null;
+          mic.disabled = false;
+        }
+      }
+    }
+
+    mic.addEventListener('click', async () => {
+      if (recording?.recorder?.state === 'recording') { recording.recorder.stop(); return; }
+      if (recording) return;
+      stopPlayback();
+      const job = { controller: new AbortController() };
+      recording = job;
+      mic.disabled = true;
+      status.textContent = 'Requesting microphone…';
+      try {
+        job.stream = await root.navigator.mediaDevices.getUserMedia({ audio: true });
+        if (recording !== job) { job.stream.getTracks().forEach((track) => track.stop()); return; }
+        const chunks = [];
+        const mimeType = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus']
+          .find((type) => root.MediaRecorder.isTypeSupported(type));
+        const recorder = new root.MediaRecorder(job.stream, mimeType ? { mimeType, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
+        job.recorder = recorder;
+        recorder.ondataavailable = ({ data }) => { if (data.size) chunks.push(data); };
+        recorder.onstop = () => finishRecording(job, chunks, recorder.mimeType);
+        recorder.onerror = () => {
+          if (recording !== job) return;
+          recording = null;
+          releaseRecording(job);
+          mic.disabled = false;
+          status.textContent = 'Microphone recording failed. Try again.';
+        };
+        recorder.start();
+        job.timer = setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); }, 30_000);
+        mic.disabled = false;
+        mic.setAttribute('aria-pressed', 'true');
+        status.textContent = 'Listening… Tap the microphone again to add your words to the draft.';
+      } catch {
+        if (recording !== job) return;
+        recording = null;
+        releaseRecording(job);
+        mic.disabled = false;
+        status.textContent = 'Microphone unavailable. Check permission or type your question.';
+      }
+    });
+
+    read.addEventListener('click', async () => {
+      readReplies = !readReplies;
+      read.setAttribute('aria-pressed', String(readReplies));
+      if (!readReplies) { stopPlayback(); if (!recording) status.textContent = ''; return; }
+      try {
+        context ||= new AudioContext();
+        await context.resume();
+        if (latest?.turnId) speak();
+        else if (!recording && readReplies && !dialog.hidden) status.textContent = 'Draco will read new replies aloud.';
+      } catch {
+        readReplies = false;
+        read.setAttribute('aria-pressed', 'false');
+        if (!recording) status.textContent = 'Audio playback is unavailable.';
+      }
+    });
+
+    return {
+      cancel() {
+        stopPlayback();
+        const job = recording;
+        recording = null;
+        if (job) {
+          job.controller.abort();
+          if (job.recorder?.state === 'recording') job.recorder.stop();
+          releaseRecording(job);
+        }
+        mic.disabled = false;
+        status.textContent = '';
+      },
+      answer(_text, play, playbackIds) { latest = playbackIds; if (play) speak(); },
+    };
+  }
+
+  function configureVoice(dialog, input, endpoint) {
+    if (endpoint) return configureHostedVoice(dialog, input, endpoint);
     const mic = dialog.querySelector('#ask-ai-mic');
     const read = dialog.querySelector('#ask-ai-read');
     const status = dialog.querySelector('#ask-ai-voice-status');
@@ -506,7 +664,7 @@
       const contactDetails = contact.querySelector('details');
       const emailForm = contact.querySelector('form');
       const emailStatus = contact.querySelector('[role="status"]');
-      const voice = configureVoice(backdrop, input);
+      const voice = configureVoice(backdrop, input, cfg.voiceEndpoint);
       let passage = '';
       let sendingEmail = false;
 
@@ -697,13 +855,13 @@
           });
           const data = await res.json().catch(() => ({}));
           if (!res.ok || !data.answer) throw new Error(data.error || 'AI unavailable');
-          const message = { role: 'bot', text: data.answer, actions: data.actions, diagram: data.diagram };
+          const message = { role: 'bot', text: data.answer, actions: data.actions, diagram: data.diagram, turnId };
           renderReply(botMsg, message);
           savedMessages.push(message);
           history.push({ role: 'user', content: visitorText }, { role: 'assistant', content: data.answer });
           emailAvailable = data.emailAvailable === true;
           renderContact();
-          voice.answer(data.answer, true);
+          voice.answer(data.answer, true, { conversationId, turnId });
           const sources = Array.isArray(data.sources) ? data.sources : context.sources || [];
           footerCta.href = ctaHref = (cfg.getCtaHref?.(q) || context.ctaHref || cfg.ctaHref);
           renderSources(sources);
@@ -734,7 +892,7 @@
         renderSources(Array.isArray(state.sources) ? state.sources : []);
         renderContact();
         const lastReply = [...savedMessages].reverse().find((message) => message.role === 'bot');
-        voice.answer(lastReply?.text || '', false);
+        voice.answer(lastReply?.text || '', false, { conversationId, turnId: lastReply?.turnId });
       };
 
       return backdrop;
