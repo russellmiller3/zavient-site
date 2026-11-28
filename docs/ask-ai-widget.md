@@ -4,7 +4,7 @@ The lower-right launcher is added by `src/layouts/Base.astro`. Change starter qu
 
 ## Update the widget
 
-The canonical kit checkout is `~/Desktop/code/ask-ai-widget`. Make reusable changes there, run `node test.mjs`, then run the following from the kit. Review the Zavient diff and run `npm test` from the Zavient checkout.
+The canonical kit checkout is `~/Desktop/code/ask-ai-widget` ([Ask AI Widget on GitHub](https://github.com/russellmiller3/ask-ai-widget)). Make reusable changes there, run `node test.mjs`, then run the following from the kit. Review the Zavient diff and run `npm test` from the Zavient checkout.
 
 ```sh
 node scripts/install.mjs workers ~/Desktop/code/zavient-site-live
@@ -22,7 +22,7 @@ The installer refreshes `public/assets/ask-ai-widget.{js,css}`, `worker/ask-ai-k
 
 The Astro build hook in `src/integrations/sitemap.mjs` rebuilds `dist/_ask-ai-index.json` from the public pages automatically. Publish a new or updated page through the normal site build and it will be available to chat at the same time. The site tests verify that every sitemap page is indexed. Drafts and non-canonical pages are omitted. Add `data-ask-ai-skip` to repeated promotional blocks that duplicate primary content.
 
-The `ASSETS` binding serves the index to the Worker. `ASK_AI_REQUIRE_INDEX=true` prevents an answer if the index is missing. `ASK_AI_MODEL` controls the model separately from the answer style and topic scope. Use fresh eval questions for release checks, and keep hand-written reference answers out of the model input.
+The Worker reads its own `ASSETS` binding and verifies that the index was built with `ASK_AI_CORPUS_ORIGIN=https://zavient.com`. Chat is unavailable when the index is missing or built for another origin. `ASK_AI_MODEL` controls the model separately from the answer style and topic scope. The kit's `evals/README.md` explains how to replay questions and measure a release on fresh ones.
 
 ## Cloudflare production setup
 

@@ -1,4 +1,5 @@
 export const INDEX_PATH = '/_ask-ai-index.json';
+export const INDEX_VERSION = 2;
 
 const STOP = new Set((
   'a an and are as at be been but by can could did do does for from had has have how i if in is it its me my of on or our ' +
@@ -32,19 +33,21 @@ function safePath(value) {
 }
 
 const indexes = new Map();
-export async function loadIndex(assets, origin) {
+export async function loadIndex(assets, requestOrigin, corpusOrigin = requestOrigin) {
   if (!assets?.fetch) return null;
-  if (!indexes.has(origin)) {
-    const pending = (async () => {
-      const response = await assets.fetch(new Request(new URL(INDEX_PATH, origin)));
-      if (!response.ok) return null;
-      const index = await response.json();
-      return index.version === 1 && index.pages?.length && index.chunks?.length ? index : null;
-    })().catch(() => null);
-    indexes.set(origin, pending);
-    pending.then((index) => { if (!index) indexes.delete(origin); });
+  const cacheKey = requestOrigin + ' ' + corpusOrigin;
+  if (indexes.has(cacheKey)) return indexes.get(cacheKey);
+  try {
+    const response = await assets.fetch(new Request(new URL(INDEX_PATH, requestOrigin)));
+    if (!response.ok) return null;
+    const index = await response.json();
+    if (index.version !== INDEX_VERSION || index.origin !== corpusOrigin ||
+        !index.pages?.length || !index.chunks?.length) return null;
+    indexes.set(cacheKey, index);
+    return index;
+  } catch {
+    return null;
   }
-  return indexes.get(origin);
 }
 
 export function search(index, { question, selection = '', page = '/', history = [] }) {

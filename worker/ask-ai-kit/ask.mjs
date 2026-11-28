@@ -55,8 +55,9 @@ export async function ask({ request, env = {}, waitUntil }) {
 
   if (typeof env.AI?.run !== 'function') return json({ error: 'Workers AI binding (AI) is not configured' }, 503);
 
-  const index = await loadIndex(env.ASSETS, new URL(request.url).origin);
-  if (!index && env.ASK_AI_REQUIRE_INDEX === 'true') {
+  const corpusOrigin = text(env.ASK_AI_CORPUS_ORIGIN, 300) || undefined;
+  const index = await loadIndex(env.ASSETS, new URL(request.url).origin, corpusOrigin);
+  if (!index && (corpusOrigin || env.ASK_AI_REQUIRE_INDEX === 'true')) {
     console.error(JSON.stringify({ event: 'ask_ai_index_unavailable' }));
     return json({ error: 'Published site search is unavailable' }, 503);
   }

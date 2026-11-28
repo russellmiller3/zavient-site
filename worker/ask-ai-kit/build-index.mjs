@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { INDEX_PATH, terms } from './search.mjs';
+import { INDEX_PATH, INDEX_VERSION, terms } from './search.mjs';
 
 const entities = { amp: '&', apos: "'", quot: '"', lt: '<', gt: '>', nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…', times: '×', middot: '·' };
 const decode = (text) => text.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (all, key) => {
@@ -119,7 +119,7 @@ export async function buildIndex(directory, site) {
   }
   if (!pages.length || !chunks.length) throw new Error('Ask AI could not index any published pages');
   await writeFile(join(directory, INDEX_PATH.slice(1)), JSON.stringify({
-    version: 1, pages, chunks, postings, meanLength: totalLength / chunks.length,
+    version: INDEX_VERSION, origin, pages, chunks, postings, meanLength: totalLength / chunks.length,
   }));
   return { pages: pages.length, chunks: chunks.length };
 }
