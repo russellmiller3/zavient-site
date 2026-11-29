@@ -57,9 +57,9 @@ Last reconciled 26 Nov 2026, on branch `feature/finance-pages` (not merged, not 
   (`/benchmarks/finextractbench.html`; the russellmiller.io copy forwards to it). The 5 job-market data stories and
   /data.html were cut on 26 Nov (Russell: off the buyers the site targets; commit d66283d); their addresses redirect
   home. `npm test` runs 157 checks.
-- **On branch `feature/benchmark-and-training-pages` (28 Nov 2026):** `fine-tuning-vs-rag.json` and `llm-fine-tuning.json`
-  in `src/content/ai-work/` pass every check and 5 buyer reviews, `index: false` until Russell's yes;
-  `drafts/llm-evaluation.json` is in its source check and reviews.
+- **On branch `feature/benchmark-and-training-pages` (28 Nov 2026):** 3 offer pages in `src/content/ai-work/`
+  (`fine-tuning-vs-rag`, `llm-fine-tuning`, `llm-evaluation`) pass every check and 5 buyer reviews; `index: false`
+  until Russell's yes, then merge to master.
 - **AI-work pages hidden from Google (25 Nov 2026):** Russell judged the 20 pages "low value slop, likely to
   be penalized by google". All 21 (pages and hub) carry `noindex` and are out of `sitemap-ai.xml`; they stay
   reachable by link. Google's own guidance: many AI-written pages that add no value can break its

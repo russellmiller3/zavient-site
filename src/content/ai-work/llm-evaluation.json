@@ -1,0 +1,402 @@
+{
+ "title": "LLM evaluation: what should you walk away with?",
+ "description": "Testing which AI model fits one job on your own documents: what good help leaves you with, what it costs, and when to skip it.",
+ "type": "consulting",
+ "templateVersion": 1,
+ "topic": "LLM evaluation for business",
+ "job": "evaluate which AI model is right for one business job on your own documents",
+ "industry": "any industry",
+ "index": false,
+ "verdict": [
+  "Test each AI model on your own documents, because public leaderboards do not show how it performs on your tasks.[^5][^8]",
+  "Build the test set from your own real failures and edge cases, not invented examples.[^4][^3]",
+  "Run every model more than once: in our own check, two models slipped on repeat runs.[^15][^4]",
+  "Check your right answers too: in our first round, every disagreement with the two leaders was an answer-key error.[^15][^16]",
+  "Your people keep the final call: a named person grades a sample by hand and approves the winner.[^4][^2]"
+ ],
+ "onPage": [],
+ "headings": {},
+ "summary": "Large language model (LLM) evaluation is a set of tests that shows which AI model does one of your jobs best.[^1][^3] People or a second model grade each answer against a known right answer.[^1][^4] The test cases must look like your real work.[^2][^5]",
+ "walkAway": [
+  "A test set built from your own work, including failures users already reported and edge cases.[^4][^3]",
+  "Written success criteria that are specific and measurable, such as accurate sentiment classification, not \"good performance\".[^3]",
+  "A scorecard run on cases you held back, so each model is judged on cases it never saw while you tuned the prompt.[^2][^1]",
+  "Repeat-run results for each model, with the cost per report beside them.[^4][^15]",
+  "A plan your own team can rerun when a new model arrives.[^1][^4]"
+ ],
+ "humanRole": [
+  "A named reviewer grades a sample of outputs by hand, because human graders are the \"gold standard\" that calibrates AI graders.[^4]",
+  "The process owner uses human feedback to calibrate automated scoring, and reviews the scorecard in several rounds.[^2]",
+  "The COO or operations head decides when outputs need human validation: high performers in McKinsey's survey are more likely to define this.[^9]",
+  "Whoever uses the output keeps the power to not use it. The EU AI Act says overseers of high-risk systems must be able to decide not to use the system, override it or halt it.[^10]"
+ ],
+ "recipes": [
+  {
+   "name": "1. A small team with one developer and no tooling budget",
+   "when": "Pick this when a developer on staff can write tests and your first job is one document type. Anthropic calls 20-50 simple tasks drawn from real failures \"a great start\".[^4]",
+   "flow": [
+    "Operations lead: list 20 to 50 real cases from past failures and the right answer for each",
+    "Developer: run each candidate model on every case, several times",
+    "Reviewer: grade a sample by hand to check the scoring",
+    "Operations lead: pick the model, or say none passes"
+   ],
+   "cost": "Promptfoo's Community plan is \"Free Forever\", and its evals run on your machine and call the providers you configure, so you pay those providers.[^11][^18]"
+  },
+  {
+   "name": "2. A mid-size firm that wants results tracked in one hosted tool",
+   "when": "Pick this when several people run tests and you want one record of each result over time.[^12][^13]",
+   "flow": [
+    "Operations lead: set the pass mark for the job in writing",
+    "Developer: load the test set into a hosted evaluation tool",
+    "Process owner: review failed cases each week",
+    "COO: approve the model change when it beats today's numbers"
+   ],
+   "cost": "Vendors' own prices, read 28 Nov 2026: Braintrust Starter is $0 a month and Pro is $249 a month.[^12] LangSmith Plus is $39 a seat a month, and Arize AX Pro is $50 a month.[^13][^14]"
+  }
+ ],
+ "ownData": {
+  "title": "How did 19 AI models compare on 30 real fund reports?",
+  "intro": "We tested 19 AIs on 30 real fund reports in the final round of our FinExtractBench benchmark, run 21 to 25 November 2026.[^15] Each AI was run 3 times, so one lucky run could not decide the result.",
+  "headers": [
+   "What we checked",
+   "What we found",
+   "What it means for your test"
+  ],
+  "rows": [
+   [
+    "Size of the check[^15]",
+    "19 AIs from 8 makers read 30 fund reports (781 pages). We scored 267 stated items.",
+    "Real documents, not a public leaderboard."
+   ],
+   [
+    "Cleanest model over 3 full runs[^15]",
+    "Gemini 4 Hydrogen wrote no wrong value in 90 reads, at about 12 cents and one minute a report.",
+    "Only one of 19 passed every run."
+   ],
+   [
+    "Cheapest model[^15]",
+    "GPT-6 Luna, at 1 cent a report, was clean on run 1 and made 3 wrong values in runs 2 and 3.",
+    "A single run would have picked it."
+   ],
+   [
+    "Another leader[^15]",
+    "GPT-6.2 Sol was clean on run 1 and made the same wrong value twice in repeats.",
+    "Repeat runs caught it."
+   ],
+   [
+    "The answer key, first round[^15]",
+    "The key disagreed with GPT-6.2 Sol 16 times and with Gemini 4 Hydrogen 12 times. Judged blind, all 28 were errors or gaps in the key.",
+    "Check the key before you blame the model.[^16]"
+   ],
+   [
+    "The answer key, 117 further disagreements[^15]",
+    "The key was right 76 times and the AI 34 times. Both answers were acceptable 5 times, and neither 2 times.",
+    "The key is usually right, but not always."
+   ]
+  ],
+  "note": "Source: our FinExtractBench page, final-round results, tests run 21 to 25 November 2026, read 28 Nov 2026.[^15] Limits: fund reports only, one kind of job, and the key was checked by hand on a sample of disagreements. Your documents may rank the models differently."
+ },
+ "watchOuts": [
+  "Judging by feel: OpenAI names \"vibe-based\" evals, where the test is \"it seems like it's working\", an anti-pattern.[^2] Write the pass mark before the first run.[^3]",
+  "Trusting public benchmark scores: ChatGPT and GPT-4 reproduced missing answer options from a public test exactly 52% and 57% of the time.[^8] Test on your own held-out documents.[^2]",
+  "Little top-line payoff: just 39 percent of respondents in McKinsey's survey of 1,993 participants report enterprise-level earnings before interest and taxes (EBIT) impact.[^9] Price the lift in dollars before you scale.[^15]",
+  "Counting only the right answers: nearly one-third of respondents in the same survey report consequences from AI inaccuracy.[^9] Count wrong values, and run each model more than once.[^15][^4]",
+  "Trusting one run: one of our top models was clean on run 1 and slipped in repeats.[^15] Count a pass only when every run passes.[^4]"
+ ],
+ "howToTest": [
+  "Pick one job at one team or site, then record today's numbers for it: minutes, cost and errors. These give you the baseline to beat.[^4]",
+  "Collect real cases from your own work, including past failures and edge cases such as odd or missing input.[^4][^3]",
+  "Write the right answer for each case, then have a second person check the key. Across 10 commonly used test sets, the authors of one study estimate at least 3.3% errors in test labels.[^16]",
+  "Hold some cases out. Never tune your prompt on them, so the final score is fair.[^2]",
+  "Run each model several times. Anthropic's example: a 75% per-trial success rate over 3 trials gives about 42% for pass^3, the chance all 3 runs succeed.[^4]",
+  "If an AI model does the grading, use a different model from the one that wrote the answers.[^3] Use pairwise comparison or pass/fail, and control for response length.[^2]",
+  "Know the grader's limits. Strong AI judges reached over 80% agreement with humans in one study, but showed position, verbosity and self-enhancement biases.[^17]",
+  "Grade a sample by hand to calibrate the automated scores.[^4][^2]",
+  "Price the result in dollars: in our check the cleanest model cost about 12 cents a report and the cheapest 1 cent.[^15] Multiply by your monthly volume and compare with today's cost.",
+  "Rerun the test whenever a new model arrives. Evals help teams adopt new models faster.[^4][^1]"
+ ],
+ "faq": [
+  {
+   "q": "What is an LLM eval?",
+   "a": "An eval is a test for an AI system: you give it an input and grade the output.[^4] OpenAI calls writing them an essential component of building reliable applications.[^1]"
+  },
+  {
+   "q": "Can we use a public leaderboard instead of our own test?",
+   "a": "No, because public leaderboards and general benchmarks do not show how a model performs on your tasks and criteria.[^5] Scores can also be inflated: GPT-4 reproduced missing options from a public test exactly 57% of the time.[^8]"
+  },
+  {
+   "q": "How many test cases do we need?",
+   "a": "Start with 20 to 50 simple tasks drawn from real failures.[^4] Anthropic's guide also says more questions with slightly lower-signal automated grading beat fewer hand-graded ones.[^3]"
+  },
+  {
+   "q": "Can an AI grade another AI?",
+   "a": "Yes, with care, because in one study strong AI judges reached over 80% agreement with humans, but showed position, verbosity and self-enhancement biases.[^17] Calibrate them against human graders.[^4]"
+  },
+  {
+   "q": "Is there a framework to follow?",
+   "a": "Yes: NIST's voluntary AI Risk Management Framework 1.0 and its Generative AI Profile, NIST AI 600-1.[^6] NIST is the US National Institute of Standards and Technology."
+  },
+  {
+   "q": "What does it cost?",
+   "a": "Promptfoo's Community plan is \"Free Forever\".[^11] Hosted tools list from $0 to $249 a month on Braintrust's pricing page.[^12] No published price for outside help at firms of 40 to 500 people turned up."
+  }
+ ],
+ "pickElse": [
+  "A developer on staff can write the test cases from real failures: start in-house, since Anthropic calls that \"a great start\".[^4]",
+  "The job is a single prompt with clear-cut categorical answers, such as sentiment: a short exact-match script does it.[^3]",
+  "A free tool covers it: use Promptfoo's Community plan or the open-source Arize Phoenix.[^11][^19]",
+  "Your cloud already includes evaluation: Google Cloud's service lets you upload files or sample production logs to build a dataset.[^5]"
+ ],
+ "resources": [
+  {
+   "name": "NIST AI Risk Management Framework",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "what": "Free, voluntary US guidance for judging AI risk, with a Generative AI Profile added in July 2024."
+  },
+  {
+   "name": "Anthropic: Define success criteria and build evaluations",
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "what": "Free guide to success criteria, grading types and edge cases."
+  },
+  {
+   "name": "OpenAI: Evaluation best practices",
+   "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+   "what": "Free guide to judge pitfalls and testing early and often. OpenAI's separate Evals platform becomes read-only on 31 Oct 2026 and shuts down on 30 Nov 2026, per its guide."
+  },
+  {
+   "name": "Holistic Evaluation of Language Models (HELM)",
+   "url": "https://arxiv.org/abs/2211.09110",
+   "what": "A free public benchmark from Stanford researchers that tests models on 42 scenarios.[^7] It shows how broad testing can be, but not how a model does on your documents."
+  },
+  {
+   "name": "Promptfoo",
+   "url": "https://www.promptfoo.dev/docs/intro/",
+   "what": "Free open-source tool for running and comparing evals on your own machine."
+  }
+ ],
+ "stats": [
+  {
+   "num": "0 of 90",
+   "label": "wrong values from the one AI that was clean in all 3 full runs on 30 fund reports[^15]",
+   "source": "FinExtractBench, Zavient, Nov 2026"
+  },
+  {
+   "num": "28 of 28",
+   "label": "first-round disagreements with the two leading AIs that were errors or gaps in the answer key (blind review)[^15]",
+   "source": "FinExtractBench, Zavient, Nov 2026"
+  },
+  {
+   "num": "20 to 50",
+   "label": "simple tasks drawn from real failures: a good first test set[^4]",
+   "source": "Anthropic Engineering, 2026"
+  },
+  {
+   "num": "39 percent",
+   "label": "of respondents report EBIT impact at the enterprise level (online survey of 1,993 participants in 105 nations)[^9]",
+   "source": "McKinsey, The state of AI in 2025"
+  },
+  {
+   "num": "Over 80%",
+   "label": "agreement between a strong AI judge (GPT-4) and humans, the same level as between humans[^17]",
+   "source": "Zheng et al., 2023"
+  }
+ ],
+ "sources": [
+  {
+   "name": "OpenAI, Working with evals (API guide)",
+   "url": "https://developers.openai.com/api/docs/guides/evals",
+   "what": "Defines evals as tests that \"test model outputs to ensure they meet style and content criteria that you specify\", calls writing them \"an essential component to building reliable applications\", and says they show how an LLM application performs against your expectations, especially when you upgrade or try new models. Three steps: describe the task as an eval, run it with test inputs, then analyze the results and iterate. The page says the Evals platform becomes read-only for existing users on October 31, 2026 and shuts down on November 30, 2026. Read 28 Nov 2026."
+  },
+  {
+   "name": "OpenAI, Evaluation best practices",
+   "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+   "what": "Says models \"sometimes produce different output from the same input\", names \"vibe-based\" evals (\"it seems like it's working\") an anti-pattern, warns of \"Biased design: Creating eval datasets that don't faithfully reproduce production traffic patterns\", says to \"Maintain agreement: Use human feedback to calibrate automated scoring\", to \"Use pairwise comparison or pass/fail for more reliability\" and to \"Control for response lengths as LLMs bias towards longer responses in general\". Read 28 Nov 2026."
+  },
+  {
+   "name": "Anthropic, Define success criteria and build evaluations",
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "what": "\"Building a successful LLM-based application starts with clearly defining your success criteria and then designing evaluations to measure performance against them.\" Good criteria are Specific, Measurable, Achievable and Relevant (\"Instead of 'good performance,' specify 'accurate sentiment classification.'\"). Evals should mirror your real task distribution and include edge cases. \"More questions with slightly lower signal automated grading is better than fewer questions with high-quality human hand-graded evals.\" A code comment says it is best practice to evaluate with a different model from the one used to generate the output. Exact match is \"perfect for tasks with clear-cut, categorical answers such as sentiment analysis\". Read 28 Nov 2026."
+  },
+  {
+   "name": "Anthropic Engineering, Demystifying evals for AI agents",
+   "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+   "what": "An eval is a test for an AI system: you give an input and grade the output. Evals give baselines and regression tests and speed up adopting new models. \"20-50 simple tasks drawn from real failures is a great start\" (20 to 50 tasks). Human graders are the \"gold standard\" that calibrates model-based graders. A trial is one attempt at a task, and pass^k is the probability that all k trials succeed: \"a 75% per-trial success rate over 3 trials gives about 42% for pass^3\" (Anthropic's example). Read 28 Nov 2026."
+  },
+  {
+   "name": "Google Cloud, Gen AI evaluation service overview",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview",
+   "what": "The service \"lets you see how a model performs on your specific tasks and against your unique criteria\", which public leaderboards and general benchmarks do not show. Evaluation datasets can be built by uploading files, sampling production logs, or generating synthetic data from a prompt template. Read 28 Nov 2026."
+  },
+  {
+   "name": "NIST, AI Risk Management Framework",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "what": "The AI Risk Management Framework (AI RMF 1.0, released January 26, 2023) is \"intended for voluntary use\" to improve how trustworthiness is built into the design, development, use and evaluation of AI. Its Generative AI Profile (NIST AI 600-1) was published July 26, 2024. Read 28 Nov 2026."
+  },
+  {
+   "name": "Liang et al., Holistic Evaluation of Language Models (arXiv:2211.09110)",
+   "url": "https://arxiv.org/abs/2211.09110",
+   "what": "Stanford researchers' HELM paper (Transactions on Machine Learning Research, 2023): evaluates 30 prominent language models on 42 scenarios, with 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, efficiency). Read 28 Nov 2026."
+  },
+  {
+   "name": "Deng et al., Investigating Data Contamination in Modern Benchmarks for LLMs (arXiv:2311.09783)",
+   "url": "https://arxiv.org/abs/2311.09783",
+   "what": "ChatGPT and GPT-4 reproduced the missing MMLU answer options exactly 52% and 57% of the time, respectively, which suggests public benchmark scores can be inflated relative to real performance (NAACL 2024 paper). Read 28 Nov 2026."
+  },
+  {
+   "name": "McKinsey, The state of AI in 2025",
+   "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025",
+   "what": "Survey of 1,993 respondents across industries and company sizes in 105 nations (online, in the field June 25 to July 29, 2025). High performers are more likely than others to say they have defined processes to determine how and when model outputs need human validation. \"Just 39 percent report EBIT impact at the enterprise level\"; \"nearly one-third of all respondents\" report consequences stemming from AI inaccuracy. Read 28 Nov 2026."
+  },
+  {
+   "name": "EU AI Act, Article 14: Human oversight",
+   "url": "https://artificialintelligenceact.eu/article/14/",
+   "what": "Article 14(1): high-risk AI systems must be designed so they \"can be effectively overseen by natural persons during the period in which they are in use.\" Article 14(4): overseers must be able to \"decide, in any particular situation, not to use the high-risk AI system\", to disregard, override or reverse its output, and to intervene or halt it. Read 28 Nov 2026."
+  },
+  {
+   "name": "Promptfoo, pricing (vendor page)",
+   "url": "https://www.promptfoo.dev/pricing/",
+   "what": "Vendor's price: the Community plan is \"Free Forever\", described as \"Our open-source tool, perfect for individual developers and small teams\"; Enterprise and On-Premise are \"Custom\". Read 28 Nov 2026."
+  },
+  {
+   "name": "Braintrust, pricing (vendor page)",
+   "url": "https://www.braintrust.dev/pricing",
+   "what": "Vendor's prices: Starter is $0/month (10 Braintrust credits, 1 GB processed data, 10k scores, 14 days retention); Pro is $249/month (100 credits, 5 GB processed data, 50k scores, 30 days retention); Enterprise is custom. Read 28 Nov 2026."
+  },
+  {
+   "name": "LangChain, pricing for LangSmith (vendor page)",
+   "url": "https://www.langchain.com/pricing",
+   "what": "Vendor's prices: Developer is $0/seat/month (up to 5k base traces a month); Plus is $39/seat/month (up to 10k base traces a month); Enterprise is custom. Read 28 Nov 2026."
+  },
+  {
+   "name": "Arize, pricing (vendor page)",
+   "url": "https://arize.com/pricing/",
+   "what": "Vendor's prices: Arize AX is Free (25k trace spans a month included), Pro is $50 per month (50k a month included), Enterprise is custom. Read 28 Nov 2026."
+  },
+  {
+   "name": "FinExtractBench, Zavient (Nov 2026)",
+   "url": "/benchmarks/finextractbench.html",
+   "what": "Our own benchmark, final round, tests run 21 to 25 November 2026: 19 AIs from 8 makers read 30 real fund reports (781 pages), and 267 stated items were scored. Only Gemini 4 Hydrogen wrote no wrong value in 3 full runs (0 in 90 reads), at about 12 cents and one minute a report. GPT-6 Luna, the cheapest at 1 cent a report, was clean on run 1 and made 3 wrong values in runs 2 and 3; GPT-6.2 Sol made the same wrong value twice in repeats. First round: the key disagreed with GPT-6.2 Sol 16 times and Gemini 4 Hydrogen 12 times, and judged blind all 28 were errors or gaps in the key; across 117 more disagreements the key was right 76 times, the AI 34, both acceptable 5, neither 2. Read 28 Nov 2026."
+  },
+  {
+   "name": "Northcutt et al., Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks (arXiv:2103.14749)",
+   "url": "https://arxiv.org/abs/2103.14749",
+   "what": "Across 10 commonly used test sets, the authors estimate \"at least 3.3% errors\" in test labels. Read 28 Nov 2026."
+  },
+  {
+   "name": "Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv:2306.05685)",
+   "url": "https://arxiv.org/abs/2306.05685",
+   "what": "Strong LLM judges such as GPT-4 reach \"over 80% agreement, the same level of agreement between humans\", but show \"position, verbosity, and self-enhancement biases, as well as limited reasoning ability\" (paper submitted June 9, 2023, revised December 24, 2023). Read 28 Nov 2026."
+  },
+  {
+   "name": "Promptfoo, Introduction",
+   "url": "https://www.promptfoo.dev/docs/intro/",
+   "what": "Open-source command-line tool and library \"for evaluating and red-teaming LLM apps\". \"Evals run on your machine and call the configured providers.\" Read 28 Nov 2026."
+  },
+  {
+   "name": "Arize Phoenix docs",
+   "url": "https://arize.com/docs/phoenix",
+   "what": "Phoenix is open source, built by Arize AI and the open-source community, and supports \"LLM-based evaluators, code-based checks, or human labels\". Read 28 Nov 2026."
+  }
+ ],
+ "related": [
+  "ai-consulting-services",
+  "ai-document-processing",
+  "build-vs-buy-ai",
+  "ai-governance-consulting"
+ ],
+ "answers": {
+  "walk-away": "You should walk away with a test set from your own work, written pass marks, repeat-run scores for each model and a plan your team can rerun.[^4][^3][^1]",
+  "human-role": "Your team keeps the final call: a named person grades a sample by hand and decides whether to use, override or stop the AI's output.[^4][^10]",
+  "recipes": "Small teams can run a free tool such as Promptfoo.[^11] Mid-size firms can add a hosted tracker that lists from $0 to $249 a month.[^12]",
+  "own-data": "Our check of 19 AIs on 30 fund reports found only one with no wrong value in 3 full runs, so a single run misleads.[^15]",
+  "what-goes-wrong": "Teams that judge by feel instead of testing on their own data get unreliable results: OpenAI calls \"vibe-based\" evals, where the test is \"it seems like it's working\", an anti-pattern.[^2] Write the pass mark before the first run.[^3]",
+  "benchmark": "Judge any advisor by asking for a test on your own cases, repeat runs for every model and a check of the answer key before you sign.[^4][^3][^15]",
+  "something-else": "Skip outside help when a developer can write the test cases, a short exact-match script fits, or a free tool already covers the job.[^4][^3][^11]"
+ },
+ "offer": {
+  "heading": "Not sure which AI model fits your job? Get a free 30-minute diagnostic",
+  "body": "Free, before any paid work: 30 minutes on your first workflow. Bring one job and a few sample documents. You leave knowing what a fair test would look like."
+ },
+ "keyword": {
+  "phrase": "llm evaluation",
+  "searches": 1000,
+  "cpc": 19.93,
+  "difficulty": 26
+ },
+ "reviews": [
+  {
+   "reader": "COO",
+   "notes": "Wanted plain words for terms he would have to look up. Defined \"answer key\" where first used in the verdict. Everything else already gives steps, owners and a pass mark; no fact added."
+  },
+  {
+   "reader": "Head of operations",
+   "notes": "Read for what a firm with no COO can do alone. Changed \"held-out inputs\" to \"cases you held back\". Recipe 1 already fits a firm with one developer."
+  },
+  {
+   "reader": "GM",
+   "notes": "Wanted to pilot on one unit first and see the margin effect. First test step now says to pick one job at one team or site; the dollar-pricing step already covers cost."
+  },
+  {
+   "reader": "Division head",
+   "notes": "Wanted to know what the team checks and who can overrule the model. The human-role section and the EU AI Act line already say so; no change needed."
+  },
+  {
+   "reader": "Owner-CEO",
+   "notes": "Wanted a price for the next step and no hype. Added that no published price for outside help at firms of 40 to 500 people was found and to ask for a price in writing; the Gartner prediction was cut because it could not be confirmed."
+  }
+ ],
+ "updated": "2026-11-29",
+ "figureCheck": {
+  "date": "2026-11-29",
+  "checked": 19,
+  "notFound": [],
+  "padded": [],
+  "byHand": [
+   {
+    "where": "recipes[1].cost",
+    "figure": "$50",
+    "url": "https://arize.com/pricing/",
+    "why": "found on the page, but not near the claim's words: confirm it backs this claim",
+    "quote": "Pro: \"$50 per month\"; \"Trace spans 50k spans per month\" (Arize pricing page, AX Pro)."
+   },
+   {
+    "where": "watchOuts[2]",
+    "figure": "39 percent",
+    "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025",
+    "footnote": 9,
+    "why": "couldn't read the source (no answer in 45s): open it and copy the sentence that states the figure",
+    "quote": "However, just 39 percent report EBIT impact at the enterprise level."
+   },
+   {
+    "where": "answers.recipes",
+    "figure": "$249",
+    "url": "https://www.braintrust.dev/pricing",
+    "why": "found on the page, but not near the claim's words: confirm it backs this claim",
+    "quote": "Pro: \"$249 / month\"; Starter: \"$0 / month\" (Braintrust pricing page)."
+   },
+   {
+    "where": "stats[3]",
+    "figure": "39 percent",
+    "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025",
+    "footnote": 9,
+    "why": "couldn't read the source (no answer in 45s): open it and copy the sentence that states the figure",
+    "quote": "However, just 39 percent report EBIT impact at the enterprise level."
+   }
+  ],
+  "redirects": []
+ },
+ "sourceCheck": {
+  "date": "2026-11-28",
+  "by": "source-claim check agent",
+  "checked": 19,
+  "fixed": [
+   "Cut the Gartner 30% claim (watch-out, stat, answer and source 15): Gartner page returned HTTP 403, figure could not be confirmed on Gartner's own page.",
+   "McKinsey wording corrected to its own \"About the research\": online survey, 1,993 participants in 105 nations, in the field June 25 to July 29, 2025; 39 percent, one-third and human-validation claims confirmed on the McKinsey page (read through an extract tool; direct fetch timed out).",
+   "answers.recipes: moved the $0 to $249 figure to the Braintrust footnote; Promptfoo footnote now covers only the free tool.",
+   "answers.what-goes-wrong: rewritten to the OpenAI \"vibe-based\" claim only.",
+   "Two redirected source URLs replaced with the pages they land on (Anthropic evals guide, Google Cloud evaluation overview).",
+   "Own data: \"$0.12 and 61 seconds\" now \"about 12 cents and one minute\" and \"$0.01\" now \"1 cent\", to match finextractbench.astro; all other figures (19 AIs, 8 makers, 30 reports, 781 pages, 267 items, 0 in 90, 16 and 12 and 28, 117 split 76/34/5/2) confirmed against that page.",
+   "Arize $50 and Braintrust $249 confirmed on the vendors' own pricing pages."
+  ]
+ }
+}

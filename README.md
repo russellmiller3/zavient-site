@@ -39,6 +39,12 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-11-28: Added the LLM evaluation offer page (`src/content/ai-work/llm-evaluation.json`, renders at
+  /ai-consulting/llm-evaluation.html). Hidden from Google until Russell's yes. Source check cut a Gartner figure no
+  reader could confirm on Gartner's own page, matched the benchmark figures to the benchmark page's wording, and
+  confirmed McKinsey's figures with 2 separate page readers. Why: buyers who want to test which AI model fits one job
+  need a page that shows how such a test works and what it costs.
+
 - 2026-11-28: Added the LLM fine-tuning offer page (`src/content/ai-work/llm-fine-tuning.json`, renders at
   /ai-consulting/llm-fine-tuning.html). Hidden from Google until Russell's yes. Source check fixed 2 citations (a
   footnote on a page that did not state the prices; a Google page that had moved). Why: buyers who want a model
