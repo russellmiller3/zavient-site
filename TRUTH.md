@@ -190,6 +190,10 @@ every page -> src/components/BenchmarkCta.astro -> /benchmark-your-documents.htm
 - **AI-mention trend:** `indeed/AI_posting.csv` from github.com/hiring-lab/ai-tracker (CC BY 4.0, credit
   Indeed Hiring Lab). `indeed_monthly.py` averages days into months; `indeed_story.py` writes the story JSON
   from those numbers. Refresh monthly: download the CSV again, run both.
+- **Free monthly mention counts:** `docs/ai-work-site/job-data/mention_counts.py` counts US AI/ML-title ads that
+  name each of 31 terms (closed and open models, software such as PyTorch, kinds of work) over 30, 60, 90 and 120
+  days, for $0, into `mention-counts/<date>.json`. First run 28 Nov 2026 (Claude 2,664 ads in 30 days, OpenAI
+  2,218, PyTorch 3,296). Rerun on the same day each month; 10,000 is the endpoint's cap, not a count.
 - **Search demand:** `~/.claude/skills/keyword-research/scripts/kw_research.py` (a plan with `"expand": false`
   measures a fixed phrase list) and `kw_matrix.py` (two-axis grids). Click rates for visit estimates: AWR
   July 2026 US desktop study (20.02% at #1, 3.89% at #3).
