@@ -39,6 +39,11 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-11-28: Added the LLM fine-tuning offer page (`src/content/ai-work/llm-fine-tuning.json`, renders at
+  /ai-consulting/llm-fine-tuning.html). Hidden from Google until Russell's yes. Source check fixed 2 citations (a
+  footnote on a page that did not state the prices; a Google page that had moved). Why: buyers who want a model
+  trained on their own work need a page that says when tuning pays and when it does not.
+
 - 2026-11-28: This folder is now the only Zavient folder on Russell's Mac (Russell: "make it so theres only one").
   Older versions are kept here as local-only branches, never pushed because this repo is public:
   `archive/may-2026-master` (the May 2026 homepage), `archive/may-2026-matchrate-mock` (a MatchRate audit mock that

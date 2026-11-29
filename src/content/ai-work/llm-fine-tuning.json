@@ -1,0 +1,358 @@
+{
+ "title": "LLM fine-tuning help: what should you walk away with?",
+ "description": "What to hold at the end of fine-tuning help: a baseline, a test set, a priced run and a named owner. For COOs and heads of operations.",
+ "type": "consulting",
+ "templateVersion": 1,
+ "topic": "LLM fine-tuning",
+ "job": "fine-tune or post-train an open model on your own data for one business job",
+ "industry": "any industry",
+ "index": false,
+ "verdict": [
+  "Test a well-written prompt first, and tune a model only when prompting falls short.[^6][^8]",
+  "Fine-tuning teaches format and behavior. For facts the model lacks, feed it your documents at question time instead.[^11][^7]",
+  "Do not start a new OpenAI fine-tune. The platform is closed to new users.[^8][^15]",
+  "Your team keeps the call on which records enter training and who signs off on the results.[^7][^13]",
+  "Many pilots stall before production, so fix a before-and-after measure first.[^9][^12]"
+ ],
+ "onPage": [
+  {
+   "to": "walk-away",
+   "text": "Four things good help should leave you holding"
+  },
+  {
+   "to": "human-role",
+   "text": "Who on your team keeps each decision"
+  },
+  {
+   "to": "recipes",
+   "text": "Two shapes the work can take, and what they cost"
+  },
+  {
+   "to": "own-data",
+   "text": "How often employers ask for fine-tuning versus retrieval"
+  },
+  {
+   "to": "what-goes-wrong",
+   "text": "Why pilots stall, and what to do about it"
+  },
+  {
+   "to": "something-else",
+   "text": "When a better prompt or retrieval beats tuning"
+  }
+ ],
+ "headings": {},
+ "summary": "LLM fine-tuning means training a large language model (LLM), the AI behind chatbots, on your own examples for one job.[^1][^7] Parameter-efficient methods change a small share of the model, cutting cost.[^2] Your examples and test set decide success.[^6][^8]",
+ "walkAway": [
+  "A baseline score from prompting alone, so you can see what tuning adds.[^6]",
+  "A held-out test set: examples kept out of training and used as a control group.[^8]",
+  "A labeled example set of high quality, with at least 50 examples for a first test.[^6][^8]",
+  "A written price for training and serving, so the lift can be counted in dollars.[^15][^17]"
+ ],
+ "humanRole": [
+  "The operations lead and legal decide which company records enter a training file. Tuning on proprietary data avoids putting it in every request.[^7]",
+  "A named reviewer from the team that owns the job scores the model's answers against the held-out test set before anyone relies on them.[^8]",
+  "A named owner signs off on go-live using a voluntary checklist, the National Institute of Standards and Technology (NIST) AI Risk Management Framework.[^13][^14]",
+  "The IT lead signs off on where data is stored, because privacy concerns rise as firms move from pilot to production.[^12]"
+ ],
+ "recipes": [
+  {
+   "name": "1. Managed training on a cloud platform, for a small team with no machine-learning staff",
+   "when": "Pick this when you want the cloud provider to run training, and the job is one task with a few hundred labeled examples. Amazon Web Services (AWS) Bedrock offers supervised tuning, reinforcement tuning and distillation.[^1]",
+   "flow": [
+    "Operations lead: pick one job and write the success measure.",
+    "Subject-matter expert: label the examples and hold some back as a test set.",
+    "IT lead: run the training job on the chosen platform, such as Bedrock with Amazon Nova or Meta Llama 3.1.[^16]",
+    "Operations lead: compare the tuned model with the prompting baseline on the test set.",
+    "Owner: approve go-live or stop."
+   ],
+   "cost": "Bedrock bills training by tokens processed, plus monthly storage per model.[^1] For older Llama 2 models, AWS lists $1.49 per 1M tokens (13B), $7.99 (70B) and $1.95 monthly storage, read 28 Nov 2026.[^17]"
+  },
+  {
+   "name": "2. An open model on your own hardware, for a firm with an engineer who knows machine learning",
+   "when": "Pick this when your data cannot leave your systems and an engineer can run the training. Low-Rank Adaptation (LoRA) cuts graphics card (GPU) memory needs by 3 times against full tuning of GPT-3 175B.[^4]",
+   "flow": [
+    "Subject-matter expert: label the examples and hold some back as a test set.",
+    "Engineer: tune the model with a parameter-efficient method such as LoRA.[^2]",
+    "Engineer: score the result on the test set against the prompting baseline.",
+    "Operations lead: review the answers and approve use.",
+    "IT lead: host the model and log its answers."
+   ],
+   "cost": "Quantized LoRA (QLoRA) tunes a 65B-parameter model on a single 48GB GPU.[^5] Zavient found no sourced price for the card or the engineer's time, so get a quote for both before you commit."
+  }
+ ],
+ "ownData": {
+  "title": "How often do employers ask for fine-tuning versus retrieval?",
+  "intro": "Zavient counted 2,046 US AI and machine-learning job ads from 1,172 employers, posted 21 to 25 Nov 2026.[^10] Each row counts employers, not ads.[^10]",
+  "headers": [
+   "Skill named in the ad",
+   "Employers naming it",
+   "Share of 1,172 employers"
+  ],
+  "rows": [
+   [
+    "RAG and retrieval (feeding a model your documents at question time)[^10]",
+    "360",
+    "30.7%"
+   ],
+   [
+    "PyTorch (a software library for training models)[^10]",
+    "297",
+    "25.3%"
+   ],
+   [
+    "Fine-tuning and post-training[^10]",
+    "197",
+    "16.8%"
+   ],
+   [
+    "Hugging Face (a hub of open models and training tools)[^10]",
+    "61",
+    "5.2%"
+   ]
+  ],
+  "note": "Source: Zavient job-ad count, pulled 25 Nov 2026 from a 3,000-ad pull. The unit is distinct employers, and makers' own ads are left out of their own model's count. A term in an ad is a mention, not proof of the work, and this is one job-board sample."
+ },
+ "watchOuts": [
+  "Pilots stall before production: only 25% of 3,235 business and IT leaders had moved 40% or more of their AI pilots into production.[^9] Set a measure and a go-live date before training starts.",
+  "Costs surprise buyers: about a third of dissatisfied respondents said pilots did not scale, and a similar share said they cost more than expected.[^12] Price training and serving together up front.",
+  "Platforms close: OpenAI is winding down fine-tuning, and tuned models stay available only until their base model shuts down.[^8] Keep your training data and test set so you can retrain elsewhere.",
+  "Tuning without tests wastes money: OpenAI says to invest in fine-tuning only after setting up tests (evals).[^8] Build the test set before the first training run.",
+  "Tuning to teach facts fails: large language models struggle to learn new facts through unsupervised fine-tuning.[^11] Send fact questions to retrieval and use tuning for format and behavior."
+ ],
+ "howToTest": [
+  "Write the success criteria for the job and a way to test them before any training.[^18]",
+  "Hold out part of your examples as a control group, and never train on them.[^8]",
+  "Score a prompting-only baseline on the held-out set first.[^6]",
+  "Match training examples to production: the same prompt format, wording and context the model will meet.[^6]",
+  "Start with 50 well-crafted examples. OpenAI saw gains from fine-tuning on 50 to 100 examples.[^8]",
+  "Train, then compare saved training snapshots (checkpoints) and keep the one that scores best on the held-out set.[^6]",
+  "Price the lift in dollars. Tuning can cut the cost of each answer (inference) by removing worked examples (few-shot examples) and long instructions from prompts.[^6]",
+  "Ask any advisor to run the first four steps on your data before they bill for training."
+ ],
+ "faq": [
+  {
+   "q": "Should we fine-tune or use retrieval?",
+   "a": "Use retrieval first when the gap is missing facts. Ovadia and colleagues found retrieval consistently outperformed unsupervised fine-tuning on knowledge tasks.[^11]"
+  },
+  {
+   "q": "How many examples do we need?",
+   "a": "OpenAI sets a minimum of 10, advises starting with 50, and saw gains at 50 to 100 examples.[^8] Google says supervised tuning takes hundreds to thousands of labeled examples.[^6]"
+  },
+  {
+   "q": "Can we still fine-tune an OpenAI model?",
+   "a": "Only if you are an eligible existing customer, and only until 15 December 2026. New users cannot start.[^8]"
+  },
+  {
+   "q": "What does fine-tuning cost?",
+   "a": "Training is billed per token, and AWS lists $7.99 per 1M tokens for the older Llama 2 70B model plus $1.95 a month storage.[^17] OpenAI's price page lists $3.00 per 1M tokens for gpt-4o-mini, but that platform is closed to new users.[^15]"
+  },
+  {
+   "q": "Do we need a big graphics card?",
+   "a": "No, not always, because QLoRA tunes a 65B-parameter model on a single 48GB card.[^5] LoRA cuts GPU memory needs by 3 times.[^4]"
+  }
+ ],
+ "pickElse": [
+  "A good prompt already works. Keep prompting, because Google advises starting there and tuning only when advanced prompting is not sufficient.[^6]",
+  "The gap is missing facts. Use retrieval, which gives the model your documents at question time.[^11][^7]",
+  "You have no tests (evals), or fewer than 50 clean examples. Build those first.[^8]",
+  "The goal is only cheaper or faster answers. Try a different model first, because that can improve latency and cost more easily.[^18]"
+ ],
+ "resources": [
+  {
+   "name": "Hugging Face TRL documentation",
+   "url": "https://huggingface.co/docs/trl/index",
+   "what": "Free trainers for supervised fine-tuning and preference tuning, plus a free course on post-training.[^3]"
+  },
+  {
+   "name": "Hugging Face PEFT documentation",
+   "url": "https://huggingface.co/docs/peft/index",
+   "what": "A quick tour and method overview for parameter-efficient tuning, including LoRA."
+  },
+  {
+   "name": "NIST AI Risk Management Framework",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "what": "A free, voluntary checklist for managing AI risk, with a generative AI companion profile."
+  }
+ ],
+ "stats": [
+  {
+   "num": "197 of 1,172",
+   "label": "employers name fine-tuning and post-training in US AI job ads posted 21 to 25 Nov 2026 [^10]",
+   "source": "Zavient job-ad count, 2026"
+  },
+  {
+   "num": "15 Dec 2026",
+   "label": "last day eligible existing OpenAI customers can create fine-tuning training jobs [^8]",
+   "source": "OpenAI supervised fine-tuning guide, 2026"
+  },
+  {
+   "num": "50",
+   "label": "examples OpenAI recommends as a starting set; the minimum is 10 [^8]",
+   "source": "OpenAI supervised fine-tuning guide, 2026"
+  },
+  {
+   "num": "25%",
+   "label": "of 3,235 business and IT leaders had moved 40% or more of their AI pilots into production [^9]",
+   "source": "Deloitte State of AI in the Enterprise, 2026"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Amazon Bedrock User Guide: Customize your model",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+   "what": "Model customization is the process of providing training data to a model to improve its performance for specific use cases. Supervised fine-tuning uses labeled data. Bedrock also lists reinforcement fine-tuning, where reward functions score answers, and distillation, where a larger teacher model's answers train a smaller student. Charges are for model training based on the number of tokens processed (tokens in the training data corpus times number of epochs) and model storage charged per month per model. Read 28 Nov 2026."
+  },
+  {
+   "name": "Hugging Face PEFT documentation",
+   "url": "https://huggingface.co/docs/peft/index",
+   "what": "PEFT methods only fine-tune a small number of extra model parameters, significantly decreasing computational and storage costs, while yielding performance comparable to a fully fine-tuned model. Read 28 Nov 2026."
+  },
+  {
+   "name": "Hugging Face TRL documentation",
+   "url": "https://huggingface.co/docs/trl/index",
+   "what": "TRL is a full-stack library of tools to train transformer language models with methods such as Supervised Fine-Tuning (SFT), Group Relative Policy Optimization (GRPO), Direct Preference Optimization (DPO) and Reward Modeling. Read 28 Nov 2026."
+  },
+  {
+   "name": "Hu et al. 2021, LoRA: Low-Rank Adaptation of Large Language Models (arXiv 2106.09685)",
+   "url": "https://arxiv.org/abs/2106.09685",
+   "what": "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. Read 28 Nov 2026."
+  },
+  {
+   "name": "Dettmers et al. 2023, QLoRA: Efficient Finetuning of Quantized LLMs (arXiv 2305.14314)",
+   "url": "https://arxiv.org/abs/2305.14314",
+   "what": "QLoRA reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU. The Guanaco model family reaches 99.3% of the performance level of ChatGPT. Read 28 Nov 2026."
+  },
+  {
+   "name": "Google Cloud Vertex AI: Tune models",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning",
+   "what": "Start with prompting to find the optimal prompt. Tune to further boost performance or fix recurring errors. Fine-tuning is most useful when advanced prompting strategies are not sufficient. Supervised fine-tuning takes hundreds to thousands of labeled examples; high-quality, well-labeled data is better than quantity. Training data should match the prompt distribution, format and context the model meets in production. Compare checkpoint performance and choose the best-performing checkpoint. Tuning can lower inference costs by removing few-shot examples and long instructions from prompts (page paraphrase). Full fine-tuning demands more computing for tuning and serving than parameter-efficient tuning. Read 28 Nov 2026."
+  },
+  {
+   "name": "OpenAI: Model optimization guide",
+   "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+   "what": "Fine-tuning lets you provide more example inputs and outputs than could fit within the context window of a single request, and train a smaller, cheaper, faster model to excel at a particular task. It lets you train on proprietary or sensitive data without having to include it via examples in every request. For context the model lacks, include the text in the prompt. Read 28 Nov 2026."
+  },
+  {
+   "name": "OpenAI: Supervised fine-tuning guide",
+   "url": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning",
+   "what": "OpenAI is winding down the fine-tuning platform. The platform is no longer accessible to new users. Eligible existing customers can create training jobs until December 15, 2026, unless the base model shuts down earlier. Fine-tuned models stay available for inference until their base model shuts down. Only invest in fine-tuning after setting up evals. Holdout data acts as a control group when you use it for evals. We recommend starting with 50 well-crafted demonstrations. We see improvements from fine-tuning on 50-100 examples. The minimum is 10. Read 28 Nov 2026."
+  },
+  {
+   "name": "Deloitte: State of AI in the Enterprise (US press release)",
+   "url": "https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html",
+   "what": "Survey of 3,235 business and IT leaders across 24 countries, Aug-Sep 2025, released 21 January 2026. Only 25% of respondents have moved 40% or more of their AI pilots into production. Read 28 Nov 2026."
+  },
+  {
+   "name": "Zavient count of US AI job ads, 21 to 25 Nov 2026",
+   "url": "/ai-consulting/llm-fine-tuning.html#own-data",
+   "what": "2,046 US AI and machine-learning job ads from 1,172 employers, posted 21 to 25 Nov 2026 (pulled 25 Nov 2026 from a 3,000-ad pull). Unit: distinct employers. Employers naming RAG and retrieval: 360 (30.7%). Fine-tuning and post-training: 197 (16.8%). PyTorch: 297 (25.3%). Hugging Face: 61 (5.2%). By our math, 360 divided by 197 is about 1.8. Limits: a term in an ad is a mention, not proof of the work; one job-board sample. Read 28 Nov 2026."
+  },
+  {
+   "name": "Ovadia et al. 2023, Fine-Tuning or Retrieval? (arXiv 2312.05934)",
+   "url": "https://arxiv.org/abs/2312.05934",
+   "what": "For knowledge-intensive tasks, RAG consistently outperforms unsupervised fine-tuning. LLMs struggle to learn new factual information through unsupervised fine-tuning. Read 28 Nov 2026."
+  },
+  {
+   "name": "Bain & Company: Generative AI Survey, executive survey",
+   "url": "https://www.bain.com/insights/executive-survey-ai-moves-from-pilots-to-production",
+   "what": "Survey of 197 executives (Q3 2025), published November 24, 2025. Among dissatisfied respondents, about a third said the technology worked at pilot level but did not scale, and a similar share said it cost more to develop than anticipated. Data security and privacy concerns are rising, especially among companies that have moved from pilots to production. Read 28 Nov 2026."
+  },
+  {
+   "name": "NIST: AI Risk Management Framework",
+   "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "what": "The AI RMF is intended for voluntary use and helps organizations manage AI risks to individuals, organizations and society. Released January 26, 2023. Read 28 Nov 2026."
+  },
+  {
+   "name": "NIST: AI RMF Generative AI Profile (NIST AI 600-1)",
+   "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+   "what": "Published July 26, 2024. A cross-sectoral profile of and companion resource for the AI RMF 1.0 for generative AI. Use is voluntary. Read 28 Nov 2026."
+  },
+  {
+   "name": "OpenAI API pricing",
+   "url": "https://developers.openai.com/api/docs/pricing",
+   "what": "Fine-tuning training prices per 1M tokens (Standard and Batch): gpt-4.1-2025-04-14 $25.00; gpt-4.1-mini-2025-04-14 $5.00; gpt-4o-2024-08-06 $25.00; gpt-4o-mini-2024-07-18 $3.00. The page says fine-tuning is closed to new users, and existing users can continue training for the coming months. Price read 28 Nov 2026."
+  },
+  {
+   "name": "Amazon Bedrock User Guide: Customize a model with fine-tuning",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-fine-tuning.html",
+   "what": "Fine-tunable models on Bedrock include Amazon Nova Micro, Lite and Pro, Nova 2 Lite, Claude 3 Haiku, and Meta Llama 3.1, 3.2 and 3.3. Read 28 Nov 2026."
+  },
+  {
+   "name": "Amazon Bedrock pricing",
+   "url": "https://aws.amazon.com/bedrock/pricing/",
+   "what": "Live price page, read 28 Nov 2026. Training rows are for older Meta Llama 2 models: Llama 2 13B training $1.49 per 1M tokens; Llama 2 70B $7.99 per 1M tokens. Custom model storage $1.95 per custom model per month. Serving a custom model with no commitment: $23.50 per model unit per hour. Limit: Nova training rows were not readable on the fetched page, so the Llama 2 rows are the only per-token customization prices recorded."
+  },
+  {
+   "name": "Claude Docs: Prompt engineering overview",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+   "what": "Before improving a prompt, have a clear definition of the success criteria for your use case and some ways to empirically test against those criteria. Not every success criterion or failing eval is best solved by prompt engineering. You can sometimes improve latency and cost more easily by choosing a different model. Read 28 Nov 2026."
+  }
+ ],
+ "related": [
+  "machine-learning-consulting",
+  "build-vs-buy-ai",
+  "generative-ai-consulting"
+ ],
+ "answers": {
+  "walk-away": "Hold four things: a prompting-only baseline score, a held-out test set, a labeled example set and a written price for training and serving.[^6][^8][^17]",
+  "human-role": "Your team decides which records enter training, scores the model's answers and signs off before launch.[^7][^8][^13]",
+  "recipes": "Two shapes: managed training on a cloud platform such as AWS Bedrock, or an open model tuned on your own hardware.[^1][^5]",
+  "own-data": "Employers named retrieval about 1.8 times as often as fine-tuning in 2,046 US AI job ads, by our math.[^10]",
+  "what-goes-wrong": "Pilots stall because teams skip measures, underprice the full run and tune a model to learn facts it should retrieve.[^9][^12][^11]",
+  "benchmark": "Ask the advisor to score a prompting-only baseline on a held-out test set from your data before any training starts.[^6][^8]",
+  "something-else": "Skip paid help when a better prompt works, the gap is missing facts, or you lack evals and 50 clean examples.[^6][^11][^8]"
+ },
+ "offer": {
+  "heading": "Do you need a tuned model, or will a better prompt do?",
+  "body": "Free, before any paid work: 30 minutes on your first workflow."
+ },
+ "keyword": {
+  "phrase": "fine tuning llm",
+  "searches": 590,
+  "cpc": 8.49,
+  "difficulty": 35
+ },
+ "reviews": [
+  {
+   "reader": "COO",
+   "notes": "Looked for the first process to fix, a before-and-after measure, who does what and a forwardable price. Found: the flows name roles and the walk-away list gives a baseline and test set. Fixed: recipe 1's platform step now names the models the platform can tune (source 16), and the first recipe's lead is back to two sentences. Open, no source holds it: how many weeks a first tuning run takes. Left out rather than guessed."
+  },
+  {
+   "reader": "Head of operations",
+   "notes": "Read at a firm with no COO and no machine-learning staff. Fixed jargon a non-engineer would stop on: 'evals' now reads 'tests (evals)' in the pick-something-else line and the watch-out, 'inference' and 'few-shot examples' are glossed in the how-to-test step, and 'checkpoints' reads 'saved training snapshots (checkpoints)'. Open: no sourced price for engineer time; recipe 2 already says to get a quote."
+  },
+  {
+   "reader": "GM",
+   "notes": "Looked for margin effect, team time and whether one site can pilot first. Fixed: the business reviewer is now the team that owns the job, so a unit head can see where their people sit. Open, no source states them: effect on unit margin and hours of team time. The recipes already scope to one job, which fits a one-unit pilot."
+  },
+  {
+   "reader": "Division head",
+   "notes": "Looked for rules and exam questions plus what the team checks. The page names the checker (a business reviewer scoring against the held-out test set) and the NIST voluntary checklist. Open: no regulator source for tuning on a lender's or insurer's records, so none was added; the page does not claim fit with any regulator."
+  },
+  {
+   "reader": "Owner-CEO",
+   "notes": "Read for price, risk and a low-risk next step. Kept: honest cost lines (AWS Llama 2 rates dated 28 Nov 2026, no invented engineer price), OpenAI closure date, free 30-minute offer. No change needed beyond the plainer terms from earlier passes. Open: no published total cost of a first project, so the page says to get quotes."
+  }
+ ],
+ "updated": "2026-11-29",
+ "figureCheck": {
+  "date": "2026-11-29",
+  "checked": 10,
+  "notFound": [],
+  "padded": [],
+  "byHand": [],
+  "redirects": []
+ },
+ "sourceCheck": {
+  "date": "2026-11-28",
+  "by": "source-claim check agent",
+  "checked": 18,
+  "fixed": [
+   "Recipe 1 cost: removed footnote 16 (Bedrock fine-tuning guide), which does not state $1.49, $7.99 or $1.95; those figures stay on footnote 17 (Bedrock pricing page).",
+   "Source 6: URL moved to the page the old Vertex AI address redirects to (docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning); confirmed it states start with prompting, hundreds to thousands of labeled examples, match production prompt distribution, compare checkpoints, remove few-shot examples to cut inference cost.",
+   "Source 12 (Bain) blocks the script with status 403; read by the fetch tool: n=197, 24 Nov 2025, about 33% did not scale, about the same share cost more, privacy concerns rising among firms moving to production. Matches.",
+   "Own-data table: 2,046 ads, 1,172 employers, 360 / 197 / 297 / 61 employers and 30.7 / 16.8 / 25.3 / 5.2 percent match docs/ai-work-site/job-data/mentions/windows.json (pulled 2026-11-25, window 21 to 25 Nov).",
+   "LoRA lead: 'one large model' changed to 'GPT-3 175B', the model the paper compares."
+  ]
+ }
+}
