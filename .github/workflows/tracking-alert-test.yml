@@ -1,0 +1,19 @@
+name: Test tracking email alert
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/tracking-alert-test.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger the registered notification test
+        run: |
+          curl --fail --silent --show-error --max-time 30 -D /tmp/headers -o /tmp/pixel 'https://zavient.com/api/t/o/pe-2026-12-01-notification-test.gif'
+          cat /tmp/headers
+          test "$(head -c 6 /tmp/pixel)" = 'GIF89a'
+          echo 'Test pixel requested. Email delivery must be verified separately in the destination inbox; an existing deduplication receipt may suppress repeats.' >> "$GITHUB_STEP_SUMMARY"
