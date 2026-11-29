@@ -8,7 +8,7 @@ import ConsultingCta from '../components/ConsultingCta.astro';
 
 const sources = [
   { n: 1, name: 'US Census Bureau, The Microstructure of AI Diffusion, working paper CES-WP-26-25 (April 2026)', url: 'https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html', what: '66% of firms that use AI use it only to help with tasks; AI-related job cuts happened at 2% of firms.' },
-  { n: 2, name: 'Zavient FinExtractBench (November 2026)', url: '/ai-work/ai-document-processing.html#own-data', what: 'Our benchmark of 30 private fund reports, 781 pages, with every answer written by hand and locked before any tool ran.' },
+  { n: 2, name: 'Zavient FinExtractBench (November 2026)', url: '/benchmarks/finextractbench.html', what: 'Our benchmark of 30 private fund reports, 781 pages, with every answer locked before any tool ran and checked against its page.' },
 ];
 const fn = (n) => `#fn-${n}`;
 const updated = '27 November 2026';
@@ -81,7 +81,7 @@ const updated = '27 November 2026';
     <h2 id="method">How we check our numbers</h2>
     <ul>
       <li><strong>Every market claim has a source.</strong> Each number links to a numbered source at the foot of the page, with two or more sources where they exist.</li>
-      <li><strong>Our own tests show their method.</strong> In FinExtractBench, our test of AI on financial documents, we wrote the right answers first, before any tool ran<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>. Each page lists the sample, what was measured and the limits.</li>
+      <li><strong>Our own tests show their method.</strong> In FinExtractBench, our test of AI on financial documents, the right answers were written and locked first, before any tool ran<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>. Each page lists the sample, what was measured and the limits.</li>
       <li><strong>We say what the numbers don't prove.</strong> A test on 30 documents is not a test on your documents, so we tell you to re-run it on your own files.</li>
       <li><strong>We use AI to help research and draft.</strong> Every number still links to the place it came from, so you can check it yourself.</li>
       <li><strong>Corrections.</strong> If you find an error, email <a href="mailto:hello@zavient.com">hello@zavient.com</a>. We fix it and update the page's date.</li>

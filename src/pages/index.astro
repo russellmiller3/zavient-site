@@ -63,7 +63,7 @@ const finance = [
 
 const sources = [
   { n: 1, name: 'US Census Bureau, The Microstructure of AI Diffusion, working paper CES-WP-26-25 (April 2026)', url: 'https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html', what: '66% of firms that use AI use it only to help with tasks; AI-related job cuts happened at 2% of firms.' },
-  { n: 2, name: 'Zavient FinExtractBench (November 2026)', url: '/ai-work/ai-document-processing.html#own-data', what: 'Our benchmark of 30 private fund reports, 781 pages, with every answer written by hand and locked before any tool ran.' },
+  { n: 2, name: 'Zavient FinExtractBench (November 2026)', url: '/benchmarks/finextractbench.html', what: 'Our benchmark of 30 private fund reports, 781 pages, with every answer locked before any tool ran and checked against its page.' },
   { n: 3, name: 'APQC, total cost to process accounts payable', url: 'https://www.apqc.org/what-we-do/benchmarking/open-standards-benchmarking/measures/total-cost-perform-process-process', what: 'Median all-in cost of $6.00 per invoice, across 4,821 companies.' },
   { n: 4, name: 'Newman, JAMA (1995), interpreting small numerators', url: 'https://jamanetwork.com/journals/jama/article-abstract/389714', what: 'With zero errors in N tries, the true error rate can still be up to about 3 in N.' },
 ];
@@ -167,7 +167,7 @@ const updated = '27 November 2026';
 
     <h2 id="proof">How we check our numbers</h2>
     <ul>
-      <li><strong>We write the right answers first, then test.</strong> On 30 fund reports, the two best AI models made zero mistakes<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
+      <li><strong>We write the right answers first, then test.</strong> On 30 fund reports, the best AI model made zero mistakes in three full runs<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
       <li><strong>We count the whole cost.</strong> The median company spends $6.00 to process one invoice, all in<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup>.</li>
       <li><strong>30 reports is a small test.</strong> The true miss rate could still be up to 1 in 10<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup>. So we re-test on your files before you buy.</li>
     </ul>
