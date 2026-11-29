@@ -8,7 +8,7 @@ from collections import defaultdict
 from terms import TITLE, MODEL, PLATFORM, MAKER, dedupe
 
 here = pathlib.Path(__file__).parent
-folder = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path.home() / "Desktop/Personal/Consulting/research/jobs-ai-ml-11-25-2026/sample"
+folder = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path.home() / "Desktop/code/Zavient/private-notes/job-ad-pulls/jobs-ai-ml-11-25-2026/sample"
 raw = {}
 for f in sorted(glob.glob(str(folder / "page-*.json"))):
     for j in json.load(open(f)).get("data") or []:

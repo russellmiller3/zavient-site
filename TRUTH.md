@@ -107,7 +107,7 @@ Ordered by what blocks what: checking before publishing, publishing before trend
 2. **Submit `https://zavient.com/sitemap-ai.xml`** in Google Search Console and Bing Webmaster Tools (needs
    Russell's sign-in). Done means: both consoles list the sitemap as read, with 25 pages found.
 3. **Top up treg** (balance $5.05; a snapshot costs about $6 to $12), then each month run
-   `python3 fetch_sample.py ~/Desktop/Personal/Consulting/research/job-pulls/<date>` and
+   `python3 fetch_sample.py ~/Desktop/code/Zavient/private-notes/job-ad-pulls/<date>` and
    `python3 mentions.py --add <date> <that folder>` in `docs/ai-work-site/job-data/`. Needs Russell's yes
    for the money and the schedule. Done means: two snapshots in `mentions/windows.json` and a data story
    showing the change for each AI model.
@@ -184,7 +184,7 @@ every page -> src/components/BenchmarkCta.astro -> /benchmark-your-documents.htm
   General skills and technologies come from the provider's own tags on each ad (ESCO skills,
   `technology_slugs`), not from our patterns; see `research-notes/extraction-tools-sweep.md`.
   `spot_check.py <regex>` prints matches for a hand check.
-- **Per-ad data stays on this Mac, never in git:** raw pulls in `~/Desktop/Personal/Consulting/research/`
+- **Per-ad data stays on this Mac, never in git:** raw pulls in `private-notes/job-ad-pulls/` (git-ignored)
   (they contain recruiters' email addresses); per-ad mention records in `job-data/mentions/ads/` (written
   through the shared Logger); `jobs.csv` and `employers.json` (ignored by git). Only counts are committed.
 - **AI-mention trend:** `indeed/AI_posting.csv` from github.com/hiring-lab/ai-tracker (CC BY 4.0, credit
