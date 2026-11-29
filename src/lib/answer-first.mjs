@@ -95,7 +95,7 @@ export function answerProblems(heading, text) {
 // The same check on a page's JSON, before any build: every question heading the template will render, paired with
 // the first paragraph it will put under it. answers[blockId] always renders first; otherwise only blocks that open
 // with a paragraph (summary, own-data intro, table intro, buy-or-build, FAQ answers, the offer body) have one.
-import { headingFor, orderFor, hasBlock } from './page-types.mjs';
+import { headingFor, orderFor, hasBlock, BLOCKS } from './page-types.mjs';
 const OPENS_WITH_PARAGRAPH = {
   'what-it-is': (d) => d.summary,
   'own-data': (d) => d.ownData?.intro,
@@ -123,10 +123,14 @@ export function pageQuestions(d) {
 const STOP = new Set('a an and are as at be by for from in is it its of on or our the their they this to was we were with your you that which than then these those has have had not no none most more less each per a'.split(' '));
 const contentWords = (s) => new Set((firstSentence(s).toLowerCase().match(/[a-z0-9$%][a-z0-9$%,.'-]*/g) || []).map((w) => w.replace(/[.,]$/, '')).filter((w) => !STOP.has(w)));
 const figures = (s) => firstSentence(s).match(/\$?\d[\d,.]*%?/g)?.map((n) => n.replace(/[.,]$/, '')) || [];
-export function restatesAnswer(answer, lead) {
+// The share of the lead's first-sentence content words that the answer's first sentence also uses.
+const sharedShare = (answer, lead) => {
   const a = contentWords(answer), b = contentWords(lead);
-  if (!a.size || !b.size) return false;
-  const shared = [...b].filter((w) => a.has(w)).length / b.size;
+  return a.size && b.size ? [...b].filter((w) => a.has(w)).length / b.size : 0;
+};
+export function restatesAnswer(answer, lead) {
+  if (!contentWords(answer).size || !contentWords(lead).size) return false;
+  const shared = sharedShare(answer, lead);
   const fa = figures(answer), fb = figures(lead);
   return shared >= 0.6 || (fa.length > 0 && fa.every((n) => fb.includes(n)) && shared >= 0.4);
 }
@@ -134,7 +138,18 @@ export function restatedLeads(d) {
   const A = d.answers || {};
   const leads = [['own-data', 'ownData.intro', d.ownData?.intro], ['what-it-is', 'summary', d.summary]];
   (d.tables || []).forEach((t, i) => leads.push([`table-${i + 1}`, `tables[${i}].intro`, t.intro]));
-  return leads.filter(([id, , lead]) => A[id] && lead && restatesAnswer(A[id], lead))
+  // A list section (watch-outs, test steps, ...) renders its first item right under answers[id], so it counts as a lead.
+  // FAQ answers sit under their own questions, and sources, numbers and links are not prose.
+  // An answer that sums up the list may name the first item, so it fails only when it draws on no other item.
+  const sumsUpList = new Set();
+  for (const [id, { field }] of Object.entries(BLOCKS)) {
+    if (['faq', 'sources', 'related', 'key-numbers', 'tables'].includes(id) || !Array.isArray(d[field])) continue;
+    const texts = d[field].map((x) => (typeof x === 'string' ? x : [x?.text, x?.a, x?.body].find((s) => typeof s === 'string')));
+    if (!texts[0]) continue;
+    leads.push([id, `${field}[0]`, texts[0]]);
+    if (A[id] && texts.slice(1).some((t) => t && sharedShare(A[id], t) >= 0.5)) sumsUpList.add(id);
+  }
+  return leads.filter(([id, , lead]) => A[id] && lead && !sumsUpList.has(id) && restatesAnswer(A[id], lead))
     .map(([id, field, lead]) => `${id}: ${field} opens by restating answers["${id}"], and both render, so the reader sees it twice. Cut that sentence or make it add the next fact: "${firstSentence(lead).slice(0, 90)}"`);
 }
 export function pageAnswerProblems(d) {

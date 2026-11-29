@@ -39,6 +39,10 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-11-28: The page check now fails a list section (watch-outs, test steps, team roles) whose opening answer only
+  repeats the first bullet, because the reader sees the same sentence twice; an answer that sums up 2 or more bullets
+  passes (`src/lib/answer-first.mjs`, test in `tests/answer-first.test.mjs`). It blocks pages dated 29 Nov 2026 on and
+  warns on 38 older pages, which need a one-line rewrite each when next edited. Found on the LLM evaluation page, fixed.
 - 2026-11-28: Added the LLM evaluation offer page (`src/content/ai-work/llm-evaluation.json`, renders at
   /ai-consulting/llm-evaluation.html). Hidden from Google until Russell's yes. Source check cut a Gartner figure no
   reader could confirm on Gartner's own page, matched the benchmark figures to the benchmark page's wording, and

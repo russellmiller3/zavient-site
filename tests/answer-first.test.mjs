@@ -57,3 +57,18 @@ test('a lead that restates its answer fails; a lead that adds a fact passes', ()
   assert.equal(restatedLeads(bad).length, 1);
   assert.equal(restatedLeads(good).length, 0);
 });
+
+// 28 Nov 2026: a list section (watch-outs, test steps, pick-something-else) renders answers[id] and then its list. On
+// one page the answer copied the first list item, so the reader saw it twice. The answer must sum up the list instead.
+test('an answer that repeats the first list item fails; one that sums up the list passes', () => {
+  const first = 'Skipping a hold-out set: scores on tuned cases run high.[^1] Keep 20% of cases back.[^2]';
+  const list = [first, 'Trusting one run: a model can pass once and fail the repeat.[^3]'];
+  const bad = { answers: { 'what-goes-wrong': 'Teams that skip a hold-out set overrate the model: scores on tuned cases run high.[^1] Keep 20% of cases back.[^2]' }, watchOuts: list };
+  const good = { answers: { 'what-goes-wrong': 'Pilots stall when teams skip a hold-out set or trust a single run.[^1][^3]' }, watchOuts: list };
+  assert.equal(restatedLeads(bad).length, 1);
+  assert.match(restatedLeads(bad)[0], /watchOuts\[0\]/);
+  assert.equal(restatedLeads(good).length, 0);
+  // A summary may name the first item word for word, as long as it also names the others.
+  const short = ['Teams skip the hold-out set. Scores on tuned cases run high.[^1]', 'Teams trust one run. A model can pass once and fail the repeat.[^3]'];
+  assert.equal(restatedLeads({ answers: { 'what-goes-wrong': 'Teams skip the hold-out set and trust one run.[^1][^3]' }, watchOuts: short }).length, 0);
+});
