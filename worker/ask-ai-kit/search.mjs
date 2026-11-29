@@ -50,7 +50,7 @@ export async function loadIndex(assets, requestOrigin, corpusOrigin = requestOri
   }
 }
 
-export function search(index, { question, selection = '', page = '/', history = [] }) {
+function rank(index, { question, selection, normalizedPage, prior }) {
   const scores = new Map();
   const query = new Map();
   const add = (input, weight) => {
@@ -62,7 +62,6 @@ export function search(index, { question, selection = '', page = '/', history = 
   if (direct.length) add(direct.join(' '), 1);
   add(selection, 0.52);
   // Resolve short, elliptical follow-ups with the prior visitor question. Earlier model guesses do not retrieve evidence.
-  const prior = history.filter((turn) => turn.role === 'user').at(-1);
   if (prior) add(prior.content, terms(question).length <= 5 ? 0.5 : 0.18);
 
   const n = index.chunks.length;
@@ -79,10 +78,9 @@ export function search(index, { question, selection = '', page = '/', history = 
       scores.set(id, (scores.get(id) || 0) + score);
     }
   }
-  const normalizedPage = page.replace(/\/index\.html$/, '/');
   const pageWeights = new Map();
   const asksForRules = /\b(?:when (?:does|do|can|will|should)|require(?:ment|s)?|qualif\w*|eligib\w*|how (?:does|is)|calculat\w*)\b/i.test(question);
-  const ranked = [...scores].map(([id, score]) => {
+  return [...scores].map(([id, score]) => {
     const [pageId, heading] = index.chunks[id];
     const [path, title] = index.pages[pageId];
     if (!pageWeights.has(pageId)) {
@@ -97,12 +95,73 @@ export function search(index, { question, selection = '', page = '/', history = 
       (query.has('qualification') || query.has('requirement')) && heading.toLowerCase() === title.replace(/\s*\|.*$/, '').toLowerCase();
     return [id, score * pageWeights.get(pageId) * referenceWeight * methodWeight * (ruleTitle ? 1.8 : 1)];
   }).sort((a, b) => b[1] - a[1]);
+}
+
+// The site's own pages describe the business: its home page and its about page.
+function ownerPages(index) {
+  return index.pages
+    .map(([path], pageId) => [path, pageId])
+    .filter(([path]) => /^\/(?:index\.html)?$|^\/about(?:-us)?(?:\/|\.html)?$/i.test(path))
+    .sort(([a], [b]) => a.length - b.length)
+    .map(([, pageId]) => pageId);
+}
+
+// A visitor addressing the business ("do you buy...", "Is Zarlent...") is asking about the
+// site owner. Search drops "you" as a filler word, so name the site's own pages explicitly.
+function asksAboutOwner(index, question) {
+  let brand = '';
+  try {
+    brand = terms(new URL(index.origin).hostname.replace(/^www\./, '').split('.')[0].replace(/-/g, ' '))[0] || '';
+  } catch {}
+  return /\byou\b/i.test(question) || (brand && terms(question).includes(brand));
+}
+
+export function search(index, { question, selection = '', page = '/', history = [] }) {
+  const normalizedPage = page.replace(/\/index\.html$/, '/');
+  const prior = history.filter((turn) => turn.role === 'user').at(-1);
+  const options = { selection, normalizedPage, prior };
+  const ranked = rank(index, { ...options, question });
+  const questions = question.split(/(?<=[.?!])\s+/).filter((clause) => clause.trimEnd().endsWith('?'));
+  // Reserve an evidence candidate per explicit question before filling from the overall ranking.
+  const clauseRanks = questions.length > 1
+    ? questions.slice(0, 3).map((clause) => rank(index, { ...options, question: clause }))
+    : [];
+  const boilerplate = new Set();
+  if (clauseRanks.length) {
+    const seen = new Map();
+    for (const [pageId, heading, excerpt] of index.chunks) {
+      const signature = heading + '\n' + excerpt;
+      if (seen.has(signature) && seen.get(signature) !== pageId) boilerplate.add(signature);
+      else seen.set(signature, pageId);
+    }
+  }
+  // Each explicit question gets its own top two sections, taken in turns, so the
+  // terms of one long clause cannot crowd another clause out of the evidence.
+  const usable = ([id]) => {
+    const [pageId, heading, excerpt] = index.chunks[id];
+    return !boilerplate.has(heading + '\n' + excerpt) && safePath(index.pages[pageId][0]);
+  };
+  const clauseMatches = clauseRanks.map((matches) => matches.filter(usable).slice(0, 2));
+  const firstMatches = clauseMatches.map((matches) => matches[0]).filter(Boolean);
+  // A second section per clause fits only when there are at most two clauses; with three,
+  // the reservations alone would fill the evidence list.
+  const secondMatches = questions.length <= 2 ? clauseMatches.map((matches) => matches[1]).filter(Boolean) : [];
+
+  const introductionOf = (pageId) => [index.chunks.findIndex(([owner]) => owner === pageId)];
+  // Pair each clause's best section with the introduction to its page. A FAQ can
+  // outrank the page summary even when it answers a narrower, adjacent question.
+  const introductions = firstMatches.map(([id]) => introductionOf(index.chunks[id][0]));
+  // The business's own pages follow the strongest topical matches, so a passing "you"
+  // ("the number you ask for") never displaces a section that answers the question.
+  const owner = asksAboutOwner(index, question) ? ownerPages(index).map(introductionOf) : [];
 
   const perPage = new Map();
   const sections = new Set();
   const results = [];
   let contextLength = 0;
-  for (const [id] of ranked) {
+  const candidates = [...firstMatches, ...introductions, ...secondMatches, ...ranked.slice(0, 3), ...owner, ...ranked.slice(3)];
+  for (const [id] of candidates) {
+    if (id < 0) continue;
     const [pageId, heading, excerpt] = index.chunks[id];
     const [path, title] = index.pages[pageId];
     const used = perPage.get(pageId) || 0;

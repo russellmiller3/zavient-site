@@ -1,6 +1,6 @@
 import { DEFAULT_SYSTEM_PROMPT } from './prompt.mjs';
 import { emailConfigured, json, text, uuid } from './common.mjs';
-import { parseReply, UI_INSTRUCTIONS } from './reply.mjs';
+import { pagesReply, parseReply, UI_INSTRUCTIONS } from './reply.mjs';
 import { loadIndex, search } from './search.mjs';
 
 const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
@@ -90,7 +90,7 @@ export async function ask({ request, env = {}, waitUntil }) {
   let reply;
   try {
     const raw = await runModel(env.AI, model, messages);
-    if (!raw) return json({ error: 'Empty response from Workers AI' }, 502);
+    if (!raw) throw new Error('Empty response from Workers AI');
     reply = parseReply(raw, evidence);
     if (model === GPT_OSS && reply.sources?.length &&
         /\b(?:how (?:many|much|long)|when (?:does|do|can|will|should)|exact\w*|thresholds?|minimum|maximum|qualif\w*|eligib\w*)\b/i.test(question)) {
@@ -102,6 +102,7 @@ export async function ask({ request, env = {}, waitUntil }) {
           'A worked example cannot override a published rule. If a rule says "only" under named conditions, state those conditions and do not describe the rule as unconditional.',
           'If the question asks how many, find each requested count, even if the first draft missed it. Do not add figures or related advice unless asked.',
           'State conflicts or gaps plainly. Return only the required JSON, with sourceIds that support the corrected answer.',
+          'The answer field is shown to the visitor as the final reply. Write it as the corrected answer itself, addressed to the visitor. Never mention the draft, this check or the excerpts.',
           'Site scope: ' + scope,
         ].join('\n') },
         { role: 'user', content: [
@@ -114,10 +115,16 @@ export async function ask({ request, env = {}, waitUntil }) {
       ];
       const revised = await runModel(env.AI, model, review).catch(() => null);
       const verified = revised && parseReply(revised, evidence);
-      if (verified?.sources?.length) reply = verified;
+      // A reviewer that reports on the draft ("Your draft is accurate...") instead of
+      // answering would show that verdict to the visitor; keep the first answer then.
+      const reviewNote = /\bdraft\b|\bexcerpts?\b/i;
+      const talksAboutCheck = verified && reviewNote.test(verified.answer) && !reviewNote.test(question) && !reviewNote.test(reply.answer);
+      if (verified?.sources?.length && !talksAboutCheck) reply = verified;
     }
-  } catch {
-    return json({ error: 'Workers AI request failed' }, 502);
+  } catch (error) {
+    console.error(JSON.stringify({ event: 'ask_ai_model_failed', error: String(error?.message || error).slice(0, 300) }));
+    if (!evidence?.length) return json({ error: 'Workers AI request failed' }, 502);
+    reply = pagesReply(evidence);
   }
 
   if (db) {
