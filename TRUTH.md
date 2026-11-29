@@ -165,7 +165,7 @@ every page -> src/components/BenchmarkCta.astro -> /benchmark-your-documents.htm
   before the fix); the schema refuses a story with no sources (checked on a throwaway
   copy); the schema refuses an indexed AI-work page with no verdict (same method). Proven 25 Nov 2026: renaming the offer block's marker made tests 1 and 2 fail; restoring it passed.
 - Tests run through Runner (Russell's rule). From `~/Desktop/code/runner`:
-  `node ~/.claude/scripts/quiet-py.mjs -m runner.bounded_shell test --app-root ~/Desktop/code/zavient-site-live --app-entrypoint src/lib/lineChart.js -- npm test`
+  `node ~/.claude/scripts/quiet-py.mjs -m runner.bounded_shell test --app-root ~/Desktop/code/Zavient --app-entrypoint src/lib/lineChart.js -- npm test`
   and the same with `--app-entrypoint docs/ai-work-site/job-data/mentions.py -- python3 -m pytest docs/ai-work-site/job-data/test_mentions.py -q`.
   The entry-point file must be tracked by git (`git add` it first). Proven 25 Nov 2026: removing the
   maker exclusion made the Claude-count test fail; restoring it passed.
@@ -216,9 +216,11 @@ every page -> src/components/BenchmarkCta.astro -> /benchmark-your-documents.htm
 
 - The job index keeps only about 4 months of ads (actuary control: 2,146 ads at 120 days, 2,182 at 365).
   Never chart year trends from its "last N days" counts.
-- The free job-count endpoint matches single words in any order and caps at 10,000, so it overcounts
-  ("Meta Llama" showed 10,000). It also filters by job title only, never by words in the ad, so it cannot
-  count mentions. Use pulled ads.
+- The free job-count endpoint matches words in any order and caps at 10,000, so a broad filter overcounts
+  ("Meta Llama" showed 10,000). It does take `description_or` (words in the ad): PyTorch ads counted 3,294
+  in 30 days on 28 Nov 2026, so single-word mention counts are free. (Corrected 28 Nov 2026: the 25 Nov note
+  said it filtered by title only, which was wrong.) Older ads drop out as jobs close: see
+  `docs/ai-work-site/job-data/job-ad-database-pricing-11-28-2026.md`.
 - The newest 3,000 ads span about 5 days, not the 30 days the search allows. Read each pull's posted range
   from `mentions/windows.json` before writing a date into a page.
 - The shared Logger refuses nested objects in a record (`LOGGER_FIELD_DROPPED`): flatten fields first.

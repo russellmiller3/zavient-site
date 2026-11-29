@@ -1,0 +1,173 @@
+---
+// api-docs-read: static benchmark page — no external API/protocol surface, only links.
+// FinExtractBench, Zavient's benchmark of AI on private-fund reports ("One page per benchmark", built by hand).
+// Moved here from russellmiller.io/finextractbench.html on 28 Nov 2026 at Russell's request ("move my bench from
+// russellmiller to zavient so no dupe"); that page now points here. Every number is copied from the published
+// write-up; the two tables come from src/data/finextractbench-results.json, extracted from it, never retyped.
+// Written in Zavient's voice: only the About page names the founder (Russell's rule, 26 Nov 2026).
+import Base from '../../layouts/Base.astro';
+import ConsultingCta from '../../components/ConsultingCta.astro';
+import tables from '../../data/finextractbench-results.json';
+
+const [full, pictures] = tables;
+const sources = [
+  { n: 1, name: 'FinExtractBench code and practice answer keys (GitHub)', url: 'https://github.com/russellmiller3/finextractbench', what: 'The scorer, the prompt, and answer keys for 32 practice reports; downloads each report from its publisher and checks it is the same file.' },
+  { n: 2, name: 'Canoe Intelligence', url: 'https://canoeintelligence.com/', what: 'Extraction vendor; says it processes 1.6 million documents a month.' },
+  { n: 3, name: 'Islam et al., FinanceBench (2023), arXiv:2311.11944', url: 'https://arxiv.org/abs/2311.11944', what: 'Questions about public companies’ filings, answered with page references.' },
+  { n: 4, name: 'Northcutt et al., Pervasive Label Errors in Test Sets (2021), arXiv:2103.14749', url: 'https://arxiv.org/abs/2103.14749', what: 'Answer keys of well-known tests contain errors, best found where AIs disagree with them.' },
+  { n: 5, name: 'FinTagging (2025), arXiv:2505.20650', url: 'https://arxiv.org/abs/2505.20650', what: 'A finance test whose answer key two people wrote separately.' },
+  { n: 6, name: 'FinCriticalED (2025), arXiv:2511.14998', url: 'https://arxiv.org/abs/2511.14998', what: 'A finance test whose answer key two people wrote separately.' },
+];
+const fn = (n) => `#fn-${n}`;
+const updated = '28 November 2026';
+---
+<Base title="FinExtractBench: can AI copy a fund report without a single wrong number?" description="We tested 19 AIs on 30 real fund reports (781 pages) and counted wrong numbers. One wrote none in 90 reads. Full results, method and limits." canonical="https://zavient.com/benchmarks/finextractbench.html" updated="2026-11-28">
+  <header class="article-hero"><div class="wrap">
+    <div class="label">Zavient benchmark &middot; tests run 21 to 25 November 2026</div>
+    <h1>FinExtractBench: can AI copy a fund report without <span class="hl">a single wrong number?</span></h1>
+    <span class="bluf-label">Bottom line</span>
+    <div class="bluf">
+      <ul>
+        <li>We tested 19 AIs from 8 makers on 30 real investment-fund reports, 781 pages. Each had to pull 22 figures and facts into a spreadsheet, and we counted wrong numbers first.</li>
+        <li>Gemini 4 Hydrogen (Google) read all 30 reports three times and never wrote a wrong value: 0 in 90 reads, at about 12 cents and one minute a report.</li>
+        <li>One clean run proves little. The cheapest AI, GPT-6 Luna at 1 cent a report, was best on the first run, then made 3 wrong values in runs 2 and 3.</li>
+        <li>The answer key was wrong more often than the leading AIs. In the first round, all 28 disagreements with the two leaders were errors or gaps in the key.</li>
+      </ul>
+    </div>
+    <nav class="on-page" aria-label="On this page"><div class="label" style="margin-top:18px;">On this page</div><ol>
+      <li><a href="#job">The job: retyping fund reports</a></li>
+      <li><a href="#traps">Why the figures go wrong</a></li>
+      <li><a href="#result">The result</a></li>
+      <li><a href="#items">What each AI had to find</a></li>
+      <li><a href="#fair">How we kept it fair</a></li>
+      <li><a href="#full">Full results, all 19 AIs</a></li>
+      <li><a href="#pdf">Choose an AI that reads the PDF itself</a></li>
+      <li><a href="#scans">Scanned reports</a></li>
+      <li><a href="#two">Two AIs checking each other</a></li>
+      <li><a href="#limits">What this test does not show</a></li>
+      <li><a href="#check">Check it yourself</a></li>
+      <li><a href="#related">Related work</a></li>
+      <li><a href="#yours">The same test on your documents</a></li>
+    </ol></nav>
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <h2 id="job">The job: investors retype the same figures by hand, every quarter</h2>
+    <p>Pension funds, university endowments, insurers and family offices put money into private funds: private equity, venture capital, private credit. Every three months each fund sends its investors a report, usually a PDF of 3 to 60 pages, and every fund lays it out differently.</p>
+    <p>The investor needs the same dozen or so figures from every report, side by side in one spreadsheet, to know what its money is worth and what it owes. Pulling those figures out of a document and into a table is called extraction.</p>
+    <p>Investment operations analysts do it, often by hand, as do fund administrators (firms paid to keep investors&rsquo; books) and software vendors. One vendor, Canoe Intelligence, says it processes 1.6 million documents a month<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</p>
+
+    <h2 id="traps">Why the figures go wrong: the right number sits next to several wrong ones</h2>
+    <ul>
+      <li><strong>Look-alike figures.</strong> A 57-page report showed two tables a few lines apart: what the fund paid into its investments ($817.1 million) and what investors paid into the fund ($822.7 million). Only the second is &ldquo;paid-in capital&rdquo;. In an earlier round, 7 of 10 AIs took the wrong one.</li>
+      <li><strong>Look-alike quantities.</strong> One report listed both the number of fund units investors bought and the money called from them. An AI in this test entered the units as money.</li>
+      <li><strong>Several periods side by side.</strong> Tables show this quarter, last quarter and last year in adjacent columns. Taking the wrong column gives a real-looking, wrong number.</li>
+      <li><strong>Units and currencies.</strong> &ldquo;50.7&rdquo; can mean $50.7 million or 50,700 thousand, and Australian or Canadian dollars can be mislabelled as US dollars.</li>
+      <li><strong>Missing figures.</strong> Many reports do not state some figures. A careless reader, human or AI, fills the gap with something plausible.</li>
+      <li><strong>Scans.</strong> Some reports arrive as pictures of pages, with no text inside the file to search.</li>
+    </ul>
+    <p>AI reads fluently, so its wrong answers look as confident as its right ones. In an earlier round, chat-style AIs rated their own wrong answers at 70 to 100 out of 100 for confidence. A blank is cheap, because a person sees it and fills it in. A wrong number looks like every other number and ends up in reports and decisions, so this test counts wrong numbers first.</p>
+
+    <h2 id="result">The result: one AI out of 19 wrote no wrong number in 90 report reads</h2>
+    <p><strong>What to use: Gemini 4 Hydrogen (Google).</strong> It read all 30 reports three separate times and never wrote a wrong value: 0 in 90 reads. It filled in about 94% of the items (249 of 264 on the first run) and left the rest blank for a person, at about 12 cents and one minute a report.</p>
+    <p><strong>Close second: Claude Sonnet 5.5 (Anthropic).</strong> It also wrote no wrong value in 3 runs, but on one report of the first run it gave an answer in the wrong format, so it finished 89 of 90 reads. It costs about 15 cents and 17 seconds a report and fills in slightly more (95% on runs 2 and 3).</p>
+    <p><strong>Why three runs.</strong> The same AI can answer the same report differently each time. Five AIs made no mistake on the first run, so we ran the leaders twice more, the standard way to test reliability (&ldquo;pass^k&rdquo;: it must pass every time). Two of them slipped:</p>
+    <ul>
+      <li>GPT-6 Luna, the cheapest at 1 cent a report and the best on the first run, made 3 wrong values in runs 2 and 3.</li>
+      <li>GPT-6.2 Sol made the same wrong value twice.</li>
+      <li>A single run would have recommended both. Gemini 4 Neon, the fifth, was not repeated because of cost (30 cents a report).</li>
+    </ul>
+    <p><strong>A control.</strong> Gemini 4 Carbon was run on purpose because it had made a mistake in an earlier round: if it had scored zero too, the reports might have been too easy. It made one here, which shows the test catches errors.</p>
+    <p><strong>How sure can we be?</strong> Zero mistakes in 90 reads is consistent with a true mistake rate of up to about 1 report in 30, at 95% confidence. Since nobody knows in practice which answers are wrong, the safest choice is an AI that made none here, with a person checking the blanks.</p>
+
+    <h2 id="items">What each AI had to find: 22 items per report</h2>
+    <ul>
+      <li><strong>Who and when:</strong> fund name, manager name, the date the report covers, the manager&rsquo;s outlook.</li>
+      <li><strong>Money promised and paid:</strong> committed capital (the total investors promised), paid-in capital (how much they have handed over), unfunded commitment (what is still owed), money called this quarter.</li>
+      <li><strong>Value and cash back:</strong> net asset value (what the holdings are worth today), distributions (cash paid back, to date and this quarter), fund-level borrowing.</li>
+      <li><strong>Returns:</strong> internal rate of return (IRR, the average yearly return), total value to paid-in (TVPI, total value per dollar paid in), distributions to paid-in (DPI, cash returned per dollar paid in), number of companies held.</li>
+      <li><strong>This quarter&rsquo;s events:</strong> new investments, companies sold, add-on purchases, leadership changes, new contracts, events after quarter end.</li>
+    </ul>
+    <p>Many reports leave some of these out. Only the 267 items the 30 reports clearly state are scored. An AI that fills in an item the report never mentions has made a mistake.</p>
+
+    <h2 id="fair">How we kept it fair: the answers were locked before any AI saw a report</h2>
+    <ul>
+      <li><strong>Reports chosen by rules.</strong> Picked from web searches by rules written in advance, so no one could choose reports that suited one AI.</li>
+      <li><strong>Answer key written first.</strong> Each answer records its page and the report&rsquo;s exact words, checked by a program. An AI model that was not among those tested drafted it.</li>
+      <li><strong>Key locked.</strong> The key and the instructions were stamped with a digital fingerprint before any AI ran, so any later change shows. Every change since is recorded with its reason.</li>
+      <li><strong>Every try counts, default settings.</strong> Each AI read each report once, at its maker&rsquo;s default effort, with the same instructions. Four of the five that made no mistake on the first round read all 30 twice more, and every answer counts. No picking the best attempt.</li>
+      <li><strong>Disagreements judged blind.</strong> Wherever an AI differed from the key, the report page decided, without knowing which answer came from the AI.</li>
+    </ul>
+    <p>That last step mattered most. In the first round the key disagreed with GPT-6.2 Sol 16 times and with Gemini 4 Hydrogen 12 times, and judged from the pages all 28 were errors or gaps in the key. Across 117 more disagreements with the other AIs, the key was right 76 times, the AI 34 times, both readings were acceptable 5 times and neither 2 times. The repeat runs added 51 more: the key was right 47 times, the AI 3 times, both once. Every correction applies to every AI and every run.</p>
+
+    <h2 id="full">Full results: every AI tested, on all 30 reports, after the key was corrected</h2>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr>{full.header.map((h) => <th>{h}</th>)}</tr></thead>
+      <tbody>{full.rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <td>{c}</td> : <td class="num">{c}</td>))}</tr>)}</tbody>
+    </table></div>
+    <p class="table-note">Sorted by wrong values over all runs, then items right. &ldquo;Wrong values&rdquo; is the first run; &ldquo;3 runs&rdquo; shows run 1 / run 2 / run 3 for the AIs that were repeated. The last row is an AI that answered nothing: it also has zero wrong values, which is why items right are shown too.</p>
+
+    <h2 id="pdf">Choose an AI that reads the PDF itself</h2>
+    <p>11 of the 19 AIs read the PDF file directly: the Claude, GPT-6 and Gemini models. The other 8 cannot take a PDF, so a converter first turns each report into plain text (OpenRouter&rsquo;s text copy) and the AI reads that.</p>
+    <ul>
+      <li><strong>Mistakes:</strong> 5 of the 11 PDF readers made no wrong value on the first run. None of the 8 text-copy readers did; the best, Kimi K3.1 Pro, made 1, and the others 2 to 11.</li>
+      <li><strong>Reports missed:</strong> every PDF reader returned an answer for 29 or 30 reports. The text-copy readers managed 22 to 28, partly because 2 reports were too large to convert.</li>
+    </ul>
+    <p>A fund report&rsquo;s meaning sits in its layout: which column is this quarter, which row a figure belongs to, which table is the fund and which its investments. Converting to plain text flattens tables, so a number can lose its label. It also adds a step you cannot see: when an answer is wrong, you cannot tell whether the AI misread or the converter scrambled the page.</p>
+    <p>Giving these 8 AIs pictures of the pages instead did not help. Read as pictures, all 8 had more disputed answers per report than as text, mostly by filling in a figure the report does not state. The picture answers were not judged blind, so the counts below are disputes, not confirmed mistakes.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr>{pictures.header.map((h) => <th>{h}</th>)}</tr></thead>
+      <tbody>{pictures.rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <td>{c}</td> : <td class="num">{c}</td>))}</tr>)}</tbody>
+    </table></div>
+    <p class="table-note">Why some AIs read fewer than 30 reports. Ran out of room: the AI spent its whole answer allowance (32,000 words of thinking) before answering. Too large: 2 reports were too large to convert to a text copy. Unreadable answer: the reply was not in the required format. Each counts as that AI&rsquo;s one try.</p>
+
+    <h2 id="scans">Scanned reports: the two first-round leaders stayed clean</h2>
+    <p>Many reports arrive as scans: pictures of pages with no text inside the file. We turned 10 of the 30 into scans and ran the first round&rsquo;s two leaders, GPT-6.2 Sol and Gemini 4 Hydrogen, again. Both still made zero mistakes and found about as many items (Sol 72 of 81, Hydrogen 70 of 81). These were clean computer-made scans; real office scans are messier.</p>
+
+    <h2 id="two">Two AIs checking each other: 205 items accepted, zero mistakes</h2>
+    <p>A practical setup: two AIs read each report, an item is accepted only when both give the same answer, and the rest go to a person. On these 30 reports that accepted 205 items with zero mistakes and sent 66 to a person. Its blind spot is an item both AIs miss: 5 here.</p>
+
+    <h2 id="limits">What this test does not show</h2>
+    <ul>
+      <li><strong>An AI drafted the answer key.</strong> The blind review corrected it wherever a tested AI disagreed, and a sample is being checked by hand. Published finance tests usually have two people write the key separately<sup class="fn"><a href={fn(5)} aria-label="Source 5">5</a></sup><sup class="fn"><a href={fn(6)} aria-label="Source 6">6</a></sup>.</li>
+      <li><strong>30 reports is small.</strong> It catches an AI that slips often, not one that slips rarely.</li>
+      <li><strong>Three runs for the leaders, one for the rest.</strong> Two of the four repeated AIs slipped on a later run, so an AI with one clean run here is not proven clean.</li>
+      <li><strong>Public, digital, English reports, up to 56 pages.</strong> One turned out to be a pension plan&rsquo;s request for quotes, not a report; the rules picked it, so it stayed.</li>
+      <li><strong>One rule changed mid-test.</strong> The control was meant to run only if the leaders scored zero before the key was corrected. They did only after, so the control ran then, and its answers were not judged blind.</li>
+      <li><strong>Default settings only.</strong> Each AI ran at its maker&rsquo;s default effort; a higher setting might change a result.</li>
+    </ul>
+
+    <h2 id="check">Check it yourself: the code and practice keys are public</h2>
+    <p>Anyone can rerun the test on 32 practice reports and see exactly how answers are scored<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup>. The code downloads each report from its publisher and checks it is the same file we used. The answer keys for the 30 test reports stay private, so future AIs can be tested on reports they cannot have seen.</p>
+
+    <h2 id="related">Related work: where FinExtractBench sits</h2>
+    <ul>
+      <li><strong>FinanceBench</strong> asks questions about public companies&rsquo; filings, answered with page references<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup>. FinExtractBench differs: private-fund reports, the PDF read directly, scored on wrong values.</li>
+      <li><strong>&ldquo;Pervasive Label Errors in Test Sets&rdquo;</strong> found that answer keys of well-known tests contain errors, best found where AIs disagree with them<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup>, as happened here.</li>
+      <li><strong>FinTagging and FinCriticalED</strong> are finance tests whose keys two people wrote separately<sup class="fn"><a href={fn(5)} aria-label="Source 5">5</a></sup><sup class="fn"><a href={fn(6)} aria-label="Source 6">6</a></sup>.</li>
+    </ul>
+
+    <h2 id="yours">The same test on your own documents</h2>
+    <p>If your team retypes figures from fund reports, capital-call notices or other financial documents, we can run this same locked-key test on 20 of yours. You see which AI you could trust with them, and where a person still needs to check. <a href="/about.html">Who we are and how we work</a>.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      {sources.map((s) => <li id={`fn-${s.n}`}><a href={s.url}>{s.name}</a>. {s.what}</li>)}
+    </ol>
+    <p class="byline">By Zavient &middot; tests run 21 to 25 November 2026 &middot; last reviewed {updated}</p>
+  </div></article>
+
+  <ConsultingCta job="extracting figures from financial documents" heading="Run this benchmark on 20 of your own documents" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'FinExtractBench',
+    description: 'A benchmark of 19 AI models extracting 22 figures and facts from 30 private-fund reports (781 pages), scored on wrong values.',
+    url: 'https://zavient.com/benchmarks/finextractbench.html',
+    creator: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+    dateModified: '2026-11-28',
+    temporalCoverage: '2026-11-21/2026-11-25',
+    isAccessibleForFree: true,
+  })} />
+</Base>

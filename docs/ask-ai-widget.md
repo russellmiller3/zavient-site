@@ -7,7 +7,7 @@ The lower-right launcher is added by `src/layouts/Base.astro`. Change starter qu
 The canonical kit checkout is `~/Desktop/code/ask-ai-widget` ([Ask AI Widget on GitHub](https://github.com/russellmiller3/ask-ai-widget)). Make reusable changes there, run `node test.mjs`, then run the following from the kit. Review the Zavient diff and run `npm test` from the Zavient checkout.
 
 ```sh
-node scripts/install.mjs workers ~/Desktop/code/zavient-site-live
+node scripts/install.mjs workers ~/Desktop/code/Zavient
 ```
 
 The installer refreshes `public/assets/ask-ai-widget.{js,css}`, `worker/ask-ai-kit/` and `ask-ai-migrations/`. The site's router, layout, config and privacy disclosure are maintained here. In the kit, see `MAINTAINING.md` for behavior, tests and incident handling.

@@ -22,7 +22,7 @@
  "verdict": [
   "Have two models from different vendors read each file; a person settles their disagreements[^9][^10].",
   "AI reading costs cents per report; staff time and errors are the real cost[^5][^1].",
-  "Best two models: zero mistakes on our 30 fund reports; the true rate may still be 1 report in 10[^5][^13].",
+  "Best model: zero mistakes in 3 runs of our 30 fund reports; true rate up to 1 in 30[^5][^13].",
   "First step: benchmark two models on 50 files from one team's queue[^14][^23]."
  ],
  "onPage": [
@@ -62,7 +62,7 @@
  "stats": [
   {
    "num": "0",
-   "label": "mistakes by the two best models on 30 fund reports (781 pages), answers locked in advance[^5]",
+   "label": "mistakes by the best model in three full runs over 30 fund reports (781 pages), answers locked in advance[^5]",
    "source": "FinExtractBench, Zavient, Nov 2026"
   },
   {
@@ -88,10 +88,10 @@
  ],
  "ownData": {
   "title": "Which AI made the fewest mistakes on 30 fund reports?",
-  "intro": "GPT-6.2 Sol (OpenAI) and Gemini 4 Hydrogen (Google) made zero mistakes each on FinExtractBench, our own test of 30 public private-fund reports[^5]. The reports run 781 pages, and we wrote and locked every right answer by hand before any tool ran[^5]. Each tool read each raw PDF once; a mistake is a wrong value or a value the report never states.",
+  "intro": "Gemini 4 Hydrogen (Google) made zero mistakes in three full runs of FinExtractBench, our test of 30 public private-fund reports, 781 pages[^5]. GPT-6.2 Sol (OpenAI) was clean on its first run but repeated one wrong value in runs 2 and 3[^5]. An AI drafted the answers, locked before any tool ran; a mistake is a wrong value or one the report never states[^5].",
   "headers": [
    "Tool",
-   "Mistakes",
+   "Mistakes, run 1 (runs 1 / 2 / 3)",
    "Facts right",
    "Left blank",
    "Cost and time per report"
@@ -99,27 +99,27 @@
   "rows": [
    [
     "GPT-6.2 Sol (OpenAI)",
-    "0",
-    "251 of 270",
+    "0 (0 / 1 / 1)",
+    "245 of 264",
     "19",
     "$0.15, 22 seconds"
    ],
    [
     "Gemini 4 Hydrogen (Google)",
-    "0",
-    "255 of 270",
+    "0 (0 / 0 / 0)",
+    "249 of 264",
     "15",
     "$0.12, 61 seconds"
    ],
    [
     "Gemini 4 Carbon (Google; a weaker model, for comparison)",
-    "1",
-    "258 of 270",
+    "1 (one run)",
+    "252 of 264",
     "12",
     "$0.14, 91 seconds"
    ]
   ],
-  "note": "Limits: one person wrote the answers, and the reports are digital, in English and 56 pages at most[^5]. Zero mistakes in 30 reports still allows a true rate of up to about 1 report in 10[^13]. Re-run on 10 reports as scanned page images, both tools still made 0 mistakes[^5]."
+  "note": "Limits: an AI drafted the answers and one person reviewed them, and the reports are digital, in English and 56 pages at most[^5]. Zero mistakes in 90 reads still allows a true rate of up to about 1 report in 30[^5][^13]. Re-run on 10 reports as scanned page images, both tools still made 0 mistakes[^5]."
  },
  "example": {
   "input": "A 57-page quarterly report from a private equity fund, as a PDF.",
@@ -297,7 +297,7 @@
   "build": "Build on frontier models (the newest, most capable ones) when your files are unique to your business and a wrong number is expensive. The build is a prompt, a fact list, a checker and a review queue where your team settles about 2 facts per report[^5]. If files must stay in-house, run an open-source model on your own servers; in our benchmark, local models made more wrong values[^5]."
  },
  "watchOuts": [
-  "Vendor accuracy numbers mostly come from the vendor's own benchmark runs[^14], and public answer keys have errors too[^12]. Even on our locked-answer set, when the AI and our key differed, the AI was right in 22 of 57 cases, so check your key[^5].",
+  "Vendor accuracy numbers mostly come from the vendor's own benchmark runs[^14], and public answer keys have errors too[^12]. On our locked-answer set, the key was wrong in all 28 first-round disagreements with the two leading models, so check your key[^5].",
   "A model that writes a plausible wrong number is worse than one that leaves the field blank[^11]. Score them separately.",
   "Two tables on one page with similar labels fooled 7 of 10 tools in our hard round[^5]. Check the facts that sit near look-alikes.",
   "Prices and model versions change: Mistral's newer OCR model costs twice its older one[^6]. Re-run your benchmark when either changes, and keep the files and answers so the re-run is cheap.",
@@ -311,7 +311,7 @@
   },
   {
    "q": "How accurate is AI document processing?",
-   "a": "AI document processing is very accurate on clean files: on our 30 fund reports, the two best models made no mistakes.[^5] Accuracy still depends on your documents, so test on your own.[^23][^14] Zero in 30 still allows a true rate of up to about 1 in 10.[^13]"
+   "a": "AI document processing is very accurate on clean files: on our 30 fund reports, the best model made no mistakes in three full runs.[^5] Accuracy still depends on your documents, so test on your own.[^23][^14] Zero in 30 still allows a true rate of up to about 1 in 10.[^13]"
   },
   {
    "q": "Can AI read scanned documents?",
@@ -356,8 +356,8 @@
   },
   {
    "name": "Zavient FinExtractBench (Nov 2026)",
-   "url": "/ai-work/ai-document-processing.html#own-data",
-   "what": "Zavient's own benchmark: 30 private fund reports with an answer key checked by hand, run in a sealed round and a hard round. Cost per report in the sealed round: GPT-6.2 Sol $0.15 (22 seconds), Gemini 4 Hydrogen $0.12 (61 seconds), Gemini 4 Carbon $0.14 (91 seconds)."
+   "url": "/benchmarks/finextractbench.html",
+   "what": "Zavient's own benchmark: 19 AI models on 30 private fund reports (781 pages), with an AI-drafted answer key locked before any model ran and corrected by blind review against each page; an earlier hard round used 8 reports. Gemini 4 Hydrogen made 0 wrong values in 3 full runs (90 reads), consistent with a true rate of up to about 1 report in 30. Cost per report: GPT-6.2 Sol $0.15 (22 seconds; 1 wrong value in runs 2 and 3), Gemini 4 Hydrogen $0.12 (61 seconds), Gemini 4 Carbon $0.14 (91 seconds). In the first round all 28 disagreements between the key and the two leaders were key errors."
   },
   {
    "name": "Mistral API pricing",
