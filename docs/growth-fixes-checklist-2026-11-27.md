@@ -70,5 +70,5 @@ Run `npm test` before every commit (`node scripts/check-page.mjs --indexed && as
 - [ ] **B4. Submit Sitemap in Google Search Console & Bing Webmaster Tools**
   - Submit `https://zavient.com/sitemap.xml` and request indexing for `/` and `/ai-work.html` to break out of the `zaviant.com` spelling-correction shadow.
 - [ ] **B5b. Launch Outbound Sprint** — Ready-to-send 20-target kit + clickable launchpad created 27 Nov 2026 (plus 27 existing unsent Gmail drafts in `rmiller@zavient.com`).
-- [ ] **B6. Sync Local Checkout (`~/Desktop/code/zavient-site-live`)**
+- [ ] **B6. Sync Local Checkout (`~/Desktop/code/Zavient`)**
   - Run `git pull` in your local `zavient-site` checkout after verifying GitHub `master`.

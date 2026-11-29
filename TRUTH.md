@@ -165,7 +165,7 @@ every page -> src/components/BenchmarkCta.astro -> /benchmark-your-documents.htm
   before the fix); the schema refuses a story with no sources (checked on a throwaway
   copy); the schema refuses an indexed AI-work page with no verdict (same method). Proven 25 Nov 2026: renaming the offer block's marker made tests 1 and 2 fail; restoring it passed.
 - Tests run through Runner (Russell's rule). From `~/Desktop/code/runner`:
-  `node ~/.claude/scripts/quiet-py.mjs -m runner.bounded_shell test --app-root ~/Desktop/code/zavient-site-live --app-entrypoint src/lib/lineChart.js -- npm test`
+  `node ~/.claude/scripts/quiet-py.mjs -m runner.bounded_shell test --app-root ~/Desktop/code/Zavient --app-entrypoint src/lib/lineChart.js -- npm test`
   and the same with `--app-entrypoint docs/ai-work-site/job-data/mentions.py -- python3 -m pytest docs/ai-work-site/job-data/test_mentions.py -q`.
   The entry-point file must be tracked by git (`git add` it first). Proven 25 Nov 2026: removing the
   maker exclusion made the Claude-count test fail; restoring it passed.
