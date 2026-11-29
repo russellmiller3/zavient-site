@@ -39,6 +39,12 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-11-28: This folder is now the only Zavient folder on Russell's Mac (Russell: "make it so theres only one").
+  Older versions are kept here as local-only branches, never pushed because this repo is public:
+  `archive/may-2026-master` (the May 2026 homepage), `archive/may-2026-matchrate-mock` (a MatchRate audit mock that
+  was only in a Mac backup store) and `archive/may-2026-revenue-home-folder` (a plain homepage folder with 4
+  screenshots; all 11 files checked identical). The old folders went to the Trash. Why: one place to work.
+
 - 2026-11-28 (branch feature/benchmark-and-training-pages, not live): Added the FinExtractBench page
   (`src/pages/benchmarks/finextractbench.astro`), the benchmark write-up moved from Russell's personal site
   (Russell: "move my bench from russellmiller to zavient so no dupe"), in Zavient's voice. Its two results tables come
