@@ -86,7 +86,9 @@ export function gate(d, { slug = '', siblings = [] } = {}) {
   // its siblings don't have, a real updated date. A page that fails any check renders noindex and stays out of the
   // sitemap (src/pages/ai-work/[slug].astro, src/integrations/sitemap.mjs).
   const k = d.keyword || {};
-  if (!t.skipDemand && !((k.searches || 0) >= DEMAND.searches || ((k.searches || 0) >= DEMAND.nicheSearches && (k.cpc || 0) >= DEMAND.nicheCpc)))
+  // keyword.ownerApproved {date, words}: Russell's own dated words publish a low-search page anyway (28 Nov 2026).
+  const ownerYes = /^\d{4}-\d{2}-\d{2}$/.test(k.ownerApproved?.date || '') && (k.ownerApproved?.words || '').trim().length > 0;
+  if (!t.skipDemand && !ownerYes && !((k.searches || 0) >= DEMAND.searches || ((k.searches || 0) >= DEMAND.nicheSearches && (k.cpc || 0) >= DEMAND.nicheCpc)))
     fail.push(`no measured demand: "${k.phrase || '?'}" has ${k.searches || 0} searches at $${k.cpc || 0}; need ${DEMAND.searches}+, or ${DEMAND.nicheSearches}+ at $${DEMAND.nicheCpc}+ a click`);
   if (d.type !== 'tool' && !d.ownData) fail.push('no own-data block: a page needs a fact only Zavient has (benchmark, job-ad count, dated check, worked example)');
   if (d.ownData) {

@@ -64,7 +64,9 @@ export const pageSchema = z.object({
   // Supporting search phrases (28 Nov 2026): the other phrases a page is built to catch, with their measured demand, so
   // they live in the data and not only in the copy. Never rendered (keyword is planning data).
   keyword: z.object({ phrase: z.string(), searches: z.number(), cpc: z.number(), difficulty: z.number().nullable(),
-    supporting: z.array(z.object({ phrase: z.string().min(3), searches: z.number().nonnegative(), cpc: z.number().nonnegative() })).optional() }),
+    supporting: z.array(z.object({ phrase: z.string().min(3), searches: z.number().nonnegative(), cpc: z.number().nonnegative() })).optional(),
+    // Russell's dated words publishing a page below the search-demand bar (28 Nov 2026).
+    ownerApproved: z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), words: z.string().min(1) }).optional() }),
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   // Publish gate (26 Nov 2026): a page is indexed only when it carries a verdict, Zavient-only numbers and 3+ sources.
   // Every other page stays noindex. The optional blocks below are what an indexed page is built from.

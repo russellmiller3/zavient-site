@@ -104,6 +104,10 @@ test('the architecture doc gate: measured demand, a fact siblings lack, a real d
   assert.match(fails({ keyword: { phrase: 'x', searches: 40, cpc: 5, difficulty: 0 } }), /no measured demand/);
   assert.doesNotMatch(fails({ keyword: { phrase: 'x', searches: 40, cpc: 25, difficulty: 0 } }), /no measured demand/);
   assert.doesNotMatch(fails({ type: 'role', keyword: { phrase: 'x', searches: 0, cpc: 0, difficulty: 0 } }), /no measured demand/);
+  // Russell may publish a low-search page anyway (28 Nov 2026, the family-office hub); his dated words unlock it.
+  const low = { phrase: 'x', searches: 20, cpc: 5, difficulty: 0 };
+  assert.doesNotMatch(fails({ keyword: { ...low, ownerApproved: { date: '2026-11-28', words: 'Publish fam office pages' } } }), /no measured demand/);
+  assert.match(fails({ keyword: { ...low, ownerApproved: { date: '2026-11-28', words: '' } } }), /no measured demand/);
   const twin = { ...good(), _slug: 'other-page' };
   assert.match(fails({}, { slug: 'this-page', siblings: [twin] }), /same as other-page/);
   assert.match(fails({ updated: '2999-01-01' }), /real date/);

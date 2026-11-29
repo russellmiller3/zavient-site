@@ -39,6 +39,9 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-11-28: Published the 3 offer pages and the family-office hub (Russell: "Publush fam office pages and pub othwr
+  oages"). The hub gets 20 searches a month, under the 100 the page check asks for, so a page can now carry
+  `keyword.ownerApproved {date, words}`: Russell's own dated words publish it anyway (test in `tests/templates.test.mjs`).
 - 2026-11-28: The page check now fails a list section (watch-outs, test steps, team roles) whose opening answer only
   repeats the first bullet, because the reader sees the same sentence twice; an answer that sums up 2 or more bullets
   passes (`src/lib/answer-first.mjs`, test in `tests/answer-first.test.mjs`). Found on the LLM evaluation page; the
