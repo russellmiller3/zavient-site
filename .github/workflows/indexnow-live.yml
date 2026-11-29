@@ -1,0 +1,43 @@
+name: Resubmit live URLs to IndexNow
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/indexnow-live.yml']
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify live sitemap and submit every URL
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { appendFileSync } from 'node:fs';
+          const site = 'https://zavient.com';
+          const key = '7194135dbe7a9e4a578bc33e1f6d28a6';
+          async function get(url) {
+            const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
+            if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
+            return r.text();
+          }
+          const [xml, verification] = await Promise.all([get(site + '/sitemap.xml'), get(site + '/' + key + '.txt')]);
+          if (verification.trim() !== key) throw new Error('Live IndexNow key did not match');
+          const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replaceAll('&amp;', '&'));
+          if (!urls.length || urls.length > 10000 || urls.some(u => new URL(u).origin !== site)) throw new Error('Invalid sitemap URLs');
+          const res = await fetch('https://api.indexnow.org/indexnow', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: JSON.stringify({ host: 'zavient.com', key, keyLocation: site + '/' + key + '.txt', urlList: urls }),
+            signal: AbortSignal.timeout(30000),
+          });
+          console.log(urls.join('\n'));
+          console.log(urls.length + ' URLs; IndexNow HTTP ' + res.status);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, '# Live IndexNow submission\n\n' + urls.length + ' URLs. HTTP ' + res.status + '.\n\n' + urls.map(u => '- ' + u).join('\n'));
+          if (![200, 202].includes(res.status)) throw new Error(await res.text());
+          JS
