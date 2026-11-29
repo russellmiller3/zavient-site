@@ -2,9 +2,20 @@
 
 # Tools
 
-Every tool in this repository (1), with the first line of its own description.
+Every tool in this repository (12), with the first line of its own description.
 To change a line, change the tool's opening docstring or comment, then run `node ~/.claude/scripts/tools-index.mjs .`.
 
-## `scripts/` (1)
+## `scripts/` (12)
 
+- [`apply-canonical-sources.mjs`](scripts/apply-canonical-sources.mjs) — Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note.
+- [`check-answers.mjs`](scripts/check-answers.mjs) — Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the
+- [`check-edgar-hits.mjs`](scripts/check-edgar-hits.mjs) — Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026.
 - [`check-links.mjs`](scripts/check-links.mjs) — Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that
+- [`check-page.mjs`](scripts/check-page.mjs) — Publish gate for golden-template pages (26 Nov 2026). Run before a page gets index: true.
+- [`check-readability.mjs`](scripts/check-readability.mjs) — ADHD-friendly writing check for indexed AI-work pages (26 Nov 2026).
+- [`check-research.mjs`](scripts/check-research.mjs) — Research-file check (26 Nov 2026). The build thread found research notes with findings but no link, so the writer
+- [`check-source-figures.mjs`](scripts/check-source-figures.mjs) — Live source-figure check (26 Nov 2026). The build thread's source-claim check on the 5 PE pages found 78 claims the
+- [`fix-acronyms-2026-11-28.mjs`](scripts/fix-acronyms-2026-11-28.mjs) — One-off content fix (28 Nov 2026) for the fund acronyms added to src/lib/acronyms.mjs: each page gets the term
+- [`indexnow.mjs`](scripts/indexnow.mjs) — Tells IndexNow (Bing, Yandex, Seznam, Naver and others) which pages are new or changed after a deploy.
+- [`new-page.mjs`](scripts/new-page.mjs) — Start a new page from its golden template (26 Nov 2026).
+- [`templates-doc.mjs`](scripts/templates-doc.mjs) — Writes docs/golden-templates.md from src/lib/page-types.mjs, so the readable spec never drifts from the code.
