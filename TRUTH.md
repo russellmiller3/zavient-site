@@ -52,10 +52,14 @@ Last reconciled 26 Nov 2026, on branch `feature/finance-pages` (not merged, not 
 
 ## Where we are
 
-- **Live on zavient.com since 25 Nov 2026 (Vercel, from `master`):** home page, AI offer page, 10 Insights
-  articles, 20 AI-work pages, 5 data stories with embeddable SVG charts and CSVs (4 bar charts, 1 trend line),
-  hubs at /ai-work.html and /data.html, menu links, a second sitemap. All 56 built files answered 200 live.
-  Checks: 4 site tests, 4 mention-counter tests, a source-link checker. All pass.
+- **Live on zavient.com (Cloudflare Worker since 27 Nov 2026, from `master`; see README):** home, About, the
+  AI-work pages built from `src/content/ai-work/`, and since 28 Nov the FinExtractBench benchmark page
+  (`/benchmarks/finextractbench.html`; the russellmiller.io copy forwards to it). The 5 job-market data stories and
+  /data.html were cut on 26 Nov (Russell: off the buyers the site targets; commit d66283d); their addresses redirect
+  home. `npm test` runs 157 checks.
+- **On branch `feature/benchmark-and-training-pages` (28 Nov 2026):** the fine-tuning vs RAG comparison page
+  (`src/content/ai-work/fine-tuning-vs-rag.json`, passes every page check, `index: false` until Russell's yes) and
+  drafts in `drafts/` for /ai-consulting/llm-evaluation and /ai-consulting/llm-fine-tuning.
 - **AI-work pages hidden from Google (25 Nov 2026):** Russell judged the 20 pages "low value slop, likely to
   be penalized by google". All 21 (pages and hub) carry `noindex` and are out of `sitemap-ai.xml`; they stay
   reachable by link. Google's own guidance: many AI-written pages that add no value can break its
