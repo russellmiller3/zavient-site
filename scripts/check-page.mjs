@@ -102,9 +102,7 @@ export function gate(d, { slug = '', siblings = [] } = {}) {
   for (const b of BANNED) { const m = text.match(b.re); if (m) fail.push(`"${m[0]}": ${b.why}`); }
 
   // Answer-first rule (Russell, 26 Nov 2026): every question heading answered in the first sentence under it
-  // An answer that only repeats its list's first item (rule written the evening of 28 Nov 2026 US time, 29 Nov by the
-  // UTC date pages carry) blocks pages dated 29 Nov on; it found 38 older pages, which carry it as a warning.
-  for (const p of pageAnswerProblems(d)) (/\w\[0\] opens by restating/.test(p) && d.updated < '2026-11-29' ? warn : fail).push(`answer first: ${p}`);
+  for (const p of pageAnswerProblems(d)) fail.push(`answer first: ${p}`);
   // Every lead text says the thing: no meta pointers, no two answers joined by a semicolon, no restated heading (26 Nov 2026)
   // Superseded rules (SR 11-7, withdrawn CFPB circulars) never cited as current (26 Nov 2026)
   // No rival consulting firm offered or priced, no consultant fee ranges (26 Nov 2026)
