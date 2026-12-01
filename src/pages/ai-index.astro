@@ -16,7 +16,7 @@ const updated = '1 December 2026';
   <style is:inline>
     .idx-wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
     .idx-card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 22px 0; }
-    .idx-filter { position: sticky; top: 8px; z-index: 20; background: var(--paper); border: 2px solid var(--blue); border-radius: 14px; padding: 14px 18px; margin: 18px 0; box-shadow: 0 4px 16px rgba(15,23,42,0.06); }
+    .idx-filter { background: var(--paper-alt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
     .idx-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .idx-btn { font-family: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
     .idx-btn.active { background: var(--blue); color: var(--paper); border-color: var(--blue); }
@@ -53,13 +53,13 @@ const updated = '1 December 2026';
   </div></header>
 
   <main class="idx-wrap">
-    <nav class="idx-filter" aria-label="Filter AI Index by industry">
+    <div class="idx-filter" role="region" aria-label="Filter AI Index by industry">
       <div class="idx-head-row" style="margin-bottom:4px;">
         <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--blue);">Filter Projects &amp; Tech Stack by Industry</strong>
         <span id="filter-summary" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);">All Industries &middot; 2,046 ads</span>
       </div>
       <div id="industry-filter-bar" class="idx-pills"></div>
-    </nav>
+    </div>
 
     <!-- SECTION 1: SPECIFIC PROJECTS -->
     <section class="idx-card" id="projects">
