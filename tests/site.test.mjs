@@ -313,3 +313,12 @@ test('no page hardcodes the number of guides (it must come from the live list)',
   const home = readFileSync(join(root, 'dist/index.html'), 'utf8').match(/Search all (\d+) guides/)[1];
   assert.equal(home, dir, 'home page guide count differs from the directory');
 });
+
+test('press page builds with journalist contact, headshot download, beats, and Person JSON-LD', () => {
+  const html = readFileSync(join(dist, 'press.html'), 'utf8');
+  assert.match(html, /mailto:hello@zavient\.com/, 'press contact email missing');
+  assert.match(html, /href="\/russell-miller\.jpg"[^>]*download=/, 'headshot download missing');
+  assert.match(html, /"@type":"Person"/, 'Person JSON-LD missing');
+  assert.match(html, /"contactType":"public relations"/, 'PR ContactPoint JSON-LD missing');
+  assert.match(readFileSync(join(dist, 'index.html'), 'utf8'), /href="\/press\.html"/, 'footer Press link missing');
+});
