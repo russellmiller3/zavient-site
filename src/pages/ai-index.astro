@@ -48,7 +48,7 @@ const updated = '1 December 2026';
     </div>
     <blockquote class="idx-quote">
       <p id="russell-quote" style="margin:0 0 8px;font-style:italic;">Software companies sell AI as plug-and-play while hiring armies of engineers to wire it in. The bottleneck isn't AI. It's fitting it into your business.</p>
-      <p style="margin:0;font-size:13px;color:var(--ink-soft);"><strong>Russell Miller</strong>, founder of Zavient &middot; <a href="/press.html">Press &amp; media kit</a> &middot; <button id="copy-quote-btn" class="idx-btn idx-btn-sq" style="padding:3px 9px;font-size:12px;">Copy quote</button></p>
+      <p style="margin:0;font-size:13px;color:var(--ink-soft);"><strong>Russell Miller</strong>, CEO of Zavient &middot; For press: <a href="/press.html">Press &amp; media kit</a> &middot; <button id="copy-quote-btn" class="idx-btn idx-btn-sq" style="padding:3px 9px;font-size:12px;">Copy quote</button></p>
     </blockquote>
   </div></header>
 
@@ -196,7 +196,7 @@ const updated = '1 December 2026';
     };
 
     document.getElementById('copy-quote-btn').addEventListener('click', async (e) => {
-      const txt = document.getElementById('russell-quote').textContent.trim() + '\n— Russell Miller, founder of Zavient (https://zavient.com/press.html)';
+      const txt = document.getElementById('russell-quote').textContent.trim() + '\n— Russell Miller, CEO of Zavient (https://zavient.com/press.html)';
       try { await navigator.clipboard.writeText(txt); } catch {}
       e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy quote', 1800);
     });
