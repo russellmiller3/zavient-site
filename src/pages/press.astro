@@ -1,0 +1,133 @@
+---
+// api-docs-read: static Press & Media Kit page — no external API/protocol surface, only mailto, LinkedIn, headshot download, and JSON-LD.
+// Press page (30 Nov 2026): gives journalists on deadline fast access to Russell Miller for expert quotes,
+// approved bios, headshot, original Zavient datasets, and clear attribution rules.
+import Base from '../layouts/Base.astro';
+import ConsultingCta from '../components/ConsultingCta.astro';
+
+const updated = '30 November 2026';
+---
+<Base
+  title="Press & Media Kit: Russell Miller and Zavient"
+  description="Press contact, expert commentary beats, original AI datasets, approved bios, and headshot for Russell Miller, founder of Zavient."
+  canonical="https://zavient.com/press.html"
+  updated="2026-11-30"
+>
+  <header class="article-hero"><div class="wrap">
+    <div class="label">Press &amp; Media Kit</div>
+    <h1>Press kit: <span class="hl">Russell Miller &amp; Zavient</span></h1>
+    <span class="bluf-label">Bottom line</span>
+    <div class="bluf">
+      <ul>
+        <li>Russell Miller is available for on-the-record commentary on enterprise AI adoption, AI consulting, and model benchmarks.</li>
+        <li>Reporters on deadline get same-day replies by email at <a href="mailto:hello@zavient.com?subject=PRESS%3A%20">hello@zavient.com</a>.</li>
+        <li>Zavient's original benchmarks and AI job-ad datasets are free to cite and republish with attribution.</li>
+        <li>Approved bios, a downloadable headshot, and exact commentary beats are ready to copy below.</li>
+      </ul>
+    </div>
+    <nav class="on-page" aria-label="On this page"><div class="label" style="margin-top:18px;">On this page</div><ol>
+      <li><a href="#contact">Press contact &amp; response time</a></li>
+      <li><a href="#beats">Topics Russell comments on</a></li>
+      <li><a href="#data">Original Zavient data &amp; benchmarks</a></li>
+      <li><a href="#bio">Approved bios &amp; headshot</a></li>
+      <li><a href="#citation">How to cite Zavient</a></li>
+    </ol></nav>
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <h2 id="contact">Press contact &amp; response time</h2>
+    <p>Email <a href="mailto:hello@zavient.com?subject=PRESS%3A%20">hello@zavient.com</a> with <strong>PRESS:</strong>, your outlet, and your deadline in the subject line. Russell reads and answers press inquiries directly.</p>
+    <ul>
+      <li><strong>Turnaround:</strong> same-day written quotes or a 15-minute phone or video interview for reporters on deadline.</li>
+      <li><strong>Format:</strong> on-the-record commentary, background explainers, or custom data cuts from our job-ad and benchmark datasets.</li>
+      <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/russellmiller" rel="me">linkedin.com/in/russellmiller</a>.</li>
+    </ul>
+
+    <h2 id="beats">Topics Russell comments on</h2>
+    <p>Russell speaks from 20 years of building production machine learning systems, running a software company, and advising mid-size businesses.</p>
+    <ul>
+      <li><strong>Enterprise AI adoption &amp; ROI:</strong> Why companies of 40 to 500 people stall between AI pilots and production, and which workflows pay back first.</li>
+      <li><strong>AI consulting &amp; build-vs-buy:</strong> When to hire a consultant, buy off-the-shelf software, or build custom tools, without paying for a 200-page deck.</li>
+      <li><strong>AI model benchmarks &amp; accuracy:</strong> How frontier and open-source models actually perform on real business documents versus vendor marketing claims.</li>
+      <li><strong>AI in private equity &amp; finance:</strong> Fund reporting, due diligence, document extraction, and operational value creation across portfolio companies.</li>
+      <li><strong>AI hiring &amp; labor trends:</strong> What US job postings reveal about real enterprise demand for Claude, OpenAI, Gemini, open-source models, and AI roles.</li>
+    </ul>
+
+    <h2 id="data">Original Zavient data &amp; benchmarks</h2>
+    <p>Journalists and researchers may quote figures and republish charts from our original research with a link to Zavient.</p>
+    <ul>
+      <li><strong><a href="/benchmarks/finextractbench.html">FinExtractBench</a>:</strong> Sealed benchmark of 19 AI models across 30 real private-fund quarterly reports (781 pages, 267 line items). Shows real accuracy and cost per report.</li>
+      <li><strong>US AI Job-Ad Index (monthly):</strong> Tracks US AI and machine-learning job postings naming closed models, open-source models, frameworks, and pay by role. Custom cuts available on request.</li>
+    </ul>
+    <p>Need a specific slice by model, skill, or role for a story? Email <a href="mailto:hello@zavient.com?subject=PRESS%20DATA%3A%20">hello@zavient.com</a> with your question and deadline.</p>
+
+    <h2 id="bio">Approved bios &amp; headshot</h2>
+    <div class="founder-card">
+      <img src="/russell-miller.jpg" alt="Russell Miller, founder of Zavient" width="128" height="128" loading="lazy" />
+      <p><strong>Russell Miller, founder of Zavient.</strong> High-resolution headshot available for editorial use: <a href="/russell-miller.jpg" download="russell-miller-zavient.jpg">Download headshot (JPG)</a>.</p>
+    </div>
+
+    <h3>One-line attribution</h3>
+    <p>Russell Miller, founder of Zavient, an AI consulting firm for mid-market companies.</p>
+
+    <h3>Short bio (49 words)</h3>
+    <p>Russell Miller is the founder of Zavient, an AI consulting firm that helps mid-size companies evaluate, build, and run practical AI workflows. He holds a mathematics degree from MIT and an MBA from Texas A&amp;M. Previously, he spent 20 years across B2B software, production machine learning, and private equity.</p>
+
+    <h3>Extended bio</h3>
+    <p>Russell Miller is the founder of Zavient, an independent AI consulting firm serving companies of 40 to 500 employees. He built FinExtractBench, an open benchmark measuring how 19 AI models perform on real private-fund financial reports.</p>
+    <p>Before Zavient, Russell built a production machine-learning bidding system credited with over $20M in revenue and $8M in EBITDA. He also led real-time AI headline optimization for a B2B marketplace, generating 18% higher click-through rates and over $900K in new pipeline.</p>
+    <p>Earlier in his career, Russell was brought in as COO to run a privately owned software company through its turnaround and sale. He spent five years as an independent sponsor alongside CIVC, Stonehenge, and BlackRock on deals from $7M to over $300M. He earned a mathematics degree from MIT and an MBA from Texas A&amp;M.</p>
+
+    <h2 id="citation">How to cite Zavient</h2>
+    <ul>
+      <li><strong>Attribution:</strong> Credit "Zavient" (or "Russell Miller, founder of Zavient") and link to the study page or <a href="/press.html">zavient.com/press.html</a>.</li>
+      <li><strong>Methodology:</strong> Every Zavient benchmark and data brief states its sample size, date window, and limits. See <a href="/about.html#method">how we check our numbers</a>.</li>
+      <li><strong>Corrections:</strong> Email <a href="mailto:hello@zavient.com?subject=CORRECTION%3A%20">hello@zavient.com</a> if you spot an error. We fix it and update the page date.</li>
+    </ul>
+
+    <p class="byline">By Zavient &middot; last reviewed {updated}</p>
+  </div></article>
+
+  <ConsultingCta job="AI in any part of your business" heading="Looking to work with Zavient?" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'Zavient',
+        legalName: 'Zavient LLC',
+        url: 'https://zavient.com/',
+        logo: 'https://zavient.com/favicon.svg',
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            contactType: 'public relations',
+            email: 'hello@zavient.com',
+            availableLanguage: 'English',
+          },
+        ],
+      },
+      {
+        '@type': 'Person',
+        name: 'Russell Miller',
+        jobTitle: 'Founder',
+        worksFor: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+        image: 'https://zavient.com/russell-miller.jpg',
+        url: 'https://zavient.com/press.html',
+        sameAs: ['https://www.linkedin.com/in/russellmiller'],
+        alumniOf: [
+          { '@type': 'CollegeOrUniversity', name: 'Massachusetts Institute of Technology' },
+          { '@type': 'CollegeOrUniversity', name: 'Texas A&M University' },
+        ],
+        knowsAbout: [
+          'Enterprise AI adoption',
+          'AI consulting',
+          'LLM evaluation and benchmarking',
+          'Machine learning in production',
+          'Private equity value creation',
+        ],
+      },
+    ],
+  })} />
+</Base>
