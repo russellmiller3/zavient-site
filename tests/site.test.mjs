@@ -322,3 +322,11 @@ test('press page builds with journalist contact, headshot download, beats, and P
   assert.match(html, /"contactType":"public relations"/, 'PR ContactPoint JSON-LD missing');
   assert.match(readFileSync(join(dist, 'index.html'), 'utf8'), /href="\/press\.html"/, 'footer Press link missing');
 });
+
+test('AI Index page builds with industry filter, 4 sections, PNG export buttons, and Dataset JSON-LD', () => {
+  const html = readFileSync(join(dist, 'ai-index.html'), 'utf8');
+  assert.match(html, /id="industry-filter-bar"/, 'industry filter missing');
+  assert.match(html, /id="proj-png-btn"/, 'PNG export missing');
+  assert.match(html, /"@type":"Dataset"/, 'Dataset JSON-LD missing');
+  assert.match(readFileSync(join(dist, 'sitemap.xml'), 'utf8'), /zavient\.com\/ai-index\.html/, 'ai-index.html missing from sitemap');
+});
