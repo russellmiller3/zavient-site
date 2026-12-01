@@ -1,0 +1,374 @@
+---
+// api-docs-read: static Zavient AI Index page — renders precomputed JSON aggregates (no external API calls at runtime),
+// client-side interactive SVG charts, static PNG/CSV downloads, and Dataset JSON-LD.
+import Base from '../layouts/Base.astro';
+import ConsultingCta from '../components/ConsultingCta.astro';
+import indexData from '../data/ai-index-nov-2026.json';
+
+const updated = '1 December 2026';
+---
+<Base
+  title="Zavient AI Index (November 2026): What Companies Are Building With AI"
+  description="Monthly index of US AI job ads and SEC 10-K filings: specific AI projects, models and tech stacks by industry, top spending sectors, and 5-year trends."
+  canonical="https://zavient.com/ai-index.html"
+  updated="2026-12-01"
+>
+  <style is:inline>
+    .idx-wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    .idx-card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 22px 0; }
+    .idx-filter { background: var(--paper-alt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+    .idx-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .idx-btn { font-family: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+    .idx-btn.active { background: var(--blue); color: var(--paper); border-color: var(--blue); }
+    .idx-btn-sq { border-radius: 8px; }
+    .idx-btn-primary { background: var(--blue); color: var(--paper); border-color: var(--blue); }
+    .idx-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .idx-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .idx-chart-box { background: var(--paper-alt); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; position: relative; }
+    .idx-chart-box svg { width: 100%; min-width: 600px; height: auto; display: block; }
+    .idx-quote { border-left: 4px solid var(--blue); background: var(--blue-wash); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 16px 0; }
+    .idx-detail { background: var(--paper-alt); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: 14px; }
+    .idx-tip { position: absolute; top: 12px; right: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; pointer-events: none; }
+    .idx-hidden { display: none; }
+    .proj-row { cursor: pointer; }
+    .proj-row:hover { opacity: 0.85; }
+  </style>
+
+  <header class="article-hero"><div class="wrap">
+    <div class="label">Zavient AI Index &middot; November 2026</div>
+    <h1>What companies are actually <span class="hl">building with AI</span></h1>
+    <span class="bluf-label">Bottom line</span>
+    <div class="bluf">
+      <ul>
+        <li>Tracked monthly from 2,046 ML-classified US AI job ads, 18,700 30-day job counts, and 5 years of SEC 10-K filings.</li>
+        <li>Filter by industry below to inspect the exact projects, models, and cloud stacks each sector hires for.</li>
+        <li>Pharmaceuticals overtook software in 2026 SEC 10-K AI mentions (315 vs 203), while AI-agent filings jumped 89x since 2024.</li>
+        <li>Journalists may download any chart as a static PNG or CSV and republish freely with credit to Zavient.</li>
+      </ul>
+    </div>
+    <blockquote class="idx-quote">
+      <p id="russell-quote" style="margin:0 0 8px;font-style:italic;">Software companies sell AI as plug-and-play while hiring armies of engineers to wire it in. The bottleneck isn't AI. It's fitting it into your business.</p>
+      <p style="margin:0;font-size:13px;color:var(--ink-soft);"><strong>Russell Miller</strong>, CEO of Zavient &middot; For press: <a href="/press.html">Press &amp; media kit</a> &middot; <button id="copy-quote-btn" class="idx-btn idx-btn-sq" style="padding:3px 9px;font-size:12px;">Copy quote</button></p>
+    </blockquote>
+  </div></header>
+
+  <main class="idx-wrap">
+    <div class="idx-filter" role="region" aria-label="Filter AI Index by industry">
+      <div class="idx-head-row" style="margin-bottom:4px;">
+        <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--blue);">Filter Projects &amp; Tech Stack by Industry</strong>
+        <span id="filter-summary" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);">All Industries &middot; 2,046 ads</span>
+      </div>
+      <div id="industry-filter-bar" class="idx-pills"></div>
+    </div>
+
+    <!-- SECTION 1: SPECIFIC PROJECTS -->
+    <section class="idx-card" id="projects">
+      <div class="idx-head-row">
+        <div>
+          <div class="label" style="margin-bottom:4px;">1 &middot; Specific Projects Being Built</div>
+          <h2 id="proj-heading" style="margin:0;font-size:22px;">Specific AI projects ranked by hiring and pay</h2>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--ink-soft);">Click any project bar to see real companies and systems being built.</p>
+        </div>
+        <div class="idx-actions">
+          <button id="proj-png-btn" class="idx-btn idx-btn-sq idx-btn-primary">Download PNG</button>
+          <button id="proj-csv-btn" class="idx-btn idx-btn-sq">CSV</button>
+        </div>
+      </div>
+      <div class="idx-pills" style="margin-bottom:12px;">
+        <button class="proj-sort idx-btn idx-btn-sq active" data-sort="ads">Sort by volume</button>
+        <button class="proj-sort idx-btn idx-btn-sq" data-sort="payK">Sort by median pay</button>
+      </div>
+      <div class="idx-chart-box"><svg id="proj-svg" viewBox="0 0 900 420"></svg></div>
+      <div class="idx-detail">
+        <div id="proj-detail-title" style="font-weight:700;margin-bottom:6px;">Click a project above to inspect real company examples</div>
+        <ul id="proj-detail-list" style="margin:0;padding-left:18px;color:var(--ink-soft);"></ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TECH & MODELS -->
+    <section class="idx-card" id="stack">
+      <div class="idx-head-row">
+        <div>
+          <div class="label" style="margin-bottom:4px;">2 &middot; Technologies, Models &amp; Cloud Stack</div>
+          <h2 id="tech-title" style="margin:0;font-size:22px;">AI models used across all industries</h2>
+          <p id="tech-sub" style="margin:4px 0 0;font-size:14px;color:var(--ink-soft);">Excludes Anthropic and OpenAI's own job ads. Pick an industry above to inspect its stack.</p>
+        </div>
+        <div class="idx-actions">
+          <button id="tech-png-btn" class="idx-btn idx-btn-sq idx-btn-primary">Download PNG</button>
+          <button id="tech-csv-btn" class="idx-btn idx-btn-sq">CSV</button>
+        </div>
+      </div>
+      <div class="idx-pills" style="margin-bottom:12px;">
+        <button class="tech-tab idx-btn idx-btn-sq active" data-tab="models">AI models</button>
+        <button class="tech-tab idx-btn idx-btn-sq" data-tab="tools">Agent frameworks, coding &amp; suites</button>
+        <button class="tech-tab idx-btn idx-btn-sq" data-tab="plumbing">Cloud &amp; core stack</button>
+      </div>
+      <div class="idx-chart-box"><svg id="tech-svg" viewBox="0 0 900 320"></svg></div>
+    </section>
+
+    <!-- SECTION 3: BIGGEST SPENDING INDUSTRIES -->
+    <section class="idx-card" id="industries">
+      <div class="idx-head-row">
+        <div>
+          <div class="label" style="margin-bottom:4px;">3 &middot; Biggest AI-Spending Industries</div>
+          <h2 style="margin:0;font-size:22px;">Where AI talent budgets concentrate</h2>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--ink-soft);">Direct employers only (staffing agencies excluded). Estimated payroll equals open ads times industry median salary.</p>
+        </div>
+        <div class="idx-actions">
+          <button id="ind-png-btn" class="idx-btn idx-btn-sq idx-btn-primary">Download PNG</button>
+          <button id="ind-csv-btn" class="idx-btn idx-btn-sq">CSV</button>
+        </div>
+      </div>
+      <div class="idx-pills" style="margin-bottom:12px;">
+        <button class="ind-metric idx-btn idx-btn-sq active" data-metric="spendM">Est. open payroll ($M)</button>
+        <button class="ind-metric idx-btn idx-btn-sq" data-metric="ads">Open AI roles</button>
+        <button class="ind-metric idx-btn idx-btn-sq" data-metric="payK">Median salary ($K)</button>
+      </div>
+      <div class="idx-chart-box"><svg id="ind-svg" viewBox="0 0 900 460"></svg></div>
+    </section>
+
+    <!-- SECTION 4: TRENDS OVER TIME -->
+    <section class="idx-card" id="trends">
+      <div class="idx-head-row">
+        <div>
+          <div class="label" style="margin-bottom:4px;">4 &middot; Trends Over Time (2019 – 2026)</div>
+          <h2 id="trend-title" style="margin:0;font-size:22px;">SEC 10-K AI mentions by industry (2021–2026)</h2>
+          <p id="trend-sub" style="margin:4px 0 0;font-size:14px;color:var(--ink-soft);">Public-company annual 10-K filings naming artificial intelligence, grouped by SEC industry code.</p>
+        </div>
+        <div class="idx-actions">
+          <button id="trend-png-btn" class="idx-btn idx-btn-sq idx-btn-primary">Download PNG</button>
+          <button id="trend-csv-btn" class="idx-btn idx-btn-sq">CSV</button>
+        </div>
+      </div>
+      <div class="idx-pills" style="margin-bottom:12px;">
+        <button class="trend-tab idx-btn idx-btn-sq active" data-tmode="edgar_ind">SEC 10-K by industry (2021–26)</button>
+        <button class="trend-tab idx-btn idx-btn-sq" data-tmode="edgar_ag">SEC 10-K GenAI vs. Agents</button>
+        <button class="trend-tab idx-btn idx-btn-sq" data-tmode="us">US job share (94 months)</button>
+        <button class="trend-tab idx-btn idx-btn-sq" data-tmode="monthly">Monthly job tracker (Nov baseline)</button>
+      </div>
+      <div class="idx-chart-box">
+        <svg id="trend-svg" viewBox="0 0 900 360"></svg>
+        <div id="trend-tip" class="idx-tip idx-hidden"></div>
+      </div>
+    </section>
+
+    <!-- METHOD & SOURCES -->
+    <article class="article-body" style="padding-top:8px;">
+      <h2 id="method">Method and sources</h2>
+      <ul>
+        <li><strong>Job-ad sample:</strong> 2,046 deduped US AI and ML job postings (21 to 25 November 2026, via jobspipe). Each ad was stripped of benefits boilerplate and classified with Gemini 4.</li>
+        <li><strong>30-day tech counts:</strong> Approximate counts of US AI/ML postings naming each model or tool over 30 days (pulled 30 November 2026).</li>
+        <li><strong>SEC EDGAR filings:</strong> Public Form 10-K filings (main documents and exhibits) retrieved from SEC EDGAR full-text search (2021 through 30 November 2026).</li>
+        <li><strong>US macro AI share:</strong> Indeed Hiring Lab AI Tracker (January 2019 through October 2026, CC BY 4.0).</li>
+        <li><strong>Press &amp; custom cuts:</strong> Journalists can request custom industry cuts or interviews via <a href="/press.html">our press kit</a>. See also <a href="/benchmarks/finextractbench.html">FinExtractBench</a>.</li>
+      </ul>
+      <p class="byline">By Zavient &middot; last reviewed {updated}</p>
+    </article>
+  </main>
+
+  <ConsultingCta job="picking the right AI project and stack" heading="Start with a free 30-minute diagnostic" />
+
+  <script id="ai-index-data" type="application/json" set:html={JSON.stringify(indexData)} />
+  <script is:inline>
+  (() => {
+    const DATA = JSON.parse(document.getElementById('ai-index-data').textContent);
+    let activeIndustry = 'all', projSort = 'ads', techTab = 'models', indMetric = 'spendM', trendMode = 'edgar_ind';
+
+    const dl = (blob, name) => { const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); };
+    const dlCSV = (rows, name) => dl(new Blob([rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }), name);
+    const dlPNG = (svgEl, title, sub, credit, name) => {
+      const W = 1800, H = 1040, clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const ser = new XMLSerializer().serializeToString(clone).replace(/var\(--ink\)/g, '#0f172a').replace(/var\(--ink-soft\)/g, '#475569').replace(/var\(--line\)/g, '#cbd5e1').replace(/var\(--blue\)/g, '#1d4ed8');
+      const img = new Image(), url = URL.createObjectURL(new Blob([ser], { type: 'image/svg+xml;charset=utf-8' }));
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#1d4ed8'; ctx.font = '700 22px Figtree, sans-serif'; ctx.fillText('ZAVIENT AI INDEX · NOVEMBER 2026', 64, 60);
+        ctx.fillStyle = '#0f172a'; ctx.font = '800 34px Figtree, sans-serif'; ctx.fillText(title.slice(0, 76), 64, 108);
+        ctx.fillStyle = '#475569'; ctx.font = '400 20px Figtree, sans-serif'; ctx.fillText(sub.slice(0, 118), 64, 144);
+        ctx.drawImage(img, 48, 172, W - 96, H - 244);
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(64, H - 56); ctx.lineTo(W - 64, H - 56); ctx.stroke();
+        ctx.fillStyle = '#64748b'; ctx.font = '500 18px Figtree, sans-serif'; ctx.fillText(credit, 64, H - 24);
+        URL.revokeObjectURL(url); c.toBlob(b => dl(b, name), 'image/png');
+      };
+      img.src = url;
+    };
+
+    document.getElementById('copy-quote-btn').addEventListener('click', async (e) => {
+      const txt = document.getElementById('russell-quote').textContent.trim() + '\n— Russell Miller, CEO of Zavient (https://zavient.com/press.html)';
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy quote', 1800);
+    });
+
+    const bar = document.getElementById('industry-filter-bar');
+    bar.innerHTML = DATA.industry_filters.map(f => `<button class="idx-btn ${f.key === activeIndustry ? 'active' : ''}" data-ind="${f.key}">${f.label} (${f.n})</button>`).join('');
+    bar.querySelectorAll('[data-ind]').forEach(btn => btn.addEventListener('click', () => {
+      activeIndustry = btn.dataset.ind;
+      bar.querySelectorAll('[data-ind]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); updateIndustry();
+    }));
+
+    function updateIndustry() {
+      const s = DATA.by_industry[activeIndustry];
+      document.getElementById('filter-summary').textContent = `${s.label} · ${s.n} ads · $${s.medPayK}K med pay · Top: ${(s.topEmployers||[]).slice(0,3).join(', ')}`;
+      renderProjects(projSort); renderTech(techTab);
+    }
+
+    function showProj(p) {
+      document.getElementById('proj-detail-title').textContent = `${p.name} — ${p.ads} ads (${p.pct}%)${p.payK ? ` · $${p.payK}K median pay` : ''}`;
+      document.getElementById('proj-detail-list').innerHTML = (p.examples || []).map(ex => `<li>${ex}</li>`).join('');
+    }
+    function renderProjects(sk) {
+      projSort = sk; const s = DATA.by_industry[activeIndustry];
+      document.getElementById('proj-heading').textContent = `${s.label}: specific AI projects (n = ${s.n})`;
+      const rows = [...s.projects].sort((a, b) => b[sk] - a[sk]);
+      const svg = document.getElementById('proj-svg'), rowH = 32, left = 290, maxW = 460;
+      svg.setAttribute('viewBox', `0 0 900 ${Math.max(200, rows.length * rowH + 26)}`);
+      const maxV = Math.max(...rows.map(r => r[sk]), 1) * 1.08;
+      svg.innerHTML = rows.map((d, i) => {
+        const y = 14 + i * rowH, w = Math.max(8, (d[sk] / maxV) * maxW);
+        const col = sk === 'payK' ? (d.payK >= 220 ? '#7c3aed' : '#1d4ed8') : (d.name.includes('MLOps') || d.name.includes('Model Training') ? '#64748b' : '#1d4ed8');
+        const rt = sk === 'ads' ? `${d.ads} ads (${d.pct}%)${d.payK ? ` · $${d.payK}K` : ''}` : (d.payK ? `$${d.payK}K med · ${d.ads} ads` : `n<3 pay · ${d.ads} ads`);
+        return `<g class="proj-row" data-p="${i}"><text x="${left-12}" y="${y+15}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${d.name}</text><rect x="${left}" y="${y+2}" width="${w.toFixed(1)}" height="19" rx="5" fill="${col}" opacity="0.88"/><text x="${left+w+10}" y="${y+15}" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="var(--ink)">${rt}</text></g>`;
+      }).join('');
+      svg.querySelectorAll('.proj-row').forEach(el => el.addEventListener('click', () => showProj(rows[Number(el.dataset.p)])));
+      if (rows.length) showProj(rows[0]);
+    }
+    document.querySelectorAll('.proj-sort').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.proj-sort').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderProjects(b.dataset.sort); }));
+    document.getElementById('proj-png-btn').addEventListener('click', () => { const s = DATA.by_industry[activeIndustry]; dlPNG(document.getElementById('proj-svg'), `${s.label}: Specific AI Projects`, `ML-classified projects across ${s.n} US AI job ads (Nov 2026)`, 'Source: Zavient AI Index (Nov 2026) · zavient.com/ai-index.html', `zavient-projects-${activeIndustry}.png`); });
+    document.getElementById('proj-csv-btn').addEventListener('click', () => { const s = DATA.by_industry[activeIndustry]; dlCSV([['Industry','Project','Ads','Share_Pct','Median_Pay_K'], ...s.projects.map(d => [s.label,d.name,d.ads,d.pct,d.payK])], `zavient-projects-${activeIndustry}.csv`); });
+
+    function renderTech(tab) {
+      techTab = tab; const s = DATA.by_industry[activeIndustry], rows = s.tech[tab] || [];
+      const nm = { models: 'AI models', tools: 'Agent frameworks, coding & suites', plumbing: 'Cloud & core stack' };
+      document.getElementById('tech-title').textContent = `${s.label}: ${nm[tab]} (n = ${s.n})`;
+      const svg = document.getElementById('tech-svg'), rowH = 31, left = 220, maxW = 520;
+      svg.setAttribute('viewBox', `0 0 900 ${Math.max(200, rows.length * rowH + 24)}`);
+      const maxV = Math.max(...rows.map(r => r.ads), 1) * 1.1;
+      const cm = { closed:'#1d4ed8', open:'#64748b', framework:'#059669', coding:'#7c3aed', suite:'#dc2626', cloud:'#0891b2', ml:'#1d4ed8', data:'#d97706', infra:'#475569' };
+      svg.innerHTML = rows.map((d, i) => {
+        const y = 14 + i * rowH, w = d.ads === 0 ? 3 : Math.max(8, (d.ads / maxV) * maxW);
+        return `<text x="${left-12}" y="${y+15}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${d.name}</text><rect x="${left}" y="${y+2}" width="${w.toFixed(1)}" height="19" rx="5" fill="${cm[d.type]||'#1d4ed8'}" opacity="${d.ads?0.9:0.25}"/><text x="${left+w+10}" y="${y+15}" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="var(--ink)">${d.ads} ads (${d.pct}%)</text>`;
+      }).join('');
+    }
+    document.querySelectorAll('.tech-tab').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tech-tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderTech(b.dataset.tab); }));
+    document.getElementById('tech-png-btn').addEventListener('click', () => dlPNG(document.getElementById('tech-svg'), document.getElementById('tech-title').textContent, 'Share of US AI job ads mentioning each technology (Nov 2026)', 'Source: Zavient AI Index (Nov 2026) · zavient.com/ai-index.html', `zavient-stack-${activeIndustry}-${techTab}.png`));
+    document.getElementById('tech-csv-btn').addEventListener('click', () => { const s = DATA.by_industry[activeIndustry]; dlCSV([['Industry','Tech','Ads','Share_Pct','Type'], ...(s.tech[techTab]||[]).map(d => [s.label,d.name,d.ads,d.pct,d.type])], `zavient-stack-${activeIndustry}-${techTab}.csv`); });
+
+    function renderInd(m) {
+      indMetric = m; const rows = [...DATA.industries].sort((a, b) => b[m] - a[m]);
+      const svg = document.getElementById('ind-svg'), left = 250, maxW = 450, maxV = Math.max(...rows.map(r => r[m]), 1) * 1.08;
+      svg.innerHTML = rows.map((d, i) => {
+        const y = 14 + i * 31, w = Math.max(8, (d[m] / maxV) * maxW), col = i === 0 ? '#1d4ed8' : (i <= 3 ? '#0891b2' : '#475569');
+        const rt = m === 'spendM' ? `$${d.spendM.toFixed(1)}M (${d.ads} ads · $${d.payK}K)` : m === 'ads' ? `${d.ads} ads · $${d.payK}K med` : `$${d.payK}K med (${d.ads} ads)`;
+        return `<text x="${left-12}" y="${y+15}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">${d.name}</text><rect x="${left}" y="${y+2}" width="${w.toFixed(1)}" height="19" rx="5" fill="${col}" opacity="0.88"/><text x="${left+w+10}" y="${y+15}" font-size="11.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="var(--ink)">${rt}</text>`;
+      }).join('');
+    }
+    document.querySelectorAll('.ind-metric').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.ind-metric').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderInd(b.dataset.metric); }));
+    document.getElementById('ind-png-btn').addEventListener('click', () => dlPNG(document.getElementById('ind-svg'), 'Biggest AI-Spending Industries (Direct Employers)', 'Open-role annualized payroll, volume, and median pay (Nov 2026)', 'Source: Zavient AI Index (Nov 2026) · zavient.com/ai-index.html', `zavient-industries-${indMetric}.png`));
+    document.getElementById('ind-csv-btn').addEventListener('click', () => dlCSV([['Industry','Open_Ads','Median_Pay_K','Est_Payroll_M','Top_Employers'], ...DATA.industries.map(d => [d.name,d.ads,d.payK,d.spendM,(d.top||[]).join('; ')])], 'zavient-industries-nov2026.csv'));
+
+    function renderTrend(mode) {
+      trendMode = mode; const svg = document.getElementById('trend-svg'), tip = document.getElementById('trend-tip');
+      tip.classList.add('idx-hidden');
+      if (mode === 'edgar_ind') {
+        document.getElementById('trend-title').textContent = 'SEC 10-K AI Mentions by Industry (2021–2026): Pharma Overtakes Software';
+        document.getElementById('trend-sub').textContent = 'Annual Form 10-K filings naming "artificial intelligence" by SEC industry code (through 30 Nov 2026).';
+        const yrs = [2021, 2022, 2023, 2024, 2025, 2026], left = 70, right = 680, top = 28, bottom = 315;
+        const x = i => left + (i / 5) * (right - left), y = v => bottom - (v / 340) * (bottom - top);
+        const cols = ['#1d4ed8', '#059669', '#be185d', '#d97706', '#7c3aed', '#0891b2'];
+        let h = '';
+        for (const v of [0, 100, 200, 300]) { h += `<line x1="${left}" y1="${y(v)}" x2="${right}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${left-10}" y="${y(v)+4}" text-anchor="end" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--ink-soft)">${v}</text>`; }
+        yrs.forEach((yr, i) => { h += `<text x="${x(i)}" y="${bottom+22}" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--ink-soft)">${yr}</text>`; });
+        (DATA.edgar_sics || []).slice(0, 5).forEach((s, idx) => {
+          const col = cols[idx % cols.length];
+          const d = s.series.map((p, i) => `${i===0?'M':'L'}${x(i).toFixed(1)},${y(p.filings).toFixed(1)}`).join(' ');
+          h += `<path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
+          const last = s.series[s.series.length - 1];
+          h += `<circle cx="${x(5)}" cy="${y(last.filings)}" r="4.5" fill="${col}"/>`;
+          h += `<text x="${right + 12}" y="${48 + idx * 34}" font-size="11.5" font-weight="700" fill="${col}">● ${s.name.split(' (')[0]} (${last.filings})</text>`;
+        });
+        svg.innerHTML = h; return;
+      }
+      if (mode === 'edgar_ag') {
+        document.getElementById('trend-title').textContent = 'SEC 10-K Filings: Generative AI (1,237) and AI Agents (0 → 355)';
+        document.getElementById('trend-sub').textContent = 'All public US Form 10-K filings naming "generative AI" vs. "agentic AI" / "AI agents" (2021–30 Nov 2026).';
+        const rows = DATA.edgar_terms || [], left = 70, right = 840, top = 30, bottom = 310;
+        const bw = 42, step = (right - left) / rows.length;
+        const y = v => bottom - (v / 1350) * (bottom - top);
+        let h = '';
+        for (const v of [0, 300, 600, 900, 1200]) h += `<line x1="${left}" y1="${y(v)}" x2="${right}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${left-10}" y="${y(v)+4}" text-anchor="end" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--ink-soft)">${v}</text>`;
+        h += `<rect x="${left+10}" y="8" width="12" height="12" rx="3" fill="#1d4ed8"/><text x="${left+28}" y="18" font-size="11.5" font-weight="700" fill="var(--ink)">"generative AI"</text>`;
+        h += `<rect x="${left+155}" y="8" width="12" height="12" rx="3" fill="#be185d"/><text x="${left+173}" y="18" font-size="11.5" font-weight="700" fill="#be185d">"agentic AI" / "AI agents"</text>`;
+        rows.forEach((r, i) => {
+          const cx = left + step * (i + 0.5);
+          const h1 = bottom - y(r.genAI), h2 = bottom - y(r.agentic);
+          h += `<rect x="${cx-bw-2}" y="${y(r.genAI)}" width="${bw}" height="${Math.max(2,h1)}" rx="4" fill="#1d4ed8" opacity="0.88"/>`;
+          h += `<text x="${cx-bw/2-2}" y="${y(r.genAI)-6}" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="#1d4ed8">${r.genAI}</text>`;
+          h += `<rect x="${cx+2}" y="${y(r.agentic)}" width="${bw}" height="${Math.max(2,h2)}" rx="4" fill="#be185d" opacity="0.92"/>`;
+          h += `<text x="${cx+bw/2+2}" y="${y(r.agentic)-6}" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono, monospace" font-weight="700" fill="#be185d">${r.agentic}</text>`;
+          h += `<text x="${cx}" y="${bottom+20}" text-anchor="middle" font-size="11.5" font-family="IBM Plex Mono, monospace" fill="var(--ink-soft)">${r.year}</text>`;
+        });
+        svg.innerHTML = h; return;
+      }
+      if (mode === 'monthly') {
+        document.getElementById('trend-title').textContent = 'Monthly Job-Ad Series: Nov 2026 Baseline (Next Drop: Dec 28)';
+        document.getElementById('trend-sub').textContent = 'Job boards drop closed ads, so we never fake backfilled job trends. Month 1 is locked; Dec 28 adds Month 2 automatically.';
+        const xs = [180, 340, 500, 660, 820], ms = ['Nov 2026 (Locked)', 'Dec 28', 'Jan 28', 'Feb 28', 'Mar 28'];
+        const ser = [
+          ['Claude (30d US AI ads): 2,619', 78, '#1d4ed8'],
+          ['OpenAI (30d US AI ads): 2,213', 120, '#0891b2'],
+          ['Claude Code (30d): 1,887', 162, '#7c3aed'],
+          ['Multi-Agent Projects Share: 13.8%', 204, '#d97706'],
+          ['Banking & Finance Share: 9.2%', 246, '#059669'],
+          ['Vendor Suites (Agentforce + Copilot Studio): 424', 288, '#dc2626'],
+        ];
+        let h = xs.map((px, i) => `<line x1="${px}" y1="36" x2="${px}" y2="320" stroke="var(--line)" stroke-dasharray="${i?'4 4':'0'}" stroke-width="${i?1:2}"/><text x="${px}" y="24" text-anchor="middle" font-size="11" font-weight="${i?600:800}" fill="${i?'var(--ink-soft)':'var(--blue)'}">${ms[i]}</text>`).join('');
+        h += ser.map(([l, y, c]) => `<circle cx="${xs[0]}" cy="${y}" r="6.5" fill="${c}"/><line x1="${xs[0]+10}" y1="${y}" x2="${xs[4]}" y2="${y}" stroke="${c}" stroke-dasharray="3 5" opacity="0.35" stroke-width="2"/><text x="${xs[0]+16}" y="${y-8}" font-size="12" font-weight="700" fill="${c}">${l}</text>`).join('');
+        svg.innerHTML = h; return;
+      }
+      document.getElementById('trend-title').textContent = 'US Job Postings Mentioning AI Tripled Since Jan 2025 (2.74% → 7.60%)';
+      document.getElementById('trend-sub').textContent = '94-month US trend from Indeed Hiring Lab (CC BY 4.0). Hover any month for the exact figure.';
+      const pts = DATA.trend_us, left = 64, right = 855, top = 30, bottom = 310;
+      const x = i => left + (i / (pts.length - 1)) * (right - left), y = v => bottom - (v / 8.5) * (bottom - top);
+      let h = [0,2,4,6,8].map(v => `<line x1="${left}" y1="${y(v)}" x2="${right}" y2="${y(v)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${left-10}" y="${y(v)+4}" text-anchor="end" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--ink-soft)">${v}%</text>`).join('');
+      pts.forEach(([ym], i) => { if (ym.endsWith('-01')) h += `<text x="${x(i)}" y="${bottom+20}" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--ink-soft)">${ym.slice(0,4)}</text>`; });
+      const dlPath = pts.map(([_, v], i) => `${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      h += `<path d="${dlPath} L${right},${bottom} L${left},${bottom} Z" fill="#1d4ed8" opacity="0.09"/><path d="${dlPath}" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>`;
+      const last = pts.length - 1;
+      h += `<circle cx="${x(last)}" cy="${y(pts[last][1])}" r="5.5" fill="#1d4ed8"/><text x="${x(last)-10}" y="${y(pts[last][1])-12}" text-anchor="end" font-size="12" font-weight="800" fill="#1d4ed8">Oct '26: ${pts[last][1]}%</text>`;
+      h += `<line id="hv-l" x1="0" y1="${top}" x2="0" y2="${bottom}" stroke="#be185d" stroke-dasharray="3 3" opacity="0"/><circle id="hv-d" cx="0" cy="0" r="5" fill="#be185d" opacity="0"/><rect id="hv-r" x="${left}" y="${top}" width="${right-left}" height="${bottom-top}" fill="transparent" style="cursor:crosshair"/>`;
+      svg.innerHTML = h;
+      const hr = document.getElementById('hv-r'), hl = document.getElementById('hv-l'), hd = document.getElementById('hv-d');
+      hr.addEventListener('mousemove', e => {
+        const rect = svg.getBoundingClientRect(), idx = Math.max(0, Math.min(pts.length - 1, Math.round(((((e.clientX - rect.left)/rect.width)*900 - left)/(right - left))*(pts.length - 1))));
+        const [ym, v] = pts[idx]; hl.setAttribute('x1', x(idx)); hl.setAttribute('x2', x(idx)); hl.setAttribute('opacity', '0.8'); hd.setAttribute('cx', x(idx)); hd.setAttribute('cy', y(v)); hd.setAttribute('opacity', '1');
+        tip.classList.remove('idx-hidden'); tip.textContent = `${ym}: ${v.toFixed(2)}% of US job postings mention AI`;
+      });
+      hr.addEventListener('mouseleave', () => { hl.setAttribute('opacity', '0'); hd.setAttribute('opacity', '0'); tip.classList.add('idx-hidden'); });
+    }
+    document.querySelectorAll('.trend-tab').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.trend-tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderTrend(b.dataset.tmode); }));
+    document.getElementById('trend-png-btn').addEventListener('click', () => dlPNG(document.getElementById('trend-svg'), document.getElementById('trend-title').textContent, document.getElementById('trend-sub').textContent, 'Source: SEC EDGAR / Indeed Hiring Lab (CC BY 4.0) / Zavient AI Index · zavient.com/ai-index.html', `zavient-trend-${trendMode}.png`));
+    document.getElementById('trend-csv-btn').addEventListener('click', () => {
+      if (trendMode === 'edgar_ind') dlCSV([['Industry','SIC','2021','2022','2023','2024','2025','2026'], ...(DATA.edgar_sics||[]).map(s => [s.name,s.sic,...s.series.map(p=>p.filings)])], 'zavient-edgar-industry-10k.csv');
+      else if (trendMode === 'edgar_ag') dlCSV([['Year','AI_10Ks','GenAI_10Ks','Agentic_10Ks'], ...(DATA.edgar_terms||[]).map(r => [r.year,r.ai,r.genAI,r.agentic])], 'zavient-edgar-ai-terms.csv');
+      else if (trendMode === 'us') dlCSV([['Month','US_AI_Share_Pct'], ...DATA.trend_us], 'zavient-indeed-us-ai-trend.csv');
+      else dlCSV([['Series','Nov_2026_Baseline'], ['Claude_30d',2619], ['OpenAI_30d',2213], ['Claude_Code_30d',1887], ['Multi_Agent_Ads',282], ['Banking_Ads',188]], 'zavient-monthly-baseline.csv');
+    });
+
+    updateIndustry(); renderInd('spendM'); renderTrend('edgar_ind');
+  })();
+  </script>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Zavient AI Index (November 2026)',
+    description: 'Monthly index of US AI job ads and SEC 10-K filings tracking specific AI projects, models, cloud stacks by industry, and multi-year trends.',
+    url: 'https://zavient.com/ai-index.html',
+    creator: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+    dateModified: '2026-12-01',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+  })} />
+</Base>

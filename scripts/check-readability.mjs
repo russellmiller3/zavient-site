@@ -63,7 +63,7 @@ export function checkPage(d) {
 // Hand-built pages (home, About, hub, data stories, readiness check): check each paragraph and list item of the built
 // HTML. Footnote superscripts, scripts, styles, tables, code, the site header and footer and the shared diagnostic
 // block (ConsultingCta, a template the template owner checks) are left out.
-export const HTML_PAGES = ['index.html', 'about.html', 'press.html', 'ai-work.html', 'ai-readiness-assessment.html'];
+export const HTML_PAGES = ['index.html', 'about.html', 'press.html', 'ai-index.html', 'ai-work.html', 'ai-readiness-assessment.html'];
 const decode = (t) => t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&rarr;/g, '').replace(/&middot;/g, '·').replace(/&#39;|&rsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&[a-z#0-9]+;/g, ' ');
 export function checkHtml(html) {
   const out = [];
