@@ -255,7 +255,7 @@ A monthly job-ad snapshot costs about $6 to $12; Indeed's trend data is free.
 - No $20-a-month product (Russell rejected it); the lead-in to research is a free industry AI harness.
 - Call a benchmark a benchmark, never a "test" (lesson, 25 Nov 2026).
 - Show Russell look-and-feel changes before they go live.
-- **Press & data-story gate (30 Nov 2026):** Every data story must pass two tests before we build it: (1) surprising enough for beat reporters to cover, AND (2) a smart quote from Russell makes a CEO or PE partner want to hire Zavient. Stories that only get clicks without selling consulting gigs are cut.
+- **Press & data-story gate (30 Nov 2026; refined 1 Dec 2026):** Every data story must pass two tests before we build it: (1) surprising enough for beat reporters to cover, AND (2) a smart quote from Russell makes a CEO or PE partner want to hire Zavient. **Aspirational "Martha Stewart" framing ONLY — NO gotcha journalism:** show what the smartest builders in each industry (e.g., Goldman Sachs, JPMorgan, Capital One, Hilton, AbbVie) are actually building and how they evolved over time, so mid-market CEOs want to hire Zavient to build the right-sized version for them.
 
 ## Document owners
 
