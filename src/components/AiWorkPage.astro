@@ -8,6 +8,7 @@
 import Base from '../layouts/Base.astro';
 import ConsultingCta from './ConsultingCta.astro';
 import AiHostingCallout from './AiHostingCallout.astro';
+import IndustryPlaybookCard from './IndustryPlaybookCard.astro';
 import Fn from './Fn.astro';
 import Block from './Block.astro';
 import { TYPES, orderFor, headingFor, hasBlock, eyebrowFor, offerFor } from '../lib/page-types.mjs';
@@ -32,6 +33,23 @@ const eyebrow = eyebrowFor(d);
 const offerLine = offerFor(d);
 // Spot two sits right after the tool, or else after Zavient's own data, or else after the opening answer.
 const proofAfter = tpl ? (['tool', 'own-data'].find((id) => order.includes(id) && hasBlock(d, id)) || 'what-it-is') : null;
+const PLAYBOOK_MAP = {
+  'community-banks-credit-unions': 'banking',
+  'private-equity': 'banking',
+  'holding-companies-roll-ups': 'banking',
+  'family-offices': 'banking',
+  'wealth-management': 'banking',
+  'insurance': 'banking',
+  'insurance-agencies': 'banking',
+  'healthcare': 'healthcare',
+  'law-firms': 'services',
+  'accounting-firms': 'services',
+  'professional-services': 'services',
+  'manufacturing': 'mfg-defense',
+  'construction': 'mfg-defense',
+  'supply-chain-logistics': 'mfg-defense',
+};
+const playbookSlug = PLAYBOOK_MAP[page.id] || '';
 ---
 <Base title={`${d.title} | Zavient`} description={d.description} noindex={!isIndexed} theme="blue" canonical={`https://zavient.com${url}`} updated={d.updated}>
   <header class="article-hero">
@@ -63,6 +81,7 @@ const proofAfter = tpl ? (['tool', 'own-data'].find((id) => order.includes(id) &
         <Block id={id} d={d} page={page} related={related} spokes={spokes} urls={urls} />
         {id === proofAfter && <aside class="diag-box" data-diag="beside-proof"><p><strong>Free diagnostic:</strong>{' '}{offerLine}</p><a class="btn-gold" href="#diagnostic">Book the 30 minutes &rarr;</a></aside>}
       </>))}
+      {playbookSlug && <IndustryPlaybookCard slug={playbookSlug} />}
       {page.id !== 'on-prem-vs-isolated-cloud-vs-frontier-apis' && <AiHostingCallout />}
     </div>
     {/* Sticky contents on every long page (Russell, 26 Nov 2026: a TOC "that stays sticky and jumplinks you on

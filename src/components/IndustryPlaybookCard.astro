@@ -1,0 +1,51 @@
+---
+// api-docs-read: static industry playbook & 2-page board PDF card — no external API calls at build time.
+// Mounts the vertical's 3-leader 2022-2026 evolution + right-sized 40-500 person playbook + 1-click PDF download
+// + optional monthly alert form (wired to /api/lead; web content stays 100% ungated).
+import evolutionData from '../data/ai-index-evolution-2026.json';
+
+const { slug } = Astro.props;
+const ind = (evolutionData.industries || []).find((x) => x.slug === slug);
+---
+{ind && (
+  <aside class="playbook-card" aria-labelledby="playbook-card-heading" style="margin:28px 0;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--paper);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+      <div>
+        <div class="label" style="margin-bottom:4px;">What top builders proved (2022–2026)</div>
+        <h2 id="playbook-card-heading" style="margin:0;font-size:20px;">{ind.industry}: steal the 40–500 person version</h2>
+      </div>
+      <button type="button" class="btn-gold playbook-pdf-trigger" data-slug={ind.slug} style="padding:8px 14px;font-size:13px;cursor:pointer;border:0;">Download 2-page Board PDF &darr;</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:14.5px;color:var(--ink-soft);"><strong>Why look at big leaders?</strong> Giant firms spend millions testing what works. In our November 2026 audit of 2,046 US AI roles, 455 roles (22.2%) are already at 40–500 person companies copying those exact patterns without an AI department.</p>
+    <p style="margin:0 0 14px;font-size:14.5px;"><strong>Mid-market takeaway:</strong> {ind.mid_market_takeaway}</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px;">
+      {ind.companies.map((c) => (
+        <div style="background:var(--paper-alt);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;">
+          <div style="font-weight:700;margin-bottom:4px;">{c.company} <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);">({c.ticker})</span></div>
+          <p style="margin:0 0 6px;color:var(--ink-soft);"><strong>Proved:</strong> {c.signature_build}</p>
+          <p style="margin:0;"><strong>Steal this:</strong> {c.steal_this}</p>
+        </div>
+      ))}
+    </div>
+    <form class="playbook-alert-form" data-industry={ind.industry} style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px;border-top:1px solid var(--line);">
+      <label class="sr-only" for={`alert-email-${ind.slug}`}>Work email for monthly playbook updates</label>
+      <span style="font-size:13px;font-weight:600;">Optional: get next month's {ind.industry} playbook by email</span>
+      <input id={`alert-email-${ind.slug}`} type="email" required placeholder="you@company.com" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;min-width:210px;" />
+      <button type="submit" style="padding:7px 12px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:var(--paper);font-size:13px;font-weight:600;cursor:pointer;">Send monthly updates</button>
+      <span class="playbook-alert-status" style="font-size:12.5px;color:var(--ink-soft);" aria-live="polite"></span>
+    </form>
+    <script type="application/json" id={`playbook-json-${ind.slug}`} set:html={JSON.stringify(ind)} />
+    <script is:inline src="/ai-work/playbook-pdf.js" defer></script>
+    <script is:inline define:vars={{ indSlug: ind.slug }}>
+      document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.querySelector(`.playbook-pdf-trigger[data-slug="${indSlug}"]`);
+        const raw = document.getElementById(`playbook-json-${indSlug}`);
+        if (btn && raw) {
+          btn.addEventListener('click', () => {
+            if (window.openZavientPlaybookPDF) window.openZavientPlaybookPDF(JSON.parse(raw.textContent));
+          });
+        }
+      });
+    </script>
+  </aside>
+)}

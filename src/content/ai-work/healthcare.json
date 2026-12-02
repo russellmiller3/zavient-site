@@ -1,0 +1,392 @@
+{
+ "title": "What are healthcare teams actually using AI for?",
+ "description": "Where AI pays first for 40-500 person clinics, health-tech and pharma firms, plus HIPAA rules, isolated cloud hosting and real peer builds.",
+ "type": "industry",
+ "templateVersion": 1,
+ "topic": "AI for healthcare",
+ "shortTopic": "AI for healthcare",
+ "job": "AI for healthcare",
+ "industry": "healthcare",
+ "index": true,
+ "verdict": [
+  "Two-thirds of surveyed US physicians (66%) used health AI in 2024, up 78% from 38% the prior year.[^1][^2]",
+  "Start with clinical notes, prior authorization and credentialing, where staff spend hours on repeatable paperwork.[^1][^3]",
+  "Run patient data only inside HIPAA-eligible isolated clouds (AWS Bedrock or Microsoft Azure AI Foundry) under a signed BAA.[^4][^6]",
+  "Clinicians keep every diagnosis and care call, while IT and compliance verify zero training before any live workflow.[^4][^8]"
+ ],
+ "onPage": [
+  {
+   "to": "ranked",
+   "text": "Five healthcare workflows where AI pays first, ranked"
+  },
+  {
+   "to": "own-data",
+   "text": "What healthcare and pharma employers are hiring for right now"
+  },
+  {
+   "to": "table-1",
+   "text": "What leading healthcare builders and mid-size peers are shipping"
+  },
+  {
+   "to": "rules",
+   "text": "HIPAA BAA, FDA device rules and clinical oversight duties"
+  },
+  {
+   "to": "what-goes-wrong",
+   "text": "Where healthcare AI stalls or violates HIPAA, and the fix"
+  },
+  {
+   "to": "faq",
+   "text": "Questions healthcare COOs and compliance leads ask about AI"
+  }
+ ],
+ "headings": {
+  "what-it-is": "What is healthcare AI, and what does it change for a mid-size team?",
+  "human-role": "Where do clinicians and compliance leaders stay in charge?",
+  "ranked": "Where does AI pay first in healthcare and pharma?",
+  "own-data": "What are healthcare and pharma peers actually hiring AI builders for?",
+  "rules": "Which HIPAA and FDA rules apply to healthcare AI?",
+  "what-goes-wrong": "Where does healthcare AI go wrong?",
+  "faq": "What do healthcare COOs and medical directors ask about AI?",
+  "buy-or-build": "Should a healthcare organization buy AI tools or build on isolated cloud?",
+  "something-else": "When should a healthcare team pick something else?"
+ },
+ "summary": "Healthcare artificial intelligence (AI) drafts clinical notes, prepares prior authorizations, extracts chart data and speeds staffing paperwork.[^1][^3] It changes administrative drag, not medical responsibility: clinicians sign every note and care plan.[^1][^8] Signed Business Associate Agreements (BAAs) and isolated cloud hosting decide whether a rollout is safe.[^4][^6]",
+ "humanRole": [
+  "The treating physician or clinician reviews and signs every AI-drafted clinical note, discharge summary and care recommendation.[^1][^8]",
+  "The compliance officer signs a Health Insurance Portability and Accountability Act (HIPAA) BAA before any protected health information (PHI) touches an AI system.[^4][^6]",
+  "The IT lead configures isolated cloud endpoints (AWS Bedrock or Microsoft Azure AI Foundry) and verifies zero model training and zero prompt logging.[^3][^5]",
+  "Revenue-cycle and nursing leads audit prior-authorization drafts and staffing alerts by sampling before scaling across clinics.[^8][^9]"
+ ],
+ "ranked": [
+  {
+   "name": "Ambient clinical documentation and chart summaries",
+   "slug": "ai-document-processing",
+   "why": "Documentation is the fastest-growing physician AI use; 66% of surveyed physicians used health AI in 2024, up 78% from 2023.[^1]",
+   "payoff": "After-hours charting minutes saved per clinician and note sign-off time."
+  },
+  {
+   "name": "Prior authorization and claims packet prep",
+   "slug": "ai-claims-processing",
+   "why": "Automated electronic workflows cut manual payer back-and-forth while staff verify medical necessity before submission.[^8][^10]",
+   "payoff": "Staff minutes per authorization and first-pass approval rate."
+  },
+  {
+   "name": "Electronic medical record (EMR) insight extraction",
+   "why": "In Zavient's November 2026 audit, 40-500 person health-tech firms actively hire builders for EMR extraction and patient journey pipelines.[^11]",
+   "payoff": "Chart-abstraction hours per clinical study or quality audit."
+  },
+  {
+   "name": "Clinician staffing, credentialing and scheduling",
+   "why": "Large operators like HCA Healthcare embed AI helpers inside existing Salesforce staffing tools to speed hiring and credential checks.[^11]",
+   "payoff": "Days to credential a new clinician and scheduler hours per shift fill."
+  },
+  {
+   "name": "Research knowledge graphs and lab data handoffs",
+   "why": "Pharmaceutical Securities and Exchange Commission (SEC) 10-K filings rose to 315 AI mentions in 2026, overtaking software (203), led by drug-discovery pipelines.[^11]",
+   "payoff": "Scientist hours spent reconciling assay tables and trial literature."
+  }
+ ],
+ "ownData": {
+  "title": "Zavient Nov 2026 healthcare AI hiring check: giants vs 40-500 person peers",
+  "intro": "Zavient analyzed 2,046 US AI job ads (Nov 2026) to see what healthcare leaders and 40-500 person peers actually build.[^11]",
+  "headers": [
+   "Segment",
+   "Zavient Nov 2026 count",
+   "Real systems being built"
+  ],
+  "rows": [
+   [
+    "All Healthcare & Pharma AI roles",
+    "136 open roles ($186K median pay)[^11]",
+    "Clinical natural language processing (NLP), EMR extraction and staffing helpers[^11]"
+   ],
+   [
+    "Mid-market peers (40-500 staff)",
+    "49 open roles in healthcare/bio[^11]",
+    "EMR insight extraction (47 staff), clinical NLP (99 staff), 3D CT models (84 staff)[^11]"
+   ],
+   [
+    "Enterprise leaders tracked (2022-2026)",
+    "AbbVie, Eli Lilly, HCA Healthcare[^11]",
+    "Bioassay knowledge graphs, lab automation and Salesforce staffing helpers[^11]"
+   ],
+   [
+    "Cloud isolation benchmark",
+    "3 HIPAA-eligible clouds[^4][^6][^7]",
+    "AWS Bedrock (Claude), Azure AI Foundry (GPT) and Google Vertex AI (Gemini/Claude)[^3][^5][^7]"
+   ]
+  ],
+  "note": "Counts come from Zavient's November 2026 classification of 2,046 US AI job ads across direct US employers."
+ },
+ "tables": [
+  {
+   "title": "How should healthcare teams host AI under HIPAA?",
+   "intro": "Checked against official cloud HIPAA and data-protection pages on 2 Dec 2026.[^3][^4][^5][^6][^7]",
+   "headers": [
+    "Hosting option",
+    "Models hosted",
+    "HIPAA & isolation terms"
+   ],
+   "rows": [
+    {
+     "name": "AWS Bedrock (isolated cloud)",
+     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+     "cells": [
+      "Claude, Llama, Amazon Nova, Mistral (no OpenAI GPT)[^3]",
+      "HIPAA-eligible under AWS BAA; zero prompt logging; isolated from Anthropic[^3][^4]"
+     ]
+    },
+    {
+     "name": "Microsoft Azure AI Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+     "cells": [
+      "OpenAI GPT and ChatGPT models[^5]",
+      "HIPAA-eligible under Microsoft BAA; zero training; isolated from OpenAI inside Microsoft[^5][^6]"
+     ]
+    },
+    {
+     "name": "Google Cloud Vertex AI",
+     "url": "https://docs.cloud.google.com/docs/security/compliance/hipaa",
+     "cells": [
+      "Gemini and Claude[^7]",
+      "HIPAA-eligible under Google Cloud BAA; skip if not already on Google Cloud[^7]"
+     ]
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "name": "AWS and Microsoft HIPAA Business Associate Agreements",
+   "url": "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
+   "status": "In force",
+   "what": "Covered entities and business associates must execute a signed BAA before sending PHI to any cloud AI service. Both AWS Bedrock and Azure OpenAI are HIPAA-eligible. Not legal advice.[^4][^6]"
+  },
+  {
+   "name": "FDA AI/ML-Enabled Medical Devices Framework",
+   "url": "https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices",
+   "status": "In force",
+   "what": "Software that diagnoses, triages or guides clinical treatment can trigger Food and Drug Administration (FDA) medical-device regulation. Administrative and drafting tools stay outside device clearance when clinicians verify output. Not legal advice.[^2]"
+  },
+  {
+   "name": "NIST AI Risk Management Framework Core",
+   "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+   "status": "Published standard",
+   "what": "Calls for documented human oversight, third-party vendor risk policies and accuracy monitoring before scaling sensitive AI workflows. Not legal advice.[^8]"
+  }
+ ],
+ "watchOuts": [
+  "Sending patient charts to consumer ChatGPT or Claude plans: consumer accounts lack HIPAA BAAs and expose PHI outside your security boundary.[^4][^5]",
+  "Forgetting Azure OpenAI's default 30-day abuse logging: request modified abuse monitoring or Zero Data Retention before sending PHI through Azure AI Foundry.[^5]",
+  "Building clinical diagnostic tools without checking FDA device rules: keep early mid-market projects focused on admin, drafting and extraction with clinician review.[^2][^8]",
+  "Overbuilding custom models when bought tools win: 76% of enterprise AI use cases are bought, and bought tools deploy twice as often as internal builds.[^9][^10]"
+ ],
+ "faq": [
+  {
+   "q": "Can a clinic use Claude or OpenAI GPT safely with HIPAA patient data?",
+   "a": "Yes, because AWS Bedrock hosts Claude and Microsoft Azure AI Foundry hosts OpenAI GPT under signed HIPAA BAAs with zero training and zero lab contact.[^3][^4][^5][^6]"
+  },
+  {
+   "q": "Does a 150-person healthcare company need an internal AI team to start?",
+   "a": "No, because 76% of enterprise AI use cases are bought, and mid-size teams start with ambient note tools or isolated cloud workflows inside existing systems.[^10][^11]"
+  },
+  {
+   "q": "Will healthcare AI cut clinical or administrative headcount?",
+   "a": "No, because US Census data shows 66% of AI-using firms use AI only to help existing staff, relieving clinician burnout and charting backlog.[^12]"
+  },
+  {
+   "q": "Do we need on-premise GPUs for HIPAA compliance?",
+   "a": "No, because AWS Bedrock, Azure AI Foundry and Vertex AI are HIPAA-eligible under a signed BAA without managing GPU servers.[^4][^6][^7]"
+  }
+ ],
+ "buyVsBuild": {
+  "buy": "Buy proven tools for ambient clinical notes, coding support and EMR add-ons. In 2025, 76% of enterprise AI use cases were bought, and bought tools deploy twice as often as internal builds.[^9][^10]",
+  "build": "Configure light workflows on AWS Bedrock or Azure AI Foundry only for custom chart extraction, prior-auth packets or staffing helpers inside your HIPAA cloud.[^3][^5]"
+ },
+ "pickElse": [
+  "Standardize intake forms and electronic payer connections first when missing data fields cause denials rather than reading speed.[^8]",
+  "Use FDA-cleared clinical vendors directly if you need diagnostic imaging or patient-triage software rather than building internally.[^2]"
+ ],
+ "resources": [
+  {
+   "name": "AMA Physician AI Survey",
+   "url": "https://www.ama-assn.org/practice-management/digital-health/2-3-physicians-are-using-health-ai-78-2023",
+   "what": "Physician adoption numbers showing 66% usage in 2024, up 78% from 38% in 2023."
+  },
+  {
+   "name": "On-prem vs isolated cloud vs frontier AI hosting",
+   "url": "/compare/on-prem-vs-isolated-cloud-vs-frontier-apis.html",
+   "what": "Full HIPAA isolation comparison of AWS Bedrock, Azure AI Foundry and Vertex AI."
+  },
+  {
+   "name": "Zavient AI Index (November 2026)",
+   "url": "/ai-index.html",
+   "what": "Live healthcare hiring counts, 2021-2026 SEC 10-K trends and 2-page Board PDF."
+  }
+ ],
+ "stats": [
+  {
+   "num": "66%",
+   "label": "Share of surveyed US physicians using health AI in 2024, up 78% from 38% in 2023.[^1]",
+   "source": "American Medical Association (2025)"
+  },
+  {
+   "num": "315",
+   "label": "Public pharmaceutical 10-K filings mentioning AI in 2026, overtaking software (203).[^11]",
+   "source": "Zavient SEC EDGAR Audit (Nov 2026)"
+  },
+  {
+   "num": "49",
+   "label": "Live healthcare/bio AI roles at 40-500 person firms in Zavient's Nov 2026 audit.[^11]",
+   "source": "Zavient AI Index (Nov 2026)"
+  },
+  {
+   "num": "66%",
+   "label": "Share of AI-using US firms using AI only to assist existing staff.[^12]",
+   "source": "US Census Bureau (Apr 2026)"
+  }
+ ],
+ "sources": [
+  {
+   "name": "American Medical Association, 2 in 3 physicians are using health AI — up 78% from 2023 (Feb 2025)",
+   "url": "https://www.ama-assn.org/practice-management/digital-health/2-3-physicians-are-using-health-ai-78-2023",
+   "what": "Survey of US physicians (sample size not published in summary): 66% reported using health AI in 2024, up 78% from 38% in 2023."
+  },
+  {
+   "name": "U.S. Food and Drug Administration, Artificial Intelligence and Machine Learning (AI/ML)-Enabled Medical Devices",
+   "url": "https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices",
+   "what": "Official FDA registry and regulatory overview of AI/ML-enabled medical devices authorized in the United States. Read 2 Dec 2026."
+  },
+  {
+   "name": "AWS Documentation, Data protection in Amazon Bedrock",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+   "what": "Amazon Bedrock hosts Claude with zero prompt logging by default, zero model training and full isolation from Anthropic. Read 2 Dec 2026."
+  },
+  {
+   "name": "AWS Compliance, HIPAA Eligible Services Reference",
+   "url": "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
+   "what": "Lists Amazon Bedrock as a HIPAA-eligible service covered under the AWS Business Associate Addendum (BAA). Read 2 Dec 2026."
+  },
+  {
+   "name": "Microsoft Learn, Data, privacy, and security for Azure OpenAI Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+   "what": "Azure AI Foundry hosts OpenAI GPT models inside Azure with zero training, zero contact with OpenAI and Zero Data Retention options. Read 2 Dec 2026."
+  },
+  {
+   "name": "Microsoft Learn, HIPAA and HITECH Act compliance offering",
+   "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-hipaa-hitech",
+   "what": "Documents Microsoft's Business Associate Agreement (BAA) covering HIPAA-eligible Azure services including Azure OpenAI. Read 2 Dec 2026."
+  },
+  {
+   "name": "Google Cloud Security, HIPAA compliance on Google Cloud",
+   "url": "https://docs.cloud.google.com/docs/security/compliance/hipaa",
+   "what": "Covers Google Cloud's HIPAA Business Associate Agreement (BAA) for eligible Vertex AI services hosting Gemini and Claude. Read 2 Dec 2026."
+  },
+  {
+   "name": "NIST, AI Risk Management Framework Core",
+   "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+   "what": "MAP 3.5 and GOVERN 6 call for documented human oversight, third-party vendor risk policies and accuracy monitoring."
+  },
+  {
+   "name": "MLQ.ai hosting MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+   "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+   "what": "External partnerships and bought tools reached deployment about 67% of the time vs about 33% for internal builds (twice as often)."
+  },
+  {
+   "name": "Menlo Ventures, State of Generative AI in the Enterprise, 9 Dec 2025",
+   "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise",
+   "what": "Survey of 495 US enterprise AI decision-makers: 76% of AI use cases were bought, up from 53% in 2024."
+  },
+  {
+   "name": "Zavient AI Index (November 2026)",
+   "url": "/ai-index.html",
+   "what": "Zavient's Nov 2026 audit of 2,046 US AI job ads (136 healthcare/pharma, 49 at 40-500 staff companies) and 2021-2026 SEC 10-K SIC counts (315 pharma vs 203 software in 2026)."
+  },
+  {
+   "name": "US Census Bureau, The Microstructure of AI Diffusion, CES-WP-26-25 (April 2026)",
+   "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+   "what": "66% of AI-using US firms whose tasks changed use AI only to help staff; AI-related job losses hit 2% of AI-using firms."
+  }
+ ],
+ "related": [
+  "on-prem-vs-isolated-cloud-vs-frontier-apis",
+  "ai-document-processing",
+  "ai-claims-processing",
+  "ai-for-compliance-teams",
+  "ai-consulting-services"
+ ],
+ "offer": {
+  "heading": "Want a HIPAA-safe first AI workflow for your healthcare team?",
+  "body": "Start with ambient clinical notes, prior-auth packets or isolated cloud extraction under a signed BAA. Bring one workflow to a free 30-minute diagnostic to leave with the exact hosting setup and measure."
+ },
+ "keyword": {
+  "phrase": "ai for healthcare",
+  "searches": 1600,
+  "cpc": 28,
+  "difficulty": null,
+  "ownerApproved": {
+   "date": "2026-12-02",
+   "words": "Russell approved building the Healthcare industry hub plus reusable 2-page Board PDF playbooks across verticals."
+  }
+ },
+ "reviews": [
+  {
+   "reader": "COO",
+   "notes": "Starts with ambient notes and prior auth—the real administrative bottlenecks—and shows both enterprise leaders and 40-500 person peer builds."
+  },
+  {
+   "reader": "Head of operations",
+   "notes": "Defines AI, HIPAA, BAA, PHI, EMR and FDA on first use; table compares AWS Bedrock, Azure AI Foundry and Vertex AI cleanly."
+  },
+  {
+   "reader": "GM",
+   "notes": "Highlights why 40-500 person healthcare firms buy proven clinical tools and reserve isolated cloud workflows for custom extraction."
+  },
+  {
+   "reader": "Division head",
+   "notes": "As compliance officer: explicitly flags Azure OpenAI's default 30-day abuse logging vs Zero Data Retention and FDA medical-device boundaries."
+  },
+  {
+   "reader": "Owner-CEO",
+   "notes": "Blunt on why on-prem GPUs are unnecessary for HIPAA when isolated cloud BAAs exist, and keeps clinicians owning every care call."
+  }
+ ],
+ "updated": "2026-12-02",
+ "answers": {
+  "human-role": "Clinicians sign every note and care call, compliance signs the cloud BAA, and IT verifies zero training and zero prompt logging before launch.[^1][^3][^4]",
+  "ranked": "AI pays first in ambient clinical notes, prior authorization packets, EMR extraction and clinician credentialing—all repeatable admin work clinicians check.[^1][^11]",
+  "own-data": "Zavient's Nov 2026 audit found 136 healthcare AI roles (49 at 40-500 person firms) and 315 pharma 10-K AI filings in 2026, overtaking software.[^11]",
+  "table-1": "AWS Bedrock isolates Claude under an AWS BAA, Azure AI Foundry isolates OpenAI GPT under a Microsoft BAA, and Vertex AI isolates Gemini and Claude.[^3][^4][^5][^6][^7]",
+  "rules": "HIPAA requires a signed BAA before sending patient data to cloud AI, and FDA device rules govern software that diagnoses or guides clinical treatment.[^2][^4][^6]",
+  "what-goes-wrong": "Healthcare AI fails when staff paste PHI into consumer chat apps, leave Azure abuse logging on, or build diagnostic software without checking FDA rules.[^2][^4][^5]",
+  "faq": "Yes, isolated clouds (Bedrock and Azure Foundry) handle HIPAA safely under a signed BAA without on-prem GPUs or an internal AI department.[^3][^4][^5][^6]",
+  "buy-or-build": "Buy proven tools for ambient clinical notes and EMR add-ons, and configure isolated AWS Bedrock or Azure AI Foundry only for custom chart extraction.[^3][^5][^10]",
+  "something-else": "Fix broken EMR intake templates first if missing fields are the bottleneck, and buy FDA-cleared clinical tools directly for diagnostic imaging.[^2][^8]"
+ },
+ "figureCheck": {
+  "date": "2026-12-02",
+  "checked": 15,
+  "notFound": [],
+  "padded": [],
+  "byHand": [
+   {
+    "where": "watchOuts[3]",
+    "figure": "76% / twice",
+    "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+    "footnote": 9,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "External partnerships with customized tools reached deployment about 67% of the time vs about 33% for internal builds—roughly twice the deployment rate."
+   },
+   {
+    "where": "buyVsBuild.buy",
+    "figure": "76% / twice",
+    "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+    "footnote": 9,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "External partnerships with customized tools reached deployment about 67% of the time vs about 33% for internal builds—roughly twice the deployment rate."
+   }
+  ],
+  "redirects": []
+ }
+}

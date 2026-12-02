@@ -170,15 +170,23 @@ const updated = '1 December 2026';
         <div>
           <div class="label" style="margin-bottom:4px;">5 &middot; How the Smartest Builders Evolved (2022–2026)</div>
           <h2 id="evo-title" style="margin:0;font-size:22px;">21 industry leaders tracked from 2022 to 2026</h2>
-          <p style="margin:4px 0 0;font-size:14px;color:var(--ink-soft);">Each company's 2022, 2024, and 2026 SEC 10-K filings paired with live November 2026 builder job ads. Pick an industry to see the right-sized playbook.</p>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--ink-soft);">Giants test what works at scale. Today, 455 of our 2,046 live US AI roles are at 40–500 person firms copying those patterns. Pick an industry to view or print its 2-page Board PDF.</p>
         </div>
         <div class="idx-actions">
+          <button id="evo-pdf-btn" class="idx-btn idx-btn-sq idx-btn-primary">Download 2-Page Board PDF</button>
           <button id="evo-csv-btn" class="idx-btn idx-btn-sq">CSV (21 leaders)</button>
         </div>
       </div>
       <div id="evo-pills" class="idx-pills"></div>
       <div id="evo-summary" class="evo-summary"></div>
       <div id="evo-grid" class="evo-grid"></div>
+      <form id="evo-alert-form" class="playbook-alert-form" data-industry="Banking & Finance" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
+        <label class="sr-only" for="evo-alert-email">Work email for monthly playbook updates</label>
+        <span id="evo-alert-label" style="font-size:13px;font-weight:600;">Optional: email me next month's Banking &amp; Finance 2-page playbook</span>
+        <input id="evo-alert-email" type="email" required placeholder="you@company.com" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;min-width:210px;" />
+        <button type="submit" class="idx-btn idx-btn-sq idx-btn-primary">Send monthly updates</button>
+        <span class="playbook-alert-status" style="font-size:12.5px;color:var(--ink-soft);" aria-live="polite"></span>
+      </form>
     </section>
 
     <!-- METHOD & SOURCES -->
@@ -199,6 +207,7 @@ const updated = '1 December 2026';
 
   <script id="ai-index-data" type="application/json" set:html={JSON.stringify(indexData)} />
   <script id="ai-evo-data" type="application/json" set:html={JSON.stringify(evolutionData)} />
+  <script is:inline src="/ai-work/playbook-pdf.js" defer></script>
   <script is:inline>
   (() => {
     const DATA = JSON.parse(document.getElementById('ai-index-data').textContent);
@@ -401,6 +410,10 @@ const updated = '1 December 2026';
       const ind = (EVO.industries || []).find(x => x.slug === activeEvo) || EVO.industries[0];
       if (!ind) return;
       document.getElementById('evo-title').textContent = `${ind.industry}: how 3 leaders evolved (2022–2026)`;
+      const af = document.getElementById('evo-alert-form');
+      const al = document.getElementById('evo-alert-label');
+      if (af) af.dataset.industry = ind.industry;
+      if (al) al.textContent = `Optional: email me next month's ${ind.industry} 2-page playbook`;
       document.getElementById('evo-summary').innerHTML = `<p><strong>2022–2026 arc:</strong> ${ind.industry_arc}</p><p><strong>Mid-market playbook:</strong> ${ind.mid_market_takeaway}</p>`;
       document.getElementById('evo-grid').innerHTML = (ind.companies || []).map(c => {
         const pay = c.max_pay_k ? ` · to $${c.max_pay_k}K` : '';
@@ -420,6 +433,10 @@ const updated = '1 December 2026';
         </div>`;
       }).join('');
     }
+    document.getElementById('evo-pdf-btn').addEventListener('click', () => {
+      const ind = (EVO.industries || []).find(x => x.slug === activeEvo) || EVO.industries[0];
+      if (ind && window.openZavientPlaybookPDF) window.openZavientPlaybookPDF(ind);
+    });
     document.getElementById('evo-csv-btn').addEventListener('click', () => {
       const rows = [['Industry','Company','Ticker','10K_2022','10K_2024','10K_2026','Nov2026_Jobs','Max_Pay_K','Stage_2022','Stage_2024','Stage_2026','Signature_Build','Mid_Market_Playbook']];
       (EVO.industries || []).forEach(ind => (ind.companies || []).forEach(c => rows.push([ind.industry, c.company, c.ticker, c.mentions_2022, c.mentions_2024, c.mentions_latest, c.nov_2026_jobs, c.max_pay_k || '', c.stage_2022, c.stage_2024, c.stage_2026, c.signature_build, c.steal_this])));
