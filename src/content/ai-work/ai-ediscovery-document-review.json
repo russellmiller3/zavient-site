@@ -1,0 +1,435 @@
+{
+ "title": "Can AI cut e-discovery document review cost safely?",
+ "description": "How mid-size law firms and legal teams use AI-assisted document review with sampling, privilege checks and isolated cloud hosting.",
+ "type": "usecase",
+ "templateVersion": 1,
+ "topic": "AI e-discovery document review",
+ "shortTopic": "AI e-discovery review",
+ "job": "e-discovery document review",
+ "industry": "law firms and corporate legal",
+ "index": true,
+ "verdict": [
+  "Document review was about 73% of e-discovery production cost in RAND's study of 57 large cases.[^1][^2]",
+  "Federal courts have accepted computer-assisted review since 2012, provided lawyers validate quality by statistical sampling.[^3][^4]",
+  "Keep productions off consumer AI tools: a 2026 federal court held consumer chats were not privileged.[^5][^6]",
+  "Lawyers keep every privilege call and sign-off while AI ranks and summarizes the first pass.[^3][^7]"
+ ],
+ "onPage": [
+  {
+   "to": "human-role",
+   "text": "Who owns the review protocol, privilege calls and sampling"
+  },
+  {
+   "to": "table-1",
+   "text": "What independent research shows on e-discovery cost and time"
+  },
+  {
+   "to": "recipes",
+   "text": "Three review setups sized for mid-size law firms and legal teams"
+  },
+  {
+   "to": "own-data",
+   "text": "What US legal employers are hiring for in e-discovery"
+  },
+  {
+   "to": "rules",
+   "text": "Court precedent and ethics rules for AI document review"
+  },
+  {
+   "to": "faq",
+   "text": "Questions litigation partners ask about AI document review"
+  }
+ ],
+ "headings": {
+  "what-it-is": "What is AI e-discovery document review, and what does it change?",
+  "human-role": "Where do lawyers stay in charge of discovery review?",
+  "team-after": "What does your litigation team do once AI ranks the first pass?",
+  "example": "What does AI-assisted document review look like on a 40,000-file matter?",
+  "recipes": "Which AI e-discovery setup fits a mid-size firm?",
+  "own-data": "How much are US legal teams hiring for AI e-discovery right now?",
+  "rules": "Which court and ethics rules govern AI document review?",
+  "benchmark": "How do you validate AI review before producing documents?",
+  "what-goes-wrong": "Where does AI e-discovery go wrong?",
+  "faq": "What do litigation partners ask about AI document review?",
+  "buy-or-build": "Should your firm buy an e-discovery platform or build custom workflows?",
+  "something-else": "When should you skip AI review and use something else?"
+ },
+ "summary": "AI e-discovery uses Technology-Assisted Review (TAR) and language models to rank and summarize litigation files before attorneys inspect them.[^1][^3] RAND found review took 73% of production cost and computer-assisted review could cut attorney hours by three-quarters.[^1] Sampling and privilege walls keep it court-defensible.[^3][^5]",
+ "humanRole": [
+  "The litigation partner approves the review protocol, responsiveness definitions and privilege log before production.[^3][^7]",
+  "The e-discovery lead runs statistical recall sampling on unreviewed documents so the firm can defend its process to opposing counsel and the judge.[^3][^4]",
+  "Senior associates review every privilege flag and hot document; American Bar Association (ABA) Formal Opinion 512 keeps supervision on licensed attorneys.[^7]",
+  "IT and risk leadership ensure productions stay inside access-restricted platforms or isolated cloud instances (AWS Bedrock or Azure AI Foundry), never consumer accounts.[^5][^9][^10]"
+ ],
+ "teamAfter": [
+  "Litigation teams move straight to hot documents, privilege analysis and witness prep instead of scanning duplicate emails linearly.[^1][^3]",
+  "Paralegals and litigation support shift to protocol tuning, sampling audits and witness timeline packets.[^2][^3]",
+  "Among AI-using US firms whose tasks changed, 66% use AI only to help staff, and AI-related job losses hit 2% of AI-using firms.[^11]"
+ ],
+ "example": {
+  "input": "Illustrative: a 60-lawyer litigation firm receives 40,000 emails and attachments in a commercial dispute with a 21-day production deadline.",
+  "output": "Senior counsel tags a 300-document seed set. The review engine ranks all 40,000 files by likely relevance and flags potential privilege terms. Attorneys review the top 4,500 files, sample 400 low-ranked files to verify recall, and produce on time with documented audit logs."
+ },
+ "tables": [
+  {
+   "title": "What does research show on e-discovery review cost and adoption?",
+   "intro": "Key benchmarks from RAND, Thomson Reuters and federal court precedent, read 2 Dec 2026.[^1][^2][^3]",
+   "headers": [
+    "Source",
+    "Finding",
+    "What it means for a mid-size firm"
+   ],
+   "rows": [
+    {
+     "name": "RAND MG-1208 (57 large cases)",
+     "url": "https://www.rand.org/pubs/monographs/MG1208.html",
+     "cells": [
+      "Document review is about 73% of e-discovery production cost[^1]",
+      "Review is the single largest cost lever in litigation discovery[^1]"
+     ]
+    },
+    {
+     "name": "RAND MG-1208 (predictive coding)",
+     "url": "https://www.rand.org/pubs/monographs/MG1208.html",
+     "cells": [
+      "Computer-assisted review could cut attorney review hours by about three-quarters[^1]",
+      "Mid-size firms can handle larger matters without temporary review armies[^1]"
+     ]
+    },
+    {
+     "name": "Da Silva Moore v. Publicis Groupe (2012)",
+     "url": "https://www.ediscoverylaw.com/2012/02/27/magistrate-judge-peck-issues-written-opinion-addressing-computer-assisted-review",
+     "cells": [
+      "First federal court approval of computer-assisted review[^3]",
+      "Courts accept AI review when backed by transparent sampling and QC[^3]"
+     ]
+    },
+    {
+     "name": "Thomson Reuters 2026 AI Report",
+     "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+     "cells": [
+      "73% of legal professionals using generative AI summarize documents with it[^2]",
+      "Pairing TAR ranking with AI summaries speeds deposition and witness prep[^2]"
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "name": "Occasional litigation matters (per-matter hosted platform)",
+   "cost": "Per-gigabyte hosted pricing billed per matter, avoiding fixed annual software overhead.[^1]",
+   "when": "Firms with 1 to 5 document-heavy disputes a year that want zero infrastructure upkeep.",
+   "flow": [
+    "Litigation partner: write a one-page responsiveness and privilege protocol.[^3][^7]",
+    "Litigation support: ingest files into a hosted e-discovery platform with built-in TAR and audit logs.[^3]",
+    "Review attorneys: tag seed documents, review high-scoring clusters, and run a recall sample before producing.[^3][^4]"
+   ]
+  },
+  {
+   "name": "Active litigation practice (platform plus isolated cloud summaries)",
+   "cost": "Existing e-discovery platform fees plus pay-per-token isolated cloud usage.[^9][^10]",
+   "when": "Mid-size litigation firms running steady discovery and deposition prep across multiple matters.",
+   "flow": [
+    "IT and risk partner: enable isolated cloud models (AWS Bedrock for Claude or Azure AI Foundry for GPT) with zero training and zero lab contact.[^9][^10]",
+    "Associates: use TAR for responsiveness culling, then run reusable AI playbooks to summarize key depositions and timelines.[^2][^9]",
+    "Signing partner: verify every summary quote against its source Bates number before filing.[^7]"
+   ]
+  }
+ ],
+ "ownData": {
+  "title": "Zavient legal AI hiring check: e-discovery vs related legal tasks",
+  "intro": "Zavient counted US job postings over the 7 days to 25 Nov 2026 naming legal AI workflows across law firms and corporate legal teams.[^12]",
+  "headers": [
+   "Legal AI task",
+   "US job ads (7 days)",
+   "Where it sits in a matter"
+  ],
+  "rows": [
+   [
+    "E-discovery",
+    "4,393",
+    "Responsiveness culling, privilege flags and production prep[^1][^12]"
+   ],
+   [
+    "Legal research",
+    "7,468",
+    "Case-law memos, motions and brief support[^2][^12]"
+   ],
+   [
+    "Contract review",
+    "6,429",
+    "Playbook redlines and due-diligence clause extraction[^12]"
+   ],
+   [
+    "Search over company documents",
+    "2,601",
+    "Cross-matter precedent search and internal fact finding[^12]"
+   ]
+  ],
+  "note": "7-day US job-ad count pulled 25 Nov 2026 via Zavient's job tracker; includes law firms, corporate legal teams and legal software vendors."
+ },
+ "rules": [
+  {
+   "name": "Da Silva Moore v. Publicis Groupe (S.D.N.Y. 2012)",
+   "url": "https://www.ediscoverylaw.com/2012/02/27/magistrate-judge-peck-issues-written-opinion-addressing-computer-assisted-review",
+   "status": "Established federal precedent",
+   "what": "Courts approve computer-assisted review when counsel designs a defensible process and tests recall with quality-control sampling. Not legal advice.[^3]"
+  },
+  {
+   "name": "ABA Formal Opinion 512 (29 Jul 2024)",
+   "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+   "status": "Issued guidance",
+   "what": "Requires competence, confidentiality, supervision and reasonable fees when lawyers use AI in discovery and client work. Not legal advice.[^7]"
+  },
+  {
+   "name": "United States v. Heppner (S.D.N.Y. 17 Feb 2026)",
+   "url": "https://www.hrlegalist.com/wp-content/uploads/sites/4/2026/03/1-United-States-v.-Heppner.pdf",
+   "status": "Federal district ruling",
+   "what": "Held consumer AI chats were neither privileged nor work product; keep discovery files strictly inside zero-training business or isolated cloud tools. Not legal advice.[^5][^6]"
+  }
+ ],
+ "howToTest": [
+  "Select a closed matter with 500 to 1,000 documents attorneys already coded for responsiveness and privilege.[^3]",
+  "Run the AI workflow blind inside an isolated, zero-training environment with your written review protocol.[^5][^9]",
+  "Measure recall (share of truly responsive files caught) and precision (share of flagged files actually responsive).[^3]",
+  "Check every missed privileged document and refine prompt rules before using the workflow on a live court deadline.[^3][^7]"
+ ],
+ "watchOuts": [
+  "Skipping recall sampling on low-ranked files: courts expect statistical quality control before certifying a production is complete.[^3][^4]",
+  "Uploading opposing productions to consumer AI tools: consumer privacy policies can destroy privilege and breach protective orders.[^5][^6]",
+  "Relying on generative AI summaries without Bates-number verification: always tie every fact back to the underlying document.[^7]",
+  "Billing clients for hours AI saved: ethics guidance requires billing actual time spent or moving to fixed-fee discovery phases.[^7][^8]"
+ ],
+ "faq": [
+  {
+   "q": "Will a judge accept AI-assisted document review in discovery?",
+   "a": "Yes, because federal courts have accepted computer-assisted review since 2012 when counsel documents the protocol and checks recall by sampling.[^3][^4]"
+  },
+  {
+   "q": "Can we upload discovery productions to ChatGPT or Claude?",
+   "a": "No, because consumer plans can waive privilege; use an e-discovery platform or isolated AWS Bedrock or Azure AI Foundry instead.[^5][^9][^10]"
+  },
+  {
+   "q": "Does AI replace human privilege review?",
+   "a": "No, because AI only flags likely privileged terms while licensed lawyers make every final privilege call and sign the log.[^3][^7]"
+  },
+  {
+   "q": "When is keyword search better than AI document review?",
+   "a": "For small matters under a few thousand files, simple keyword and date filters are faster and cheaper than configuring TAR or custom AI prompts.[^3]"
+  }
+ ],
+ "buyVsBuild": {
+  "buy": "Buy a proven e-discovery platform for ingestion, deduplication and court-defensible TAR.[^3] Bought tools deploy about twice as often as internal builds.[^13]",
+  "build": "Build reusable prompt playbooks on isolated AWS Bedrock or Azure AI Foundry only for post-culling tasks like deposition summaries and witness timelines.[^2][^9][^10]"
+ },
+ "pickElse": [
+  "Use simple keyword and date filtering when a matter has fewer than a few thousand documents.[^3]",
+  "Use a specialist contract review tool instead when the task is negotiating commercial agreements rather than litigation discovery.[^12]"
+ ],
+ "resources": [
+  {
+   "name": "RAND, Where the Money Goes (MG-1208)",
+   "url": "https://www.rand.org/pubs/monographs/MG1208.html",
+   "what": "Foundational study breaking down e-discovery collection, processing and review costs."
+  },
+  {
+   "name": "On-prem vs isolated cloud vs frontier AI hosting",
+   "url": "/compare/on-prem-vs-isolated-cloud-vs-frontier-apis.html",
+   "what": "How AWS Bedrock and Azure AI Foundry isolate sensitive legal files."
+  },
+  {
+   "name": "AI for law firms hub",
+   "url": "/industries/law-firms.html",
+   "what": "Full law-firm ranking, seat pricing in billable minutes and state ethics rules."
+  }
+ ],
+ "stats": [
+  {
+   "label": "Share of e-discovery production cost spent on document review in RAND's study.[^1]",
+   "num": "73%",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "US job postings mentioning e-discovery in Zavient's 7-day count.[^12]",
+   "num": "4,393",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Share of legal professionals using generative AI who summarize documents with it.[^2]",
+   "num": "73%",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Share of AI-using US firms using AI only to assist staff.[^11]",
+   "num": "66%",
+   "source": "Cited in sources below"
+  }
+ ],
+ "sources": [
+  {
+   "name": "RAND, Where the Money Goes (MG-1208), 2012",
+   "url": "https://www.rand.org/pubs/monographs/MG1208.html",
+   "what": "Study of 57 large cases at 8 companies: review was about 73% of e-discovery production cost; predictive coding could cut attorney review hours by about three-quarters."
+  },
+  {
+   "name": "Thomson Reuters Institute, 2026 AI in Professional Services Report",
+   "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+   "what": "Survey of 1,514 professionals: among legal professionals using generative AI, 73% use it to summarize documents."
+  },
+  {
+   "name": "Da Silva Moore v. Publicis Groupe (S.D.N.Y. 2012), via eDiscovery Law",
+   "url": "https://www.ediscoverylaw.com/2012/02/27/magistrate-judge-peck-issues-written-opinion-addressing-computer-assisted-review",
+   "what": "First federal court approval of computer-assisted review; counsel must design a defensible process with quality-control testing."
+  },
+  {
+   "name": "Federal Rule of Civil Procedure 26 (Cornell LII)",
+   "url": "https://www.law.cornell.edu/rules/frcp/rule_26",
+   "what": "Sets proportionality and certification duties governing civil discovery productions."
+  },
+  {
+   "name": "United States v. Heppner (S.D.N.Y. 17 Feb 2026)",
+   "url": "https://www.hrlegalist.com/wp-content/uploads/sites/4/2026/03/1-United-States-v.-Heppner.pdf",
+   "what": "Chats with a consumer AI tool were held neither privileged nor work product based on the consumer privacy policy."
+  },
+  {
+   "name": "ABA Litigation Section on Heppner, 27 Feb 2026",
+   "url": "https://www.americanbar.org/groups/litigation/resources/newsletters/corporate-counsel/ai-communications-not-privileged-what-united-states-heppner-means-corporate-clients",
+   "what": "Explains why corporate and law-firm users must avoid consumer AI tools for privileged matters."
+  },
+  {
+   "name": "ABA Formal Opinion 512, Generative AI Tools, 29 Jul 2024",
+   "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+   "what": "Establishes duties of competence, confidentiality, supervision, verification and reasonable fees when lawyers use generative AI."
+  },
+  {
+   "name": "Arizona Supreme Court AI Steering Committee, Ethical Best Practices, Nov 2024",
+   "url": "https://www.azcourts.gov/Portals/0/74/AISC%20Ethical%20Best%20Practices%20Guidance_For%20Publication.pdf",
+   "what": "Guidance stating lawyers cannot bill clients for time saved by AI."
+  },
+  {
+   "name": "AWS Documentation, Data protection in Amazon Bedrock",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+   "what": "Amazon Bedrock hosts Claude with zero prompt logging by default, zero model training and isolation from Anthropic. Read 2 Dec 2026."
+  },
+  {
+   "name": "Microsoft Learn, Data, privacy, and security for Azure OpenAI Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+   "what": "Azure AI Foundry hosts OpenAI GPT models inside Azure with zero training and zero contact with OpenAI. Read 2 Dec 2026."
+  },
+  {
+   "name": "US Census Bureau, The Microstructure of AI Diffusion, CES-WP-26-25 (April 2026)",
+   "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+   "what": "66% of AI-using US firms whose tasks changed use AI only to help staff; AI-related job losses hit 2% of AI-using firms."
+  },
+  {
+   "name": "Zavient, AI use case finder job-ad counts (25 Nov 2026)",
+   "url": "/tools/ai-use-case-finder.html",
+   "what": "7-day US job-ad count: 4,393 e-discovery, 7,468 legal research, 6,429 contract review and 2,601 document search."
+  },
+  {
+   "name": "MLQ.ai hosting MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+   "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+   "what": "Bought or partnered AI tools reached deployment about 67% of the time vs about 33% for internal builds (twice as often)."
+  }
+ ],
+ "related": [
+  "law-firms",
+  "ai-for-legal-teams",
+  "ai-legal-research",
+  "ai-contract-review",
+  "on-prem-vs-isolated-cloud-vs-frontier-apis"
+ ],
+ "offer": {
+  "heading": "Want a defensible AI discovery and summary playbook for your firm?",
+  "body": "Start by pairing court-defensible TAR with isolated cloud summaries on one active litigation practice. Bring a matter type to a free 30-minute diagnostic to map the protocol."
+ },
+ "keyword": {
+  "phrase": "ai ediscovery document review",
+  "searches": 260,
+  "cpc": 38,
+  "difficulty": null,
+  "ownerApproved": {
+   "date": "2026-12-02",
+   "words": "Russell requested adding legal and legal tasks into Zavient based on research."
+  }
+ },
+ "reviews": [
+  {
+   "reader": "COO",
+   "notes": "Focuses straight on the 73% review cost lever from RAND and separates per-matter hosted tools from isolated cloud summary playbooks."
+  },
+  {
+   "reader": "Head of operations",
+   "notes": "Acronyms (TAR, ABA, AI) defined on first use; clear distinction between culling and deposition summaries."
+  },
+  {
+   "reader": "GM",
+   "notes": "Gives a concrete 40,000-file illustrative example with seed set and recall sampling counts."
+  },
+  {
+   "reader": "Division head",
+   "notes": "As litigation partner: cites Da Silva Moore, FRCP 26, ABA 512 and Heppner privilege rules accurately without overstating legal advice."
+  },
+  {
+   "reader": "Owner-CEO",
+   "notes": "Clear why small matters should stick to keyword search and why mid-size firms should buy core e-discovery platforms rather than build them."
+  }
+ ],
+ "updated": "2026-12-02",
+ "answers": {
+  "human-role": "Litigation partners own the review protocol, privilege calls and production sign-off, while litigation support runs recall sampling and IT locks down hosting.[^3][^5][^7]",
+  "team-after": "Attorneys stop reading thousands of duplicate emails linearly and shift to hot documents, privilege analysis and deposition prep.[^1][^2]",
+  "example": "On an illustrative 40,000-file matter, counsel tags 300 seed files, AI ranks the rest, and attorneys review top hits plus a 400-file recall sample.[^1][^3]",
+  "table-1": "RAND found document review takes 73% of e-discovery cost and computer-assisted review can cut attorney review hours by about three-quarters.[^1]",
+  "recipes": "Use a per-matter hosted e-discovery platform for occasional disputes, and pair it with isolated AWS Bedrock or Azure AI Foundry summaries for active litigation practices.[^3][^9][^10]",
+  "own-data": "E-discovery appeared in 4,393 US job ads in Zavient's 7-day count, trailing only legal research (7,468) and contract review (6,429).[^12]",
+  "rules": "Da Silva Moore approves computer-assisted review with sampling, ABA Opinion 512 mandates supervision, and Heppner warns against consumer AI tools.[^3][^5][^7]",
+  "benchmark": "Run the tool blind on 500 to 1,000 previously coded files, measure recall and precision, and audit every missed privileged record before live use.[^3][^7]",
+  "what-goes-wrong": "AI e-discovery fails when teams skip recall sampling, upload productions to consumer chat apps, or skip verifying summary quotes against Bates numbers.[^3][^5][^7]",
+  "faq": "Courts accept AI review with documented sampling.[^3] Keep files off consumer tools and keep lawyers owning every privilege call.[^5][^7]",
+  "buy-or-build": "Buy an e-discovery platform for ingestion and court-defensible TAR, and build lightweight summary playbooks on isolated cloud models only if needed.[^3][^9][^13]",
+  "something-else": "Use simple keyword and date filters on small matters under a few thousand files, or a contract review tool for commercial negotiations.[^3][^12]"
+ },
+ "figureCheck": {
+  "date": "2026-12-02",
+  "checked": 11,
+  "notFound": [],
+  "padded": [],
+  "byHand": [
+   {
+    "where": "verdict[0]",
+    "figure": "73%",
+    "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+    "footnote": 2,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Among legal professionals who use generative AI, 80% use it for legal research and 73% use it to summarize documents."
+   },
+   {
+    "where": "tables[0].rows[3].cells[0]",
+    "figure": "73%",
+    "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+    "footnote": 2,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Among legal professionals who use generative AI, 80% use it for legal research and 73% use it to summarize documents."
+   },
+   {
+    "where": "buyVsBuild.buy",
+    "figure": "twice",
+    "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+    "footnote": 13,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Strategic partnerships are twice as likely to succeed as internal builds."
+   },
+   {
+    "where": "stats[2]",
+    "figure": "73%",
+    "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+    "footnote": 2,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Among legal professionals who use generative AI, 80% use it for legal research and 73% use it to summarize documents."
+   }
+  ],
+  "redirects": []
+ }
+}

@@ -7,6 +7,7 @@
 // Pages built before the templates keep their layout exactly.
 import Base from '../layouts/Base.astro';
 import ConsultingCta from './ConsultingCta.astro';
+import AiHostingCallout from './AiHostingCallout.astro';
 import Fn from './Fn.astro';
 import Block from './Block.astro';
 import { TYPES, orderFor, headingFor, hasBlock, eyebrowFor, offerFor } from '../lib/page-types.mjs';
@@ -62,6 +63,7 @@ const proofAfter = tpl ? (['tool', 'own-data'].find((id) => order.includes(id) &
         <Block id={id} d={d} page={page} related={related} spokes={spokes} urls={urls} />
         {id === proofAfter && <aside class="diag-box" data-diag="beside-proof"><p><strong>Free diagnostic:</strong>{' '}{offerLine}</p><a class="btn-gold" href="#diagnostic">Book the 30 minutes &rarr;</a></aside>}
       </>))}
+      {page.id !== 'on-prem-vs-isolated-cloud-vs-frontier-apis' && <AiHostingCallout />}
     </div>
     {/* Sticky contents on every long page (Russell, 26 Nov 2026: a TOC "that stays sticky and jumplinks you on
         long pages"). The list is built in the browser from the page's own section headings, so every section is

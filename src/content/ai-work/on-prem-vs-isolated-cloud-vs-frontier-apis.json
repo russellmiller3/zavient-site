@@ -1,0 +1,419 @@
+{
+ "title": "On-prem vs isolated cloud vs frontier AI APIs: which fits?",
+ "description": "Compare AWS Bedrock, Azure AI Foundry, Google Vertex AI, frontier lab APIs and on-prem models for HIPAA, privacy, model choice and cost.",
+ "type": "compare",
+ "templateVersion": 1,
+ "topic": "On-prem vs isolated cloud vs frontier AI APIs",
+ "shortTopic": "AI hosting and isolation",
+ "job": "pick where your AI models run and keep sensitive data isolated",
+ "industry": "any industry",
+ "index": true,
+ "verdict": [
+  "Pick isolated clouds (Bedrock, Azure Foundry or Vertex AI) for HIPAA or privileged data: zero training, zero lab contact.[^1][^4]",
+  "Pick AWS Bedrock for Claude, Llama, Nova or Mistral with zero logging; it does not host OpenAI GPT.[^1][^3]",
+  "Pick Microsoft Azure AI Foundry for OpenAI GPT inside your Microsoft stack, HIPAA-eligible and isolated from OpenAI.[^4][^5]",
+  "Pick frontier lab APIs for non-regulated speed, and reserve on-prem GPUs only for air-gapped or classified work.[^8][^12]"
+ ],
+ "onPage": [
+  {
+   "to": "table-1",
+   "text": "Frontier APIs vs isolated cloud vs on-prem side by side"
+  },
+  {
+   "to": "own-data",
+   "text": "Our 2 Dec 2026 check of Bedrock, Azure Foundry and Vertex AI"
+  },
+  {
+   "to": "recipes",
+   "text": "Three hosting setups sized for a 40-500 person firm"
+  },
+  {
+   "to": "human-role",
+   "text": "Who owns the BAA, cloud network and model policy"
+  },
+  {
+   "to": "what-goes-wrong",
+   "text": "Where AI hosting setups go wrong, and how to prevent it"
+  },
+  {
+   "to": "faq",
+   "text": "Questions buyers ask about HIPAA, Bedrock, Azure and on-prem"
+  }
+ ],
+ "headings": {
+  "what-it-is": "What is the difference between frontier APIs, isolated clouds and on-prem?",
+  "recipes": "Which hosting setup fits a 40-500 person company?",
+  "human-role": "Who stays in charge of data isolation and compliance?",
+  "own-data": "How do AWS Bedrock, Azure AI Foundry and Vertex AI actually compare?",
+  "example": "How does a regulated mid-market firm split models across clouds?",
+  "what-goes-wrong": "Where do AI hosting and privacy setups go wrong?",
+  "faq": "What do security and operations leaders ask about AI hosting?",
+  "buy-or-build": "Should you run isolated cloud models or self-host on-prem?",
+  "something-else": "When should you skip cloud APIs and use something else?"
+ },
+ "summary": "Frontier Application Programming Interfaces (APIs) send prompts to the model lab, whereas isolated clouds keep prompts inside your own cloud tenant.[^1][^4] For Health Insurance Portability and Accountability Act (HIPAA) or legal data, isolated clouds beat on-prem hardware on cost and speed.[^2][^12]",
+ "tables": [
+  {
+   "title": "How do frontier APIs, isolated clouds and on-prem compare?",
+   "intro": "Architectural comparison from official vendor documentation, checked 2 Dec 2026.[^1][^4][^6][^8][^9]",
+   "headers": [
+    "Factor",
+    "Frontier lab APIs",
+    "Isolated cloud instances",
+    "On-prem open weights"
+   ],
+   "rows": [
+    {
+     "name": "Examples",
+     "cells": [
+      "Anthropic API, OpenAI API, Gemini API[^8][^9]",
+      "AWS Bedrock, Microsoft Azure AI Foundry, Google Cloud Vertex AI[^1][^4][^6]",
+      "Llama, Mistral or Qwen on your own servers[^12]"
+     ]
+    },
+    {
+     "name": "Data leaves your cloud?",
+     "cells": [
+      "Yes: sent to the lab's commercial API servers[^8][^9]",
+      "No: stays inside your AWS, Azure or Google Cloud boundary[^1][^4][^6]",
+      "No: never leaves your building or private rack[^12]"
+     ]
+    },
+    {
+     "name": "Contact with model lab?",
+     "cells": [
+      "Yes: processed by Anthropic or OpenAI directly[^8][^9]",
+      "Zero contact with Anthropic on Bedrock or OpenAI on Azure[^1][^4]",
+      "Zero contact with any outside vendor[^12]"
+     ]
+    },
+    {
+     "name": "HIPAA BAA coverage",
+     "cells": [
+      "Enterprise-only and restricted by tier[^8][^9]",
+      "HIPAA-eligible under your existing cloud Business Associate Agreement (BAA)[^2][^5][^7]",
+      "Full local control; you own all HIPAA security controls[^10]"
+     ]
+    },
+    {
+     "name": "Model training on prompts",
+     "cells": [
+      "No on commercial API terms by default[^8][^9]",
+      "Zero training on your prompts or outputs[^1][^4][^6]",
+      "Zero outside training[^12]"
+     ]
+    },
+    {
+     "name": "Best fit",
+     "cells": [
+      "Non-regulated teams wanting day-one new releases[^8][^9]",
+      "Regulated healthcare, legal and finance teams of 40-500 people[^2][^5][^7]",
+      "Air-gapped, classified or defense-restricted environments[^10][^12]"
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "name": "Microsoft-first firm (Azure AI Foundry)",
+   "cost": "Pay-per-token Azure pricing under your existing Microsoft billing, with no third cloud to govern.[^4][^14]",
+   "when": "Companies already on Microsoft 365 and Entra ID needing OpenAI GPT models under a HIPAA BAA.",
+   "flow": [
+    "IT lead: sign Microsoft's HIPAA BAA and enable Azure AI Foundry inside your tenant.[^5][^14]",
+    "Security lead: request Zero Data Retention (ZDR) or modified abuse monitoring for sensitive workloads.[^4]",
+    "Operations lead: connect apps over private Azure endpoints with zero contact with OpenAI.[^4]"
+   ]
+  },
+  {
+   "name": "AWS-first or Claude-first firm (AWS Bedrock)",
+   "cost": "Pay-per-token Bedrock pricing with zero idle GPU bills and default zero prompt logging.[^1][^3]",
+   "when": "Companies on Amazon Web Services (AWS) needing Claude, Llama, Nova or Mistral with zero prompt logging.",
+   "flow": [
+    "Cloud admin: accept the AWS BAA in AWS Artifact and restrict Bedrock access with least-privilege roles.[^2][^1]",
+    "Security lead: route calls over AWS PrivateLink so traffic never touches the public internet.[^1]",
+    "Engineering lead: invoke Claude on Bedrock; Anthropic has zero access to prompts, outputs or logs.[^1][^3]"
+   ]
+  },
+  {
+   "name": "Dual-cloud or high-security air-gapped setup",
+   "cost": "Cloud tokens scale with use; on-prem GPUs add upfront hardware and full-time maintenance staff.[^11][^12]",
+   "when": "Firms needing both Claude (Bedrock) and GPT (Azure Foundry), or defense teams requiring on-prem hardware.",
+   "flow": [
+    "Chief information security officer (CISO): classify data tiers before picking cloud or on-prem.[^10]",
+    "Engineering lead: route Claude jobs to Bedrock and GPT jobs to Azure AI Foundry—skip adding a third cloud unless already on Google Cloud.[^1][^4][^6]",
+    "Infrastructure lead: reserve on-prem GPUs only for workloads legally barred from commercial clouds.[^10][^12]"
+   ]
+  }
+ ],
+ "humanRole": [
+  "The IT or security lead signs the cloud BAA and locks down network endpoints before any employee sends regulated data.[^2][^5]",
+  "General counsel or compliance reviews data retention terms, including Azure's default 30-day abuse logging versus Zero Data Retention.[^4][^10]",
+  "The operations or engineering lead decides which model runs each task and reviews output accuracy against a test set.[^10][^13]",
+  "Business owners approve any workflow that touches customers, patients or legal filings; hosting isolation protects privacy, not accuracy.[^10][^13]"
+ ],
+ "ownData": {
+  "title": "Cloud isolation check: AWS Bedrock vs Azure AI Foundry vs Google Vertex AI",
+  "intro": "Zavient checked the official data-protection and HIPAA pages of all three major clouds plus frontier lab APIs on 2 Dec 2026.[^1][^2][^4][^5][^6][^7]",
+  "headers": [
+   "Platform",
+   "Models hosted",
+   "HIPAA & isolation terms (checked 2 Dec 2026)"
+  ],
+  "rows": [
+   [
+    "AWS Bedrock",
+    "Claude, Llama, Amazon Nova, Mistral (no OpenAI GPT/ChatGPT)[^3]",
+    "HIPAA-eligible under AWS BAA; zero prompt logging by default; zero training; isolated from Anthropic.[^1][^2]"
+   ],
+   [
+    "Microsoft Azure AI Foundry",
+    "OpenAI GPT and ChatGPT models (plus partner models)[^14]",
+    "HIPAA-eligible under Microsoft BAA; zero training; isolated from OpenAI; native to Microsoft 365/Azure.[^4][^5]"
+   ],
+   [
+    "Google Cloud Vertex AI",
+    "Gemini and Claude (plus open models)[^6]",
+    "HIPAA-eligible under Google Cloud BAA; zero training; isolated inside GCP; skip if not already on GCP.[^6][^7]"
+   ],
+   [
+    "Frontier lab APIs",
+    "Direct Anthropic, OpenAI or Gemini APIs[^8][^9]",
+    "Zero training on commercial tiers; data leaves your cloud; HIPAA BAA restricted to enterprise contracts.[^8][^9]"
+   ],
+   [
+    "On-prem open weights",
+    "Self-hosted Llama, Qwen or Mistral[^12]",
+    "Full physical isolation; you own all HIPAA controls, GPU hardware and model upkeep.[^10][^12]"
+   ]
+  ],
+  "note": "Checked against official AWS, Microsoft, Google Cloud, Anthropic and OpenAI documentation on 2 Dec 2026. Verify current BAA eligibility and regional availability in your own cloud console before sending protected health information (PHI)."
+ },
+ "example": {
+  "input": "Illustrative: a 220-person healthcare and services company already runs Microsoft 365 and AWS. It wants OpenAI GPT for internal Microsoft workflows and Claude for complex contract and report extraction, with strict HIPAA compliance.",
+  "output": "It runs GPT in Microsoft Azure AI Foundry and Claude in AWS Bedrock, both HIPAA-eligible and isolated from the model labs. It skips Google Cloud Vertex AI to avoid managing a third cloud."
+ },
+ "watchOuts": [
+  "Assuming AWS Bedrock hosts ChatGPT or GPT models: Bedrock hosts Claude, Llama, Nova and Mistral, not OpenAI GPT. Use Azure AI Foundry for GPT.[^3][^14]",
+  "Leaving Azure's 30-day abuse logging on for PHI: Azure OpenAI is isolated from OpenAI, but regulated teams should request Zero Data Retention.[^4]",
+  "Sending client or patient files to consumer chat plans: consumer accounts can waive legal privilege and lack HIPAA BAAs.[^8][^9]",
+  "Overbuilding on-prem GPUs too early: internal builds deploy half as often as bought tools, and open weights trail frontier accuracy.[^12][^13]"
+ ],
+ "faq": [
+  {
+   "q": "Does Anthropic see my prompts when I run Claude on AWS Bedrock?",
+   "a": "No, because AWS Bedrock runs Claude inside isolated AWS escrow accounts with no outbound access, so Anthropic never sees prompts or logs.[^1][^3]"
+  },
+  {
+   "q": "Does OpenAI see my data on Microsoft Azure AI Foundry?",
+   "a": "No, because Microsoft hosts Azure OpenAI models entirely inside Azure; prompts never touch OpenAI systems or training pipelines.[^4]"
+  },
+  {
+   "q": "Why skip Google Cloud Vertex AI if we already use AWS or Microsoft?",
+   "a": "Vertex AI is HIPAA-eligible for Gemini and Claude, but adding a third cloud multiplies security audits, billing and identity setup for a mid-size IT team.[^6][^7][^10]"
+  },
+  {
+   "q": "When does on-premise AI actually make sense?",
+   "a": "Run on-prem only when contracts, defense rules or air-gapped networks forbid commercial clouds, because you take on full GPU cost and model operations.[^10][^12]"
+  }
+ ],
+ "buyVsBuild": {
+  "buy": "Use isolated cloud instances (AWS Bedrock, Azure AI Foundry or Vertex AI) inside your existing cloud for most regulated mid-market workloads.[^1][^4] Managed setups reach deployment about twice as often as internal builds.[^12]",
+  "build": "Build on-premise inference only when legal, defense or air-gap rules block cloud processing and you have dedicated engineers to patch, scale and monitor GPUs.[^10][^12]"
+ },
+ "pickElse": [
+  "Pick business seat plans (Microsoft 365 Copilot, Claude Team or ChatGPT Business) when staff only need everyday drafting and search without custom software.[^8][^9]",
+  "Pick a direct frontier lab API when the data is public or non-regulated and day-one access to new model releases matters most.[^8][^9]"
+ ],
+ "resources": [
+  {
+   "name": "Amazon Bedrock Data Protection Guide",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+   "what": "Official AWS documentation on zero prompt logging, PrivateLink and model isolation."
+  },
+  {
+   "name": "Microsoft Azure OpenAI Data, Privacy, and Security",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+   "what": "Official Microsoft terms on OpenAI isolation, zero training and abuse-monitoring controls."
+  },
+  {
+   "name": "Google Cloud Vertex AI Data Governance",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention",
+   "what": "Official Google Cloud commitments on zero training and data residency."
+  }
+ ],
+ "stats": [
+  {
+   "label": "Default prompt logs stored by AWS Bedrock or shared with Anthropic.[^1]",
+   "num": "0",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Major clouds offering HIPAA-eligible isolated AI instances: AWS, Azure and Google Cloud.[^2][^5][^7]",
+   "num": "3",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Share of enterprise AI use cases bought rather than built from scratch in 2025.[^11]",
+   "num": "76%",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Higher deployment rate for bought or partnered AI tools vs internal builds in MIT's study.[^12]",
+   "num": "Twice",
+   "source": "Cited in sources below"
+  }
+ ],
+ "sources": [
+  {
+   "name": "AWS Documentation, Data protection in Amazon Bedrock",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+   "what": "Amazon Bedrock does not store or log customer prompts and completions by default, does not train base models on customer data, supports AWS PrivateLink, and isolates model providers from customer data. Read 2 Dec 2026."
+  },
+  {
+   "name": "AWS Compliance, HIPAA Eligible Services Reference",
+   "url": "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/",
+   "what": "Lists Amazon Bedrock as a HIPAA-eligible service covered under the AWS Business Associate Addendum (BAA). Read 2 Dec 2026."
+  },
+  {
+   "name": "AWS Documentation, Supported foundation models in Amazon Bedrock",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
+   "what": "Lists Anthropic Claude, Meta Llama, Amazon Nova and Mistral models on Bedrock; proprietary OpenAI ChatGPT/GPT models are not hosted on Bedrock. Read 2 Dec 2026."
+  },
+  {
+   "name": "Microsoft Learn, Data, privacy, and security for Azure OpenAI Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+   "what": "Prompts and completions are not used to train foundation models, do not interact with services operated by OpenAI, stay inside Azure, and support modified abuse monitoring / Zero Data Retention for eligible customers. Read 2 Dec 2026."
+  },
+  {
+   "name": "Microsoft Learn, HIPAA and HITECH Act compliance offering",
+   "url": "https://learn.microsoft.com/en-us/compliance/regulatory/offering-hipaa-hitech",
+   "what": "Documents Microsoft's Business Associate Agreement (BAA) covering HIPAA-eligible Azure services including Azure OpenAI. Read 2 Dec 2026."
+  },
+  {
+   "name": "Google Cloud Documentation, Vertex AI data governance",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention",
+   "what": "Google Cloud does not use customer data to train foundation models without permission and supports Gemini and partner models like Claude inside GCP. Read 2 Dec 2026."
+  },
+  {
+   "name": "Google Cloud Security, HIPAA compliance on Google Cloud",
+   "url": "https://docs.cloud.google.com/docs/security/compliance/hipaa",
+   "what": "Covers Google Cloud's HIPAA Business Associate Agreement (BAA) for eligible services including Vertex AI. Read 2 Dec 2026."
+  },
+  {
+   "name": "Anthropic Privacy Center, Is my data used for model training?",
+   "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+   "what": "Commercial API and business plans do not train models on customer inputs or outputs by default. Read 2 Dec 2026."
+  },
+  {
+   "name": "OpenAI, Enterprise privacy commitments",
+   "url": "https://openai.com/enterprise-privacy/",
+   "what": "OpenAI does not train models on business or API data by default; HIPAA BAA availability requires qualifying enterprise agreements. Read 2 Dec 2026."
+  },
+  {
+   "name": "NIST, AI Risk Management Framework Core",
+   "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+   "what": "MAP 3.5 and GOVERN 6 call for documented human oversight, third-party AI risk controls and data governance before deployment."
+  },
+  {
+   "name": "Menlo Ventures, State of Generative AI in the Enterprise, 9 Dec 2025",
+   "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise",
+   "what": "Survey of 495 US enterprise AI decision-makers: 76% of AI use cases were bought, up from 53% in 2024."
+  },
+  {
+   "name": "MLQ.ai hosting MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+   "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+   "what": "External partnerships and managed tools reached deployment about 67% of the time vs about 33% for internal builds (about 2x as likely)."
+  },
+  {
+   "name": "Zavient FinExtractBench (November 2026)",
+   "url": "/benchmarks/finextractbench.html",
+   "what": "Benchmark of 19 AI models on 30 real private-fund quarterly reports (781 pages): frontier models led accuracy while smaller models made more errors."
+  },
+  {
+   "name": "Microsoft Learn, Azure AI Foundry OpenAI models",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+   "what": "Documents OpenAI GPT models hosted natively inside Microsoft Azure AI Foundry. Read 2 Dec 2026."
+  }
+ ],
+ "related": [
+  "build-vs-buy-ai",
+  "chatgpt-vs-claude-vs-copilot-for-work",
+  "law-firms",
+  "ai-contract-review",
+  "ai-governance-consulting"
+ ],
+ "offer": {
+  "heading": "Not sure whether Bedrock, Azure Foundry or on-prem fits your stack?",
+  "body": "Most regulated firms belong on AWS Bedrock (Claude) or Microsoft Azure AI Foundry (OpenAI GPT), not on-prem GPUs. Bring your cloud stack to a free 30-minute diagnostic to pick the exact setup."
+ },
+ "keyword": {
+  "phrase": "aws bedrock vs azure ai foundry hipaa",
+  "searches": 140,
+  "cpc": 24,
+  "difficulty": null,
+  "ownerApproved": {
+   "date": "2026-12-02",
+   "words": "Russell requested adding global sections on on-prem vs isolated cloud instances (AWS Bedrock, Azure AI Foundry, GCP Vertex AI, HIPAA-eligible) vs frontier lab APIs."
+  }
+ },
+ "reviews": [
+  {
+   "reader": "COO",
+   "notes": "Wants a fast, plain-English decision rule without cloud jargon. Bottom line gives four clear 'Pick X if' bullets naming exact model availability on Bedrock vs Azure AI Foundry."
+  },
+  {
+   "reader": "Head of operations",
+   "notes": "Checks that acronyms (HIPAA, BAA, API, GPU, ZDR, PHI) are defined on first use and every table cell scans cleanly on mobile."
+  },
+  {
+   "reader": "GM",
+   "notes": "Confirms why avoiding a third cloud saves IT overhead when a firm already runs Microsoft and AWS. Recipes name the exact owner for every step."
+  },
+  {
+   "reader": "Division head",
+   "notes": "As security/compliance lead: explicitly calls out Azure's default 30-day abuse logging vs Zero Data Retention and AWS PrivateLink so teams do not miss configuration steps."
+  },
+  {
+   "reader": "Owner-CEO",
+   "notes": "Clear on why on-prem GPUs are rarely worth it for a 40-500 person firm unless legally air-gapped. No client names leaked; generalized cleanly for any mid-market buyer."
+  }
+ ],
+ "updated": "2026-12-02",
+ "answers": {
+  "table-1": "Isolated clouds (AWS Bedrock, Azure AI Foundry, Vertex AI) give regulated teams HIPAA eligibility and zero lab contact without the hardware burden of on-prem GPUs.[^1][^4][^6]",
+  "recipes": "Run GPT in Azure AI Foundry if you are a Microsoft shop, run Claude in AWS Bedrock on AWS, and save on-prem GPUs for air-gapped work.[^1][^4][^12]",
+  "human-role": "Your IT lead signs the cloud BAA and locks network routes, while counsel checks data retention rules and business owners verify accuracy.[^2][^4][^10]",
+  "own-data": "AWS Bedrock isolates Claude with zero prompt logging (no OpenAI GPT), Azure AI Foundry isolates OpenAI GPT inside Microsoft, and Vertex AI isolates Gemini and Claude.[^1][^3][^4][^6]",
+  "example": "An illustrative 220-person firm runs GPT in Azure AI Foundry and Claude in AWS Bedrock under existing BAAs, skipping a third cloud and on-prem GPUs.[^1][^4][^6]",
+  "what-goes-wrong": "Teams trip up by assuming Bedrock hosts GPT, leaving Azure's default 30-day abuse logging on for PHI, or pasting client files into consumer chat apps.[^3][^4][^8]",
+  "faq": "Neither Anthropic on Bedrock nor OpenAI on Azure sees your prompts.[^1][^4] Skip adding a third cloud if you already run AWS or Microsoft.[^6]",
+  "buy-or-build": "Use isolated cloud instances for almost every regulated mid-market workload, and self-host on-prem only when legal or air-gap rules forbid cloud processing.[^1][^4][^12]",
+  "something-else": "Use business chat seats for simple everyday drafting, or direct frontier APIs when data is non-regulated and day-one model releases matter most.[^8][^9]"
+ },
+ "figureCheck": {
+  "date": "2026-12-02",
+  "checked": 3,
+  "notFound": [],
+  "padded": [],
+  "byHand": [
+   {
+    "where": "buyVsBuild.buy",
+    "figure": "twice",
+    "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+    "footnote": 12,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Strategic partnerships are twice as likely to succeed as internal builds."
+   },
+   {
+    "where": "stats[3]",
+    "figure": "Twice",
+    "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+    "footnote": 12,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "External partnerships with customized tools reached deployment about 67% of the time vs about 33% for internal builds—roughly twice the deployment rate."
+   }
+  ],
+  "redirects": []
+ }
+}

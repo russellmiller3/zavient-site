@@ -10,6 +10,7 @@ import { indexed } from '../lib/publish.mjs';
 const everyGuide = await getCollection('aiwork');
 const guideCount = everyGuide.filter((p) => indexed(p, everyGuide)).length;
 import ConsultingCta from '../components/ConsultingCta.astro';
+import AiHostingCallout from '../components/AiHostingCallout.astro';
 
 const BOOK = 'https://calendar.app.google/2xXiMLiamRFtfFKH9';
 
@@ -17,7 +18,7 @@ const BOOK = 'https://calendar.app.google/2xXiMLiamRFtfFKH9';
 // the free diagnostic, which covers any workflow: no cards that jump straight to a booking page.
 const kinds = [
   { href: '/ai-consulting/ai-automation-consulting.html', tag: 'Any team', title: 'Operations and workflows', text: 'Which handoffs, forms and approvals to automate first, and what good help looks like.' },
-  { href: '/industries/law-firms.html', tag: 'Industry', title: 'Law firms', text: 'Research, review and first drafts. Lawyers keep the advice and the signature.' },
+  { href: '/industries/law-firms.html', tag: 'Industry', title: 'Law firms & legal teams', text: 'Discovery, legal research, contract review and reusable skills. Lawyers keep the advice and signature.' },
   { href: '/industries/manufacturing.html', tag: 'Industry', title: 'Manufacturing', text: 'Quality checks, maintenance and planning, with your floor leads in charge.' },
   { href: '/industries/supply-chain-logistics.html', tag: 'Industry', title: 'Supply chain and logistics', text: 'Forecasts, routing and the paperwork around every shipment.' },
   { href: '/ai-work/ai-construction-estimating.html', tag: 'Industry', title: 'Construction', text: 'Takeoffs and estimates you can check before you bid.' },
@@ -138,6 +139,8 @@ const updated = '27 November 2026';
       ))}
     </div>
     <p class="diag-nudge">Looking for another workflow or industry? <a href="/ai-work.html">Search all {guideCount} guides and tools &rarr;</a></p>
+
+    <AiHostingCallout />
 
     <h2 id="how">How we work with you</h2>
     <ol>

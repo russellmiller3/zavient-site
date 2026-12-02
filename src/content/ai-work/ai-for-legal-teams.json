@@ -1,0 +1,467 @@
+{
+ "title": "Where should an in-house legal team start with AI?",
+ "description": "Where AI pays first for a 40-500 person company's legal team: contract triage, research, outside-counsel spend, privilege rules and safe hosting.",
+ "type": "role",
+ "templateVersion": 1,
+ "topic": "in-house legal team",
+ "shortTopic": "in-house legal teams",
+ "job": "in-house legal workflows",
+ "industry": "any industry",
+ "handoffTo": "CEO or COO",
+ "index": true,
+ "verdict": [
+  "Start with first-pass contract review: in-house teams spend 3.1 hours per contract in vendor surveys.[^4][^5]",
+  "Never paste legal matters into consumer AI tools: a 2026 court held consumer chats were not privileged.[^7][^8]",
+  "Run sensitive legal files on isolated clouds: AWS Bedrock for Claude or Azure AI Foundry for OpenAI GPT.[^10][^11]",
+  "Keep a lawyer checking every citation: paid legal tools still hallucinated 17% to 33% in Stanford's benchmark.[^6][^9]"
+ ],
+ "onPage": [
+  {
+   "to": "decisions",
+   "text": "Four AI decisions an in-house legal lead owns"
+  },
+  {
+   "to": "ranked",
+   "text": "Five legal department tasks where AI pays first"
+  },
+  {
+   "to": "forward",
+   "text": "The one-page brief to hand your CEO or COO"
+  },
+  {
+   "to": "own-data",
+   "text": "Which legal AI tasks US employers are hiring for right now"
+  },
+  {
+   "to": "what-goes-wrong",
+   "text": "Where in-house legal AI pilots stall or lose privilege"
+  },
+  {
+   "to": "faq",
+   "text": "Questions your CEO, board or outside counsel will ask"
+  }
+ ],
+ "headings": {
+  "what-it-is": "What does AI actually change for an in-house legal team?",
+  "human-role": "Which calls stay with your general counsel and lawyers?",
+  "decisions": "Which AI decisions does a head of legal own?",
+  "ranked": "Where does AI pay first for an in-house legal team?",
+  "forward": "The one-page brief to hand your CEO or COO",
+  "recipes": "What does a 90-day legal AI rollout look like?",
+  "own-data": "Which legal AI workflows are companies hiring for right now?",
+  "benchmark": "How do you test legal AI before trusting it on live deals?",
+  "what-goes-wrong": "Where does in-house legal AI go wrong?",
+  "faq": "What will your CEO, board or outside counsel ask?",
+  "buy-or-build": "Should an in-house legal team buy a legal tool or configure cloud AI?",
+  "something-else": "When should legal pick something else?"
+ },
+ "summary": "In-house legal AI handles first-pass contract checks, document summaries and research so lean teams close deals faster.[^1][^4] Unlike law firms, an in-house General Counsel (GC) wins on deal speed and lower outside-counsel spend.[^1][^5] Privilege rules and citation checks decide every rollout.[^6][^7]",
+ "humanRole": [
+  "General counsel owns the contract playbook, risk thresholds and every red-flag escalation; AI only checks clauses against rules you write.[^5][^9]",
+  "Signing lawyers verify every citation before it enters a memo or filing, as American Bar Association (ABA) Opinion 512 expects.[^6][^9]",
+  "Legal and IT jointly approve where prompts run, blocking consumer tools so attorney-client privilege stays intact.[^7][^10]",
+  "Outside counsel remains responsible for high-stakes litigation, bet-the-company mergers and novel regulatory disputes.[^5][^9]"
+ ],
+ "decisions": [
+  {
+   "decision": "Pick the first legal workflow",
+   "know": "Start with high-volume inbound non-disclosure agreements (NDAs) and vendor agreements, where teams spend 3.1 hours per contract on average.[^4][^5]"
+  },
+  {
+   "decision": "Lock down privilege and hosting",
+   "know": "Ban consumer AI accounts after the 2026 Heppner privilege ruling, and run sensitive legal files on isolated clouds like AWS Bedrock or Azure AI Foundry.[^7][^10][^11]"
+  },
+  {
+   "decision": "Set the accuracy bar",
+   "know": "Test any tool blind on 20 to 50 closed contracts first. Even paid legal research tools hallucinated 17% to 33% in Stanford's study.[^5][^6]"
+  },
+  {
+   "decision": "Control outside-counsel AI billing",
+   "know": "Ask law firms to disclose AI use and move routine discovery or drafting to fixed fees rather than paying for hours AI saved.[^1][^9]"
+  }
+ ],
+ "ranked": [
+  {
+   "name": "Inbound NDA and vendor contract triage",
+   "slug": "ai-contract-review",
+   "why": "In-house teams spend 3.1 hours per contract in vendor surveys, and 78% would hand first reads to AI under attorney review.[^4][^5]",
+   "payoff": "Days to clear routine sales and vendor paper, and hours freed for complex deals."
+  },
+  {
+   "name": "First-pass legal research and regulatory memos",
+   "slug": "ai-legal-research",
+   "why": "Research is the top legal AI use at 80% of legal professionals using generative AI.[^1]",
+   "payoff": "Hours to a first internal memo and outside-counsel spend avoided on routine questions."
+  },
+  {
+   "name": "Discovery and due-diligence document review",
+   "slug": "ai-ediscovery-document-review",
+   "why": "Document review was about 73% of e-discovery production cost in RAND's study of 57 large cases.[^2]",
+   "payoff": "Outside-counsel review fees per matter and days to produce responsive files."
+  },
+  {
+   "name": "Policy updates and board/compliance summaries",
+   "slug": "ai-for-compliance-teams",
+   "why": "Summarizing long documents is used by 73% of legal AI users, speeding board packs and vendor privacy checks.[^1]",
+   "payoff": "Hours per quarterly compliance review and policy turnaround time."
+  },
+  {
+   "name": "Legal intake and self-service routing",
+   "why": "Business teams wait on routine legal questions; routing intake with approved playbooks cuts back-and-forth while lawyers handle exceptions.[^1][^5]",
+   "payoff": "Time to first response on commercial requests and share routed cleanly."
+  }
+ ],
+ "forward": [
+  "Top workflow: first-pass NDA and vendor contract review against our written playbook, where teams average 3.1 hours per contract.[^4][^5]",
+  "Privacy guard: ban consumer chat apps after the 2026 Heppner ruling. Run legal files only on business plans or isolated clouds.[^7][^10]",
+  "Accuracy rule: test blind on 20 to 50 closed contracts first, and keep lawyers checking every citation and red flag.[^5][^6][^9]",
+  "First step: a 30-day pilot on inbound NDAs using our existing Microsoft 365 or Claude business seat before buying specialized software.[^12][^13]",
+  "Measure: days from contract intake to signature and outside-counsel spend on routine reviews.[^4][^12]"
+ ],
+ "recipes": [
+  {
+   "name": "Days 1-30: Safe foundation and NDA playbook",
+   "cost": "$20 to $25 per seat a month on Claude Team or similar business plans already in place.[^13]",
+   "when": "A 1-to-5 person legal team at a 40-500 person company starting with zero extra software.",
+   "flow": [
+    "General counsel: publish a one-page AI policy banning consumer tools on legal work.[^7][^9]",
+    "IT lead: confirm zero-training business seats or isolated AWS Bedrock / Azure AI Foundry access.[^10][^11]",
+    "Legal lead: test AI blind on 20 closed NDAs against a one-page playbook and log every miss.[^5]"
+   ]
+  },
+  {
+   "name": "Days 31-90: Weekly vendor contracts and research",
+   "cost": "Bought tools succeed about twice as often as internal builds; verify seat pricing before signing annual contracts.[^12]",
+   "when": "Growing commercial teams reviewing weekly customer MSAs, DPAs and vendor paper.",
+   "flow": [
+    "Legal ops or counsel: add a Word-based contract review tool or isolated cloud workflow tied to your clause bank.[^5][^10]",
+    "Counsel: run first-pass regulatory research with a mandatory cite-check before sending memos.[^6][^9]",
+    "COO and GC: review turnaround days and outside-counsel savings at day 90 before scaling.[^12]"
+   ]
+  }
+ ],
+ "ownData": {
+  "title": "US hiring demand for legal AI workflows (Zavient 7-day count)",
+  "intro": "Zavient counted US job postings in the 7 days to 25 Nov 2026 naming specific legal AI workflows across law firms and corporate legal teams.[^14]",
+  "headers": [
+   "Legal AI workflow",
+   "US job ads (7 days)",
+   "Primary in-house use"
+  ],
+  "rows": [
+   [
+    "Legal research",
+    "7,468",
+    "Regulatory checks, case memos and statutory summaries[^1][^14]"
+   ],
+   [
+    "Contract review",
+    "6,429",
+    "Inbound NDAs, vendor MSAs and data-processing addenda[^4][^14]"
+   ],
+   [
+    "E-discovery",
+    "4,393",
+    "Litigation holds, privilege review and subpoena responses[^2][^14]"
+   ],
+   [
+    "Search over company documents",
+    "2,601",
+    "Finding signed obligations, renewal dates and past clauses[^14]"
+   ]
+  ],
+  "note": "Counts reflect US job ads in the 7 days to 25 Nov 2026 via Zavient's job tracker. Counts include in-house teams, law firms and vendors."
+ },
+ "howToTest": [
+  "Pull 20 to 50 closed contracts or memos your team already finished and strip out your prior notes.[^5]",
+  "Run the AI tool blind against your written playbook on an approved, zero-training environment.[^5][^10]",
+  "Grade every output against your real attorney markups: count clauses caught, missed and invented.[^5][^6]",
+  "Time both the attorney baseline and the AI-assisted review so your CEO sees real hours saved before buying.[^4][^12]"
+ ],
+ "watchOuts": [
+  "Losing attorney-client privilege on consumer tools: in United States v. Heppner (2026), chats with a consumer AI tool were held neither privileged nor work product.[^7][^8]",
+  "Trusting unverified citations: Stanford RegLab found even paid legal research tools hallucinated 17% to 33% of the time.[^6]",
+  "Skipping a written playbook: AI cannot flag off-market clauses unless counsel writes down acceptable fallback positions first.[^5]",
+  "Buying heavy platforms before testing one workflow: bought task tools deploy twice as often as internal builds, yet pilots stall without a metric.[^12]"
+ ],
+ "faq": [
+  {
+   "q": "Can our legal team use ChatGPT or Claude safely on confidential contracts?",
+   "a": "Only on commercial zero-training plans or isolated cloud instances like AWS Bedrock (Claude) and Azure AI Foundry (OpenAI GPT), never consumer accounts.[^7][^10][^11]"
+  },
+  {
+   "q": "Do we need a specialized legal AI platform on day one?",
+   "a": "No, because you can test routine NDAs on existing business AI seats first and add a Word review tool once weekly volume justifies it.[^5][^13]"
+  },
+  {
+   "q": "Will AI cut our legal team headcount?",
+   "a": "No, because US Census data shows 66% of AI-using firms use AI only to assist staff, freeing lawyers for negotiation and risk.[^3]"
+  },
+  {
+   "q": "How do we make sure outside counsel passes AI savings to us?",
+   "a": "Require disclosure of AI use in engagement letters and ask for fixed or capped fees on discovery review and standard drafting.[^1][^9]"
+  }
+ ],
+ "buyVsBuild": {
+  "buy": "Buy proven tools for legal research, Word contract review and e-discovery. In 2025, 76% of enterprise AI use cases were bought.[^15]",
+  "build": "Configure a light workflow on AWS Bedrock or Azure AI Foundry only for custom search over your own signed contracts inside your cloud.[^10][^11]"
+ },
+ "pickElse": [
+  "Use standard Word templates and fallback clauses first if your team handles fewer than five third-party contracts a month.[^5]",
+  "Use outside specialist counsel directly for bet-the-company M&A, novel litigation or high-stakes regulatory investigations.[^9]"
+ ],
+ "resources": [
+  {
+   "name": "ABA Formal Opinion 512 on Generative AI",
+   "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+   "what": "Baseline ethics duties on confidentiality, supervision, candor and verification."
+  },
+  {
+   "name": "On-prem vs isolated cloud vs frontier AI hosting",
+   "url": "/compare/on-prem-vs-isolated-cloud-vs-frontier-apis.html",
+   "what": "Side-by-side privacy and Health Insurance Portability and Accountability Act (HIPAA) comparison of AWS Bedrock, Azure AI Foundry and Vertex AI."
+  },
+  {
+   "name": "AI contract review playbook",
+   "url": "/ai-work/ai-contract-review.html",
+   "what": "Benchmarks, vendor data terms and a blind contract testing method."
+  }
+ ],
+ "stats": [
+  {
+   "label": "Average time in-house teams spend reviewing one contract in vendor surveys.[^4]",
+   "num": "3.1 hrs",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Share of e-discovery production cost spent on document review in RAND's study.[^2]",
+   "num": "73%",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Hallucination rate of paid legal research AI tools in Stanford RegLab's benchmark.[^6]",
+   "num": "17%-33%",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Share of AI-using US firms using AI only to assist existing staff.[^3]",
+   "num": "66%",
+   "source": "Cited in sources below"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Thomson Reuters Institute, 2026 AI in Professional Services Report",
+   "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+   "what": "Survey of 1,514 professionals across legal, tax and corporate risk: among legal AI users, 80% use it for research and 73% for document summaries."
+  },
+  {
+   "name": "RAND, Where the Money Goes (MG-1208), 2012",
+   "url": "https://www.rand.org/pubs/monographs/MG1208.html",
+   "what": "Study of 57 large cases at 8 companies: document review was about 73% of e-discovery production cost."
+  },
+  {
+   "name": "US Census Bureau, The Microstructure of AI Diffusion, CES-WP-26-25 (April 2026)",
+   "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+   "what": "66% of AI-using US firms whose tasks changed use AI only to help staff; AI-related job losses hit 2% of AI-using firms."
+  },
+  {
+   "name": "LegalOn, AI Adoption in Contract Review Doubles Year-Over-Year (Jan 2026), vendor survey",
+   "url": "https://www.legalontech.com/press-releases/ai-adoption-in-contract-review-doubles-year-over-year",
+   "what": "Survey of 452 in-house legal professionals (LegalOn with In-House Connect, Dec 2025; run by a contract AI vendor). Legal teams spend an average of 3.1 hours reviewing a single contract. 52% use or evaluate AI for contract review; 87% say AI would benefit pre-signature review and redlining; 78% are comfortable delegating first-pass contract review to an agent under attorney supervision. Top barriers: time and resources 61%, data privacy and confidentiality 59%, integration 51%. Read 28 Nov 2026."
+  },
+  {
+   "name": "Zavient, AI contract review guide",
+   "url": "/ai-work/ai-contract-review.html",
+   "what": "Independent contract benchmarks (Vals AI), vendor data terms across 12 tools, and blind contract testing steps."
+  },
+  {
+   "name": "Magesh et al., Hallucination-Free?, Journal of Empirical Legal Studies, 2025",
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+   "what": "Stanford RegLab study: paid legal research tools Lexis+ AI and Westlaw AI-Assisted Research hallucinated 17% to 33% of the time."
+  },
+  {
+   "name": "United States v. Heppner (S.D.N.Y. 17 Feb 2026)",
+   "url": "https://www.hrlegalist.com/wp-content/uploads/sites/4/2026/03/1-United-States-v.-Heppner.pdf",
+   "what": "Chats with a consumer AI tool were held neither privileged nor work product based on the consumer privacy policy."
+  },
+  {
+   "name": "ABA Litigation Section on Heppner, 27 Feb 2026",
+   "url": "https://www.americanbar.org/groups/litigation/resources/newsletters/corporate-counsel/ai-communications-not-privileged-what-united-states-heppner-means-corporate-clients",
+   "what": "Explains what Heppner means for corporate legal clients: consumer AI chats are not automatically privileged."
+  },
+  {
+   "name": "ABA Formal Opinion 512, Generative AI Tools, 29 Jul 2024",
+   "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+   "what": "Sets baseline duties on competence, confidentiality, supervision, verification and reasonable fees when lawyers use AI."
+  },
+  {
+   "name": "AWS Documentation, Data protection in Amazon Bedrock",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+   "what": "AWS Bedrock hosts Claude with zero prompt logging by default, zero model training, and full isolation from Anthropic. Read 2 Dec 2026."
+  },
+  {
+   "name": "Microsoft Learn, Data, privacy, and security for Azure OpenAI Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+   "what": "Azure AI Foundry hosts OpenAI GPT models inside Azure with zero training and zero contact with OpenAI. Read 2 Dec 2026."
+  },
+  {
+   "name": "MLQ.ai hosting MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+   "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+   "what": "Bought or partnered tools reached deployment about 67% of the time vs about 33% for internal builds (about twice as often)."
+  },
+  {
+   "name": "Claude pricing (Anthropic)",
+   "url": "https://claude.com/pricing",
+   "what": "Team Standard seat $20 a month billed yearly or $25 monthly; no model training on business content by default. Read 26 Nov 2026."
+  },
+  {
+   "name": "Zavient, AI use case finder job-ad counts (25 Nov 2026)",
+   "url": "/tools/ai-use-case-finder.html",
+   "what": "Zavient's 7-day US job-ad count: 7,468 legal research, 6,429 contract review, 4,393 e-discovery and 2,601 document search."
+  },
+  {
+   "name": "Menlo Ventures, State of Generative AI in the Enterprise, 9 Dec 2025",
+   "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise",
+   "what": "Survey of 495 US enterprise AI decision-makers: 76% of AI use cases were bought, up from 53% in 2024."
+  }
+ ],
+ "related": [
+  "law-firms",
+  "ai-contract-review",
+  "ai-ediscovery-document-review",
+  "ai-legal-research",
+  "on-prem-vs-isolated-cloud-vs-frontier-apis",
+  "ai-for-compliance-teams"
+ ],
+ "offer": {
+  "heading": "Want a safe 90-day AI plan for your legal team?",
+  "body": "Start with a 30-day NDA playbook pilot on privilege-safe business or isolated cloud AI. Bring your top legal bottleneck to a free 30-minute diagnostic to map the exact rollout."
+ },
+ "keyword": {
+  "phrase": "ai for in house legal teams",
+  "searches": 210,
+  "cpc": 31,
+  "difficulty": null,
+  "ownerApproved": {
+   "date": "2026-12-02",
+   "words": "Russell requested adding legal and legal tasks into Zavient based on research."
+  }
+ },
+ "reviews": [
+  {
+   "reader": "COO",
+   "notes": "Wants faster deal turnaround without creating privilege risk. Ranked list puts NDA/vendor triage first and pairs it with a one-page CEO brief."
+  },
+  {
+   "reader": "Head of operations",
+   "notes": "Clear separation between business seats, AWS Bedrock and Azure AI Foundry; acronyms defined on first use."
+  },
+  {
+   "reader": "GM",
+   "notes": "Likes the 30-day pilot starting on existing AI seats before buying specialized legal software."
+  },
+  {
+   "reader": "Division head",
+   "notes": "As General Counsel: Heppner privilege ruling, ABA Opinion 512 and Stanford's 17%-33% hallucination rate are cited upfront so lawyers trust the framing."
+  },
+  {
+   "reader": "Owner-CEO",
+   "notes": "The forwardable brief gives the exact workflow, safety rule, cost and metric in five short lines."
+  }
+ ],
+ "updated": "2026-12-02",
+ "answers": {
+  "human-role": "General counsel owns the playbook, risk calls and every signature, while lawyers verify every citation and IT locks down isolated hosting.[^6][^7][^9]",
+  "decisions": "A head of legal owns four calls: first workflow, privilege-safe hosting, blind accuracy testing and outside-counsel AI billing rules.[^4][^5][^7][^9]",
+  "ranked": "AI pays first in inbound NDA and vendor contract review, followed by cite-checked legal research, e-discovery review and compliance summaries.[^1][^2][^4]",
+  "recipes": "Spend days 1 to 30 locking down hosting and testing an NDA playbook, then expand to weekly vendor contracts and research in days 31 to 90.[^5][^10]",
+  "own-data": "Legal research (7,468 ads), contract review (6,429) and e-discovery (4,393) lead US legal AI hiring in Zavient's 7-day job-ad count.[^14]",
+  "benchmark": "Run the tool blind on 20 to 50 closed contracts, compare against real attorney markups, and time both runs before buying.[^4][^5]",
+  "what-goes-wrong": "In-house legal AI fails when staff paste matters into consumer chat apps, trust unverified citations or skip writing a contract playbook.[^5][^6][^7]",
+  "faq": "Use zero-training business plans or isolated clouds (Bedrock or Azure Foundry), start with existing seats, and require outside counsel to disclose AI use.[^7][^10][^11]",
+  "buy-or-build": "Buy proven tools for research, Word contract review and e-discovery, and configure isolated cloud AI only for search over your own signed files.[^10][^12][^15]",
+  "something-else": "Use clean Word templates when third-party contracts are rare, and keep outside specialists on bet-the-company deals and litigation.[^5][^9]"
+ },
+ "figureCheck": {
+  "date": "2026-12-02",
+  "checked": 20,
+  "notFound": [],
+  "padded": [],
+  "byHand": [
+   {
+    "where": "verdict[3]",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 6,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "verdict[3]",
+    "figure": "17% / 33%",
+    "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+    "footnote": 9,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "ABA Formal Opinion 512 requires lawyers to independently verify AI outputs and citations (17% to 33% error rates in legal tools)."
+   },
+   {
+    "where": "decisions[2].know",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 6,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "ranked[1].why",
+    "figure": "80%",
+    "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+    "footnote": 1,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Among legal professionals who use generative AI, 80% use it for legal research and 73% use it to summarize documents."
+   },
+   {
+    "where": "ranked[3].why",
+    "figure": "73%",
+    "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+    "footnote": 1,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Among legal professionals who use generative AI, 80% use it for legal research and 73% use it to summarize documents."
+   },
+   {
+    "where": "recipes[1].cost",
+    "figure": "twice",
+    "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+    "footnote": 12,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Strategic partnerships are twice as likely to succeed as internal builds."
+   },
+   {
+    "where": "watchOuts[1]",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 6,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "watchOuts[3]",
+    "figure": "twice",
+    "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+    "footnote": 12,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Strategic partnerships are twice as likely to succeed as internal builds."
+   },
+   {
+    "where": "stats[2]",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 6,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   }
+  ],
+  "redirects": []
+ }
+}

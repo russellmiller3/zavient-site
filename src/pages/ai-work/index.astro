@@ -12,6 +12,12 @@ import { indexed } from '../../lib/publish.mjs';
 // Reader order, who each guide is for, and a short blurb. A guide missing here still lists, after these, with its description.
 const guideOrder = {
   'ai-consulting-services': { for: 'COO, head of operations, owner or CEO', blurb: 'Start here: what pays back first, and what help costs.' },
+  'on-prem-vs-isolated-cloud-vs-frontier-apis': { for: 'CTO, CISO, GC or COO', blurb: 'AWS Bedrock, Azure AI Foundry, Vertex AI, frontier APIs and on-prem for HIPAA and privacy.' },
+  'law-firms': { for: 'Managing partner, legal ops or COO', blurb: 'Where AI pays first in a mid-size law firm, reusable skills, ethics rules and seat math.' },
+  'ai-for-legal-teams': { for: 'General counsel or head of legal', blurb: 'Contract triage, privilege-safe hosting, outside-counsel spend and a 90-day rollout.' },
+  'ai-contract-review': { for: 'General counsel, legal ops or procurement', blurb: 'First-pass playbook review, benchmarks, vendor data terms and blind testing.' },
+  'ai-ediscovery-document-review': { for: 'Litigation partner or e-discovery lead', blurb: 'AI-assisted discovery review, recall sampling, court precedent and privilege protection.' },
+  'ai-legal-research': { for: 'Managing partner, associate or GC', blurb: 'First-pass research and memos with Stanford accuracy data and mandatory cite-checks.' },
   'ai-invoice-processing': { for: 'Head of AP or finance operations', blurb: 'What AP automation costs, and what still needs a person.' },
   'account-reconciliation-automation': { for: 'Head of finance operations', blurb: 'What AI does, what auditors expect, 3 ways to build it.' },
   'ai-document-processing': { for: 'Anyone whose team re-keys documents', blurb: 'Our own accuracy test on 30 fund reports.' },

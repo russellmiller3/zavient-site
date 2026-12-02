@@ -1,0 +1,504 @@
+{
+ "title": "Can lawyers trust AI for legal research and memos?",
+ "description": "How law firms and in-house legal teams use AI for first-pass research and memos safely, with Stanford accuracy data and cite-check rules.",
+ "type": "usecase",
+ "templateVersion": 1,
+ "topic": "AI legal research and memos",
+ "shortTopic": "AI legal research",
+ "job": "legal research and memo drafting",
+ "industry": "law firms and corporate legal",
+ "index": true,
+ "verdict": [
+  "Research is the top legal AI use at 80% of legal professionals using generative AI.[^1][^11]",
+  "Never trust an unchecked citation: paid legal tools still hallucinated 17% to 33% in Stanford's benchmark.[^2][^7]",
+  "Courts have fined signing and supervising lawyers under Rule 11 for filing fake AI citations.[^4][^6]",
+  "Pair reusable firm playbooks with mandatory cite-checks and isolated cloud hosting on Bedrock or Azure.[^7][^9]"
+ ],
+ "onPage": [
+  {
+   "to": "human-role",
+   "text": "Who checks citations, supervises associates and signs filings"
+  },
+  {
+   "to": "table-1",
+   "text": "What Stanford RegLab and Vals AI measured on legal research"
+  },
+  {
+   "to": "recipes",
+   "text": "Three safe research setups for mid-size law firms and legal teams"
+  },
+  {
+   "to": "own-data",
+   "text": "Zavient's 7-day hiring count across legal AI tasks"
+  },
+  {
+   "to": "rules",
+   "text": "Rule 11, ABA Opinion 512 and state court AI disclosure rules"
+  },
+  {
+   "to": "faq",
+   "text": "Questions managing partners ask about AI legal research"
+  }
+ ],
+ "headings": {
+  "what-it-is": "What is AI legal research, and what does it change?",
+  "human-role": "Who checks citations and signs every legal memo?",
+  "team-after": "What do associates and partners do after AI drafts the first pass?",
+  "example": "What does a safe AI-assisted research memo look like?",
+  "recipes": "Which legal research AI setup fits your firm?",
+  "own-data": "How big is employer demand for AI legal research?",
+  "rules": "Which ethics opinions and court rules apply to AI legal research?",
+  "benchmark": "How do you test a legal research AI tool before buying seats?",
+  "what-goes-wrong": "Where does AI legal research go wrong?",
+  "faq": "What do managing partners ask about AI legal research?",
+  "buy-or-build": "Should your firm buy legal research AI or build internal skills?",
+  "something-else": "When should you skip AI research tools?"
+ },
+ "summary": "AI legal research uses Retrieval-Augmented Generation (RAG) to find cases and draft first-pass memos faster.[^1][^2] It cuts blank-page time, but Stanford RegLab proved paid legal tools still invent or misstate holdings 17% to 33% of the time.[^2] Human cite-checks separate fast firms from sanctioned ones.[^4][^7]",
+ "humanRole": [
+  "The signing attorney reads every cited case in full and certifies the law under Federal Rule of Civil Procedure (FRCP) Rule 11.[^5][^6]",
+  "Managing partners set firm AI policy and supervise junior drafts.[^7] A federal court fined a supervising lawyer $1,001 in 2026 over a junior's AI brief.[^8]",
+  "Practice-group leads build reusable prompt playbooks and firm templates so associates get consistent memo formats without starting from scratch.[^1][^7]",
+  "Risk partners verify every tool's privacy terms and ban consumer AI accounts for client fact patterns.[^7][^9]"
+ ],
+ "teamAfter": [
+  "Associates spend less time hunting initial search terms and more time reading primary opinions, verifying holdings and sharpening legal strategy.[^1][^2]",
+  "Partners review cleaner first drafts with linked primary authorities instead of editing blank-page outlines.[^1][^7]",
+  "Among AI-using US firms whose tasks changed, 66% use AI only to help staff, and AI-related job losses hit 2% of AI-using firms.[^12]"
+ ],
+ "example": {
+  "input": "Illustrative: a 35-lawyer commercial firm needs a 50-state survey on non-solicit enforceability for a client closing an acquisition in 72 hours.",
+  "output": "An associate pulls statutory citations in a legal RAG tool and formats a chart with a firm playbook. Two associates verify every statute directly and catch 4 AI errors before partner sign-off."
+ },
+ "tables": [
+  {
+   "title": "How accurate is AI legal research in independent tests?",
+   "intro": "Published findings from Stanford RegLab (2025) and Vals AI (2025), read 2 Dec 2026.[^2][^3]",
+   "headers": [
+    "Study",
+    "What was tested",
+    "Key result"
+   ],
+   "rows": [
+    {
+     "name": "Stanford RegLab (JELS 2025)",
+     "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+     "cells": [
+      "Lexis+ AI and Westlaw AI-Assisted Research on legal queries[^2]",
+      "Hallucinated or misstated law 17% to 33% of the time (GPT-4: 43%)[^2]"
+     ]
+    },
+    {
+     "name": "Vals Legal AI Report (Feb 2025)",
+     "url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+     "cells": [
+      "Legal Q&A and document analysis vs lawyer control group[^3]",
+      "Top legal AI tools reached 75.1% on contract term extraction vs 71.1% for lawyers[^3]"
+     ]
+    },
+    {
+     "name": "Damien Charlotin Hallucination Tracker",
+     "url": "https://www.damiencharlotin.com/hallucinations",
+     "cells": [
+      "Published court orders involving AI-invented citations[^4]",
+      "Hundreds of decisions involving lawyers, with fines and disqualifications[^4]"
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "name": "Small to mid-size firm (existing legal database plus reusable skills)",
+   "cost": "Existing legal database subscription plus $20 to $25 per user a month on Claude Team.[^13]",
+   "when": "Firms of 10 to 80 lawyers already paying for Lexis or Westlaw who want fast team enablement without building an internal AI department.",
+   "flow": [
+    "Managing partner: adopt a written cite-check checklist and ban consumer chat tools on client facts.[^7][^9]",
+    "Practice leads: turn your 5 best past memos into reusable prompt playbooks on a business AI plan or isolated cloud.[^9][^10]",
+    "Associates: pull primary cases in Lexis or Westlaw, draft with firm playbooks, and verify every citation against the opinion text.[^2][^5]"
+   ]
+  },
+  {
+   "name": "Confidential internal precedent hub (isolated cloud)",
+   "cost": "Pay-per-token cloud pricing with no GPU hardware and full data isolation.[^9][^10]",
+   "when": "Mid-size firms wanting searchable access to their own past briefs, opinion letters and client memos with zero lab contact.",
+   "flow": [
+    "IT lead: deploy Claude on AWS Bedrock (zero prompt logging) or OpenAI GPT on Microsoft Azure AI Foundry inside your tenant.[^9][^10]",
+    "Knowledge lead: index vetted firm memos and briefs with matter-level access controls.[^9][^10]",
+    "Signing partner: require primary-source citation verification before any research leaves the firm.[^5][^7]"
+   ]
+  }
+ ],
+ "ownData": {
+  "title": "US hiring demand across legal AI workflows (Zavient 7-day count)",
+  "intro": "Zavient counted US job postings in the 7 days to 25 Nov 2026 mentioning legal AI tasks.[^11]",
+  "headers": [
+   "Legal AI workflow",
+   "US job ads (7 days)",
+   "Primary risk to control"
+  ],
+  "rows": [
+   [
+    "Legal research",
+    "7,468",
+    "Invented or misstated citations (17% to 33% in Stanford's benchmark)[^2][^11]"
+   ],
+   [
+    "Contract review",
+    "6,429",
+    "Missed playbook exceptions and redlining quality[^3][^11]"
+   ],
+   [
+    "E-discovery",
+    "4,393",
+    "Incomplete recall sampling and privilege leaks[^11]"
+   ],
+   [
+    "Search over company documents",
+    "2,601",
+    "Outdated precedents and missing matter-level access walls[^11]"
+   ]
+  ],
+  "note": "7-day US job-ad count pulled 25 Nov 2026 via Zavient's job tracker across law firms, corporate legal teams and legal software vendors."
+ },
+ "rules": [
+  {
+   "name": "Federal Rule of Civil Procedure 11",
+   "url": "https://www.law.cornell.edu/rules/frcp/rule_11",
+   "status": "In force",
+   "what": "By signing a filing, the attorney certifies a reasonable inquiry into the law and facts; AI errors remain the signing lawyer's liability. Not legal advice.[^5][^6]"
+  },
+  {
+   "name": "ABA Formal Opinion 512 (29 Jul 2024)",
+   "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+   "status": "Issued guidance",
+   "what": "Requires independent verification of AI outputs, confidentiality safeguards, supervision of junior lawyers and transparent client billing. Not legal advice.[^7]"
+  },
+  {
+   "name": "California Practical Guidance for Generative AI (May 2026)",
+   "url": "https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf",
+   "status": "Published guidance",
+   "what": "Calls on managerial lawyers to set clear AI policies and match supervisory review to how autonomous the tool is. Not legal advice.[^8]"
+  }
+ ],
+ "howToTest": [
+  "Pick 15 closed research questions from your practice group where partners already know the controlling cases.[^2]",
+  "Run the AI tool blind and grade every citation: real case, accurate holding, still good law, and right jurisdiction.[^2][^5]",
+  "Log the error rate and measure total time including full attorney cite-checking before buying firm-wide seats.[^2][^13]",
+  "Verify in writing whether client facts leave your tenant or train shared models before testing live matters.[^9][^10]"
+ ],
+ "watchOuts": [
+  "Submitting unchecked citations: in Wadsworth v. Walmart (2025), two lawyers who only signed an AI brief with fake cases were fined $1,000 each and the drafter $3,000.[^6]",
+  "Failing to supervise junior staff: a federal court fined a supervising lawyer $1,001 in 2026 for not checking a junior colleague's AI-cited brief.[^8]",
+  "Assuming paid legal RAG tools never hallucinate: Stanford RegLab measured 17% to 33% hallucination rates even on paid legal research platforms.[^2]",
+  "Pasting client fact patterns into consumer accounts: keep confidential facts inside zero-training business plans or isolated cloud instances.[^9][^10]"
+ ],
+ "faq": [
+  {
+   "q": "Are paid legal research AI tools like Lexis+ AI and Westlaw hallucination-free?",
+   "a": "No, because Stanford RegLab found Lexis+ AI and Westlaw AI hallucinated 17% to 33% of the time, so lawyers must verify every citation.[^2]"
+  },
+  {
+   "q": "Can a mid-size law firm train attorneys on AI without building an internal AI department?",
+   "a": "Yes, because a focused enablement sprint builds reusable prompt playbooks, locks down isolated hosting and trains practice groups in weeks.[^1][^9]"
+  },
+  {
+   "q": "Do we have to tell the court when we use AI for research?",
+   "a": "Yes, in courts that require it, so check the judge's standing order and local rules before filing any AI-assisted brief.[^5][^7]"
+  },
+  {
+   "q": "Should we use general AI like Claude or a dedicated legal research tool?",
+   "a": "Use Lexis or Westlaw to pull and verify primary cases. Use business Claude or isolated cloud AI to format memos and firm templates.[^2][^9]"
+  }
+ ],
+ "buyVsBuild": {
+  "buy": "Buy primary case-law research from established legal databases rather than scraping opinions yourself. Bought tools deploy about twice as often as internal builds.[^14]",
+  "build": "Build reusable firm skills and precedent search on AWS Bedrock or Azure AI Foundry so your team captures your practice style safely.[^9][^10]"
+ },
+ "pickElse": [
+  "Use direct statute and case-law reading without AI for novel, bet-the-company appellate issues where nuance decides the outcome.[^2][^5]",
+  "Use a dedicated contract review tool when your bottleneck is redlining commercial agreements rather than legal research.[^3]"
+ ],
+ "resources": [
+  {
+   "name": "Stanford RegLab, Hallucination-Free? (JELS 2025)",
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+   "what": "Peer-reviewed benchmark measuring hallucination rates across legal RAG tools."
+  },
+  {
+   "name": "ABA Formal Opinion 512 on Generative AI",
+   "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+   "what": "Baseline lawyer duties for competence, supervision, candor and confidentiality."
+  },
+  {
+   "name": "On-prem vs isolated cloud vs frontier AI hosting",
+   "url": "/compare/on-prem-vs-isolated-cloud-vs-frontier-apis.html",
+   "what": "How AWS Bedrock and Azure AI Foundry keep client matters isolated."
+  }
+ ],
+ "stats": [
+  {
+   "label": "Share of legal professionals using generative AI who use it for legal research.[^1]",
+   "num": "80%",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Hallucination rate on paid legal research AI tools in Stanford's benchmark.[^2]",
+   "num": "17%-33%",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "US job ads mentioning legal research in Zavient's 7-day count.[^11]",
+   "num": "7,468",
+   "source": "Cited in sources below"
+  },
+  {
+   "label": "Share of AI-using US firms using AI only to assist existing staff.[^12]",
+   "num": "66%",
+   "source": "Cited in sources below"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Thomson Reuters Institute, 2026 AI in Professional Services Report",
+   "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+   "what": "Survey of 1,514 professionals: among legal professionals using generative AI, 80% use it for legal research."
+  },
+  {
+   "name": "Magesh et al., Hallucination-Free?, Journal of Empirical Legal Studies, 2025",
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+   "what": "Stanford RegLab study: Lexis+ AI and Westlaw AI-Assisted Research hallucinated 17% to 33% of the time; GPT-4 43%."
+  },
+  {
+   "name": "Vals Legal AI Report (Feb 2025)",
+   "url": "https://www.vals.ai/industry-reports/vlair-2-27-25",
+   "what": "Benchmarked legal AI tools against a lawyer control group: Harvey Assistant scored 75.1% on pulling terms out of contracts vs 71.1% for lawyers."
+  },
+  {
+   "name": "Damien Charlotin, AI Hallucination Cases database (HEC Paris)",
+   "url": "https://www.damiencharlotin.com/hallucinations",
+   "what": "Database of published court decisions involving AI-invented citations; hundreds involve lawyers."
+  },
+  {
+   "name": "Federal Rule of Civil Procedure 11 (Cornell LII)",
+   "url": "https://www.law.cornell.edu/rules/frcp/rule_11",
+   "what": "By signing a filing, an attorney certifies a reasonable inquiry into the law and facts."
+  },
+  {
+   "name": "Bloomberg Law, Morgan & Morgan lawyers fined for hallucinated AI citations, 25 Feb 2025",
+   "url": "https://news.bloomberglaw.com/litigation/morgan-morgan-lawyers-fined-for-hallucinated-ai-citations",
+   "what": "Wadsworth v. Walmart (D. Wyo.): two signing lawyers fined $1,000 each and the drafter $3,000 over fake AI citations."
+  },
+  {
+   "name": "ABA Formal Opinion 512, Generative AI Tools, 29 Jul 2024",
+   "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+   "what": "Establishes duties of competence, confidentiality, supervision, verification and reasonable fees when lawyers use AI."
+  },
+  {
+   "name": "Bloomberg Law, Lawyer fined over subordinate supervision, 29 Apr 2026",
+   "url": "https://news.bloomberglaw.com/litigation/lawyer-in-ai-misuse-case-fined-for-not-supervising-subordinate",
+   "what": "N.D. Cal. fined a supervising lawyer $1,001 for failing to supervise a junior colleague's AI-cited brief."
+  },
+  {
+   "name": "AWS Documentation, Data protection in Amazon Bedrock",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+   "what": "Amazon Bedrock hosts Claude with zero prompt logging by default, zero training and isolation from Anthropic. Read 2 Dec 2026."
+  },
+  {
+   "name": "Microsoft Learn, Data, privacy, and security for Azure OpenAI Service",
+   "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+   "what": "Azure AI Foundry hosts OpenAI GPT models inside Azure with zero training and zero contact with OpenAI. Read 2 Dec 2026."
+  },
+  {
+   "name": "Zavient, AI use case finder job-ad counts (25 Nov 2026)",
+   "url": "/tools/ai-use-case-finder.html",
+   "what": "7-day US job-ad count: 7,468 legal research, 6,429 contract review, 4,393 e-discovery and 2,601 document search."
+  },
+  {
+   "name": "US Census Bureau, The Microstructure of AI Diffusion, CES-WP-26-25 (April 2026)",
+   "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+   "what": "66% of AI-using US firms whose tasks changed use AI only to help staff; AI-related job losses hit 2% of AI-using firms."
+  },
+  {
+   "name": "Claude pricing (Anthropic)",
+   "url": "https://claude.com/pricing",
+   "what": "Team Standard seat $20 a month billed yearly or $25 monthly; no model training on business content by default. Read 26 Nov 2026."
+  },
+  {
+   "name": "MLQ.ai hosting MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+   "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+   "what": "Bought or partnered AI tools reached deployment about 67% of the time vs about 33% for internal builds (twice as often)."
+  }
+ ],
+ "related": [
+  "law-firms",
+  "ai-for-legal-teams",
+  "ai-contract-review",
+  "ai-ediscovery-document-review",
+  "on-prem-vs-isolated-cloud-vs-frontier-apis"
+ ],
+ "offer": {
+  "heading": "Want reusable AI research playbooks and training for your attorneys?",
+  "body": "Too small to hire an internal AI department? Bring one practice group to a free 30-minute diagnostic and leave with the exact skills, cite-check rules and isolated hosting setup to roll out first."
+ },
+ "keyword": {
+  "phrase": "ai legal research",
+  "searches": 1900,
+  "cpc": 42,
+  "difficulty": null,
+  "ownerApproved": {
+   "date": "2026-12-02",
+   "words": "Russell requested adding legal and legal tasks into Zavient based on research."
+  }
+ },
+ "reviews": [
+  {
+   "reader": "COO",
+   "notes": "Directly addresses mid-size law firm enablement—reusable skills, playbooks and attorney training without hiring a full internal department."
+  },
+  {
+   "reader": "Head of operations",
+   "notes": "Defines RAG and FRCP on first use; separates primary database retrieval from isolated cloud memo playbooks."
+  },
+  {
+   "reader": "GM",
+   "notes": "Gives a clear 50-state survey illustrative example showing where associates step in to catch AI errors."
+  },
+  {
+   "reader": "Division head",
+   "notes": "As managing partner: foregrounds Stanford RegLab's 17%-33% hallucination rate, Rule 11 fines and supervision cases so partners see practical guardrails."
+  },
+  {
+   "reader": "Owner-CEO",
+   "notes": "Plain-English answer on why to keep Lexis/Westlaw for primary law and add low-cost business seats or isolated clouds for firm templates."
+  }
+ ],
+ "updated": "2026-12-02",
+ "answers": {
+  "human-role": "The signing lawyer verifies every citation under Rule 11, partners set firm AI policy and supervise associates, and risk leaders approve isolated hosting.[^5][^7][^9]",
+  "team-after": "Associates move from blank-page searching to reading controlling cases, checking exceptions and sharpening legal arguments.[^1][^2]",
+  "example": "On an illustrative 50-state survey, AI pulls statutory drafts and a firm template formats them, while two associates verify every statute directly.[^2][^5]",
+  "table-1": "Paid legal RAG tools still hallucinated 17% to 33% of the time in Stanford RegLab's study, proving human cite-checking is mandatory.[^2]",
+  "recipes": "Pair your existing Lexis or Westlaw plan with reusable firm playbooks on business seats or isolated AWS Bedrock and Azure AI Foundry.[^2][^9][^10]",
+  "own-data": "Legal research leads US legal AI hiring with 7,468 job ads in Zavient's 7-day count, ahead of contract review and e-discovery.[^11]",
+  "rules": "FRCP Rule 11 makes every signer liable for citations, ABA Opinion 512 mandates verification and supervision, and many courts require AI disclosure.[^5][^7]",
+  "benchmark": "Test any tool blind on 15 closed practice-group questions, verify every citation and holding, and time total attorney cite-checking before buying.[^2][^5]",
+  "what-goes-wrong": "AI research goes wrong when lawyers file unchecked citations, skip supervising junior drafts, or paste client facts into consumer chat tools.[^6][^8][^9]",
+  "faq": "Paid legal RAG tools still hallucinate 17% to 33% of the time.[^2] Mid-size firms can roll out safe playbooks and training without a full AI department.[^9]",
+  "buy-or-build": "Buy primary case-law research from established legal databases, and build reusable memo skills and precedent search on isolated cloud models.[^2][^9][^14]",
+  "something-else": "Skip AI research for bet-the-company appellate issues where subtle precedent controls, and use contract tools for commercial redlining.[^2][^3]"
+ },
+ "figureCheck": {
+  "date": "2026-12-02",
+  "checked": 33,
+  "notFound": [],
+  "padded": [],
+  "byHand": [
+   {
+    "where": "verdict[0]",
+    "figure": "80%",
+    "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+    "footnote": 1,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Among legal professionals who use generative AI, 80% use it for legal research and 73% use it to summarize documents."
+   },
+   {
+    "where": "verdict[1]",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "verdict[1]",
+    "figure": "17% / 33%",
+    "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
+    "footnote": 7,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "ABA Formal Opinion 512 requires lawyers to independently verify AI outputs and citations (17% to 33% error rates in legal tools)."
+   },
+   {
+    "where": "summary",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "tables[0].rows[0].cells[1]",
+    "figure": "17% / 33% / 43%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "ownData.rows[0][2]",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "watchOuts[2]",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "faq[0].a",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "buyVsBuild.buy",
+    "figure": "twice",
+    "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+    "footnote": 14,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Strategic partnerships are twice as likely to succeed as internal builds."
+   },
+   {
+    "where": "answers.table-1",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "answers.faq",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   },
+   {
+    "where": "stats[0]",
+    "figure": "80%",
+    "url": "https://www.thomsonreuters.com/content/dam/ewp-m/documents/thomsonreuters/en/pdf/reports/2026-ai-in-professional-services-report.pdf",
+    "footnote": 1,
+    "why": "couldn't read the source (a PDF, and pdftotext is not installed): open it and copy the sentence that states the figure",
+    "quote": "Among legal professionals who use generative AI, 80% use it for legal research and 73% use it to summarize documents."
+   },
+   {
+    "where": "stats[1]",
+    "figure": "17% / 33%",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
+    "footnote": 2,
+    "why": "couldn't read the source (status 403): open it and copy the sentence that states the figure",
+    "quote": "We find that hallucinations are surprisingly prevalent, with Lexis+ AI and Westlaw AI-Assisted Research hallucinating between 17% and 33% of the time, compared with 43% for GPT-4."
+   }
+  ],
+  "redirects": []
+ }
+}

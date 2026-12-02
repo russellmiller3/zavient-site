@@ -1,0 +1,17 @@
+---
+// api-docs-read: static global callout component — no external API/protocol surface.
+// Global AI hosting & data-isolation comparison section (added 2 Dec 2026 per Russell):
+// compares Frontier Lab APIs vs Isolated Cloud Instances (AWS Bedrock, Azure AI Foundry, GCP Vertex AI) vs On-Prem.
+---
+<aside class="hosting-global" aria-labelledby="hosting-global-heading" style="margin:28px 0;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--paper-alt);">
+  <div class="label" style="margin-bottom:6px;">Where your AI data runs</div>
+  <h2 id="hosting-global-heading" style="margin:0 0 8px;font-size:20px;">Frontier APIs vs. isolated cloud vs. on-prem</h2>
+  <p style="margin:0 0 12px;font-size:15px;color:var(--ink-soft);">Most regulated teams skip on-prem hardware and run models inside their own cloud boundary under a signed Business Associate Agreement (BAA).</p>
+  <ul style="margin:0 0 14px;padding-left:18px;font-size:14.5px;display:flex;flex-direction:column;gap:6px;">
+    <li><strong>AWS Bedrock (isolated cloud):</strong> Hosts Claude, Llama, Nova and Mistral. HIPAA-eligible, zero prompt logging, zero training, completely isolated from Anthropic. Does not host OpenAI ChatGPT or GPT models.</li>
+    <li><strong>Microsoft Azure AI Foundry (isolated cloud):</strong> Hosts OpenAI GPT and ChatGPT models. HIPAA-eligible, zero training, completely isolated from OpenAI inside your existing Microsoft ecosystem.</li>
+    <li><strong>Google Cloud Vertex AI (isolated cloud):</strong> Hosts HIPAA-eligible Gemini and Claude inside Google Cloud. Best only if you already run Google Cloud so you avoid a third cloud.</li>
+    <li><strong>Frontier lab APIs vs. on-prem:</strong> Direct lab APIs fit non-regulated speed. Reserve on-prem GPUs only for air-gapped or classified work.</li>
+  </ul>
+  <p style="margin:0;font-size:14px;"><a href="/compare/on-prem-vs-isolated-cloud-vs-frontier-apis.html">Read the full hosting &amp; HIPAA isolation comparison &rarr;</a></p>
+</aside>
