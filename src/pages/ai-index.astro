@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import ConsultingCta from '../components/ConsultingCta.astro';
 import indexData from '../data/ai-index-nov-2026.json';
+import evolutionData from '../data/ai-index-evolution-2026.json';
 
 const updated = '1 December 2026';
 ---
@@ -32,6 +33,17 @@ const updated = '1 December 2026';
     .idx-hidden { display: none; }
     .proj-row { cursor: pointer; }
     .proj-row:hover { opacity: 0.85; }
+    .evo-summary { background: var(--blue-wash); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 14px; }
+    .evo-summary p { margin: 0 0 8px; }
+    .evo-summary p:last-child { margin-bottom: 0; }
+    .evo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .evo-card { background: var(--paper-alt); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .evo-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .evo-badge { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--blue); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+    .evo-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+    .evo-steps li strong { font-family: 'IBM Plex Mono', monospace; color: var(--ink); font-size: 12px; margin-right: 4px; }
+    .evo-build { font-size: 13px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .evo-steal { font-size: 13px; background: var(--paper); border-left: 3px solid var(--blue); padding: 8px 10px; border-radius: 0 8px 8px 0; }
   </style>
 
   <header class="article-hero"><div class="wrap">
@@ -47,7 +59,7 @@ const updated = '1 December 2026';
       </ul>
     </div>
     <blockquote class="idx-quote">
-      <p id="russell-quote" style="margin:0 0 8px;font-style:italic;">Software companies sell AI as plug-and-play while hiring armies of engineers to wire it in. The bottleneck isn't AI. It's fitting it into your business.</p>
+      <p id="russell-quote" style="margin:0 0 8px;font-style:italic;">JPMorgan, Capital One, and Walmart are not buying novelty chatbots. They are building credit workflows with error checks, shared agent hubs, and faster month-end closes. You do not need 36 engineers to run their playbook.</p>
       <p style="margin:0;font-size:13px;color:var(--ink-soft);"><strong>Russell Miller</strong>, CEO of Zavient &middot; For press: <a href="/press.html">Press &amp; media kit</a> &middot; <button id="copy-quote-btn" class="idx-btn idx-btn-sq" style="padding:3px 9px;font-size:12px;">Copy quote</button></p>
     </blockquote>
   </div></header>
@@ -152,13 +164,30 @@ const updated = '1 December 2026';
       </div>
     </section>
 
+    <!-- SECTION 5: HOW THE SMARTEST BUILDERS EVOLVED (2022–2026) -->
+    <section class="idx-card" id="evolution">
+      <div class="idx-head-row">
+        <div>
+          <div class="label" style="margin-bottom:4px;">5 &middot; How the Smartest Builders Evolved (2022–2026)</div>
+          <h2 id="evo-title" style="margin:0;font-size:22px;">21 industry leaders tracked from 2022 to 2026</h2>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--ink-soft);">Each company's 2022, 2024, and 2026 SEC 10-K filings paired with live November 2026 builder job ads. Pick an industry to see the right-sized playbook.</p>
+        </div>
+        <div class="idx-actions">
+          <button id="evo-csv-btn" class="idx-btn idx-btn-sq">CSV (21 leaders)</button>
+        </div>
+      </div>
+      <div id="evo-pills" class="idx-pills"></div>
+      <div id="evo-summary" class="evo-summary"></div>
+      <div id="evo-grid" class="evo-grid"></div>
+    </section>
+
     <!-- METHOD & SOURCES -->
     <article class="article-body" style="padding-top:8px;">
       <h2 id="method">Method and sources</h2>
       <ul>
         <li><strong>Job-ad sample:</strong> 2,046 deduped US AI and ML job postings (21 to 25 November 2026, via jobspipe). Each ad was stripped of benefits boilerplate and classified with Gemini 4.</li>
         <li><strong>30-day tech counts:</strong> Approximate counts of US AI/ML postings naming each model or tool over 30 days (pulled 30 November 2026).</li>
-        <li><strong>SEC EDGAR filings:</strong> Public Form 10-K filings (main documents and exhibits) retrieved from SEC EDGAR full-text search (2021 through 30 November 2026).</li>
+        <li><strong>SEC EDGAR filings:</strong> Public Form 10-K filings retrieved from SEC EDGAR (2021 through 30 November 2026). Includes a 21-company audit across 2022, 2024, and 2026 filings.</li>
         <li><strong>US macro AI share:</strong> Indeed Hiring Lab AI Tracker (January 2019 through October 2026, CC BY 4.0).</li>
         <li><strong>Press &amp; custom cuts:</strong> Journalists can request custom industry cuts or interviews via <a href="/press.html">our press kit</a>. See also <a href="/benchmarks/finextractbench.html">FinExtractBench</a>.</li>
       </ul>
@@ -169,10 +198,12 @@ const updated = '1 December 2026';
   <ConsultingCta job="picking the right AI project and stack" heading="Start with a free 30-minute diagnostic" />
 
   <script id="ai-index-data" type="application/json" set:html={JSON.stringify(indexData)} />
+  <script id="ai-evo-data" type="application/json" set:html={JSON.stringify(evolutionData)} />
   <script is:inline>
   (() => {
     const DATA = JSON.parse(document.getElementById('ai-index-data').textContent);
-    let activeIndustry = 'all', projSort = 'ads', techTab = 'models', indMetric = 'spendM', trendMode = 'edgar_ind';
+    const EVO = JSON.parse(document.getElementById('ai-evo-data').textContent);
+    let activeIndustry = 'all', projSort = 'ads', techTab = 'models', indMetric = 'spendM', trendMode = 'edgar_ind', activeEvo = (EVO.industries[0] || {}).slug || 'banking';
 
     const dl = (blob, name) => { const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); };
     const dlCSV = (rows, name) => dl(new Blob([rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }), name);
@@ -357,7 +388,45 @@ const updated = '1 December 2026';
       else dlCSV([['Series','Nov_2026_Baseline'], ['Claude_30d',2619], ['OpenAI_30d',2213], ['Claude_Code_30d',1887], ['Multi_Agent_Ads',282], ['Banking_Ads',188]], 'zavient-monthly-baseline.csv');
     });
 
-    updateIndustry(); renderInd('spendM'); renderTrend('edgar_ind');
+    const evoBar = document.getElementById('evo-pills');
+    evoBar.innerHTML = (EVO.industries || []).map(ind => `<button class="idx-btn ${ind.slug === activeEvo ? 'active' : ''}" data-evo="${ind.slug}">${ind.industry}</button>`).join('');
+    evoBar.querySelectorAll('[data-evo]').forEach(btn => btn.addEventListener('click', () => {
+      activeEvo = btn.dataset.evo;
+      evoBar.querySelectorAll('[data-evo]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderEvo();
+    }));
+
+    function renderEvo() {
+      const ind = (EVO.industries || []).find(x => x.slug === activeEvo) || EVO.industries[0];
+      if (!ind) return;
+      document.getElementById('evo-title').textContent = `${ind.industry}: how 3 leaders evolved (2022–2026)`;
+      document.getElementById('evo-summary').innerHTML = `<p><strong>2022–2026 arc:</strong> ${ind.industry_arc}</p><p><strong>Mid-market playbook:</strong> ${ind.mid_market_takeaway}</p>`;
+      document.getElementById('evo-grid').innerHTML = (ind.companies || []).map(c => {
+        const pay = c.max_pay_k ? ` · to $${c.max_pay_k}K` : '';
+        const jobTag = c.nov_2026_jobs ? `${c.nov_2026_jobs} live roles${pay}` : `${c.mentions_latest} 10-K mentions`;
+        return `<div class="evo-card">
+          <div class="evo-top">
+            <strong style="font-size:16px;">${c.company} <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);">(${c.ticker})</span></strong>
+            <span class="evo-badge">${jobTag}</span>
+          </div>
+          <ul class="evo-steps">
+            <li><strong>2022 (${c.mentions_2022}):</strong> ${c.stage_2022}</li>
+            <li><strong>2024 (${c.mentions_2024}):</strong> ${c.stage_2024}</li>
+            <li><strong>${c.latest_10k_year || '2026'} (${c.mentions_latest}):</strong> ${c.stage_2026}</li>
+          </ul>
+          <div class="evo-build"><strong>Building today:</strong> ${c.signature_build}</div>
+          <div class="evo-steal"><strong>Steal this:</strong> ${c.steal_this}</div>
+        </div>`;
+      }).join('');
+    }
+    document.getElementById('evo-csv-btn').addEventListener('click', () => {
+      const rows = [['Industry','Company','Ticker','10K_2022','10K_2024','10K_2026','Nov2026_Jobs','Max_Pay_K','Stage_2022','Stage_2024','Stage_2026','Signature_Build','Mid_Market_Playbook']];
+      (EVO.industries || []).forEach(ind => (ind.companies || []).forEach(c => rows.push([ind.industry, c.company, c.ticker, c.mentions_2022, c.mentions_2024, c.mentions_latest, c.nov_2026_jobs, c.max_pay_k || '', c.stage_2022, c.stage_2024, c.stage_2026, c.signature_build, c.steal_this])));
+      dlCSV(rows, 'zavient-builder-evolution-2022-2026.csv');
+    });
+
+    updateIndustry(); renderInd('spendM'); renderTrend('edgar_ind'); renderEvo();
   })();
   </script>
 
