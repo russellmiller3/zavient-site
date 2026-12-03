@@ -3,7 +3,9 @@
 // Shared shell for every page: head, fonts, nav, footer.
 // theme="blue" (26 Nov 2026) is the Zarlent-style light look used by the AI-work pages; other pages keep navy and gold.
 // `updated` (YYYY-MM-DD) becomes article:modified_time, which the self-updating sitemap reads as lastmod.
-const { title, description, noindex = false, theme = 'blue', canonical = '', updated = '' } = Astro.props;
+// `searchTask` (3 Dec 2026, SEO-ARCHITECTURE.md rule H1) is the question a searcher brings to this page, in their words.
+// The page's "Bottom line" box answers it on the first screen; tests/content-quality.test.mjs checks both.
+const { title, description, noindex = false, theme = 'blue', canonical = '', updated = '', searchTask = '' } = Astro.props;
 const fonts = theme === 'blue'
   ? 'https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap'
   : 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
@@ -23,6 +25,8 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
   {noindex && <meta name="robots" content="noindex, follow" />}
   {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
   {updated && <meta property="article:modified_time" content={updated} />}
+  <meta name="author" content="Russell Miller" />
+  {searchTask && <meta name="search-task" content={searchTask} />}
   <meta property="og:site_name" content="Zavient" />
   <meta property="og:type" content={pageUrl === 'https://zavient.com/' ? 'website' : 'article'} />
   <meta property="og:title" content={title} />

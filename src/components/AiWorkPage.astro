@@ -51,7 +51,7 @@ const PLAYBOOK_MAP = {
 };
 const playbookSlug = PLAYBOOK_MAP[page.id] || '';
 ---
-<Base title={`${d.title} | Zavient`} description={d.description} noindex={!isIndexed} theme="blue" canonical={`https://zavient.com${url}`} updated={d.updated}>
+<Base title={`${d.title} | Zavient`} description={d.description} noindex={!isIndexed} theme="blue" canonical={`https://zavient.com${url}`} updated={d.updated} searchTask={d.searchTask ?? d.title}>
   <header class="article-hero">
     <div class="wrap">
       <div class="label eyebrow">{eyebrow}</div>
@@ -71,8 +71,8 @@ const playbookSlug = PLAYBOOK_MAP[page.id] || '';
           {d.index && !tpl && <p class="on-page-cta">And at the end: <a href="#diagnostic">a free 30-minute diagnostic</a> of how to approach this with AI.</p>}
         </nav>
       )}
-      <p class="byline">By <a href="/about.html" rel="author">Zavient</a> &middot; updated <time datetime={d.updated}>{d.updated}</time></p>
-      {isIndexed && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, dateModified: d.updated, author: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/about.html' }, publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' }, mainEntityOfPage: `https://zavient.com${url}` })} />}
+      <p class="byline">By <a href="/about.html" rel="author">Russell Miller</a>, Zavient &middot; updated <time datetime={d.updated}>{d.updated}</time></p>
+      {isIndexed && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, dateModified: d.updated, author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html', worksFor: { '@type': 'Organization', name: 'Zavient' } }, publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' }, mainEntityOfPage: `https://zavient.com${url}` })} />}
     </div>
   </header>
   <article class="article-body">

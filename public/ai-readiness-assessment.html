@@ -6,7 +6,9 @@
 <title>AI readiness assessment: free 3-minute checker and score</title>
 <meta name="description" content="A free 3-minute AI readiness checker for firms of 40 to 500 people. Get a score out of 100, a score for each of five areas, and your first AI project.">
 <link rel="canonical" href="https://zavient.com/ai-readiness-assessment.html">
-<meta property="article:modified_time" content="2026-11-26">
+<meta property="article:modified_time" content="2026-12-03">
+<meta name="author" content="Russell Miller">
+<meta name="search-task" content="How ready is my company for AI, and where should we start?">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI readiness assessment: free 3-minute checker and score">
@@ -263,6 +265,30 @@ footer a:hover { color: var(--blue); }
     <noscript><section class="card"><p>This assessment needs JavaScript. Turn it on and reload, or email <a href="mailto:hello@zavient.com">hello@zavient.com</a> with two sentences on the work.</p></section></noscript>
   </div>
 
+  <section class="card guide" id="guide" aria-labelledby="g-h">
+    <h2 id="g-h">What your score means, and what to do next</h2>
+    <h3>Where companies your size stand</h3>
+    <p data-fn>If you haven't started with AI, you're with most companies your size. In November 2026 the Census Bureau found that 33% of US companies with 50 to 99 people had used AI in the last two weeks. At 100 to 249 people it was 35%, and at 250 or more it was 44%.[^17]</p>
+    <p data-fn>Using AI isn't the same as getting value from it. Only 22% of IT risk and audit professionals say AI's return has met or beaten expectations.[^23] That gap is what the five areas below try to close.</p>
+    <h3>The five areas, and why each one is on the list</h3>
+    <ul>
+      <li data-fn><strong>The work:</strong> Pick one job and decide how you'll measure it before you buy anything. Companies that measure see strong returns far more often.[^22]</li>
+      <li data-fn><strong>The data:</strong> Data quality is the top barrier to scaling AI in the middle market.[^14] If the information for that job lives in five inboxes, fix that first.</li>
+      <li data-fn><strong>The people:</strong> Staff resistance tops the mid-market barrier list.[^13] Your team is probably using AI already: 6 in 10 small and mid-market owners say employees use public AI apps for work.[^16]</li>
+      <li data-fn><strong>The guardrails:</strong> Only 36% of those owners have a written AI policy.[^16] The US standards body (NIST) puts a written policy first.[^6] A one-page policy and a named person who checks the output cover most of it.</li>
+      <li data-fn><strong>The systems:</strong> Getting your software to connect is a top barrier, at 35% in one mid-market survey.[^13] Check what your current software already does before you add more.</li>
+    </ul>
+    <h3>What to do at each stage</h3>
+    <ul>
+      <li><strong>0 to 39, clear the runway:</strong> Fix your lowest bar first. Most often that's a written policy, or getting the data for one job into one place. Don't buy software yet.</li>
+      <li><strong>40 to 69, ready for a first win:</strong> Take the one job your result names. Time 20 real items by hand this week, then test AI against that number, not against a vendor's claim.</li>
+      <li><strong>70 to 100, ready to scale:</strong> You have a working base. The risk now is spreading too thin. Write down what the first project saved before you start the second.</li>
+    </ul>
+    <h3>What this check can't tell you</h3>
+    <p>It's nine questions answered by one person. It can't see your data, your systems or how your team really works. Treat the score as the start of a conversation with your team, not a grade.</p>
+    <p>If you want a second opinion, <a href="https://calendar.app.google/2xXiMLiamRFtfFKH9">book the free 30-minute diagnostic</a>. We go through the same five areas using one real job from your company, and you leave with the first step written down.</p>
+  </section>
+
   <details class="card method" id="method">
     <summary><h3 id="m-h" style="display:inline">How the score works</h3></summary>
     <ul>
@@ -400,9 +426,15 @@ function rich(s) {
     .replace(/<\/sup><sup class="fn">/g, ",");
 }
 function renderFootnotes() {
-  const src = document.getElementById("method").innerHTML + JSON.stringify(C);
+  const src = document.getElementById("guide").innerHTML + document.getElementById("method").innerHTML + JSON.stringify(C);
   src.replace(/\[\^(\w+)\]/g, (m, id) => { fnNum(id); return m; });
+  // Footnoted static text: the method list and the guide's [data-fn] lines (their bold lead-in is kept).
   document.querySelectorAll("#method li").forEach(li => li.innerHTML = rich(li.textContent));
+  document.querySelectorAll("#guide [data-fn]").forEach(el => {
+    const lead = el.querySelector("strong");
+    const rest = lead ? el.textContent.slice(lead.textContent.length) : el.textContent;
+    el.innerHTML = (lead ? `<strong>${esc(lead.textContent)}</strong>` : "") + rich(rest);
+  });
   document.getElementById("fn-list").innerHTML = fnOrder.map((id, k) => {
     const f = C.footnotes[id];
     if (!f) return "";

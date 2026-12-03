@@ -47,7 +47,7 @@ Each entry says what the capability does and points to its code, its tests and i
 ### From the ledger (0)
 
 
-### Code files no capability names (77)
+### Code files no capability names (79)
 
 Each one is either part of a capability above that does not list it yet, or a capability not yet written up.
 
@@ -90,12 +90,14 @@ Each one is either part of a capability above that does not list it yet, or a ca
 - `scripts/fix-acronyms-2026-11-28.mjs`: One-off content fix (28 Nov 2026) for the fund acronyms added to src/lib/acronyms.mjs: each page gets the term
 - `scripts/indexnow.mjs`: Tells IndexNow (Bing, Yandex, Seznam, Naver and others) which pages are new or changed after a deploy.
 - `scripts/new-page.mjs`: Start a new page from its golden template (26 Nov 2026).
+- `scripts/sync-voice-checker.mjs`: Copies Russell's "sounds human" checker (the longform-article skill) into this repo, so the site build can run it
 - `scripts/templates-doc.mjs`: Writes docs/golden-templates.md from src/lib/page-types.mjs, so the readable spec never drifts from the code.
 - `src/integrations/footnotes.mjs`: Build step (28 Nov 2026): put every rendered footnote after its punctuation, on every built page, hand-written ones
 - `src/integrations/sitemap.mjs`: Self-updating sitemap and llms.txt generator (26-27 Nov 2026).
 - `src/lib/acronyms.mjs`: Acronym rule (26 Nov 2026). Russell's standing rule: no undefined shorthand; spell out every acronym on first use.
 - `src/lib/answer-first.mjs`: Answer-first rule (Russell, 26 Nov 2026: "MAKE SURE TO ANSWER THE QUESTIONS ... Rule").
 - `src/lib/canonical-sources.mjs`: Canonical sources (round 6, 26 Nov 2026). Russell: "Make it so every fix is structual to templates so it doesnt reoccur".
+- `src/lib/content-quality.mjs`: Human rules for every indexable page (SEO-ARCHITECTURE.md, "Rule #1" and rules H1 to H8, 3 Dec 2026).
 - `src/lib/edgar-hits.mjs`: EDGAR own-data hit lists (round 5, 26 Nov 2026). The build thread found an own-data count ("agentic" in filings)
 - `src/lib/every-page.mjs`: Checks that hold on every page, indexed or not (28 Nov 2026). The build's page check runs with --indexed, so a
 - `src/lib/fetch-source.mjs`: Fetch a cited source for the live figure check (scripts/check-source-figures.mjs), 28 Nov 2026.
@@ -140,9 +142,9 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `docs` | 114 |  |
 | `drafts` | 2 |  |
 | `public` | 19 |  |
-| `scripts` | 12 |  |
-| `src` | 131 |  |
-| `tests` | 20 |  |
+| `scripts` | 13 |  |
+| `src` | 135 |  |
+| `tests` | 22 |  |
 | `worker` | 13 |  |
 
 ### Every code file, its capability and its tests
@@ -151,7 +153,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 
 - `archive/site-2026-11-26/api/auth.js`: api-docs-read: GitHub OAuth web-app flow, audited in one pass. Capability: none named. Tests: none found by name or import.
 - `archive/site-2026-11-26/api/callback.js`: api-docs-read: GitHub OAuth web-app flow (steps 3-4), audited in one pass. Capability: none named. Tests: none found by name or import.
-- `archive/site-2026-11-26/public/scripts.js`: (function initIcons() { Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs`, `tests/padding.test.mjs` and 2 more.
+- `archive/site-2026-11-26/public/scripts.js`: (function initIcons() { Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs`, `tests/content-quality.test.mjs` and 3 more.
 - `astro.config.mjs`: import { defineConfig } from 'astro/config'; Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/job-data/analyze_sample.py`: Exact-match analysis of one pull of ads (default: the 25 Nov 2026 sample): drops reposts (same company + same title), Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/job-data/count_ads.py`: Free counts from jobspipe's count endpoint (treg jobspipe.jobs.search.count), used to price a full job-ad database Capability: none named. Tests: none found by name or import.
@@ -188,12 +190,14 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `scripts/fix-acronyms-2026-11-28.mjs`: One-off content fix (28 Nov 2026) for the fund acronyms added to src/lib/acronyms.mjs: each page gets the term Capability: none named. Tests: none found by name or import.
 - `scripts/indexnow.mjs`: Tells IndexNow (Bing, Yandex, Seznam, Naver and others) which pages are new or changed after a deploy. Capability: none named. Tests: none found by name or import.
 - `scripts/new-page.mjs`: Start a new page from its golden template (26 Nov 2026). Capability: none named. Tests: none found by name or import.
+- `scripts/sync-voice-checker.mjs`: Copies Russell's "sounds human" checker (the longform-article skill) into this repo, so the site build can run it Capability: none named. Tests: `tests/content-quality.test.mjs`.
 - `scripts/templates-doc.mjs`: Writes docs/golden-templates.md from src/lib/page-types.mjs, so the readable spec never drifts from the code. Capability: none named. Tests: none found by name or import.
 - `src/integrations/footnotes.mjs`: Build step (28 Nov 2026): put every rendered footnote after its punctuation, on every built page, hand-written ones Capability: none named. Tests: `tests/check-gaps.test.mjs`.
 - `src/integrations/sitemap.mjs`: Self-updating sitemap and llms.txt generator (26-27 Nov 2026). Capability: none named. Tests: none found by name or import.
 - `src/lib/acronyms.mjs`: Acronym rule (26 Nov 2026). Russell's standing rule: no undefined shorthand; spell out every acronym on first use. Capability: none named. Tests: `tests/check-gaps.test.mjs`, `tests/structural-checks.test.mjs`, `tests/template-fixes.test.mjs`.
 - `src/lib/answer-first.mjs`: Answer-first rule (Russell, 26 Nov 2026: "MAKE SURE TO ANSWER THE QUESTIONS ... Rule"). Capability: none named. Tests: `tests/answer-first.test.mjs`, `tests/answer-rules.test.mjs`, `tests/structural-checks.test.mjs`.
 - `src/lib/canonical-sources.mjs`: Canonical sources (round 6, 26 Nov 2026). Russell: "Make it so every fix is structual to templates so it doesnt reoccur". Capability: none named. Tests: `tests/fortune-note.test.mjs`, `tests/round6-checks.test.mjs`.
+- `src/lib/content-quality.mjs`: Human rules for every indexable page (SEO-ARCHITECTURE.md, "Rule #1" and rules H1 to H8, 3 Dec 2026). Capability: none named. Tests: `tests/content-quality.test.mjs`.
 - `src/lib/edgar-hits.mjs`: EDGAR own-data hit lists (round 5, 26 Nov 2026). The build thread found an own-data count ("agentic" in filings) Capability: none named. Tests: `tests/round5-checks.test.mjs`.
 - `src/lib/every-page.mjs`: Checks that hold on every page, indexed or not (28 Nov 2026). The build's page check runs with --indexed, so a Capability: none named. Tests: `tests/padding.test.mjs`, `tests/structural-checks.test.mjs`.
 - `src/lib/fetch-source.mjs`: Fetch a cited source for the live figure check (scripts/check-source-figures.mjs), 28 Nov 2026. Capability: none named. Tests: `tests/check-gaps.test.mjs`.
@@ -223,7 +227,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `worker/ask-ai-kit/search.mjs`: export const INDEX_PATH = '/_ask-ai-index.json'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/transcripts.mjs`: import { json, uuid } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/usage.mjs`: import { json } from './common.mjs'; Capability: none named. Tests: none found by name or import.
-- `worker/ask-ai-kit/voice.mjs`: import { json, text, uuid } from './common.mjs'; Capability: none named. Tests: none found by name or import.
+- `worker/ask-ai-kit/voice.mjs`: import { json, text, uuid } from './common.mjs'; Capability: none named. Tests: `tests/content-quality.test.mjs`.
 - `worker/index.js`: Cloudflare Worker in front of the static site (dist/). Static files are served by Cloudflare directly; this Capability: none named. Tests: `tests/seo-architecture.test.mjs`, `tests/tracking-alerts.test.mjs`.
 - `worker/tracking-alerts.js`: Recipient details stay in private KV, not in the public site or repository. Capability: none named. Tests: `tests/tracking-alerts.test.mjs`.
 
@@ -527,11 +531,11 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
 | `public/` |  |  | unknown | 19 | unknown | 19 | 2026-12-03 |
-| `src/` |  |  | unknown | 131 | unknown | 131 | 2026-12-03 |
-| `tests/` |  |  | unknown | 20 | unknown | 20 | 2026-12-03 |
+| `src/` |  |  | unknown | 135 | unknown | 135 | 2026-12-03 |
+| `tests/` |  |  | unknown | 22 | unknown | 22 | 2026-12-03 |
 | `worker/` |  |  | unknown | 13 | unknown | 13 | 2026-12-03 |
 | `docs/` |  |  | unknown | 114 | unknown | 114 | 2026-12-01 |
-| `scripts/` |  |  | unknown | 12 | unknown | 12 | 2026-12-01 |
+| `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-01 |
 | `ask-ai-migrations/` |  |  | unknown | 3 | unknown | 3 | 2026-11-28 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
 | `drafts/` |  |  | unknown | 2 | unknown | 2 | 2026-11-26 |
@@ -548,12 +552,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 18 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 21 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 272 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 38 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 272 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 272 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 19 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 22 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 273 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 39 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 273 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 273 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -568,6 +572,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-03 | SEO-ARCHITECTURE.md: live Search Console inspection results and index requests (3 Dec 2026) |
 | 2026-12-03 | SEO rules: one address per page, each rule a build-failing check |
 | 2026-12-03 | README: log the home-page founder card |
 | 2026-12-03 | Home page: founder photo and LinkedIn link in 'Who you work with' for social proof |
@@ -587,7 +592,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-11-29 | Answer questions about Zavient itself and keep chat working when the AI is down |
 | 2026-11-29 | Test direct tracking email alert delivery |
 | 2026-11-29 | Resubmit every live sitemap URL to IndexNow |
-| 2026-11-28 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

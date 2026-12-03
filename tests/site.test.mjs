@@ -37,7 +37,11 @@ test('every AI-work page is built with the offer and at least one source link', 
       assert.ok(!sitemap.includes(urlFor(data, s)), `${s}: noindex page listed in sitemap`);
     }
     assert.match(html, /href="\/ai-readiness-assessment\.html"/, `${s}: readiness check link missing`);
-    assert.doesNotMatch(html, /Russell/, `${s}: names Russell; only the About page may`);
+    // Only the About page talks about Russell (26 Nov 2026). Since 3 Dec 2026 each page names him as its author
+    // (rule H7 in SEO-ARCHITECTURE.md), so the byline, the author tag and the structured-data author are allowed.
+    const withoutAuthor = html.replace(/<p class="byline">[\s\S]*?<\/p>/, '').replace(/<meta name="author"[^>]*>/, '')
+      .replace(/"author":\{"@type":"Person","name":"Russell Miller"/, '');
+    assert.doesNotMatch(withoutAuthor, /Russell/, `${s}: names Russell outside the author line; only the About page may`);
     const sources = html.split(/<h2[^>]*>Sources<\/h2>/)[1] || '';
     assert.match(sources, /<a href="https?:\/\//, `${s}: no source link`);
   }

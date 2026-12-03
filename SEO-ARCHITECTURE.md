@@ -1,5 +1,12 @@
 # SEO architecture rules for zavient.com
 
+## Rule #1: every page helps a person do what they searched for
+
+Russell's words (3 Dec 2026): "every page should help humans do what they are searching for, and content should
+sound human." Every other rule here serves this one. Google ranks pages that answer the searcher, and a reader who
+gets the answer is the reader who books a call. The human rules H1 to H8 below turn rule #1 into checks that fail
+the build.
+
 **Why this exists:** Google indexes a site well when each page has exactly one address. On 3 Dec 2026, Search
 Console showed 13 zavient.com addresses as not indexed. Five were the home page with a `?tid=…` tag added.
 Google treated each one as a second copy of the home page. These rules keep every page at one clean address.
@@ -29,6 +36,62 @@ checks that its check fails. So every check below is known to bite.
 | 9 | No orphan pages. Every sitemap page has at least one link in from another page. | Inbound-link count. |
 | 10 | `robots.txt` allows crawling and names `https://zavient.com/sitemap.xml`. | `robots.txt` parse. |
 | 11 | Only zavient.com is indexed. Preview and `*.workers.dev` hosts send `X-Robots-Tag: noindex`. | Server header, tested on 3 preview hostnames. |
+
+## Human rules H1 to H8 (rule #1, made checkable)
+
+These apply to every indexable page: every built page without a `noindex` tag. A page that breaks one fails
+`npm run build`, so it never deploys. Each rule is broken once on purpose in a throwaway page, and the test checks
+that its check fires.
+
+- Checker: `src/lib/content-quality.mjs` (`contentProblems` reads `dist/`). Every threshold is a named constant at
+  the top of that file, so the Zarlent site can copy the file and change only those lines.
+- Tests: `tests/content-quality.test.mjs` (the real site, a healthy throwaway page, 15 deliberate faults, and the
+  allowances) and `tests/phone-width.test.mjs` (H8).
+
+| # | Rule | Enforced by |
+|---|------|-------------|
+| H1 | The page names the question its reader searched for, and its first screen answers it. | A `search-task` meta tag that ends in `?` (from the page's `searchTask` field; AI-work guides use their title). A "Bottom line" (`.bluf`) or `.dek` block must start within the first 250 body words (`FIRST_SCREEN_WORDS`). |
+| H2 | The page sounds human. | Russell's "sounds human" checker from the `longform-article` skill runs on Zavient's own words. Any kill-list hit fails (`MAX_VOICE_ERRORS = 0`). Quotations, cited source titles and footnote markers are skipped, because those are other people's words. |
+| H3 | The page has real substance. | At least 500 words of body text (`MIN_BODY_WORDS`), not counting the menu, footer or scripts. Only the privacy notice is exempt (`THIN_PAGE_EXEMPT`): padding a legal notice would not help anyone. |
+| H4 | The search-result snippet is complete. | The meta description is 120 to 160 characters. Shorter wastes the snippet; longer gets cut off. |
+| H5 | Every link says where it goes. | No empty links, and no link whose whole text is "click here", "here", "read more", "learn more" and the like (`BANNED_LINK_TEXT`). |
+| H6 | Every image is described. | Every `<img>` has alt text, or is marked decorative with `alt=""` plus `role="presentation"`, `role="none"` or `aria-hidden="true"`. |
+| H7 | A named person stands behind the page, with a date. | `<meta name="author" content="Russell Miller">`, an `article:modified_time` date, and a visible byline that names Russell Miller (`AUTHOR_NAME`). |
+| H8 | The page reads on a phone. | Headless Chrome loads each page on a 390 px wide screen. The page must not scroll sideways. A box that scrolls on purpose, such as a wide table in a wrapper, is allowed. |
+
+**Russell's name on guide pages.** On 26 Nov 2026 Russell ruled that only the About page talks about him. H7 now
+names him as each page's author. So the site test allows his name in exactly three places: the byline, the author
+meta tag and the structured-data author. Anywhere else on a guide page still fails. To go back to "By Zavient",
+change `AUTHOR_NAME` and the bylines; the H7 check follows.
+
+**Words the voice checker bans that are correct on one page** (`VOICE_ALLOWED`, each with its reason):
+
+- "synergies" and "synergy" on the post-merger guide: the M&A term for the gains a deal is priced on.
+- "synergies" on the guides hub (`ai-work.html`): it names that guide.
+- "best-in-class" on the invoice guide: APQC's name for its top benchmark tier, used as the label of that data.
+
+**The voice checker lives in two places.** The master copy is in Russell's `longform-article` skill
+(`~/.claude/skills/longform-article`). Cloudflare's build machine cannot see that folder, so
+`src/lib/vendor/longform/` holds a copy. After the skill changes, run `node scripts/sync-voice-checker.mjs`. A test
+fails on Russell's Mac when the copy differs from the skill.
+
+**H8 runs on Russell's Mac only.** It needs Chrome and `~/.claude/scripts/web-phone-width.mjs`. Cloudflare has
+neither, so the test skips there. Every local `npm run build` runs it before a push.
+
+**What these rules fixed on 3 Dec 2026** (measured on the 91 built pages):
+
+| Page | Before | After |
+|------|--------|-------|
+| `ai-readiness-assessment.html` | 155 words: a quiz with no explanation | 594 words: what each score means, where companies your size stand (Census, ISACA), the five areas and why each counts, and what to do at each stage, all footnoted |
+| `privacy.html` | 396 words | 399 words, exempt as a legal notice |
+| Every other indexable page | 644 words or more | unchanged |
+
+- H1: 90 pages had no `search-task` tag. All now carry one; 8 standalone pages got a question written for them.
+- H2: 7 AI tells on 4 guides were rewritten in plain words. The kill list itself had a false positive ("to
+  summarize" used as a verb); that was fixed in the skill.
+- H4: 7 descriptions were outside 120 to 160 characters and were rewritten from what each page already says.
+- H7: every page said "By Zavient" or had no author. All now name Russell Miller, with a date.
+- H5, H6 and H8: no faults found.
 
 ## What is allowed
 

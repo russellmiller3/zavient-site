@@ -42,6 +42,15 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-12-03: Added Russell's rule #1 ("every page should help humans do what they are searching for, and content
+  should sound human") and human rules H1 to H8 to `SEO-ARCHITECTURE.md`, each a build-failing check
+  (`src/lib/content-quality.mjs`, `tests/content-quality.test.mjs`, `tests/phone-width.test.mjs`). Every page now
+  states its searcher's question (`searchTask`), names Russell Miller as author with a date, and passes Russell's
+  "sounds human" checker (copied into `src/lib/vendor/longform/`; refresh with `node scripts/sync-voice-checker.mjs`).
+  The readiness check went from 155 to 594 words with a sourced guide to what each score means. Why: Russell asked
+  for thin pages to be beefed up, for human-friendly pages, and for checklists that structurally cannot regress.
+  Proof: `npm run build` passes 211 tests, 17 of them breaking a rule on purpose.
+
 - 2026-12-03: Added the SEO structure rules (`SEO-ARCHITECTURE.md`) with one build-failing check each
   (`src/lib/seo-architecture.mjs`, `tests/seo-architecture.test.mjs`). The server now 301s any `?` page address
   (Search Console listed 5 home-page `?tid=…` copies as duplicates) to the clean address. It keeps analytics tags.
