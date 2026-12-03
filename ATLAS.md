@@ -13,6 +13,7 @@ Every number below is recounted at session start.
 ## Built since the last ledger review (listed automatically)
 
 - `src/lib/seo-architecture.mjs`: Checks a built site folder against the SEO structure rules in SEO-ARCHITECTURE.md (3 Dec 2026).
+- changed: SEO rules: one address per page, each rule a build-failing check
 
 ## Missing: the only open work
 

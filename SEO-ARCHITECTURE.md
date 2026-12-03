@@ -55,4 +55,11 @@ checks that its check fails. So every check below is known to bite.
   - 1 noindex: the cost-estimator embed. This is correct.
   - 1 not found: `/insights`. It now 301s to `/`.
   - 3 crawled but not indexed: `press.html`, `ai-rules/ai-model-risk-management.html` and
-    `ai-consulting/ai-consulting-small-business.html`. Indexing was requested.
+    `ai-consulting/ai-consulting-small-business.html`. Google's 26 Nov crawl of the last page found no canonical
+    tag; canonicals were added 27 Nov.
+- **Live inspection, 3 Dec 2026:** 81 of the 90 sitemap pages were in the indexed list. URL inspection showed 5 of
+  the other 9 already on Google. That left 4 truly not on Google: small-business consulting, model-risk, AI legal
+  research ("discovered, not indexed") and AI for legal teams ("unknown to Google").
+- **Actions, 3 Dec 2026:** sitemap resubmitted (Success, 90 pages). Indexing requested for those 4 pages plus the
+  home page (changed that day). 12 old addresses (`/insights/…`, `/ai-offer.html`) are still indexed. They now
+  301, so Google drops them on its own.
