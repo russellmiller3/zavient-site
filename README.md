@@ -49,7 +49,7 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
   "sounds human" checker (copied into `src/lib/vendor/longform/`; refresh with `node scripts/sync-voice-checker.mjs`).
   The readiness check went from 155 to 594 words with a sourced guide to what each score means. Why: Russell asked
   for thin pages to be beefed up, for human-friendly pages, and for checklists that structurally cannot regress.
-  Proof: `npm run build` passes 211 tests, 17 of them breaking a rule on purpose.
+  Proof: `npm run build` passes 213 tests, 19 of them breaking a rule on purpose.
 
 - 2026-12-03: Added the SEO structure rules (`SEO-ARCHITECTURE.md`) with one build-failing check each
   (`src/lib/seo-architecture.mjs`, `tests/seo-architecture.test.mjs`). The server now 301s any `?` page address

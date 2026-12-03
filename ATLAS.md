@@ -10,7 +10,7 @@ Every number below is recounted at session start.
 ## Already built: extend it, never rebuild it
 
 - **SEO structure rules 1 to 11: one clean address per page, a server 301 for any ? page address, preview hosts noindexed; each rule a build-failing check (23 deliberate faults, 3 Dec 2026)**. evidence: `SEO-ARCHITECTURE.md`.
-- **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 211 tests pass, 17 break a rule on purpose (3 Dec 2026)**. evidence: `SEO-ARCHITECTURE.md`.
+- **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 213 tests pass, 19 break a rule on purpose (3 Dec 2026)**. evidence: `SEO-ARCHITECTURE.md`.
 
 ## Missing: the only open work
 

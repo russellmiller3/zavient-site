@@ -112,8 +112,9 @@ export function contentProblems(distDir, site = 'https://zavient.com', { killLis
     if (author !== AUTHOR_NAME) out.H7.push(`${rel}: author is ${author ? `"${author}"` : 'missing'}`);
     const date = attr(meta(html, 'property', 'article:modified_time') || '', 'content');
     if (!/^\d{4}-\d{2}-\d{2}/.test(date || '')) out.H7.push(`${rel}: no updated date`);
-    const by = html.indexOf('class="byline"');
-    if (by >= 0 && !html.slice(by, by + 300).includes(AUTHOR_NAME)) out.H7.push(`${rel}: byline does not name ${AUTHOR_NAME}`);
+    const by = html.search(/class="(?:[^"]*\s)?byline[\s"]/);
+    if (by < 0) out.H7.push(`${rel}: no visible byline (class="byline")`);
+    else if (!html.slice(by, by + 300).includes(AUTHOR_NAME)) out.H7.push(`${rel}: byline does not name ${AUTHOR_NAME}`);
   }
   return out;
 }

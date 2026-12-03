@@ -45,7 +45,7 @@ that its check fires.
 
 - Checker: `src/lib/content-quality.mjs` (`contentProblems` reads `dist/`). Every threshold is a named constant at
   the top of that file, so the Zarlent site can copy the file and change only those lines.
-- Tests: `tests/content-quality.test.mjs` (the real site, a healthy throwaway page, 15 deliberate faults, and the
+- Tests: `tests/content-quality.test.mjs` (the real site, a healthy throwaway page, 17 deliberate faults, and the
   allowances) and `tests/phone-width.test.mjs` (H8).
 
 | # | Rule | Enforced by |
@@ -56,7 +56,7 @@ that its check fires.
 | H4 | The search-result snippet is complete. | The meta description is 120 to 160 characters. Shorter wastes the snippet; longer gets cut off. |
 | H5 | Every link says where it goes. | No empty links, and no link whose whole text is "click here", "here", "read more", "learn more" and the like (`BANNED_LINK_TEXT`). |
 | H6 | Every image is described. | Every `<img>` has alt text, or is marked decorative with `alt=""` plus `role="presentation"`, `role="none"` or `aria-hidden="true"`. |
-| H7 | A named person stands behind the page, with a date. | `<meta name="author" content="Russell Miller">`, an `article:modified_time` date, and a visible byline that names Russell Miller (`AUTHOR_NAME`). |
+| H7 | A named person stands behind the page, with a date. | `<meta name="author" content="Russell Miller">`, an `article:modified_time` date, and a visible byline (any element with class `byline`) that names Russell Miller (`AUTHOR_NAME`). A page with no byline fails. |
 | H8 | The page reads on a phone. | Headless Chrome loads each page on a 390 px wide screen. The page must not scroll sideways. A box that scrolls on purpose, such as a wide table in a wrapper, is allowed. |
 
 **Russell's name on guide pages.** On 26 Nov 2026 Russell ruled that only the About page talks about him. H7 now

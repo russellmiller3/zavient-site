@@ -31,12 +31,12 @@ const page = (o = {}) => {
     task: 'Can AI pay our invoices?', author: 'Russell Miller', date: '2026-12-03',
     desc: 'How a 200-person firm can let AI read and code invoices while people approve each payment, with costs, rules and a test plan.',
     answer: '<div class="bluf"><ul><li>Yes, for reading and coding. People still approve the payment.</li></ul></div>',
-    before: '', body: `<p>${filler}</p>`, links: '<a href="/a.html">the invoice guide</a>', img: '<img src="/x.png" alt="An invoice with its fields marked">', ...o,
+    byline: '<p class="byline">By Russell Miller, Zavient &middot; updated 3 December 2026</p>', before: '', body: `<p>${filler}</p>`, links: '<a href="/a.html">the invoice guide</a>', img: '<img src="/x.png" alt="An invoice with its fields marked">', ...o,
   };
   return `<!doctype html><html><head><title>T</title><meta name="description" content="${p.desc}">` +
     (p.author ? `<meta name="author" content="${p.author}">` : '') + (p.date ? `<meta property="article:modified_time" content="${p.date}">` : '') +
     (p.task ? `<meta name="search-task" content="${p.task}">` : '') +
-    `</head><body><nav>Menu</nav><header><h1>${p.task || 'Invoices'}</h1>${p.before}${p.answer}</header><main>${p.body}${p.links}${p.img}</main><footer>f</footer></body></html>`;
+    `</head><body><nav>Menu</nav><header><h1>${p.task || 'Invoices'}</h1>${p.before}${p.answer}${p.byline}</header><main>${p.body}${p.links}${p.img}</main><footer>f</footer></body></html>`;
 };
 
 const failing = (pages) => {
@@ -67,6 +67,8 @@ const faults = [
   ['H7', 'no named author', { author: '' }],
   ['H7', 'the company as author', { author: 'Zavient' }],
   ['H7', 'no updated date', { date: '' }],
+  ['H7', 'no visible byline', { byline: '' }],
+  ['H7', 'a byline that names the company only', { byline: '<p class="byline">By Zavient</p>' }],
 ];
 for (const [rule, what, o] of faults) {
   test(`rule ${rule} (${RULES[rule]}) fails on ${what}`, () => assert.deepEqual(failing({ 'a.html': page(o) }), [rule]));
