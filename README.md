@@ -16,11 +16,14 @@ The public site for Zavient LLC. Pushing to `master` on GitHub publishes it thro
   soon as it builds, and `npm test` fails if any indexable page is missing.
 - On every push to `master`, `.github/workflows/indexnow.yml` sends IndexNow (Bing and others) the URLs that are new
   or changed, after the live site serves the new sitemap. Google reads the sitemap from `robots.txt` and Search Console.
+- [SEO-ARCHITECTURE.md](SEO-ARCHITECTURE.md) lists the 11 rules that keep each page at one address (no `?` links,
+  one canonical, clean sitemap, no orphans, previews noindex). Each rule has a check in
+  `tests/seo-architecture.test.mjs`, so a build that breaks one fails and does not deploy.
 
 ## Hosting (Cloudflare)
 
 - `wrangler.jsonc` serves `dist/` as Workers static assets. `html_handling` is `none`, so `/about.html` stays the address (every other mode redirects it to `/about`).
-- `worker/index.js` runs first on all routes (`run_worker_first: true`) to 301-redirect `www.zavient.com/*` and `/index.html` to canonical apex URLs, serve `/` from `/index.html`, and handle `/api/lead` and `/api/t/*`.
+- `worker/index.js` runs first on all routes (`run_worker_first: true`). It 301-redirects `www.zavient.com/*`, `/index.html` and any `?` page address (analytics tags excepted) to the one canonical address. It sends `X-Robots-Tag: noindex` on every host but zavient.com, serves `/` from `/index.html`, and handles `/api/lead` and `/api/t/*`.
 - `public/_redirects` holds the old-page redirects. It mirrors `vercel.json`, and a test keeps the two lists equal.
 - Cloudflare setup (connected 26 Nov 2026, Worker `zavient-site`):
   - Workers & Pages, then Create, then Continue with GitHub, then `zavient-site`. The GitHub app sees this repo only.
@@ -38,6 +41,13 @@ The public site for Zavient LLC. Pushing to `master` on GitHub publishes it thro
 Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instructions, site scope, starter questions, private chat archive, and visitor email. It also documents usage reports and the deployment checks.
 
 ## Change log
+
+- 2026-12-03: Added the SEO structure rules (`SEO-ARCHITECTURE.md`) with one build-failing check each
+  (`src/lib/seo-architecture.mjs`, `tests/seo-architecture.test.mjs`). The server now 301s any `?` page address
+  (Search Console listed 5 home-page `?tid=…` copies as duplicates) to the clean address. It keeps analytics tags.
+  Preview hosts now send noindex. The ROI calculator's share link uses `#` instead of `?`. Why: Russell asked for no
+  parameter addresses and for SEO rules that cannot regress. Proof: `npm run build` 188 of 188 pass; every rule was
+  broken on purpose and its check failed.
 
 - 2026-12-03: The home page's "Who you work with" section now shows Russell's photo, a one-line record and a
   LinkedIn link (reusing the About page's `founder-card` style). Why: the home page named "an experienced operator"

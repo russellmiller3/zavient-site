@@ -561,12 +561,14 @@ function roiLever(p) {
     const p = read(); const q = new URLSearchParams({ workflow: state.wf });
     const map = { V: 'volume', T: 'minutes', C: 'rate', s: 'share', R: 'review', B: 'build', run: 'run', e: 'rework', a: 'adoption', M: 'ramp', k: 'keep', buf: 'buffer' };
     for (const [f, n] of Object.entries(map)) q.set(n, PCT.includes(f) ? +(p[f] * 100).toFixed(1) : +p[f].toFixed(2));
-    return location.origin + location.pathname + '?' + q.toString();
+    // Inputs ride after '#', never '?': search engines ignore the fragment, so a shared link is never a second page.
+    return location.origin + location.pathname + '#' + q.toString();
   }
 
-  // Prefill from the address, so the cost estimator and other tools can hand off: ?workflow=ap&volume=1500&build=40000&run=800
+  // Prefill from the address, so the cost estimator and other tools can hand off: #workflow=ap&volume=1500&build=40000&run=800
+  // Links shared before 3 Dec 2026 used '?workflow=...'; those still load.
   function fromUrl() {
-    const q = new URLSearchParams(location.search);
+    const q = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search);
     let wf = (q.get('workflow') || '').toLowerCase();
     wf = P[wf] ? wf : ALIAS[wf] || 'support';
     loadPreset(wf);

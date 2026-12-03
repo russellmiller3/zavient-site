@@ -112,16 +112,47 @@ function handleClickRedirect(url, request, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const res = await route(request, env, ctx);
+    // SEO rule 12 (SEO-ARCHITECTURE.md): only zavient.com may be indexed. Branch previews and the workers.dev
+    // address serve the same pages, so they say noindex in a header that covers every file type.
+    if (new URL(request.url).hostname === 'zavient.com') return res;
+    const out = new Response(res.body, res);
+    out.headers.set('X-Robots-Tag', 'noindex');
+    return out;
+  },
+};
+
+// Analytics tags Plausible reads from the address. A page address carrying only these is served as is (its
+// canonical tag names the clean address), so a visit from a tagged link is still credited to its source.
+const TRACKING_PARAM = /^(?:utm_[a-z]+|ref|source|gclid|fbclid|msclkid)$/i;
+const isPagePath = (p) => !p.startsWith('/api/') && (p.endsWith('/') || p.endsWith('.html') || !/\.[a-z0-9]+$/i.test(p));
+
+// SEO rules 1 and 5 (SEO-ARCHITECTURE.md): one address per page, reached in one 301 hop. www goes to the apex,
+// /index.html goes to /, and any other value after '?' on a page address (such as /?tid=x or
+// ?workflow=ap) moves after '#', which search engines ignore and the free tools read. Returns null when the
+// address is already canonical.
+export function canonicalPageUrl(href) {
+  const url = new URL(href);
+  let moved = false;
+  if (url.hostname === 'www.zavient.com') { url.hostname = 'zavient.com'; moved = true; }
+  if (url.pathname === '/index.html') { url.pathname = '/'; moved = true; }
+  if (url.search && isPagePath(url.pathname)) {
+    const keep = new URLSearchParams();
+    const move = new URLSearchParams();
+    for (const [k, v] of url.searchParams) (TRACKING_PARAM.test(k) ? keep : move).append(k, v);
+    if ([...move].length) {
+      url.search = keep.toString();
+      url.hash = move.toString();
+      moved = true;
+    }
+  }
+  return moved ? url.toString() : null;
+}
+
+async function route(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.hostname === 'www.zavient.com') {
-      url.hostname = 'zavient.com';
-      if (url.pathname === '/index.html') url.pathname = '/';
-      return Response.redirect(url.toString(), 301);
-    }
-    if (url.pathname === '/index.html') {
-      url.pathname = '/';
-      return Response.redirect(url.toString(), 301);
-    }
+    const canonical = canonicalPageUrl(request.url);
+    if (canonical) return Response.redirect(canonical, 301);
     if (Object.hasOwn(askRoutes, url.pathname)) {
       const { method, handler, limit } = askRoutes[url.pathname];
       if (request.method !== method) return new Response('method not allowed', { status: 405, headers: { Allow: method } });
@@ -139,5 +170,4 @@ export default {
       return env.ASSETS.fetch(new Request(url, request));
     }
     return env.ASSETS.fetch(request);
-  },
-};
+}
