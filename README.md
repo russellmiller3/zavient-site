@@ -39,6 +39,10 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-12-03: The home page's "Who you work with" section now shows Russell's photo, a one-line record and a
+  LinkedIn link (reusing the About page's `founder-card` style). Why: the home page named "an experienced operator"
+  with no face and no outside profile to check, and most visitors never open About.
+
 - 2026-11-28: The 3 offer pages now link to each other in their related lists, and the FinExtractBench page's "your own
   documents" section links to the LLM evaluation page. Why: each was linked only from /ai-work.html, which gives Google
   and readers one way in; the benchmark reader is the evaluation page's buyer.
