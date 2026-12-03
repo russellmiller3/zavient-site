@@ -9,20 +9,15 @@ Every number below is recounted at session start.
 
 ## Already built: extend it, never rebuild it
 
-
-## Built since the last ledger review (listed automatically)
-
-- `scripts/sync-voice-checker.mjs`: Copies Russell's "sounds human" checker (the longform-article skill) into this repo, so the site build can run it
-- `src/lib/content-quality.mjs`: Human rules for every indexable page (SEO-ARCHITECTURE.md, "Rule #1" and rules H1 to H8, 3 Dec 2026).
-- `src/lib/seo-architecture.mjs`: Checks a built site folder against the SEO structure rules in SEO-ARCHITECTURE.md (3 Dec 2026).
-- changed: SEO rules: one address per page, each rule a build-failing check
+- **SEO structure rules 1 to 11: one clean address per page, a server 301 for any ? page address, preview hosts noindexed; each rule a build-failing check (23 deliberate faults, 3 Dec 2026)**. evidence: `SEO-ARCHITECTURE.md`.
+- **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 211 tests pass, 17 break a rule on purpose (3 Dec 2026)**. evidence: `SEO-ARCHITECTURE.md`.
 
 ## Missing: the only open work
 
 - Not yet recorded. List what is missing against the goals.
 
 
-Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 0 ledger rows, 79 code files no capability names yet).
+Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 2 ledger rows, 79 code files no capability names yet).
 
 Before proposing to build anything: search this card, then `TRUTH.md`.
 

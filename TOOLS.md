@@ -2,12 +2,13 @@
 
 # Tools
 
-Every tool in this repository (12), with the first line of its own description.
+Every tool in this repository (14), with the first line of its own description.
 To change a line, change the tool's opening docstring or comment, then run `node ~/.claude/scripts/tools-index.mjs .`.
 
-## `scripts/` (12)
+## `scripts/` (14)
 
 - [`apply-canonical-sources.mjs`](scripts/apply-canonical-sources.mjs) — Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note.
+- [`atlas.py`](scripts/atlas.py) — the Atlas card: what a new session must know before it does anything.
 - [`check-answers.mjs`](scripts/check-answers.mjs) — Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the
 - [`check-edgar-hits.mjs`](scripts/check-edgar-hits.mjs) — Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026.
 - [`check-links.mjs`](scripts/check-links.mjs) — Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that
@@ -18,4 +19,5 @@ To change a line, change the tool's opening docstring or comment, then run `node
 - [`fix-acronyms-2026-11-28.mjs`](scripts/fix-acronyms-2026-11-28.mjs) — One-off content fix (28 Nov 2026) for the fund acronyms added to src/lib/acronyms.mjs: each page gets the term
 - [`indexnow.mjs`](scripts/indexnow.mjs) — Tells IndexNow (Bing, Yandex, Seznam, Naver and others) which pages are new or changed after a deploy.
 - [`new-page.mjs`](scripts/new-page.mjs) — Start a new page from its golden template (26 Nov 2026).
+- [`sync-voice-checker.mjs`](scripts/sync-voice-checker.mjs) — Copies Russell's "sounds human" checker (the longform-article skill) into this repo, so the site build can run it
 - [`templates-doc.mjs`](scripts/templates-doc.mjs) — Writes docs/golden-templates.md from src/lib/page-types.mjs, so the readable spec never drifts from the code.
