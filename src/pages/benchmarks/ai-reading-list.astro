@@ -1,0 +1,109 @@
+---
+// api-docs-read: static curated reading list page — no external API/protocol surface, only vetted public sources.
+// PE & Mid-Market CFO AI Reading List (4 Dec 2026): independent standards, technical eval guides, and ERP playbooks
+// for 40-500 person firms and private equity operating partners. Zero rival consultancies, zero SaaS vendor catalogs.
+import Base from '../../layouts/Base.astro';
+import ConsultingCta from '../../components/ConsultingCta.astro';
+
+const sources = [
+  { n: 1, name: 'Federal Reserve Board, OCC and FDIC, Supervisory Letter SR 26-2: Revised Guidance on Model Risk Management (April 17, 2026)', url: 'https://www.federalreserve.gov/supervisionreg/srletters/SR2602.pdf', what: 'Current federal model risk standard that replaced older 2011 guidance; sets risk-based validation and oversight rules.' },
+  { n: 2, name: 'NIST, Artificial Intelligence Risk Management Framework: Generative AI Profile (July 2024)', url: 'https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence', what: 'Practical Govern, Map, Measure and Manage actions for companies deploying generative AI.' },
+  { n: 3, name: 'Posit vitals documentation, Writing evals for your LLM product', url: 'https://vitals.tidyverse.org/articles/writing-evals.html', what: 'Explains why public model leaderboards fail in production and how to test on real company documents with deterministic and pass/fail checks.' },
+  { n: 4, name: 'Langfuse, AI Engineering Library', url: 'https://langfuse.com/academy/library', what: 'Curated essays by Eugene Yan and Hamel Husain on building reliable evaluators that match human judgment.' },
+  { n: 5, name: 'Houseblend, AI in NetSuite: A PE Playbook for Portfolio Companies (December 2025)', url: 'https://www.houseblend.io/articles/netsuite-ai-private-equity-playbook', what: 'Phased ERP rollout sequence showing why chart-of-accounts hygiene and master data cleanup come before AI automation.' },
+  { n: 6, name: 'Glacier Lake Partners (Kolton Shreve), What PE Operating Partners Deploy in the First 90 Days (August 2025)', url: 'https://glacierlakepartners.com/insights/ai-pe-portfolio-first-90-days', what: 'Concrete first-90-day technology order for lower-middle-market portfolio companies: visibility first, complex automation later.' },
+  { n: 7, name: 'US Census Bureau, The Microstructure of AI Diffusion, working paper CES-WP-26-25 (April 2026)', url: 'https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html', what: 'Federal firm-level data showing 66% of AI-using firms deploy it for task assistance and only 2% report AI-related job cuts.' },
+];
+const fn = (n) => `#fn-${n}`;
+const updated = '4 December 2026';
+---
+<Base title="PE and Mid-Market CFO AI Reading List (2026)" description="7 vetted guides for PE operating partners and mid-market CFOs on LLM evals, NetSuite AI rollouts, Fed SR 26-2 model risk and NIST governance." canonical="https://zavient.com/benchmarks/ai-reading-list.html" updated="2026-12-04" searchTask="Which practical AI guides should PE operating partners and mid-market CFOs read first?">
+  <header class="article-hero"><div class="wrap">
+    <div class="label">Zavient reading list &middot; updated 4 December 2026</div>
+    <h1>PE and mid-market CFO <span class="hl">AI reading list</span></h1>
+    <span class="bluf-label">Bottom line</span>
+    <div class="bluf">
+      <ul>
+        <li>Most AI advice aimed at CFOs and private equity teams is either vendor sales copy or vague trend decks with no test numbers.</li>
+        <li>These 7 primary readings cover what actually decides whether an AI rollout pays back: testing on your own files, cleaning ERP data first and setting real governance controls.</li>
+        <li>Pair these guides with <a href="/benchmarks/finextractbench.html">FinExtractBench</a> (our 19-AI financial PDF test) and our <a href="/tools/ai-roi-calculator.html">free AI ROI calculator</a> before signing any software contract.</li>
+      </ul>
+    </div>
+    <nav class="on-page" aria-label="On this page"><div class="label" style="margin-top:18px;">On this page</div><ol>
+      <li><a href="#table">Quick reference table</a></li>
+      <li><a href="#evals">Testing AI on real documents</a></li>
+      <li><a href="#erp">ERP order and first 90 days</a></li>
+      <li><a href="#governance">Model risk and governance standards</a></li>
+      <li><a href="#adoption">Real firm-level adoption numbers</a></li>
+      <li><a href="#next">How to use this list before spending</a></li>
+    </ol></nav>
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <h2 id="table">Quick reference: 7 readings worth your hour</h2>
+    <p>No software vendor or publisher paid to sit on this list. Each item was chosen because it gives an operating partner, CFO or controller a test, a rule or a deployment order they can act on Monday morning.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr><th>Decision area</th><th>Reading</th><th>Publisher</th></tr></thead>
+      <tbody>
+        <tr><td>How to test AI accuracy</td><td><a href="https://vitals.tidyverse.org/articles/writing-evals.html">Writing evals for your LLM product</a></td><td>Posit vitals</td></tr>
+        <tr><td>Designing human-aligned grading</td><td><a href="https://langfuse.com/academy/library">AI Engineering Library (Yan and Husain)</a></td><td>Langfuse</td></tr>
+        <tr><td>NetSuite and ERP rollout order</td><td><a href="https://www.houseblend.io/articles/netsuite-ai-private-equity-playbook">AI in NetSuite: A PE Playbook</a></td><td>Houseblend</td></tr>
+        <tr><td>First-90-day portfolio priorities</td><td><a href="https://glacierlakepartners.com/insights/ai-pe-portfolio-first-90-days">What PE Operating Partners Deploy in the First 90 Days</a></td><td>Glacier Lake Partners</td></tr>
+        <tr><td>Financial model risk controls</td><td><a href="https://www.federalreserve.gov/supervisionreg/srletters/SR2602.pdf">Supervisory Letter SR 26-2 (April 2026)</a></td><td>Federal Reserve / OCC / FDIC</td></tr>
+        <tr><td>Generative AI risk controls</td><td><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">AI RMF Generative AI Profile</a></td><td>NIST</td></tr>
+        <tr><td>Real-world business adoption</td><td><a href="https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html">The Microstructure of AI Diffusion</a></td><td>US Census Bureau</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="evals">Testing AI on your own documents before buying</h2>
+    <p>Public model leaderboards tell you almost nothing about how an AI handles your messy vendor invoices, multi-entity spreadsheets or quarterly fund PDFs. Two technical guides explain how to test properly before writing a check.</p>
+    <ul>
+      <li><strong>Writing evals for your LLM product (Posit vitals):</strong> Walks through why off-the-shelf benchmarks fail in production and why your test set must come from real, uncleaned company files<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup>. It breaks down when to use code checks, when to use binary pass/fail grading and why a person still reads the outputs first.</li>
+      <li><strong>AI Engineering Library (Langfuse, featuring Eugene Yan and Hamel Husain):</strong> Collects the sharpest working essays on building automated evaluators that actually match what domain experts care about, instead of vague 1-to-5 quality scores<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup>.</li>
+    </ul>
+    <p>To see this locked-key testing method run on 30 real financial PDFs (781 pages), read <a href="/benchmarks/finextractbench.html">Zavient&rsquo;s FinExtractBench results</a> or our <a href="/ai-consulting/llm-evaluation.html">step-by-step LLM evaluation guide</a>.</p>
+
+    <h2 id="erp">ERP hygiene and the first 90 days after close</h2>
+    <p>Portfolio AI projects stall far more often from broken charts of accounts and messy exports than from weak models. Two practitioner playbooks lay out the right sequence.</p>
+    <ul>
+      <li><strong>AI in NetSuite: A PE Playbook for Portfolio Companies (Houseblend, Dec 2025):</strong> Shows why standardizing item masters, customer IDs and multi-entity charts of accounts comes before turning on forecasting or close automation<sup class="fn"><a href={fn(5)} aria-label="Source 5">5</a></sup>. Without clean base tables, faster software just produces faster errors.</li>
+      <li><strong>What PE Operating Partners Deploy in the First 90 Days (Glacier Lake Partners, Aug 2025):</strong> Maps the real order experienced operators follow right after acquisition: live KPI visibility and clean monthly reporting first, structured contract repositories next and custom AI workflows only once the base metrics hold up<sup class="fn"><a href={fn(6)} aria-label="Source 6">6</a></sup>.</li>
+    </ul>
+    <p>If your team is wrestling with subsidiary roll-ups right now, compare these notes with our <a href="/ai-work/multi-entity-close.html">multi-entity financial close playbook</a>.</p>
+
+    <h2 id="governance">Model risk and governance standards boards recognize</h2>
+    <p>When a lender, auditor or buyer asks how you control AI errors in financial reporting, point to recognized federal standards rather than ad-hoc slides.</p>
+    <ul>
+      <li><strong>Federal Reserve, OCC and FDIC Supervisory Letter SR 26-2 (April 17, 2026):</strong> Supersedes the 2011 guidance and sets the current risk-based framework for validating models, logging limitations and separating the team that builds a workflow from the person who checks it<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup>.</li>
+      <li><strong>NIST AI Risk Management Framework: Generative AI Profile (July 2024):</strong> Breaks governance into four plain steps (Govern, Map, Measure and Manage) so mid-market teams can write a tight internal policy without hiring a full compliance department<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
+    </ul>
+    <p>Need a working policy draft for your staff today? Use our <a href="/tools/ai-policy-generator.html">free company AI policy generator</a> or read our <a href="/ai-rules/ai-model-risk-management.html">AI model risk management guide</a>.</p>
+
+    <h2 id="adoption">Real firm-level adoption data (without the hype)</h2>
+    <p><strong>US Census Bureau, The Microstructure of AI Diffusion (April 2026):</strong> Rather than a small vendor poll, this working paper measures actual US firms at scale<sup class="fn"><a href={fn(7)} aria-label="Source 7">7</a></sup>. It finds that 66% of AI-using companies deploy AI strictly to assist staff with tasks, and only 2% report AI-related job cuts. That matches what works in mid-market operations: let AI handle reading, matching and first drafts while your team owns the final judgment.</p>
+
+    <h2 id="next">How to use this list before approving budget</h2>
+    <p>Pick one recurring workflow that skilled staff do by hand every week. Run a 20-document blind test using the rules above, estimate payback with our <a href="/tools/ai-project-cost-estimator.html">free AI project cost estimator</a>, and only then decide whether to buy a tool or wire a custom pipeline onto your existing ERP. <a href="/about.html">See how Zavient scopes 30-day sprints</a>.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      {sources.map((s) => <li id={`fn-${s.n}`}><a href={s.url}>{s.name}</a>. {s.what}</li>)}
+    </ol>
+    <p class="byline">By Russell Miller, Zavient &middot; last reviewed {updated}</p>
+  </div></article>
+
+  <ConsultingCta job="picking and testing your first portfolio AI workflow" heading="Want help scoping your first 30-day AI sprint?" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'PE and Mid-Market CFO AI Reading List (2026)',
+    description: '7 vetted guides for PE operating partners and mid-market CFOs on LLM evals, NetSuite AI rollouts, Fed SR 26-2 model risk and NIST governance.',
+    url: 'https://zavient.com/benchmarks/ai-reading-list.html',
+    mainEntityOfPage: 'https://zavient.com/benchmarks/ai-reading-list.html',
+    datePublished: '2026-12-04',
+    dateModified: '2026-12-04',
+    author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
+    publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+  })} />
+</Base>
