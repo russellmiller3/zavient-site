@@ -34,6 +34,10 @@ const updated = '28 November 2026';
         <li>The answer key was wrong more often than the leading AIs. In the first round, all 28 disagreements with the two leaders were errors or gaps in the key.</li>
       </ul>
     </div>
+    <p class="bench-downloads" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="/benchmarks/finextractbench-2026-report.pdf" download style="display:inline-block;padding:9px 15px;border-radius:6px;background:#74345B;color:#FFFFFF;font-weight:600;text-decoration:none;">Download 2026 PDF Report</a>
+      <a href="https://github.com/russellmiller3/finextractbench" style="font-weight:600;">View scorer &amp; 32 practice keys on GitHub &rarr;</a>
+    </p>
     <nav class="on-page" aria-label="On this page"><div class="label" style="margin-top:18px;">On this page</div><ol>
       <li><a href="#job">The job: retyping fund reports</a></li>
       <li><a href="#traps">Why the figures go wrong</a></li>
@@ -161,13 +165,51 @@ const updated = '28 November 2026';
 
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'Dataset',
-    name: 'FinExtractBench',
-    description: 'A benchmark of 19 AI models extracting 22 figures and facts from 30 private-fund reports (781 pages), scored on wrong values.',
-    url: 'https://zavient.com/benchmarks/finextractbench.html',
-    creator: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
-    dateModified: '2026-11-28',
-    temporalCoverage: '2026-11-21/2026-11-25',
-    isAccessibleForFree: true,
+    '@graph': [
+      {
+        '@type': 'Dataset',
+        '@id': 'https://zavient.com/benchmarks/finextractbench.html#dataset',
+        name: 'FinExtractBench (2026)',
+        alternateName: 'Zavient Financial PDF Extraction Benchmark',
+        description: 'Blind-scored benchmark of 19 AI models from 8 labs extracting 22 financial figures from 30 private-fund reports (781 pages), scored on wrong values across up to 3 repeat runs.',
+        url: 'https://zavient.com/benchmarks/finextractbench.html',
+        sameAs: 'https://github.com/russellmiller3/finextractbench',
+        creator: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+        datePublished: '2026-11-28',
+        dateModified: '2026-12-04',
+        temporalCoverage: '2026-11-21/2026-11-25',
+        isAccessibleForFree: true,
+        measurementTechnique: 'Hash-locked answer key with blind page-level judging across 3 repeat runs (pass^k) on 30 real private-fund PDFs (267 scored items).',
+        variableMeasured: ['Wrong values (run 1)', 'Wrong values across 3 repeat runs', 'Items right', 'Items left blank', 'Cost per report (USD)', 'Seconds per report'],
+        keywords: ['financial PDF extraction benchmark', 'LLM document extraction accuracy', 'private fund report extraction', 'AI document processing benchmark', 'FinExtractBench'],
+        distribution: [
+          {
+            '@type': 'DataDownload',
+            name: 'FinExtractBench 2026 Full Benchmark Report (PDF)',
+            encodingFormat: 'application/pdf',
+            contentUrl: 'https://zavient.com/benchmarks/finextractbench-2026-report.pdf',
+          },
+          {
+            '@type': 'DataDownload',
+            name: 'FinExtractBench Scorer, Prompt, and 32 Practice Answer Keys (GitHub)',
+            encodingFormat: 'text/html',
+            contentUrl: 'https://github.com/russellmiller3/finextractbench',
+          },
+        ],
+      },
+      {
+        '@type': 'TechArticle',
+        '@id': 'https://zavient.com/benchmarks/finextractbench.html#article',
+        headline: 'FinExtractBench: 19 AIs Tested on 30 Real Private-Fund Reports (781 Pages)',
+        description: 'Only Gemini 4 Hydrogen scored 0 wrong values across 90 reads (30 reports x 3 runs) at $0.12 per report. Native PDF models beat text-copy models 5-to-0 on zero-error runs.',
+        url: 'https://zavient.com/benchmarks/finextractbench.html',
+        mainEntityOfPage: 'https://zavient.com/benchmarks/finextractbench.html',
+        datePublished: '2026-11-28',
+        dateModified: '2026-12-04',
+        author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
+        publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+        about: { '@id': 'https://zavient.com/benchmarks/finextractbench.html#dataset' },
+      },
+    ],
   })} />
 </Base>
