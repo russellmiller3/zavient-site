@@ -93,7 +93,7 @@ test('every indexed AI-work page footnotes its claims, and every footnote points
     if (!data.index) continue;
     const n = data.sources.length;
     for (const m of marks(JSON.stringify(data))) assert.ok(m >= 1 && m <= n, `${s}: footnote [^${m}] has no source (sources: ${n})`);
-    assert.equal(marks(data.title + data.description).length, 0, `${s}: footnote in title or description`);
+    assert.equal(marks(data.title + (data.seoTitle || '') + data.description).length, 0, `${s}: footnote in title, seoTitle or description`);
     for (const b of data.verdict) assert.ok(marks(b).length > 0, `${s}: bottom-line bullet has no footnote: "${b.slice(0, 60)}"`);
     assert.ok(marks(data.summary).length > 0, `${s}: summary has no footnote`);
     for (const st of data.stats) assert.ok(marks(st.label + st.source).length > 0, `${s}: stat ${st.num} has no footnote`);
@@ -309,9 +309,9 @@ test('no built page puts punctuation after a footnote marker', () => {
 });
 
 test('no page hardcodes the number of guides (it must come from the live list)', () => {
-  for (const f of ['src/pages/index.astro', 'src/pages/404.astro']) {
+  for (const f of ['src/pages/index.astro', 'src/pages/404.astro', 'src/pages/ai-work/index.astro']) {
     const src = readFileSync(join(root, f), 'utf8');
-    assert.ok(!/all \d+ (researched )?guides/i.test(src), `${f}: guide count is typed in; use guideCount`);
+    assert.ok(!/(?:all|filter) \d+ (?:researched )?(?:ai )?guides/i.test(src), `${f}: guide count is typed in; use the live count`);
   }
   const dir = readFileSync(join(root, 'dist/ai-work.html'), 'utf8').match(/All \((\d+)\)/)[1];
   const home = readFileSync(join(root, 'dist/index.html'), 'utf8').match(/Search all (\d+) guides/)[1];

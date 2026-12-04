@@ -42,7 +42,8 @@ export function structureProblems(d, slugs = null) {
   const out = [];
   const desc = d.description || '';
   if (desc.length < DESCRIPTION[0] || desc.length > DESCRIPTION[1]) out.push(`description is ${desc.length} characters (need ${DESCRIPTION[0]}-${DESCRIPTION[1]}): it is the search snippet`);
-  if (fns(d.title) + fns(desc)) out.push('footnote marker in the title or description: they render as plain text there');
+  if (d.seoTitle && d.seoTitle.length > 60) out.push(`seoTitle is ${d.seoTitle.length} characters (max 60): longer gets truncated in Google`);
+  if (fns(d.title) + fns(d.seoTitle || '') + fns(desc)) out.push('footnote marker in the title or description: they render as plain text there');
   (d.stats || []).forEach((st) => { if (!fns(`${st.label} ${st.source}`)) out.push(`key number ${st.num} has no footnote in its label or source`); });
 
   if (slugs) {

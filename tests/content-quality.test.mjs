@@ -28,12 +28,13 @@ test("the copy of Russell's voice checker matches the longform-article skill", {
 const filler = Array.from({ length: 70 }, (_, i) => `We timed ${i + 20} real invoices by hand last week, and the team kept every decision.`).join(' ');
 const page = (o = {}) => {
   const p = {
+    title: 'Invoices and AI | Zavient',
     task: 'Can AI pay our invoices?', author: 'Russell Miller', date: '2026-12-03',
     desc: 'How a 200-person firm can let AI read and code invoices while people approve each payment, with costs, rules and a test plan.',
     answer: '<div class="bluf"><ul><li>Yes, for reading and coding. People still approve the payment.</li></ul></div>',
     byline: '<p class="byline">By Russell Miller, Zavient &middot; updated 3 December 2026</p>', before: '', body: `<p>${filler}</p>`, links: '<a href="/a.html">the invoice guide</a>', img: '<img src="/x.png" alt="An invoice with its fields marked">', ...o,
   };
-  return `<!doctype html><html><head><title>T</title><meta name="description" content="${p.desc}">` +
+  return `<!doctype html><html><head><title>${p.title}</title><meta name="description" content="${p.desc}">` +
     (p.author ? `<meta name="author" content="${p.author}">` : '') + (p.date ? `<meta property="article:modified_time" content="${p.date}">` : '') +
     (p.task ? `<meta name="search-task" content="${p.task}">` : '') +
     `</head><body><nav>Menu</nav><header><h1>${p.task || 'Invoices'}</h1>${p.before}${p.answer}${p.byline}</header><main>${p.body}${p.links}${p.img}</main><footer>f</footer></body></html>`;
@@ -58,6 +59,7 @@ const faults = [
   ['H1', 'an answer pushed below the first screen', { before: `<p>${'Long preamble before the point arrives. '.repeat(60)}</p>` }],
   ['H2', 'an AI tell in our own words', { body: `<p>${filler} This cutting-edge workflow will delve into your invoices.</p>` }],
   ['H3', `a page under ${MIN_BODY_WORDS} words`, { body: '<p>Short page.</p>' }],
+  ['H4', 'a title over 60 characters', { title: 'x'.repeat(61) }],
   ['H4', 'a description under 120 characters', { desc: 'AI for invoices.' }],
   ['H4', 'a description over 160 characters', { desc: 'x'.repeat(161) }],
   ['H5', 'a "click here" link', { links: '<a href="/a.html">click here</a>' }],

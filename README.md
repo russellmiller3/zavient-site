@@ -42,6 +42,8 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-12-04: Audited 26 live Google SERPs (all 26 show an AI Overview above #1; top-5 competitor titles average 49.4 chars; only 4.6% cite a `$` or `%` figure) against all 90 indexable pages on zavient.com (73 of 82 `ai-work` titles were >60 chars and truncated in search). Added optional `seoTitle` (`<= 60` chars) to `src/lib/page-schema.mjs` and `src/components/AiWorkPage.astro` (keeping H1 and `search-task` as the buyer's question), added a build-failing `TITLE_MAX_CHARS = 60` check to rule H4 (`src/lib/content-quality.mjs`, deliberate fault test in `tests/content-quality.test.mjs`), fixed the stale `61` guide count in `src/pages/ai-work/index.astro` description to use the live count (`82`), and rewrote titles and stat-led meta descriptions across all 89 non-privacy indexable pages. Proof: `npm run build` passes 214 of 214 tests.
+
 - 2026-12-03: Added Russell's rule #1 ("every page should help humans do what they are searching for, and content
   should sound human") and human rules H1 to H8 to `SEO-ARCHITECTURE.md`, each a build-failing check
   (`src/lib/content-quality.mjs`, `tests/content-quality.test.mjs`, `tests/phone-width.test.mjs`). Every page now

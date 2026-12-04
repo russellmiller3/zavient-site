@@ -12,6 +12,9 @@ const href = z.string().refine((u) => /^\/(?!\/)/.test(u) || /^https?:\/\/[^/\s]
 const link = z.object({ name: z.string().min(2), url: href, what: z.string().min(10) });
 export const pageSchema = z.object({
   title: z.string().min(10).max(70),
+  // Optional search-result <title> (4 Dec 2026): stays <= 60 chars so Google never truncates it, while H1 and
+  // search-task keep the buyer's question (`title`).
+  seoTitle: z.string().min(20).max(60).optional(),
   description: z.string().min(50).max(160),
   job: z.string(),
   industry: z.string().default('any industry'),

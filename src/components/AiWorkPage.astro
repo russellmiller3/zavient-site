@@ -51,7 +51,7 @@ const PLAYBOOK_MAP = {
 };
 const playbookSlug = PLAYBOOK_MAP[page.id] || '';
 ---
-<Base title={`${d.title} | Zavient`} description={d.description} noindex={!isIndexed} theme="blue" canonical={`https://zavient.com${url}`} updated={d.updated} searchTask={d.searchTask ?? d.title}>
+<Base title={d.seoTitle || `${d.title} | Zavient`} description={d.description} noindex={!isIndexed} theme="blue" canonical={`https://zavient.com${url}`} updated={d.updated} searchTask={d.searchTask ?? d.title}>
   <header class="article-hero">
     <div class="wrap">
       <div class="label eyebrow">{eyebrow}</div>

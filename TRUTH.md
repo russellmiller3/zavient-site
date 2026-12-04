@@ -44,10 +44,11 @@ Each entry says what the capability does and points to its code, its tests and i
 
 ### From the capability list (0)
 
-### From the ledger (2)
+### From the ledger (3)
 
 - **SEO structure rules 1 to 11: one clean address per page, a server 301 for any ? page address, preview hosts noindexed; each rule a build-failing check (23 deliberate faults, 3 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
-- **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 213 tests pass, 19 break a rule on purpose (3 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
+- **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
+- **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 
 ### Code files no capability names (79)
 
@@ -141,7 +142,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `.github` | 3 |  |
 | `archive` | 45 |  |
 | `ask-ai-migrations` | 3 |  |
-| `docs` | 114 |  |
+| `docs` | 142 |  |
 | `drafts` | 2 |  |
 | `public` | 19 |  |
 | `scripts` | 13 |  |
@@ -537,7 +538,7 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | `src/` |  |  | unknown | 135 | unknown | 135 | 2026-12-03 |
 | `tests/` |  |  | unknown | 22 | unknown | 22 | 2026-12-03 |
 | `worker/` |  |  | unknown | 13 | unknown | 13 | 2026-12-03 |
-| `docs/` |  |  | unknown | 114 | unknown | 114 | 2026-12-01 |
+| `docs/` |  |  | unknown | 142 | unknown | 142 | 2026-12-01 |
 | `ask-ai-migrations/` |  |  | unknown | 3 | unknown | 3 | 2026-11-28 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
 | `drafts/` |  |  | unknown | 2 | unknown | 2 | 2026-11-26 |
@@ -554,12 +555,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 21 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 24 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 275 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 41 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 275 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 275 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 22 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 25 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 276 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 42 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 276 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 276 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -574,6 +575,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-03 | H7: a page with no visible byline now fails; bylines added to the readiness check and guides hub |
 | 2026-12-03 | TOOLS.md: list the voice-checker sync script |
 | 2026-12-03 | Human rules H1-H8: every page answers its searcher, sounds human, and fails the build if not |
 | 2026-12-03 | SEO-ARCHITECTURE.md: live Search Console inspection results and index requests (3 Dec 2026) |
@@ -593,7 +595,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-11-30 | Remove moralistic staff-cutting bullet from About page |
 | 2026-11-30 | Fix COO wording on press and about pages (privately owned, not PE-backed) |
 | 2026-11-30 | Add Press & Media Kit page (/press.html) with footer link and tests |
-| 2026-11-29 | Answer questions about Zavient itself and keep chat working when the AI is down |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

@@ -11,6 +11,7 @@ import { checkArticle } from './vendor/longform/check-article.mjs';
 
 export const MIN_BODY_WORDS = 500; // H3: below this a page reads as thin to people and to Google
 export const THIN_PAGE_EXEMPT = { 'privacy.html': 'a legal notice; padding it would not help the reader' };
+export const TITLE_MAX_CHARS = 60; // H4: longer gets truncated in Google search results
 export const DESCRIPTION_MIN_CHARS = 120; // H4: shorter wastes the search-result snippet
 export const DESCRIPTION_MAX_CHARS = 160; // H4: longer gets cut off in the search result
 export const FIRST_SCREEN_WORDS = 250; // H1: the "Bottom line" answer must start within this many body words
@@ -61,7 +62,7 @@ export const RULES = {
   H1: 'Each page names the question its reader searched for, and its first screen answers it',
   H2: "Each page sounds human: no AI tells from Russell's longform-article kill list in Zavient's own words",
   H3: `Each page has at least ${MIN_BODY_WORDS} words of body text`,
-  H4: `Each description is ${DESCRIPTION_MIN_CHARS} to ${DESCRIPTION_MAX_CHARS} characters`,
+  H4: `Each title is at most ${TITLE_MAX_CHARS} characters and each description is ${DESCRIPTION_MIN_CHARS} to ${DESCRIPTION_MAX_CHARS} characters`,
   H5: 'Link text says where the link goes (no "click here", no empty links)',
   H6: 'Every image has alt text, or is marked decorative',
   H7: `Each page names its author (${AUTHOR_NAME}) and the date it was updated`,
@@ -92,6 +93,8 @@ export function contentProblems(distDir, site = 'https://zavient.com', { killLis
     const n = bodyWords(html);
     if (n < MIN_BODY_WORDS && !THIN_PAGE_EXEMPT[rel]) out.H3.push(`${rel}: ${n} body words`);
 
+    const title = decode((html.match(/<title>([^<]*)<\/title>/i) || [, ''])[1]).trim();
+    if (title.length > TITLE_MAX_CHARS) out.H4.push(`${rel}: title is ${title.length} characters (max ${TITLE_MAX_CHARS})`);
     const desc = decode(attr(meta(html, 'name', 'description') || '', 'content') || '');
     if (desc.length < DESCRIPTION_MIN_CHARS || desc.length > DESCRIPTION_MAX_CHARS) out.H4.push(`${rel}: description is ${desc.length} characters`);
 

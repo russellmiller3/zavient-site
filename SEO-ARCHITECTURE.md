@@ -53,7 +53,7 @@ that its check fires.
 | H1 | The page names the question its reader searched for, and its first screen answers it. | A `search-task` meta tag that ends in `?` (from the page's `searchTask` field; AI-work guides use their title). A "Bottom line" (`.bluf`) or `.dek` block must start within the first 250 body words (`FIRST_SCREEN_WORDS`). |
 | H2 | The page sounds human. | Russell's "sounds human" checker from the `longform-article` skill runs on Zavient's own words. Any kill-list hit fails (`MAX_VOICE_ERRORS = 0`). Quotations, cited source titles and footnote markers are skipped, because those are other people's words. |
 | H3 | The page has real substance. | At least 500 words of body text (`MIN_BODY_WORDS`), not counting the menu, footer or scripts. Only the privacy notice is exempt (`THIN_PAGE_EXEMPT`): padding a legal notice would not help anyone. |
-| H4 | The search-result snippet is complete. | The meta description is 120 to 160 characters. Shorter wastes the snippet; longer gets cut off. |
+| H4 | The search-result snippet is complete. | The `<title>` is at most 60 characters (`TITLE_MAX_CHARS`, set via optional `seoTitle` when the H1 question is longer) and the meta description is 120 to 160 characters. Shorter wastes the snippet; longer gets cut off in Google. |
 | H5 | Every link says where it goes. | No empty links, and no link whose whole text is "click here", "here", "read more", "learn more" and the like (`BANNED_LINK_TEXT`). |
 | H6 | Every image is described. | Every `<img>` has alt text, or is marked decorative with `alt=""` plus `role="presentation"`, `role="none"` or `aria-hidden="true"`. |
 | H7 | A named person stands behind the page, with a date. | `<meta name="author" content="Russell Miller">`, an `article:modified_time` date, and a visible byline (any element with class `byline`) that names Russell Miller (`AUTHOR_NAME`). A page with no byline fails. |
@@ -90,6 +90,7 @@ neither, so the test skips there. Every local `npm run build` runs it before a p
 - H2: 7 AI tells on 4 guides were rewritten in plain words. The kill list itself had a false positive ("to
   summarize" used as a verb); that was fixed in the skill.
 - H4: 7 descriptions were outside 120 to 160 characters and were rewritten from what each page already says.
+- **SERP CTR optimization, 4 Dec 2026:** Live Google SERPs for 26 target phrases showed 26/26 have an AI Overview above organic #1, top-5 competitors average 49.4-char titles (only 7% over 60 chars), and only 4.6% (6/130) include a concrete `$` or `%` stat in their snippet — whereas 73 of 82 Zavient `ai-work` titles exceeded 60 chars and got truncated. Added `seoTitle` (`<= 60` chars) to `pageSchema` and `AiWorkPage.astro`, added `TITLE_MAX_CHARS = 60` to rule H4 (with a deliberate fault test in `tests/content-quality.test.mjs`), fixed the stale hardcoded `61` guide count in `src/pages/ai-work/index.astro`, and rewrote `<title>` and proof-led `<meta name="description">` across all 89 non-privacy indexable pages (90 total). Raw SERP snapshots live in `docs/seo-serp-audit-2026-12-04/raw/`.
 - H7: every page said "By Zavient" or had no author. All now name Russell Miller, with a date.
 - H5, H6 and H8: no faults found.
 
