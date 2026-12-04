@@ -560,12 +560,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 28 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 31 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 282 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 48 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 282 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 282 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 29 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 32 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 283 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 49 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 283 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 283 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -580,6 +580,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-04 | Refresh Zavient search-visibility summaries with fixed Google Organic/AIO domain parser |
 | 2026-12-04 | Retarget Zavient search-visibility queries to 30 v2 consulting-intent prompts (2026-12-04-1430 b |
 | 2026-12-04 | Upgrade Zavient shared v2 template (graceful citations, tabbed playbooks, 6-pillar nav) and stri |
 | 2026-12-04 | Add v2 consulting-intent retargeting plan and FinExtractBench magnet map |
@@ -599,7 +600,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-02 | Add 21-leader 2022-2026 AI Builder Evolution section across 7 industries to AI Index |
 | 2026-12-01 | Enforce aspirational Martha Stewart builder framing for Zavient press stories |
 | 2026-12-01 | Update quote attribution to CEO of Zavient and cross-link /ai-index.html <-> /press.html |
-| 2026-12-01 | Fix AI Index industry filter bar: use div instead of nav to avoid sticky header collision and so |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
