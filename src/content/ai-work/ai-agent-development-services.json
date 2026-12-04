@@ -183,6 +183,10 @@
   {
    "q": "How long does a first agent take to build?",
    "a": "Vendor guides quote 4 to 8 weeks for a focused pilot, and 6 to 12 weeks for one integrated workflow with approvals.[^53][^52]"
+  },
+  {
+   "q": "How do you blind-test a custom AI agent across repeat runs before launch?",
+   "a": "Lock an answer key on 30 real cases and run the agent three times, because one clean run hides drift.[^55] In FinExtractBench, Gemini 4 Hydrogen made 0 errors in 90 reads at $0.12 a report.[^55] Two single-run leaders slipped on runs two and three.[^55]"
   }
  ],
  "pickElse": [
@@ -215,6 +219,11 @@
    "name": "IMDA Model AI Governance Framework for Agentic AI",
    "url": "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf",
    "what": "Autonomy levels and human checkpoints, with a worked case."
+  },
+  {
+   "name": "FinExtractBench 2026 Report (PDF): 19 AIs Tested on 781 Pages",
+   "url": "/benchmarks/finextractbench-2026-report.pdf",
+   "what": "Zavient's downloadable blind benchmark testing 19 AI models on 30 real fund PDFs, with full error rates and costs per report."
   }
  ],
  "stats": [
@@ -519,6 +528,11 @@
    "name": "Cekura, tau-bench explainer (Nov 2026)",
    "url": "https://www.cekura.ai/blogs/tau-bench",
    "what": "Reads Claude Opus 5's tau3-Banking submission as 48.7% at pass^1 and 32.0% at pass^4."
+  },
+  {
+   "name": "Zavient, FinExtractBench (Nov 2026)",
+   "url": "/benchmarks/finextractbench.html",
+   "what": "19 AI models tested on 30 real private-fund PDFs (781 pages): Gemini 4 Hydrogen scored 0 wrong values in 90 reads at $0.12 a report; 7 of 10 earlier-round tools picked the wrong look-alike table."
   }
  ],
  "related": [
@@ -559,7 +573,7 @@
    "notes": "Steve's worries: paying for slides, security, data, return. Walk-away now opens with a working agent on one workflow, not a plan. Security sits in the access and log watch-outs and the systems-owner role; data in the 'fix access first' alternative. Bottom line passes the 10-second test; no Zavient fee is shown."
   }
  ],
- "updated": "2026-11-26",
+ "updated": "2026-12-04",
  "sourceCheck": {
   "date": "2026-11-28",
   "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",

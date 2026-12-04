@@ -181,6 +181,10 @@
   {
    "q": "What's best practice for connecting AI to NetSuite?",
    "a": "Use a custom role per use case, start read-only and review the MCP logs. Add those roles to your SOX (Sarbanes-Oxley) access reviews; the Administrator role isn't supported anyway.[^14]"
+  },
+  {
+   "q": "How do we test accuracy before connecting AI to NetSuite, Salesforce or QuickBooks?",
+   "a": "Run a locked-key blind test on 20 to 30 real records before giving the connector write access.[^14][^42] In FinExtractBench, Gemini 4 Hydrogen scored 0 wrong values across 90 reads at $0.12 a report.[^42] Earlier, 7 of 10 tools picked the wrong look-alike table on one 57-page report.[^42]"
   }
  ],
  "pickElse": [
@@ -214,6 +218,11 @@
    "name": "CoSAI, Model Context Protocol Security v2.0",
    "url": "https://www.coalitionforsecureai.org/wp-content/uploads/2026/09/model-context-protocol-security-v2.0.pdf",
    "what": "Industry paper with real MCP incidents and the controls that would have stopped them."
+  },
+  {
+   "name": "FinExtractBench 2026 Report (PDF): 19 AIs Tested on 781 Pages",
+   "url": "/benchmarks/finextractbench-2026-report.pdf",
+   "what": "Zavient's downloadable blind benchmark testing 19 AI models on 30 real fund PDFs, with full error rates and costs per report."
   }
  ],
  "stats": [
@@ -453,6 +462,11 @@
    "name": "Microsoft Power Automate pricing, read 26 Nov 2026",
    "url": "https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing",
    "what": "Read 26 Nov 2026. Premium $15 per user a month, paid yearly; Process (a bot that runs with no one signed in) $150 per bot a month."
+  },
+  {
+   "name": "Zavient, FinExtractBench (Nov 2026)",
+   "url": "/benchmarks/finextractbench.html",
+   "what": "19 AI models tested on 30 real private-fund PDFs (781 pages): Gemini 4 Hydrogen scored 0 wrong values in 90 reads at $0.12 a report; 7 of 10 earlier-round tools picked the wrong look-alike table."
   }
  ],
  "related": [
@@ -494,7 +508,7 @@
    "notes": "Read as Steve. Ten-second test passes: the title and bottom line say what you get and what to fix first. His security worry needed a straight answer, so an FAQ now asks whether connecting AI to the accounting system is safe. Licence and tool costs are shown; no build-fee range is given, because the only published ranges are other consulting firms' pages, which site rules keep off the page."
   }
  ],
- "updated": "2026-11-26",
+ "updated": "2026-12-04",
  "sourceCheck": {
   "date": "2026-11-28",
   "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",

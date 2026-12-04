@@ -560,12 +560,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 32 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 35 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 286 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 52 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 286 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 286 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 33 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 36 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 287 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 53 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 287 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 287 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -580,6 +580,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-04 | Ship Wave 1 /stack/ + CFO pages and clear all 32 legacy SaaS-catalog pages to zero exemptions |
 | 2026-12-04 | Update Zavient search-visibility to 36 volume-verified v3 + /stack/ queries with hydrated Google |
 | 2026-12-04 | FinExtractBench citation magnet: ship downloadable 2026 PDF report + Dataset/TechArticle JSON-LD |
 | 2026-12-04 | Refresh Zavient search-visibility Google Organic domains from breadcrumb parser fix |
@@ -599,7 +600,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-03 | Home page: founder photo and LinkedIn link in 'Who you work with' for social proof |
 | 2026-12-02 | Add reusable 2-page Board PDF industry playbooks across AI Index and industry pages plus new Hea |
 | 2026-12-02 | Rename top nav AI work to Guides and add AI Index link to footer |
-| 2026-12-02 | Add Legal & Legal Tasks guides plus global AI Hosting & HIPAA Isolation comparison (Bedrock, Azu |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

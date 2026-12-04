@@ -16,6 +16,7 @@ Every number below is recounted at session start.
 ## Built since the last ledger review (listed automatically)
 
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: Ship Wave 1 /stack/ + CFO pages and clear all 32 legacy SaaS-catalog pages to zero exemptions
 - changed: FinExtractBench citation magnet: ship downloadable 2026 PDF report + Dataset/TechArticle JSON-LD
 - changed: Upgrade Zavient shared v2 template (graceful citations, tabbed playbooks, 6-pillar nav) and strip 73 outbound SaaS pricing links
 - changed: Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs

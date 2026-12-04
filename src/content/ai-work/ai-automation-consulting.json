@@ -146,6 +146,10 @@
   {
    "q": "Do we need an AI agent?",
    "a": "No, usually not at first: Gartner says many jobs sold as agentic don't need agents, and a fixed workflow is simpler to run and check.[^21][^10]"
+  },
+  {
+   "q": "How do we stop an AI workflow from silently writing wrong numbers into our ERP?",
+   "a": "Keep people on approvals and blind-test the model on your hardest tables first.[^30] In FinExtractBench, 7 of 10 tools misread two look-alike tables on a 57-page report.[^30] Native PDF reading with Gemini 4 Hydrogen scored 0 errors in 90 reads at $0.12 a report.[^30]"
   }
  ],
  "pickElse": [
@@ -174,6 +178,11 @@
    "name": "OpenAI, A practical guide to building agents",
    "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents",
    "what": "When an agent beats rules, and when a person must step in."
+  },
+  {
+   "name": "FinExtractBench 2026 Report (PDF): 19 AIs Tested on 781 Pages",
+   "url": "/benchmarks/finextractbench-2026-report.pdf",
+   "what": "Zavient's downloadable blind benchmark testing 19 AI models on 30 real fund PDFs, with full error rates and costs per report."
   }
  ],
  "stats": [
@@ -353,6 +362,11 @@
    "name": "U.S. Census Bureau, Business Trends and Outlook Survey methodology, Oct 2026",
    "url": "https://www.census.gov/hfp/btos/methodology",
    "what": "Survey of 200,000 US employer businesses every two weeks, from a sample of about 1.2 million a year; voluntary, 24 core questions."
+  },
+  {
+   "name": "Zavient, FinExtractBench (Nov 2026)",
+   "url": "/benchmarks/finextractbench.html",
+   "what": "19 AI models tested on 30 real private-fund PDFs (781 pages): Gemini 4 Hydrogen scored 0 wrong values in 90 reads at $0.12 a report; 7 of 10 earlier-round tools picked the wrong look-alike table."
   }
  ],
  "related": [
@@ -394,7 +408,7 @@
    "notes": "Steve's worries: data, security, skills, return, paying for slides. Security was missing, so the data watch-out now names it (30%) with IT setting access first. Added 'no sales pitch' to the diagnostic offer. Bottom line passes the 10-second test; no Zavient fee is shown, per the lead's instruction."
   }
  ],
- "updated": "2026-11-26",
+ "updated": "2026-12-04",
  "answers": {
   "walk-away": "Good AI automation help leaves you with a chosen first workflow, its before-and-after number, a pilot in daily use, a run plan and every login handed over.[^11][^1][^3]",
   "human-role": "Your team stays in charge at three points: owning the workflow and its number, approving anything that moves money or reaches customers, and overriding or stopping the system.[^6][^7][^8]",
