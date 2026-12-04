@@ -143,8 +143,9 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `.github` | 3 |  |
 | `archive` | 45 |  |
 | `ask-ai-migrations` | 3 |  |
-| `docs` | 142 |  |
+| `docs` | 207 |  |
 | `drafts` | 2 |  |
+| `plans` | 1 |  |
 | `public` | 19 |  |
 | `scripts` | 13 |  |
 | `src` | 136 |  |
@@ -537,15 +538,15 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
 | `docs/` |  |  | unknown | 207 | unknown | 207 | 2026-12-04 |
+| `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
 | `public/` |  |  | unknown | 19 | unknown | 19 | 2026-12-04 |
+| `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
 | `src/` |  |  | unknown | 136 | unknown | 136 | 2026-12-04 |
 | `tests/` |  |  | unknown | 23 | unknown | 23 | 2026-12-04 |
-| `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-03 |
 | `worker/` |  |  | unknown | 13 | unknown | 13 | 2026-12-03 |
 | `ask-ai-migrations/` |  |  | unknown | 3 | unknown | 3 | 2026-11-28 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
 | `drafts/` |  |  | unknown | 2 | unknown | 2 | 2026-11-26 |
-| `plans/` |  |  | unknown | 1 | unknown | 1 | — |
 
 Data models — the tables each part already defines, so storage is never rebuilt:
 - `ask-ai-migrations/`: `ask_ai_leads`, `ask_ai_transcript_emails`, `ask_ai_transcript_turns`, `ask_ai_turns`, `ask_ai_voice_limits`
@@ -559,12 +560,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 23 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 26 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 277 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 43 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 277 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 277 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 24 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 27 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 278 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 44 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 278 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 278 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -579,6 +580,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-04 | Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs |
 | 2026-12-04 | SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages |
 | 2026-12-03 | H7: a page with no visible byline now fails; bylines added to the readiness check and guides hub |
 | 2026-12-03 | TOOLS.md: list the voice-checker sync script |
@@ -598,7 +600,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-11-30 | Record press & data-story selection rule in TRUTH.md |
 | 2026-11-30 | Upgrade About page: lead with proof, ROI focus, and mid-page diagnostic CTA |
 | 2026-11-30 | Remove moralistic staff-cutting bullet from About page |
-| 2026-11-30 | Fix COO wording on press and about pages (privately owned, not PE-backed) |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

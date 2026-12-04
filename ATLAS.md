@@ -16,6 +16,7 @@ Every number below is recounted at session start.
 ## Built since the last ledger review (listed automatically)
 
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs
 - changed: SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages
 
 ## Missing: the only open work
