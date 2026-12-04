@@ -560,12 +560,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 25 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 28 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 279 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 45 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 279 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 279 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 26 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 29 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 280 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 46 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 280 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 280 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -580,6 +580,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-04 | Add v2 consulting-intent retargeting plan and FinExtractBench magnet map |
 | 2026-12-04 | AI visibility loop: FAQPage JSON-LD, AI crawler robots.txt, 24-query baseline & buyer FAQs |
 | 2026-12-04 | Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs |
 | 2026-12-04 | SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages |
@@ -599,7 +600,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-01 | Fix AI Index industry filter bar: use div instead of nav to avoid sticky header collision and so |
 | 2026-12-01 | Add Zavient AI Index (/ai-index.html) with industry filters, SEC 10-K trends, and PNG/CSV export |
 | 2026-11-30 | Record press & data-story selection rule in TRUTH.md |
-| 2026-11-30 | Upgrade About page: lead with proof, ROI focus, and mid-page diagnostic CTA |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

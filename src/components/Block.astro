@@ -116,22 +116,31 @@ const a = (d.answers || {})[id];
 </>)}
 {id === 'recipes' && d.recipes.length > 0 && (<>
   <h2 id="recipes">{h}</h2>{a && <p class="answer"><Fn s={a} /></p>}
-  {d.recipes.map((r) => (
-    <div class="recipe">
-      <h3>{r.name}</h3>
-      <p class="when"><Fn s={r.when} /></p>
-      <ol class="flow" aria-label={`${r.name}: who does what, in order`}>
-        {r.flow.map((f) => {
-          // "Role: action" shows the role in bold; a step with no role is shown as plain text.
-          const at = f.indexOf(': ');
-          return at > 0 && at < 40
-            ? <li><span class="who">{f.slice(0, at)}</span><span class="what"><Fn s={f.charAt(at + 2).toUpperCase() + f.slice(at + 3)} /></span></li>
-            : <li><span class="what"><Fn s={f} /></span></li>;
-        })}
-      </ol>
-      <p class="cost"><strong>Cost:</strong>{' '}<Fn s={r.cost} /></p>
-    </div>
-  ))}
+  <div class="recipe-group">
+    {d.recipes.length > 1 && (
+      <div class="recipe-tabs" role="tablist" aria-label="Choose a setup playbook">
+        {d.recipes.map((r, ri) => (
+          <button type="button" class={`recipe-tab${ri === 0 ? ' is-active' : ''}`} role="tab" aria-selected={ri === 0 ? 'true' : 'false'}>{r.name}</button>
+        ))}
+      </div>
+    )}
+    {d.recipes.map((r) => (
+      <div class="recipe">
+        <h3>{r.name}</h3>
+        <p class="when"><Fn s={r.when} /></p>
+        <ol class="flow" aria-label={`${r.name}: who does what, in order`}>
+          {r.flow.map((f) => {
+            // "Role: action" shows the role in bold; a step with no role is shown as plain text.
+            const at = f.indexOf(': ');
+            return at > 0 && at < 40
+              ? <li><span class="who">{f.slice(0, at)}</span><span class="what"><Fn s={f.charAt(at + 2).toUpperCase() + f.slice(at + 3)} /></span></li>
+              : <li><span class="what"><Fn s={f} /></span></li>;
+          })}
+        </ol>
+        <p class="cost"><strong>Cost:</strong>{' '}<Fn s={r.cost} /></p>
+      </div>
+    ))}
+  </div>
 </>)}
 {id === 'tables' && d.tables.map((t, ti) => (<>
   <h2 id={`table-${ti + 1}`}>{t.title}</h2>{d.answers?.[`table-${ti + 1}`] && <p class="answer"><Fn s={d.answers[`table-${ti + 1}`]} /></p>}
@@ -173,14 +182,18 @@ const a = (d.answers || {})[id];
 </>)}
 {id === 'resources' && d.resources.length > 0 && (<>
   <h2 id="resources">{h}</h2>{a && <p class="answer"><Fn s={a} /></p>}
-  <ul>{d.resources.map((r) => <li><a href={r.url}>{r.name}</a>: <Fn s={r.what} /></li>)}</ul>
+  <details class="clean-drawer"><summary>Show {d.resources.length} useful resources</summary>
+  <div class="drawer-body"><ul>{d.resources.map((r) => <li><a href={r.url}>{r.name}</a>: <Fn s={r.what} /></li>)}</ul></div>
+  </details>
 </>)}
 {id === 'key-numbers' && d.stats.length > 0 && (<>
   <h2 id="key-numbers">{h}</h2>{a && <p class="answer"><Fn s={a} /></p>}
-  <div class="table-scroll"><table class="sources-table">
+  <details class="clean-drawer"><summary>Show all {d.stats.length} key benchmarks on this page</summary>
+  <div class="drawer-body"><div class="table-scroll"><table class="sources-table">
     <thead><tr><th>Number</th><th>What it measures</th></tr></thead>
     <tbody>{d.stats.map((st) => <tr><td class="num">{st.num}</td><td><Fn s={st.label} /><span class="stat-src"><Fn s={st.source} /></span></td></tr>)}</tbody>
-  </table></div>
+  </table></div></div>
+  </details>
 </>)}
 {id === 'sources' && (
   <div class="sources">

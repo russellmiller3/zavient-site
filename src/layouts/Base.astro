@@ -62,10 +62,12 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
   <nav>
     <a href="/" class="logo">Zavient<em>.</em></a>
     <div class="nav-links">
-      <a href="/ai-work.html">Guides</a>
-      <a href="/ai-index.html">AI Index</a>
+      <a href="/ai-work.html#workflows">Tasks</a>
+      <a href="/ai-work.html#roles">By role</a>
+      <a href="/ai-work.html#industries">Industries</a>
+      <a href="/ai-work.html#comparisons">Compare</a>
       <a href="/ai-work.html#tools">Free tools</a>
-      <a href="/ai-readiness-assessment.html">Readiness check</a>
+      <a href="/ai-index.html">AI Index</a>
       <a href="/about.html">About</a>
       <a href="#diagnostic" class="nav-cta">Free diagnostic</a>
     </div>
@@ -114,6 +116,68 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
       };
       document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) openFor(a.getAttribute('href')); });
       openFor(location.hash);
+
+      // Graceful click-to-verify citation popovers (4 Dec 2026): turns dense superscript runs like "5,6,7,18,19,21"
+      // into one quiet clickable pill that opens an in-place verification card without losing scroll position.
+      const sourceMap = new Map();
+      document.querySelectorAll('tr[id^="fn-"], li[id^="fn-"]').forEach((el) => {
+        const id = el.id.replace(/^fn-/, '');
+        const a = el.querySelector('a[href]');
+        const cells = el.querySelectorAll('td');
+        const name = a ? a.textContent.trim() : (cells[1]?.textContent.trim() || `Source ${id}`);
+        const href = a ? a.getAttribute('href') : '';
+        const what = cells[2] ? cells[2].textContent.trim() : el.textContent.replace(name, '').trim();
+        sourceMap.set(id, { id, name, href, what });
+      });
+      if (sourceMap.size > 0) {
+        const pop = document.createElement('div');
+        pop.className = 'fn-popover';
+        pop.setAttribute('role', 'dialog');
+        pop.setAttribute('aria-label', 'Source citation');
+        pop.hidden = true;
+        document.body.appendChild(pop);
+        const shortName = (n) => n.split(/[,:(–—-]/)[0].trim().slice(0, 22);
+        const closePop = () => { pop.hidden = true; };
+        document.querySelectorAll('sup.fn').forEach((sup) => {
+          const ids = [...sup.querySelectorAll('a[href^="#fn-"]')].map((a) => a.getAttribute('href').replace('#fn-', '')).filter((id) => sourceMap.has(id));
+          if (!ids.length) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cite-pill';
+          btn.textContent = ids.length === 1 ? shortName(sourceMap.get(ids[0]).name) : `${ids.length} sources`;
+          btn.setAttribute('aria-label', `Inspect ${ids.length} source${ids.length > 1 ? 's' : ''}`);
+          btn.addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            const items = ids.map((id) => sourceMap.get(id)).filter(Boolean);
+            pop.innerHTML = `<div class="fn-pop-head"><span>${items.length === 1 ? 'Verified source' : `${items.length} verified sources`}</span><button type="button" class="fn-pop-close" aria-label="Close">&times;</button></div>`
+              + items.map((s) => `<div class="fn-pop-item"><div class="fn-pop-title">${s.href ? `<a href="${s.href}" target="_blank" rel="noopener">${s.name} &nearr;</a>` : s.name}</div>${s.what ? `<p>${s.what}</p>` : ''}</div>`).join('');
+            pop.querySelector('.fn-pop-close')?.addEventListener('click', closePop);
+            pop.hidden = false;
+            const r = btn.getBoundingClientRect();
+            const left = Math.min(Math.max(12, r.left), innerWidth - pop.offsetWidth - 12);
+            let top = r.bottom + 8;
+            if (top + pop.offsetHeight > innerHeight - 12) top = Math.max(12, r.top - pop.offsetHeight - 8);
+            pop.style.left = `${left}px`; pop.style.top = `${top}px`;
+          });
+          sup.classList.add('fn-enhanced');
+          sup.appendChild(btn);
+        });
+        document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.cite-pill')) closePop(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
+      }
+
+      // Tabbed playbooks (recipes): show one setup path at a time to reduce cognitive load (4 Dec 2026).
+      document.querySelectorAll('.recipe-group').forEach((grp) => {
+        const tabs = [...grp.querySelectorAll('.recipe-tab')];
+        const cards = [...grp.querySelectorAll('.recipe')];
+        if (tabs.length < 2 || tabs.length !== cards.length) return;
+        const show = (idx) => {
+          tabs.forEach((t, i) => { t.classList.toggle('is-active', i === idx); t.setAttribute('aria-selected', String(i === idx)); });
+          cards.forEach((c, i) => { c.hidden = i !== idx; });
+        };
+        tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+        show(0);
+      });
     })();
   </script>
   <script is:inline>
