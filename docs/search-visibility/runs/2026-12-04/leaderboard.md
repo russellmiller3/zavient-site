@@ -12,21 +12,21 @@
 
 | Company | Total Mentions | ChatGPT | AI Overview | Avg Mention Rank |
 |---|---:|---:|---:|---:|
-| Microsoft | 8 | 8 | 0 | #6.25 |
-| OpenAI | 4 | 4 | 0 | #3.5 |
 | Nist | 4 | 4 | 0 | #3.75 |
-| New Odyssey | 3 | 3 | 0 | #9.33 |
-| Deloitte | 3 | 3 | 0 | #9.67 |
-| CoCounsel | 3 | 3 | 0 | #7.67 |
-| Harvey | 3 | 3 | 0 | #9.67 |
-| Slalom | 2 | 2 | 0 | #4.5 |
-| RTS Labs | 2 | 2 | 0 | #6.0 |
-| HatchWorks AI | 2 | 2 | 0 | #7.0 |
-| Agentized | 2 | 2 | 0 | #8.0 |
-| Pangea | 2 | 2 | 0 | #6.5 |
-| Tavoko | 2 | 2 | 0 | #6.0 |
+| RSM | 3 | 3 | 0 | #1.33 |
+| RTS Labs | 3 | 3 | 0 | #7.0 |
+| HatchWorks AI | 3 | 3 | 0 | #6.33 |
+| New Odyssey | 3 | 3 | 0 | #10.67 |
+| Deloitte | 3 | 3 | 0 | #8.0 |
+| NetSuite | 3 | 3 | 0 | #8.0 |
+| BDO | 2 | 2 | 0 | #5.0 |
+| Slalom | 2 | 2 | 0 | #6.5 |
+| West Monroe | 2 | 2 | 0 | #5.0 |
+| Agentized | 2 | 2 | 0 | #10.5 |
+| Pangea | 2 | 2 | 0 | #7.5 |
+| Tavoko | 2 | 2 | 0 | #7.0 |
 | Gsdcouncil | 2 | 2 | 0 | #4.0 |
-| Zapier | 2 | 2 | 0 | #2.5 |
+| Rsmus | 2 | 2 | 0 | #2.0 |
 
 ## Top Domains Cited by ChatGPT
 
