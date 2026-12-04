@@ -20,4 +20,21 @@ export class AskAiTranscriptEmail extends WorkerEntrypoint {
     });
     return true;
   }
+
+  async sendZarlentLeadAlert(subject, text, replyTo) {
+    if (typeof subject !== 'string' || !subject.trim() || typeof text !== 'string' || !text.trim()) {
+      throw new Error('Invalid Zarlent lead alert');
+    }
+    const msg = {
+      from: { name: 'Zarlent Agent', email: 'agent@alerts.zarlent.com' },
+      to: 'rmiller@zavient.com',
+      subject: subject.trim().slice(0, 200),
+      text: text.slice(0, 30000),
+    };
+    if (typeof replyTo === 'string' && /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(replyTo.trim())) {
+      msg.replyTo = replyTo.trim();
+    }
+    await this.env.TRACKING_EMAIL.send(msg);
+    return true;
+  }
 }
