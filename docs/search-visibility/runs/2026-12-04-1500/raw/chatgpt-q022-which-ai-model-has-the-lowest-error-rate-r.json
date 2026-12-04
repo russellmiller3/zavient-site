@@ -1,0 +1,237 @@
+{
+  "id": "q022-which-ai-model-has-the-lowest-error-rate-r",
+  "query": "which ai model has the lowest error rate reading financial pdf tables",
+  "surface": "chatgpt",
+  "fetched_at": "2026-12-04T22:52:29.610654+00:00",
+  "cost_usd": 0.0028,
+  "payload": {
+    "output": {
+      "answer": "As of December 2026, Claude Opus 5.5 appears to have the lowest error rate for reading financial PDF tables, based on a recent benchmark using actual financial statements.\n\nHowever, the best choice depends on whether you're extracting financial data, preserving table structure, or interpreting figures.\n\n1. Best-performing models for financial PDF tables\n\nA November 2026 benchmark tested AI models on 300 tables from publicly filed European company annual reports, using regulatory XBRL data as ground truth.\n\nModel\n\nExact tables read correctly\n\nWrong-number tables\n\n1st Claude Opus 5.5\n\n98.3%\n\n0\n\nClaude Sonnet 5.5\n\n97.3%\n\n0\n\nGPT-6.2 Sol\n\n97.0%\n\n1\n\nClaude Haiku 5.5\n\n96.7%\n\n2\n\nSource: Financial PDF table extraction benchmark .\n\nImportantly, this benchmark counted a table as correct only if every row and number matched the reference. It tested each model only once per table, so results shouldn't be treated as universal error rates.\n\n2. Other models worth considering\n\nFor broader financial document OCR, another benchmark evaluated 50 financial documents:\n\nModel\n\nOverall score\n\nClaude Sonnet 4.6\n\n88.9\n\nGPT-5.4\n\n86.6\n\nGLM-OCR\n\n84.5\n\nGemini 3.1 Pro\n\n79.8\n\nSource: Financial Document OCR Benchmark .\n\nFor specialized table extraction rather than general-purpose AI, PaddleOCR-VL and MinerU are also worth testing.\n\n3. My recommendation\n\nIf I were building a financial PDF extraction workflow, I'd start with:\n\nClaude Opus 5.5\n\nBest benchmark result\n\nMy first choice for accuracy\n\nRecommended extraction process\n\nExtract tables with Claude Opus 5.5.\n\nPreserve row and column relationships.\n\nValidate every numeric value against the original PDF.\n\nRecalculate totals, subtotals and ratios programmatically.\n\nFlag discrepancies for human review.\n\n4. One question that would change my recommendation\n\nWhat kind of financial PDFs are you reading?\n\nI can then narrow this down to the model and extraction architecture most likely to minimize numerical errors, rather than simply choosing the model with the highest general benchmark score.",
+      "markdown": "As of December 2026, Claude Opus 5.5 appears to have the lowest error rate for reading financial PDF tables, based on a recent benchmark using actual financial statements.\n\nHowever, the best choice depends on whether you're extracting financial data, preserving table structure, or interpreting figures.\n\n## 1. Best-performing models for financial PDF tables\n\nA November 2026 benchmark tested AI models on 300 tables from publicly filed European company annual reports, using regulatory XBRL data as ground truth.\n\n| Model | Exact tables read correctly | Wrong-number tables |\n| --- | --- | --- |\n| 1st Claude Opus 5.5 | 98.3% | 0 |\n| Claude Sonnet 5.5 | 97.3% | 0 |\n| GPT-6.2 Sol | 97.0% | 1 |\n| Claude Haiku 5.5 | 96.7% | 2 |\n\nSource: [Financial PDF table extraction benchmark](https://truecopy.dev/docs/bench/?utm_source=chatgpt.com).\n\nImportantly, this benchmark counted a table as correct only if every row and number matched the reference. It tested each model only once per table, so results shouldn't be treated as universal error rates.\n\n## 2. Other models worth considering\n\nFor broader financial document OCR, another benchmark evaluated 50 financial documents:\n\n| Model | Overall score |\n| --- | --- |\n| Claude Sonnet 4.6 | 88.9 |\n| GPT-5.4 | 86.6 |\n| GLM-OCR | 84.5 |\n| Gemini 3.1 Pro | 79.8 |\n\nSource: [Financial Document OCR Benchmark](https://pavankumart18.github.io/ocr-benchmark-analysis/?utm_source=chatgpt.com).\n\nFor specialized table extraction rather than general-purpose AI, PaddleOCR-VL and MinerU are also worth testing. [Best OCR API for Tables by Accuracy](https://docuocr.com/blog/best-ocr-api-for-tables)[Table Recognition research benchmarks](https://www.sota2.com/research/task/table-recognition)\n\n## 3. My recommendation\n\nIf I were building a financial PDF extraction workflow, I'd start with:\n\nClaude Opus 5.5\n\nBest benchmark result\n\nMy first choice for accuracy\n\nRecommended extraction process\n\n1. Extract tables with Claude Opus 5.5.\n2. Preserve row and column relationships.\n3. Validate every numeric value against the original PDF.\n4. Recalculate totals, subtotals and ratios programmatically.\n5. Flag discrepancies for human review.\n\n## 4. One question that would change my recommendation\n\nWhat kind of financial PDFs are you reading?\n\nI can then narrow this down to the model and extraction architecture most likely to minimize numerical errors, rather than simply choosing the model with the highest general benchmark score.",
+      "sources": [
+        {
+          "position": 1,
+          "label": "Financial PDF table extraction benchmark",
+          "url": "https://truecopy.dev/docs/bench/",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "label": "Financial Document OCR Benchmark",
+          "url": "https://pavankumart18.github.io/ocr-benchmark-analysis/",
+          "footnote": false
+        },
+        {
+          "position": 3,
+          "label": "Best OCR API for Tables by Accuracy",
+          "url": "https://docuocr.com/blog/best-ocr-api-for-tables",
+          "footnote": false
+        },
+        {
+          "position": 4,
+          "label": "Table Recognition research benchmarks",
+          "url": "https://www.sota2.com/research/task/table-recognition",
+          "footnote": false
+        },
+        {
+          "position": 5,
+          "label": "Bull Theory (@BullTheoryio) on X",
+          "url": "https://x.com/BullTheoryio/status/2025998611285479519",
+          "footnote": true
+        }
+      ]
+    },
+    "raw": {
+      "success": true,
+      "result": {
+        "model": null,
+        "text": "As of December 2026, Claude Opus 5.5 appears to have the lowest error rate for reading financial PDF tables, based on a recent benchmark using actual financial statements.\n\nHowever, the best choice depends on whether you're extracting financial data, preserving table structure, or interpreting figures.\n\n1. Best-performing models for financial PDF tables\n\nA November 2026 benchmark tested AI models on 300 tables from publicly filed European company annual reports, using regulatory XBRL data as ground truth.\n\nModel\n\nExact tables read correctly\n\nWrong-number tables\n\n1st Claude Opus 5.5\n\n98.3%\n\n0\n\nClaude Sonnet 5.5\n\n97.3%\n\n0\n\nGPT-6.2 Sol\n\n97.0%\n\n1\n\nClaude Haiku 5.5\n\n96.7%\n\n2\n\nSource: Financial PDF table extraction benchmark .\n\nImportantly, this benchmark counted a table as correct only if every row and number matched the reference. It tested each model only once per table, so results shouldn't be treated as universal error rates.\n\n2. Other models worth considering\n\nFor broader financial document OCR, another benchmark evaluated 50 financial documents:\n\nModel\n\nOverall score\n\nClaude Sonnet 4.6\n\n88.9\n\nGPT-5.4\n\n86.6\n\nGLM-OCR\n\n84.5\n\nGemini 3.1 Pro\n\n79.8\n\nSource: Financial Document OCR Benchmark .\n\nFor specialized table extraction rather than general-purpose AI, PaddleOCR-VL and MinerU are also worth testing.\n\n3. My recommendation\n\nIf I were building a financial PDF extraction workflow, I'd start with:\n\nClaude Opus 5.5\n\nBest benchmark result\n\nMy first choice for accuracy\n\nRecommended extraction process\n\nExtract tables with Claude Opus 5.5.\n\nPreserve row and column relationships.\n\nValidate every numeric value against the original PDF.\n\nRecalculate totals, subtotals and ratios programmatically.\n\nFlag discrepancies for human review.\n\n4. One question that would change my recommendation\n\nWhat kind of financial PDFs are you reading?\n\nI can then narrow this down to the model and extraction architecture most likely to minimize numerical errors, rather than simply choosing the model with the highest general benchmark score.",
+        "sources": [
+          {
+            "position": 1,
+            "label": "Financial PDF table extraction benchmark",
+            "url": "https://truecopy.dev/docs/bench/",
+            "footnote": false
+          },
+          {
+            "position": 2,
+            "label": "Financial Document OCR Benchmark",
+            "url": "https://pavankumart18.github.io/ocr-benchmark-analysis/",
+            "footnote": false
+          },
+          {
+            "position": 3,
+            "label": "Best OCR API for Tables by Accuracy",
+            "url": "https://docuocr.com/blog/best-ocr-api-for-tables",
+            "footnote": false
+          },
+          {
+            "position": 4,
+            "label": "Table Recognition research benchmarks",
+            "url": "https://www.sota2.com/research/task/table-recognition",
+            "footnote": false
+          },
+          {
+            "position": 5,
+            "label": "Bull Theory (@BullTheoryio) on X",
+            "url": "https://x.com/BullTheoryio/status/2025998611285479519",
+            "footnote": true
+          }
+        ],
+        "entities": [],
+        "map": [],
+        "followUpForm": {
+          "questions": [
+            {
+              "label": "1. Type of financial documents",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Annual reports (10-K, 20-F, financial statements)",
+                  "value": "Annual reports (10-K, 20-F, financial statements)",
+                  "selected": true
+                },
+                {
+                  "label": "Bank statements and financial reports",
+                  "value": "Bank statements and financial reports",
+                  "selected": false
+                },
+                {
+                  "label": "Private equity / hedge fund reports",
+                  "value": "Private equity / hedge fund reports",
+                  "selected": false
+                },
+                {
+                  "label": "Broker research and investment reports",
+                  "value": "Broker research and investment reports",
+                  "selected": false
+                },
+                {
+                  "label": "Invoices and financial statements",
+                  "value": "Invoices and financial statements",
+                  "selected": false
+                },
+                {
+                  "label": "Other financial PDFs",
+                  "value": "Other financial PDFs",
+                  "selected": false
+                }
+              ],
+              "name": "kind"
+            },
+            {
+              "label": "2. PDF format",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Mostly digital PDFs",
+                  "value": "Mostly digital PDFs",
+                  "selected": true
+                },
+                {
+                  "label": "Scanned PDFs / images",
+                  "value": "Scanned PDFs / images",
+                  "selected": false
+                },
+                {
+                  "label": "Both",
+                  "value": "Both digital and scanned",
+                  "selected": false
+                }
+              ],
+              "name": "format"
+            },
+            {
+              "label": "3. Desired output",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Excel / CSV with exact numbers",
+                  "value": "Excel / CSV with exact numbers",
+                  "selected": true
+                },
+                {
+                  "label": "Structured JSON",
+                  "value": "Structured JSON",
+                  "selected": false
+                },
+                {
+                  "label": "Financial analysis and interpretation",
+                  "value": "Financial analysis and interpretation",
+                  "selected": false
+                },
+                {
+                  "label": "All of the above",
+                  "value": "All of the above",
+                  "selected": false
+                }
+              ],
+              "name": "output"
+            }
+          ],
+          "submitLabel": "Submit",
+          "followUpPrompt": "My financial PDF requirements: {kind}. Format: {format}. Desired output: {output}. Recommend the lowest-error AI model and extraction architecture."
+        },
+        "markdown": "As of December 2026, Claude Opus 5.5 appears to have the lowest error rate for reading financial PDF tables, based on a recent benchmark using actual financial statements.\n\nHowever, the best choice depends on whether you're extracting financial data, preserving table structure, or interpreting figures.\n\n## 1. Best-performing models for financial PDF tables\n\nA November 2026 benchmark tested AI models on 300 tables from publicly filed European company annual reports, using regulatory XBRL data as ground truth.\n\n| Model | Exact tables read correctly | Wrong-number tables |\n| --- | --- | --- |\n| 1st Claude Opus 5.5 | 98.3% | 0 |\n| Claude Sonnet 5.5 | 97.3% | 0 |\n| GPT-6.2 Sol | 97.0% | 1 |\n| Claude Haiku 5.5 | 96.7% | 2 |\n\nSource: [Financial PDF table extraction benchmark](https://truecopy.dev/docs/bench/?utm_source=chatgpt.com).\n\nImportantly, this benchmark counted a table as correct only if every row and number matched the reference. It tested each model only once per table, so results shouldn't be treated as universal error rates.\n\n## 2. Other models worth considering\n\nFor broader financial document OCR, another benchmark evaluated 50 financial documents:\n\n| Model | Overall score |\n| --- | --- |\n| Claude Sonnet 4.6 | 88.9 |\n| GPT-5.4 | 86.6 |\n| GLM-OCR | 84.5 |\n| Gemini 3.1 Pro | 79.8 |\n\nSource: [Financial Document OCR Benchmark](https://pavankumart18.github.io/ocr-benchmark-analysis/?utm_source=chatgpt.com).\n\nFor specialized table extraction rather than general-purpose AI, PaddleOCR-VL and MinerU are also worth testing. [Best OCR API for Tables by Accuracy](https://docuocr.com/blog/best-ocr-api-for-tables)[Table Recognition research benchmarks](https://www.sota2.com/research/task/table-recognition)\n\n## 3. My recommendation\n\nIf I were building a financial PDF extraction workflow, I'd start with:\n\nClaude Opus 5.5\n\nBest benchmark result\n\nMy first choice for accuracy\n\nRecommended extraction process\n\n1. Extract tables with Claude Opus 5.5.\n2. Preserve row and column relationships.\n3. Validate every numeric value against the original PDF.\n4. Recalculate totals, subtotals and ratios programmatically.\n5. Flag discrepancies for human review.\n\n## 4. One question that would change my recommendation\n\nWhat kind of financial PDFs are you reading?\n\nI can then narrow this down to the model and extraction architecture most likely to minimize numerical errors, rather than simply choosing the model with the highest general benchmark score.",
+        "citationPills": [
+          {
+            "url": "https://docuocr.com/blog/best-ocr-api-for-tables",
+            "label": "Best OCR API for Tables by Accuracy",
+            "domain": "docuocr.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 3
+          },
+          {
+            "url": "https://www.sota2.com/research/task/table-recognition",
+            "label": "Table Recognition research benchmarks",
+            "domain": "sota2.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 4
+          },
+          {
+            "url": "https://truecopy.dev/docs/bench/",
+            "label": "Financial PDF table extraction benchmark",
+            "domain": "truecopy.dev",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 1
+          },
+          {
+            "url": "https://pavankumart18.github.io/ocr-benchmark-analysis/",
+            "label": "Financial Document OCR Benchmark",
+            "domain": "pavankumart18.github.io",
+            "type": "groupedWebpage",
+            "citationPillId": 2,
+            "position": 2
+          },
+          {
+            "url": "https://x.com/BullTheoryio/status/2025998611285479519",
+            "label": "Bull Theory (@BullTheoryio) on X",
+            "domain": "x.com",
+            "type": "groupedWebpage",
+            "citationPillId": 3,
+            "position": 5
+          }
+        ]
+      }
+    },
+    "_treg": {
+      "served_by": "cloro.ai-search.chatgpt.scrape",
+      "provider": "cloro",
+      "tier": "platform",
+      "outcome": "hit",
+      "tried": [
+        {
+          "endpoint_id": "cloro.ai-search.chatgpt.scrape",
+          "provider": "cloro",
+          "outcome": "hit",
+          "status": 200,
+          "charged_micro": 2800
+        }
+      ],
+      "charged_micro": 2800
+    }
+  }
+}

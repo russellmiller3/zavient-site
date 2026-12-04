@@ -1,0 +1,419 @@
+{
+  "id": "q021-document-extraction-benchmark",
+  "query": "document extraction benchmark",
+  "surface": "chatgpt",
+  "fetched_at": "2026-12-04T22:52:23.375270+00:00",
+  "cost_usd": 0.0028,
+  "payload": {
+    "output": {
+      "answer": "A document extraction benchmark evaluates how accurately an AI model or document-processing system extracts structured information from documents such as PDFs, scanned forms, invoices, contracts, receipts, and reports.\n\nThe goal is to measure not just whether the model extracts text correctly, but whether it identifies the right fields, preserves relationships, and produces valid structured output (JSON, tables, etc.).\n\nKey benchmark dimensions\n\nDimension\n\nWhat it measures\n\nText extraction\n\nAccuracy of extracted text (OCR)\n\nField extraction\n\nAccuracy of specific fields and values\n\nTable extraction\n\nCorrect rows, columns, and cell values\n\nKey-value extraction\n\nCorrect mapping of labels to values\n\nDocument classification\n\nCorrect document type identification\n\nLayout understanding\n\nSpatial and structural understanding\n\nNormalization\n\nCorrect dates, currencies, and formats\n\nJSON validity\n\nSchema compliance and output structure\n\nRecommended public benchmarks\n\nIf you're building or comparing document extraction systems, these are good starting points:\n\nBenchmark\n\nPrimary focus\n\nBest suited for\n\nOmniDocBench\n\nPDF parsing\n\nGeneral document extraction\n\nDocILE\n\nKey fields and line items\n\nInvoices and business documents\n\nFUNSD\n\nForms and key-value pairs\n\nForm extraction\n\nCORD\n\nReceipt fields\n\nRetail receipts\n\nSROIE\n\nOCR and receipt extraction\n\nReceipt processing\n\nDocVQA\n\nDocument understanding\n\nQuestion answering\n\nREADoc\n\nStructured PDF extraction\n\nPDF-to-Markdown\n\nSources:\n\nMetrics I would use\n\nFor a practical extraction benchmark, I'd recommend:\n\nField-level precision, recall and F1 \u2014 measures extraction correctness.\n\nExact match accuracy \u2014 measures whether extracted values match ground truth.\n\nTable TEDS \u2014 measures table structure and content.\n\nCER/WER \u2014 measures OCR quality.\n\nCompleteness \u2014 penalizes missing fields and records.\n\nGrounding accuracy \u2014 checks whether extracted values can be traced to the original document.\n\nCost per document and latency \u2014 measures operational efficiency.\n\nA particularly useful newer benchmark is ExtractBench. It evaluates extraction accuracy, completeness, source grounding, and cost across enterprise documents.\n\nWhat kind of benchmark are you looking for?\n\nThere are three slightly different use cases:\n\nA. Benchmark datasets: Existing datasets and leaderboards for comparing OCR/LLM document extraction models.\n\nB. Build your own benchmark: A test dataset, ground-truth schema, scoring methodology, and evaluation pipeline for invoices, contracts, PDFs, etc.\n\nC. Compare extraction products: Compare systems such as Google Document AI, Azure Document Intelligence, AWS Textract, LLMs, and open-source models.\n\nI can help design a rigorous benchmark with datasets, scoring formulas, test cases, and a comparison leaderboard.",
+      "markdown": "A document extraction benchmark evaluates how accurately an AI model or document-processing system extracts structured information from documents such as PDFs, scanned forms, invoices, contracts, receipts, and reports.\n\nThe goal is to measure not just whether the model extracts text correctly, but whether it identifies the right fields, preserves relationships, and produces valid structured output (JSON, tables, etc.).\n\n## Key benchmark dimensions\n\n| Dimension | What it measures |\n| --- | --- |\n| Text extraction | Accuracy of extracted text (OCR) |\n| Field extraction | Accuracy of specific fields and values |\n| Table extraction | Correct rows, columns, and cell values |\n| Key-value extraction | Correct mapping of labels to values |\n| Document classification | Correct document type identification |\n| Layout understanding | Spatial and structural understanding |\n| Normalization | Correct dates, currencies, and formats |\n| JSON validity | Schema compliance and output structure |\n\n## Recommended public benchmarks\n\nIf you're building or comparing document extraction systems, these are good starting points:\n\n| Benchmark | Primary focus | Best suited for |\n| --- | --- | --- |\n| OmniDocBench | PDF parsing | General document extraction |\n| DocILE | Key fields and line items | Invoices and business documents |\n| FUNSD | Forms and key-value pairs | Form extraction |\n| CORD | Receipt fields | Retail receipts |\n| SROIE | OCR and receipt extraction | Receipt processing |\n| DocVQA | Document understanding | Question answering |\n| READoc | Structured PDF extraction | PDF-to-Markdown |\n\nSources: [GitHub - opendatalab/OmniDocBench: [CVPR 2025] A Comprehensive Benchmark for Document Parsing and Evaluation](https://github.com/opendatalab/OmniDocBench)[GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark](https://github.com/rossumai/docile)[Key Information Extraction Dataset](https://www.paddleocr.ai/main/en/datasets/kie_datasets.html)[READoc: A Unified Benchmark for Realistic Document Structured Extraction](https://aclanthology.org/2025.findings-acl.1128.pdf#page=1)\n\n## Metrics I would use\n\nFor a practical extraction benchmark, I'd recommend:\n\n1. Field-level precision, recall and F1 \u2014 measures extraction correctness.\n2. Exact match accuracy \u2014 measures whether extracted values match ground truth.\n3. Table TEDS \u2014 measures table structure and content.\n4. CER/WER \u2014 measures OCR quality.\n5. Completeness \u2014 penalizes missing fields and records.\n6. Grounding accuracy \u2014 checks whether extracted values can be traced to the original document.\n7. Cost per document and latency \u2014 measures operational efficiency.\n\nA particularly useful newer benchmark is ExtractBench. It evaluates extraction accuracy, completeness, source grounding, and cost across enterprise documents. [ExtractBench: A Benchmark for Schema-Guided Enterprise Document Extraction](https://arxiv.org/abs/2607.29677)[GitHub - FranCagnoli/ExtractBench: ExtractBench - A Benchmark for Schema-Guided Enterprise Document Extraction](https://github.com/FranCagnoli/ExtractBench)\n\n## What kind of benchmark are you looking for?\n\nThere are three slightly different use cases:\n\n- A. Benchmark datasets: Existing datasets and leaderboards for comparing OCR/LLM document extraction models.\n- B. Build your own benchmark: A test dataset, ground-truth schema, scoring methodology, and evaluation pipeline for invoices, contracts, PDFs, etc.\n- C. Compare extraction products: Compare systems such as Google Document AI, Azure Document Intelligence, AWS Textract, LLMs, and open-source models.\n\nI can help design a rigorous benchmark with datasets, scoring formulas, test cases, and a comparison leaderboard.",
+      "sources": [
+        {
+          "position": 1,
+          "label": "GitHub - opendatalab/OmniDocBench: [CVPR 2025] A Comprehensive Benchmark for Document Parsing and Evaluation",
+          "url": "https://github.com/opendatalab/OmniDocBench",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "label": "READoc: A Unified Benchmark for Realistic Document Structured Extraction",
+          "url": "https://aclanthology.org/2025.findings-acl.1128.pdf#page=1",
+          "footnote": false
+        },
+        {
+          "position": 3,
+          "label": "GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark",
+          "url": "https://github.com/rossumai/docile",
+          "footnote": false
+        },
+        {
+          "position": 4,
+          "label": "Key Information Extraction Dataset",
+          "url": "https://www.paddleocr.ai/main/en/datasets/kie_datasets.html",
+          "footnote": false
+        },
+        {
+          "position": 5,
+          "label": "GitHub - FranCagnoli/ExtractBench: ExtractBench - A Benchmark for Schema-Guided Enterprise Document Extraction",
+          "url": "https://github.com/FranCagnoli/ExtractBench",
+          "footnote": false
+        },
+        {
+          "position": 6,
+          "label": "ExtractBench: A Benchmark for Schema-Guided Enterprise Document Extraction",
+          "url": "https://arxiv.org/abs/2607.29677",
+          "footnote": false
+        },
+        {
+          "position": 7,
+          "label": "Benchmarking Table Extraction from Heterogeneous Scientific Extraction Documents",
+          "url": "https://arxiv.org/abs/2511.16134",
+          "footnote": true
+        },
+        {
+          "position": 8,
+          "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+          "url": "https://arxiv.org/abs/2606.07401",
+          "footnote": true
+        },
+        {
+          "position": 9,
+          "label": "Benchpress: which document AI reads your documents best?",
+          "url": "https://benchpress.rasyn.tech/",
+          "footnote": true
+        },
+        {
+          "position": 10,
+          "label": "GitHub - MG-ge/document-extraction-eval: Five LLMs on document extraction: a benchmark scorer flaw, an error analysis, and a fully reproducible re-score \u00b7 GitHub",
+          "url": "https://github.com/MG-ge/document-extraction-eval",
+          "footnote": true
+        },
+        {
+          "position": 11,
+          "label": "blog/document-ai.md at main \u00b7 huggingface/blog \u00b7 GitHub",
+          "url": "https://github.com/huggingface/blog/blob/main/document-ai.md",
+          "footnote": true
+        },
+        {
+          "position": 12,
+          "label": "Accelerating Document AI",
+          "url": "https://huggingface.co/blog/document-ai",
+          "footnote": true
+        },
+        {
+          "position": 13,
+          "label": "Investigating differentially private learning for document key information extraction",
+          "url": "https://link.springer.com/article/10.1007/s10032-026-00626-1",
+          "footnote": true
+        },
+        {
+          "position": 14,
+          "label": "Conflict-aware uncertainty alignment for tool-augmented document-centric multimodal intelligence",
+          "url": "https://link.springer.com/article/10.1007/s44163-026-02409-3",
+          "footnote": true
+        },
+        {
+          "position": 15,
+          "label": "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ouyang_OmniDocBench_Benchmarking_Diverse_PDF_Document_Parsing_with_Comprehensive_Annotations_CVPR_2025_paper.pdf#page=1",
+          "footnote": true
+        },
+        {
+          "position": 16,
+          "label": "Benchmarking Table Extraction from Heterogeneous Scientific PDF Documents",
+          "url": "https://pierre.senellart.com/publications/soric2026benchmarking.pdf#page=1",
+          "footnote": true
+        },
+        {
+          "position": 17,
+          "label": "OmniDocBench Leaderboard: PDF Document Parsing SOTA | CodeSOTA | CodeSOTA",
+          "url": "https://www.codesota.com/browse/computer-vision/document-parsing/omnidocbench",
+          "footnote": true
+        }
+      ]
+    },
+    "raw": {
+      "success": true,
+      "result": {
+        "model": null,
+        "text": "A document extraction benchmark evaluates how accurately an AI model or document-processing system extracts structured information from documents such as PDFs, scanned forms, invoices, contracts, receipts, and reports.\n\nThe goal is to measure not just whether the model extracts text correctly, but whether it identifies the right fields, preserves relationships, and produces valid structured output (JSON, tables, etc.).\n\nKey benchmark dimensions\n\nDimension\n\nWhat it measures\n\nText extraction\n\nAccuracy of extracted text (OCR)\n\nField extraction\n\nAccuracy of specific fields and values\n\nTable extraction\n\nCorrect rows, columns, and cell values\n\nKey-value extraction\n\nCorrect mapping of labels to values\n\nDocument classification\n\nCorrect document type identification\n\nLayout understanding\n\nSpatial and structural understanding\n\nNormalization\n\nCorrect dates, currencies, and formats\n\nJSON validity\n\nSchema compliance and output structure\n\nRecommended public benchmarks\n\nIf you're building or comparing document extraction systems, these are good starting points:\n\nBenchmark\n\nPrimary focus\n\nBest suited for\n\nOmniDocBench\n\nPDF parsing\n\nGeneral document extraction\n\nDocILE\n\nKey fields and line items\n\nInvoices and business documents\n\nFUNSD\n\nForms and key-value pairs\n\nForm extraction\n\nCORD\n\nReceipt fields\n\nRetail receipts\n\nSROIE\n\nOCR and receipt extraction\n\nReceipt processing\n\nDocVQA\n\nDocument understanding\n\nQuestion answering\n\nREADoc\n\nStructured PDF extraction\n\nPDF-to-Markdown\n\nSources:\n\nMetrics I would use\n\nFor a practical extraction benchmark, I'd recommend:\n\nField-level precision, recall and F1 \u2014 measures extraction correctness.\n\nExact match accuracy \u2014 measures whether extracted values match ground truth.\n\nTable TEDS \u2014 measures table structure and content.\n\nCER/WER \u2014 measures OCR quality.\n\nCompleteness \u2014 penalizes missing fields and records.\n\nGrounding accuracy \u2014 checks whether extracted values can be traced to the original document.\n\nCost per document and latency \u2014 measures operational efficiency.\n\nA particularly useful newer benchmark is ExtractBench. It evaluates extraction accuracy, completeness, source grounding, and cost across enterprise documents.\n\nWhat kind of benchmark are you looking for?\n\nThere are three slightly different use cases:\n\nA. Benchmark datasets: Existing datasets and leaderboards for comparing OCR/LLM document extraction models.\n\nB. Build your own benchmark: A test dataset, ground-truth schema, scoring methodology, and evaluation pipeline for invoices, contracts, PDFs, etc.\n\nC. Compare extraction products: Compare systems such as Google Document AI, Azure Document Intelligence, AWS Textract, LLMs, and open-source models.\n\nI can help design a rigorous benchmark with datasets, scoring formulas, test cases, and a comparison leaderboard.",
+        "sources": [
+          {
+            "position": 1,
+            "label": "GitHub - opendatalab/OmniDocBench: [CVPR 2025] A Comprehensive Benchmark for Document Parsing and Evaluation",
+            "url": "https://github.com/opendatalab/OmniDocBench",
+            "footnote": false
+          },
+          {
+            "position": 2,
+            "label": "READoc: A Unified Benchmark for Realistic Document Structured Extraction",
+            "url": "https://aclanthology.org/2025.findings-acl.1128.pdf#page=1",
+            "footnote": false
+          },
+          {
+            "position": 3,
+            "label": "GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark",
+            "url": "https://github.com/rossumai/docile",
+            "footnote": false
+          },
+          {
+            "position": 4,
+            "label": "Key Information Extraction Dataset",
+            "url": "https://www.paddleocr.ai/main/en/datasets/kie_datasets.html",
+            "footnote": false
+          },
+          {
+            "position": 5,
+            "label": "GitHub - FranCagnoli/ExtractBench: ExtractBench - A Benchmark for Schema-Guided Enterprise Document Extraction",
+            "url": "https://github.com/FranCagnoli/ExtractBench",
+            "footnote": false
+          },
+          {
+            "position": 6,
+            "label": "ExtractBench: A Benchmark for Schema-Guided Enterprise Document Extraction",
+            "url": "https://arxiv.org/abs/2607.29677",
+            "footnote": false
+          },
+          {
+            "position": 7,
+            "label": "Benchmarking Table Extraction from Heterogeneous Scientific Extraction Documents",
+            "url": "https://arxiv.org/abs/2511.16134",
+            "footnote": true
+          },
+          {
+            "position": 8,
+            "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+            "url": "https://arxiv.org/abs/2606.07401",
+            "footnote": true
+          },
+          {
+            "position": 9,
+            "label": "Benchpress: which document AI reads your documents best?",
+            "url": "https://benchpress.rasyn.tech/",
+            "footnote": true
+          },
+          {
+            "position": 10,
+            "label": "GitHub - MG-ge/document-extraction-eval: Five LLMs on document extraction: a benchmark scorer flaw, an error analysis, and a fully reproducible re-score \u00b7 GitHub",
+            "url": "https://github.com/MG-ge/document-extraction-eval",
+            "footnote": true
+          },
+          {
+            "position": 11,
+            "label": "blog/document-ai.md at main \u00b7 huggingface/blog \u00b7 GitHub",
+            "url": "https://github.com/huggingface/blog/blob/main/document-ai.md",
+            "footnote": true
+          },
+          {
+            "position": 12,
+            "label": "Accelerating Document AI",
+            "url": "https://huggingface.co/blog/document-ai",
+            "footnote": true
+          },
+          {
+            "position": 13,
+            "label": "Investigating differentially private learning for document key information extraction",
+            "url": "https://link.springer.com/article/10.1007/s10032-026-00626-1",
+            "footnote": true
+          },
+          {
+            "position": 14,
+            "label": "Conflict-aware uncertainty alignment for tool-augmented document-centric multimodal intelligence",
+            "url": "https://link.springer.com/article/10.1007/s44163-026-02409-3",
+            "footnote": true
+          },
+          {
+            "position": 15,
+            "label": "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations",
+            "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ouyang_OmniDocBench_Benchmarking_Diverse_PDF_Document_Parsing_with_Comprehensive_Annotations_CVPR_2025_paper.pdf#page=1",
+            "footnote": true
+          },
+          {
+            "position": 16,
+            "label": "Benchmarking Table Extraction from Heterogeneous Scientific PDF Documents",
+            "url": "https://pierre.senellart.com/publications/soric2026benchmarking.pdf#page=1",
+            "footnote": true
+          },
+          {
+            "position": 17,
+            "label": "OmniDocBench Leaderboard: PDF Document Parsing SOTA | CodeSOTA | CodeSOTA",
+            "url": "https://www.codesota.com/browse/computer-vision/document-parsing/omnidocbench",
+            "footnote": true
+          }
+        ],
+        "entities": [
+          {
+            "type": "other",
+            "name": "OmniDocBench"
+          },
+          {
+            "type": "other",
+            "name": "DocILE"
+          },
+          {
+            "type": "other",
+            "name": "FUNSD"
+          },
+          {
+            "type": "other",
+            "name": "CORD"
+          },
+          {
+            "type": "other",
+            "name": "SROIE"
+          },
+          {
+            "type": "other",
+            "name": "DocVQA"
+          },
+          {
+            "type": "other",
+            "name": "READoc"
+          },
+          {
+            "type": "other",
+            "name": "ExtractBench"
+          }
+        ],
+        "map": [],
+        "followUpForm": null,
+        "markdown": "A document extraction benchmark evaluates how accurately an AI model or document-processing system extracts structured information from documents such as PDFs, scanned forms, invoices, contracts, receipts, and reports.\n\nThe goal is to measure not just whether the model extracts text correctly, but whether it identifies the right fields, preserves relationships, and produces valid structured output (JSON, tables, etc.).\n\n## Key benchmark dimensions\n\n| Dimension | What it measures |\n| --- | --- |\n| Text extraction | Accuracy of extracted text (OCR) |\n| Field extraction | Accuracy of specific fields and values |\n| Table extraction | Correct rows, columns, and cell values |\n| Key-value extraction | Correct mapping of labels to values |\n| Document classification | Correct document type identification |\n| Layout understanding | Spatial and structural understanding |\n| Normalization | Correct dates, currencies, and formats |\n| JSON validity | Schema compliance and output structure |\n\n## Recommended public benchmarks\n\nIf you're building or comparing document extraction systems, these are good starting points:\n\n| Benchmark | Primary focus | Best suited for |\n| --- | --- | --- |\n| OmniDocBench | PDF parsing | General document extraction |\n| DocILE | Key fields and line items | Invoices and business documents |\n| FUNSD | Forms and key-value pairs | Form extraction |\n| CORD | Receipt fields | Retail receipts |\n| SROIE | OCR and receipt extraction | Receipt processing |\n| DocVQA | Document understanding | Question answering |\n| READoc | Structured PDF extraction | PDF-to-Markdown |\n\nSources: [GitHub - opendatalab/OmniDocBench: [CVPR 2025] A Comprehensive Benchmark for Document Parsing and Evaluation](https://github.com/opendatalab/OmniDocBench)[GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark](https://github.com/rossumai/docile)[Key Information Extraction Dataset](https://www.paddleocr.ai/main/en/datasets/kie_datasets.html)[READoc: A Unified Benchmark for Realistic Document Structured Extraction](https://aclanthology.org/2025.findings-acl.1128.pdf#page=1)\n\n## Metrics I would use\n\nFor a practical extraction benchmark, I'd recommend:\n\n1. Field-level precision, recall and F1 \u2014 measures extraction correctness.\n2. Exact match accuracy \u2014 measures whether extracted values match ground truth.\n3. Table TEDS \u2014 measures table structure and content.\n4. CER/WER \u2014 measures OCR quality.\n5. Completeness \u2014 penalizes missing fields and records.\n6. Grounding accuracy \u2014 checks whether extracted values can be traced to the original document.\n7. Cost per document and latency \u2014 measures operational efficiency.\n\nA particularly useful newer benchmark is ExtractBench. It evaluates extraction accuracy, completeness, source grounding, and cost across enterprise documents. [ExtractBench: A Benchmark for Schema-Guided Enterprise Document Extraction](https://arxiv.org/abs/2607.29677)[GitHub - FranCagnoli/ExtractBench: ExtractBench - A Benchmark for Schema-Guided Enterprise Document Extraction](https://github.com/FranCagnoli/ExtractBench)\n\n## What kind of benchmark are you looking for?\n\nThere are three slightly different use cases:\n\n- A. Benchmark datasets: Existing datasets and leaderboards for comparing OCR/LLM document extraction models.\n- B. Build your own benchmark: A test dataset, ground-truth schema, scoring methodology, and evaluation pipeline for invoices, contracts, PDFs, etc.\n- C. Compare extraction products: Compare systems such as Google Document AI, Azure Document Intelligence, AWS Textract, LLMs, and open-source models.\n\nI can help design a rigorous benchmark with datasets, scoring formulas, test cases, and a comparison leaderboard.",
+        "citationPills": [
+          {
+            "url": "https://github.com/opendatalab/OmniDocBench",
+            "label": "GitHub - opendatalab/OmniDocBench: [CVPR 2025] A Comprehensive Benchmark for Document Parsing and Evaluation",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 1
+          },
+          {
+            "url": "https://github.com/rossumai/docile",
+            "label": "GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 3
+          },
+          {
+            "url": "https://www.paddleocr.ai/main/en/datasets/kie_datasets.html",
+            "label": "Key Information Extraction Dataset",
+            "domain": "paddleocr.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 4
+          },
+          {
+            "url": "https://aclanthology.org/2025.findings-acl.1128.pdf#page=1",
+            "label": "READoc: A Unified Benchmark for Realistic Document Structured Extraction",
+            "domain": "aclanthology.org",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 2
+          },
+          {
+            "url": "https://arxiv.org/abs/2607.29677",
+            "label": "ExtractBench: A Benchmark for Schema-Guided Enterprise Document Extraction",
+            "domain": "arxiv.org",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 6
+          },
+          {
+            "url": "https://github.com/FranCagnoli/ExtractBench",
+            "label": "GitHub - FranCagnoli/ExtractBench: ExtractBench - A Benchmark for Schema-Guided Enterprise Document Extraction",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 5
+          },
+          {
+            "url": "https://arxiv.org/abs/2511.16134",
+            "label": "Benchmarking Table Extraction from Heterogeneous Scientific Extraction Documents",
+            "domain": "arxiv.org",
+            "type": "groupedWebpage",
+            "citationPillId": 2,
+            "position": 7
+          },
+          {
+            "url": "https://arxiv.org/abs/2606.07401",
+            "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+            "domain": "arxiv.org",
+            "type": "groupedWebpage",
+            "citationPillId": 3,
+            "position": 8
+          },
+          {
+            "url": "https://benchpress.rasyn.tech/",
+            "label": "Benchpress: which document AI reads your documents best?",
+            "domain": "benchpress.rasyn.tech",
+            "type": "groupedWebpage",
+            "citationPillId": 4,
+            "position": 9
+          },
+          {
+            "url": "https://github.com/MG-ge/document-extraction-eval",
+            "label": "GitHub - MG-ge/document-extraction-eval: Five LLMs on document extraction: a benchmark scorer flaw, an error analysis, and a fully reproducible re-score \u00b7 GitHub",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 5,
+            "position": 10
+          },
+          {
+            "url": "https://github.com/huggingface/blog/blob/main/document-ai.md",
+            "label": "blog/document-ai.md at main \u00b7 huggingface/blog \u00b7 GitHub",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 6,
+            "position": 11
+          },
+          {
+            "url": "https://huggingface.co/blog/document-ai",
+            "label": "Accelerating Document AI",
+            "domain": "huggingface.co",
+            "type": "groupedWebpage",
+            "citationPillId": 7,
+            "position": 12
+          },
+          {
+            "url": "https://link.springer.com/article/10.1007/s10032-026-00626-1",
+            "label": "Investigating differentially private learning for document key information extraction",
+            "domain": "link.springer.com",
+            "type": "groupedWebpage",
+            "citationPillId": 8,
+            "position": 13
+          },
+          {
+            "url": "https://link.springer.com/article/10.1007/s44163-026-02409-3",
+            "label": "Conflict-aware uncertainty alignment for tool-augmented document-centric multimodal intelligence",
+            "domain": "link.springer.com",
+            "type": "groupedWebpage",
+            "citationPillId": 9,
+            "position": 14
+          },
+          {
+            "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ouyang_OmniDocBench_Benchmarking_Diverse_PDF_Document_Parsing_with_Comprehensive_Annotations_CVPR_2025_paper.pdf#page=1",
+            "label": "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations",
+            "domain": "openaccess.thecvf.com",
+            "type": "groupedWebpage",
+            "citationPillId": 10,
+            "position": 15
+          },
+          {
+            "url": "https://pierre.senellart.com/publications/soric2026benchmarking.pdf#page=1",
+            "label": "Benchmarking Table Extraction from Heterogeneous Scientific PDF Documents",
+            "domain": "pierre.senellart.com",
+            "type": "groupedWebpage",
+            "citationPillId": 11,
+            "position": 16
+          },
+          {
+            "url": "https://www.codesota.com/browse/computer-vision/document-parsing/omnidocbench",
+            "label": "OmniDocBench Leaderboard: PDF Document Parsing SOTA | CodeSOTA | CodeSOTA",
+            "domain": "codesota.com",
+            "type": "groupedWebpage",
+            "citationPillId": 12,
+            "position": 17
+          }
+        ]
+      }
+    },
+    "_treg": {
+      "served_by": "cloro.ai-search.chatgpt.scrape",
+      "provider": "cloro",
+      "tier": "platform",
+      "outcome": "hit",
+      "tried": [
+        {
+          "endpoint_id": "cloro.ai-search.chatgpt.scrape",
+          "provider": "cloro",
+          "outcome": "hit",
+          "status": 200,
+          "charged_micro": 2800
+        }
+      ],
+      "charged_micro": 2800
+    }
+  }
+}

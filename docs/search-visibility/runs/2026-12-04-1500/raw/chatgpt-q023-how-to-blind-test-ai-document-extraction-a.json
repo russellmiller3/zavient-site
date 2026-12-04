@@ -1,0 +1,334 @@
+{
+  "id": "q023-how-to-blind-test-ai-document-extraction-a",
+  "query": "how to blind test ai document extraction accuracy before buying",
+  "surface": "chatgpt",
+  "fetched_at": "2026-12-04T22:52:38.684689+00:00",
+  "cost_usd": 0.0028,
+  "payload": {
+    "output": {
+      "answer": "The best way to blind-test AI document extraction accuracy before buying is to run a controlled, vendor-blind benchmark using documents the vendor has never seen, with a verified ground-truth dataset.\n\nThe objective is to find out whether the software extracts the right information consistently\u2014not whether it produces impressive-looking demos.\n\nI would approach this as a mini procurement exercise, with measurable pass/fail criteria.\n\n1. Build a blind-test dataset\n\nPrepare 50\u2013200 real documents representative of your actual workload.\n\nDon't let the vendor choose the documents.\n\nInclude a mix of:\n\nDocument type\n\nWhat to test\n\nInvoices\n\nSupplier, invoice number, dates, totals, tax\n\nPurchase orders\n\nPO number, line items, quantities\n\nContracts\n\nParties, dates, clauses, obligations\n\nForms\n\nNames, addresses, checkboxes\n\nStatements\n\nAccount details, balances, transactions\n\nScanned PDFs\n\nOCR and layout recognition\n\nComplex documents\n\nTables, multi-page records, handwritten fields\n\nInclude difficult examples deliberately:\n\nLow-resolution scans.\n\nRotated or skewed pages.\n\nDifferent document templates.\n\nMissing fields.\n\nMultiple currencies and date formats.\n\nTables spanning multiple pages.\n\nDocuments containing contradictory or ambiguous values.\n\nSimilar-looking fields, such as invoice date versus due date.\n\nImportant: Keep perhaps 20% of your dataset as a hidden holdout set. Never share these documents with vendors during configuration or demonstrations.\n\n2. Establish ground truth\n\nBefore testing, manually extract the correct answers for every document.\n\nThis becomes your reference dataset.\n\nFor example:\n\nField\n\nGround truth\n\nAI extraction\n\nInvoice number\n\nINV-2026-001\n\nINV-2026-001\n\nInvoice date\n\n15/11/2026\n\n15/11/2026\n\nSupplier\n\nABC Supplies Ltd\n\nABC Supply Ltd\n\nSubtotal\n\n1,000.00\n\n1,000.00\n\nTax\n\n100.00\n\n100.00\n\nTotal\n\n1,100.00\n\n1,100.00\n\nCurrency\n\nAUD\n\nAUD\n\nStore the ground truth separately from the AI output.\n\nHave a second person verify at least 10\u201320% of the manually labelled dataset to reduce human labelling errors.\n\n3. Run the blind test\n\nGive every vendor exactly the same test conditions.\n\nMy recommended rules:\n\nNo vendor sees the hidden test documents beforehand.\n\nNo manual corrections during the test.\n\nNo vendor-specific tuning using the hidden dataset.\n\nSame extraction schema for every vendor.\n\nSame document files and input quality.\n\nRecord every output, including failed or incomplete extractions.\n\nRun the same documents through each solution.\n\nAsk vendors to return structured JSON or CSV, rather than just a formatted report.\n\nFor example:\n\njson\n\n{\n\"document_id\": \"DOC001\",\n\"invoice_number\": \"INV-2026-001\",\n\"invoice_date\": \"2026-11-15\",\n\"supplier\": \"ABC Supplies Ltd\",\n\"subtotal\": 1000.00,\n\"tax\": 100.00,\n\"total\": 1100.00,\n\"currency\": \"AUD\"\n}\n\nAlso request:\n\nConfidence score per extracted field.\n\nPage number and source location for each field.\n\nProcessing time.\n\nError messages.\n\nWhether human intervention was required.\n\n4. Measure accuracy properly\n\nThis is where many AI document extraction evaluations go wrong.\n\nDon't rely on one overall accuracy percentage.\n\nMeasure at least these six metrics:\n\nMetric\n\nWhat it tells you\n\nField-level accuracy\n\nHow many individual fields are correct\n\nPrecision\n\nHow many extracted values are actually correct\n\nRecall\n\nHow many required values were successfully extracted\n\nF1 score\n\nBalance between precision and recall\n\nDocument-level accuracy\n\nHow many entire documents are 100% correct\n\nHallucination rate\n\nHow often the system invents information\n\nFor example:\n\nSuppose the system extracts 1,000 fields.\n\n950 are correct.\n\n30 are incorrect.\n\n20 are missing.\n\nThen:\n\nPrecision = 950 / 980 = 96.94%\n\nRecall = 950 / 1,000 = 95%\n\nF1 = approximately 95.96%\n\nNotice that 95% field accuracy does not mean 95% of documents are entirely correct.\n\nAlso score fields differently according to their type:\n\nInvoice numbers: exact match.\n\nFinancial amounts: numerical comparison, including currency.\n\nDates: normalized date comparison.\n\nNames: normalized text comparison.\n\nTables: correct values AND correct row/column relationships.\n\nA particularly important metric is complete-document accuracy: the percentage of documents where every critical field is correct.\n\nThese distinctions are also reflected in document extraction benchmarks such as DocILE .\n\n5. Create a vendor comparison scorecard\n\nI would use the following procurement scorecard as a starting point.\n\nEvaluation criteria\n\nWeight\n\nField extraction accuracy\n\n25%\n\nComplete-document accuracy\n\n20%\n\nAccuracy on difficult documents\n\n15%\n\nTable and line-item extraction\n\n10%\n\nMissing-field and hallucination handling\n\n10%\n\nConfidence and source traceability\n\n5%\n\nProcessing speed\n\n5%\n\nCost per successfully processed document\n\n10%\n\nTotal\n\n100%\n\nUse the same scoring rules for every vendor.\n\n6. Test the failure scenarios\n\nThis is arguably more important than testing normal documents.\n\nCreate a separate challenge set.\n\nChallenge\n\nWhat you want to discover\n\nMissing information\n\nDoes AI leave fields blank or invent values?\n\nIllegible text\n\nDoes it flag uncertainty?\n\nConflicting values\n\nDoes it select the correct source?\n\nDuplicate documents\n\nDoes it identify duplicates?\n\nUnfamiliar layouts\n\nDoes accuracy deteriorate?\n\nMulti-page tables\n\nDoes it preserve row relationships?\n\nSimilar field names\n\nDoes it confuse invoice and due dates?\n\nHandwritten entries\n\nCan it recognize or flag them?\n\nI would particularly test hallucination.\n\nFor example, give the AI an invoice that doesn't contain a purchase order number.\n\nThe correct result should be:\n\njson\n\n{\n\"purchase_order_number\": null\n}\n\nNot an invented PO number.\n\n7. Make vendors compete without knowing the results\n\nAn effective way to do this is to give each vendor a unique identifier.\n\nFor example:\n\nVendor A\n\nVendor B\n\nVendor C\n\nVendor D\n\nHave an independent evaluator run the tests and score the results.\n\nDon't reveal which vendor achieved which score until the evaluation is complete.\n\nThis reduces the risk of subjective bias influencing the procurement decision.\n\n8. Set acceptance thresholds before testing\n\nHere is an example of thresholds you could use for an invoice-processing solution.\n\nIllustrative procurement targets, not universal industry standards.\n\nMetric\n\nSuggested minimum\n\nCritical field accuracy\n\n99%\n\nOverall field accuracy\n\n97%\n\nComplete-document accuracy\n\n90%\n\nTable extraction accuracy\n\n95%\n\nHallucination rate\n\nBelow 0.5%\n\nDifficult document accuracy\n\n90%\n\nSource traceability\n\n100% of extracted fields\n\nFor financial workflows, I'd place particular emphasis on critical fields such as supplier, invoice number, currency, tax and total.\n\nA single incorrect financial amount can be more costly than several minor text errors.\n\nAlso, don't treat a result of 99% on 100 fields as proof of 99% real-world accuracy. Small samples have considerable statistical uncertainty.\n\n9. My recommended blind-test process\n\nAI document extraction procurement test\n\nPrepare the dataset\n\n100\u2013200 representative documents, with ground-truth values.\n\nDivide the dataset\n\n60% standard documents\n\n20% difficult documents\n\n20% hidden holdout documents\n\nInvite vendors\n\nGive every vendor the same schema, instructions and standard test set.\n\nRun extraction\n\nCollect machine-readable results without manual correction.\n\nScore independently\n\nCompare extracted values against the ground truth automatically.\n\nRun hidden validation\n\nTest unseen documents and layouts.\n\nCalculate total cost\n\nInclude licences, API usage, human verification, exception handling and reprocessing.\n\nMake the purchasing decision\n\nSelect based on verified performance and operational cost, not vendor demonstrations.\n\n10. One important procurement trick\n\nAsk vendors this question:\n\n\"If we provide 100 documents and your system achieves 98% accuracy, will you contractually guarantee that performance on an agreed document population, using an agreed measurement methodology?\"\n\nThen negotiate:\n\nA defined accuracy measurement.\n\nA minimum performance guarantee.\n\nA remediation process if accuracy drops.\n\nA mechanism for testing new document formats.\n\nClear pricing for reprocessing and human review.\n\nThis helps prevent a vendor quoting an impressive benchmark that cannot be reproduced in production.\n\nA useful next step: build an actual blind-testing framework\n\nI can help create a vendor-neutral AI Document Extraction Benchmarking Toolkit containing:\n\nExcel ground-truth template.\n\nDocument test-case register.\n\nAutomated field-by-field accuracy scoring.\n\nVendor A/B/C comparison dashboard.\n\nHallucination and missing-field detection.\n\nWeighted procurement scorecard.\n\nFinal vendor recommendation report.\n\nOne question that would help shape the benchmark: What type of documents are you primarily looking to extract data from \u2014 invoices, contracts, financial statements, forms, or a mixture of document types?",
+      "markdown": "The best way to blind-test AI document extraction accuracy before buying is to run a controlled, vendor-blind benchmark using documents the vendor has never seen, with a verified ground-truth dataset.\n\nThe objective is to find out whether the software extracts the right information consistently\u2014not whether it produces impressive-looking demos.\n\nI would approach this as a mini procurement exercise, with measurable pass/fail criteria.\n\n# 1. Build a blind-test dataset\n\nPrepare 50\u2013200 real documents representative of your actual workload.\n\nDon't let the vendor choose the documents.\n\nInclude a mix of:\n\n| Document type | What to test |\n| --- | --- |\n| Invoices | Supplier, invoice number, dates, totals, tax |\n| Purchase orders | PO number, line items, quantities |\n| Contracts | Parties, dates, clauses, obligations |\n| Forms | Names, addresses, checkboxes |\n| Statements | Account details, balances, transactions |\n| Scanned PDFs | OCR and layout recognition |\n| Complex documents | Tables, multi-page records, handwritten fields |\n\nInclude difficult examples deliberately:\n\n- Low-resolution scans.\n- Rotated or skewed pages.\n- Different document templates.\n- Missing fields.\n- Multiple currencies and date formats.\n- Tables spanning multiple pages.\n- Documents containing contradictory or ambiguous values.\n- Similar-looking fields, such as invoice date versus due date.\n\nImportant: Keep perhaps 20% of your dataset as a hidden holdout set. Never share these documents with vendors during configuration or demonstrations.\n\n# 2. Establish ground truth\n\nBefore testing, manually extract the correct answers for every document.\n\nThis becomes your reference dataset.\n\nFor example:\n\n| Field | Ground truth | AI extraction |\n| --- | --- | --- |\n| Invoice number | INV-2026-001 | INV-2026-001 |\n| Invoice date | 15/11/2026 | 15/11/2026 |\n| Supplier | ABC Supplies Ltd | ABC Supply Ltd |\n| Subtotal | 1,000.00 | 1,000.00 |\n| Tax | 100.00 | 100.00 |\n| Total | 1,100.00 | 1,100.00 |\n| Currency | AUD | AUD |\n\nStore the ground truth separately from the AI output.\n\nHave a second person verify at least 10\u201320% of the manually labelled dataset to reduce human labelling errors.\n\n# 3. Run the blind test\n\nGive every vendor exactly the same test conditions.\n\nMy recommended rules:\n\n1. No vendor sees the hidden test documents beforehand.\n2. No manual corrections during the test.\n3. No vendor-specific tuning using the hidden dataset.\n4. Same extraction schema for every vendor.\n5. Same document files and input quality.\n6. Record every output, including failed or incomplete extractions.\n7. Run the same documents through each solution.\n\nAsk vendors to return structured JSON or CSV, rather than just a formatted report.\n\nFor example:\n\njson\n\n```\n{\n  \"document_id\": \"DOC001\",\n  \"invoice_number\": \"INV-2026-001\",\n  \"invoice_date\": \"2026-11-15\",\n  \"supplier\": \"ABC Supplies Ltd\",\n  \"subtotal\": 1000.00,\n  \"tax\": 100.00,\n  \"total\": 1100.00,\n  \"currency\": \"AUD\"\n}\n```\n\nAlso request:\n\n- Confidence score per extracted field.\n- Page number and source location for each field.\n- Processing time.\n- Error messages.\n- Whether human intervention was required.\n\n# 4. Measure accuracy properly\n\nThis is where many AI document extraction evaluations go wrong.\n\nDon't rely on one overall accuracy percentage.\n\nMeasure at least these six metrics:\n\n| Metric | What it tells you |\n| --- | --- |\n| Field-level accuracy | How many individual fields are correct |\n| Precision | How many extracted values are actually correct |\n| Recall | How many required values were successfully extracted |\n| F1 score | Balance between precision and recall |\n| Document-level accuracy | How many entire documents are 100% correct |\n| Hallucination rate | How often the system invents information |\n\nFor example:\n\nSuppose the system extracts 1,000 fields.\n\n- 950 are correct.\n- 30 are incorrect.\n- 20 are missing.\n\nThen:\n\n- Precision = 950 / 980 = 96.94%\n- Recall = 950 / 1,000 = 95%\n- F1 = approximately 95.96%\n\nNotice that 95% field accuracy does not mean 95% of documents are entirely correct.\n\nAlso score fields differently according to their type:\n\n- Invoice numbers: exact match.\n- Financial amounts: numerical comparison, including currency.\n- Dates: normalized date comparison.\n- Names: normalized text comparison.\n- Tables: correct values AND correct row/column relationships.\n\nA particularly important metric is complete-document accuracy: the percentage of documents where every critical field is correct.\n\nThese distinctions are also reflected in document extraction benchmarks such as [DocILE](https://github.com/rossumai/docile?utm_source=chatgpt.com). [How to test document extraction accuracy before you buy: full report](https://rillor.com/insights/testing-document-extraction-accuracy/report)[GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark](https://github.com/rossumai/docile)\n\n# 5. Create a vendor comparison scorecard\n\nI would use the following procurement scorecard as a starting point.\n\n| Evaluation criteria | Weight |\n| --- | --- |\n| Field extraction accuracy | 25% |\n| Complete-document accuracy | 20% |\n| Accuracy on difficult documents | 15% |\n| Table and line-item extraction | 10% |\n| Missing-field and hallucination handling | 10% |\n| Confidence and source traceability | 5% |\n| Processing speed | 5% |\n| Cost per successfully processed document | 10% |\n| Total | 100% |\n\nUse the same scoring rules for every vendor.\n\n## 6. Test the failure scenarios\n\nThis is arguably more important than testing normal documents.\n\nCreate a separate challenge set.\n\n| Challenge | What you want to discover |\n| --- | --- |\n| Missing information | Does AI leave fields blank or invent values? |\n| Illegible text | Does it flag uncertainty? |\n| Conflicting values | Does it select the correct source? |\n| Duplicate documents | Does it identify duplicates? |\n| Unfamiliar layouts | Does accuracy deteriorate? |\n| Multi-page tables | Does it preserve row relationships? |\n| Similar field names | Does it confuse invoice and due dates? |\n| Handwritten entries | Can it recognize or flag them? |\n\nI would particularly test hallucination.\n\nFor example, give the AI an invoice that doesn't contain a purchase order number.\n\nThe correct result should be:\n\njson\n\n```\n{\n  \"purchase_order_number\": null\n}\n```\n\nNot an invented PO number.\n\n## 7. Make vendors compete without knowing the results\n\nAn effective way to do this is to give each vendor a unique identifier.\n\nFor example:\n\n- Vendor A\n- Vendor B\n- Vendor C\n- Vendor D\n\nHave an independent evaluator run the tests and score the results.\n\nDon't reveal which vendor achieved which score until the evaluation is complete.\n\nThis reduces the risk of subjective bias influencing the procurement decision.\n\n## 8. Set acceptance thresholds before testing\n\nHere is an example of thresholds you could use for an invoice-processing solution.\n\nIllustrative procurement targets, not universal industry standards.\n\n| Metric | Suggested minimum |\n| --- | --- |\n| Critical field accuracy | 99% |\n| Overall field accuracy | 97% |\n| Complete-document accuracy | 90% |\n| Table extraction accuracy | 95% |\n| Hallucination rate | Below 0.5% |\n| Difficult document accuracy | 90% |\n| Source traceability | 100% of extracted fields |\n\nFor financial workflows, I'd place particular emphasis on critical fields such as supplier, invoice number, currency, tax and total.\n\nA single incorrect financial amount can be more costly than several minor text errors.\n\nAlso, don't treat a result of 99% on 100 fields as proof of 99% real-world accuracy. Small samples have considerable statistical uncertainty. [How to test document extraction accuracy before you buy: full report](https://rillor.com/insights/testing-document-extraction-accuracy/report)[JusticeBench](https://www.justicebench.org/task/data-extract)\n\n# 9. My recommended blind-test process\n\n## AI document extraction procurement test\n\n1. Prepare the dataset\n\n   100\u2013200 representative documents, with ground-truth values.\n2. Divide the dataset\n\n   - 60% standard documents\n   - 20% difficult documents\n   - 20% hidden holdout documents\n3. Invite vendors\n\n   Give every vendor the same schema, instructions and standard test set.\n4. Run extraction\n\n   Collect machine-readable results without manual correction.\n5. Score independently\n\n   Compare extracted values against the ground truth automatically.\n6. Run hidden validation\n\n   Test unseen documents and layouts.\n7. Calculate total cost\n\n   Include licences, API usage, human verification, exception handling and reprocessing.\n8. Make the purchasing decision\n\n   Select based on verified performance and operational cost, not vendor demonstrations.\n\n## 10. One important procurement trick\n\nAsk vendors this question:\n\n\"If we provide 100 documents and your system achieves 98% accuracy, will you contractually guarantee that performance on an agreed document population, using an agreed measurement methodology?\"\n\nThen negotiate:\n\n- A defined accuracy measurement.\n- A minimum performance guarantee.\n- A remediation process if accuracy drops.\n- A mechanism for testing new document formats.\n- Clear pricing for reprocessing and human review.\n\nThis helps prevent a vendor quoting an impressive benchmark that cannot be reproduced in production.\n\n## A useful next step: build an actual blind-testing framework\n\nI can help create a vendor-neutral AI Document Extraction Benchmarking Toolkit containing:\n\n1. Excel ground-truth template.\n2. Document test-case register.\n3. Automated field-by-field accuracy scoring.\n4. Vendor A/B/C comparison dashboard.\n5. Hallucination and missing-field detection.\n6. Weighted procurement scorecard.\n7. Final vendor recommendation report.\n\nOne question that would help shape the benchmark: What type of documents are you primarily looking to extract data from \u2014 invoices, contracts, financial statements, forms, or a mixture of document types?",
+      "sources": [
+        {
+          "position": 1,
+          "label": "How to test document extraction accuracy before you buy: full report",
+          "url": "https://rillor.com/insights/testing-document-extraction-accuracy/report",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "label": "GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark",
+          "url": "https://github.com/rossumai/docile",
+          "footnote": false
+        },
+        {
+          "position": 3,
+          "label": "JusticeBench",
+          "url": "https://www.justicebench.org/task/data-extract",
+          "footnote": false
+        },
+        {
+          "position": 4,
+          "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+          "url": "https://arxiv.org/abs/2606.07401",
+          "footnote": true
+        },
+        {
+          "position": 5,
+          "label": "Benchmarks | DataDistill",
+          "url": "https://datadistill.co/benchmarks/",
+          "footnote": true
+        },
+        {
+          "position": 6,
+          "label": "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations",
+          "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ouyang_OmniDocBench_Benchmarking_Diverse_PDF_Document_Parsing_with_Comprehensive_Annotations_CVPR_2025_paper.pdf#page=1",
+          "footnote": true
+        },
+        {
+          "position": 7,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=10",
+          "footnote": true
+        },
+        {
+          "position": 8,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=3",
+          "footnote": true
+        },
+        {
+          "position": 9,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=4",
+          "footnote": true
+        },
+        {
+          "position": 10,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=5",
+          "footnote": true
+        },
+        {
+          "position": 11,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=6",
+          "footnote": true
+        },
+        {
+          "position": 12,
+          "label": "How to test document extraction accuracy before you buy | Rillor",
+          "url": "https://rillor.com/insights/testing-document-extraction-accuracy",
+          "footnote": true
+        },
+        {
+          "position": 13,
+          "label": "How to Evaluate Document Parsing APIs: Accuracy, Speed, and Cost",
+          "url": "https://www.itechguides.com/how-to-evaluate-document-parsing-apis-for-accuracy-speed-and-cost/",
+          "footnote": true
+        },
+        {
+          "position": 14,
+          "label": "Evaluating AI Agent prompting and fine-tuning strategies for structured data extraction from industrial PDFs",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2590005626004418",
+          "footnote": true
+        }
+      ]
+    },
+    "raw": {
+      "success": true,
+      "result": {
+        "model": null,
+        "text": "The best way to blind-test AI document extraction accuracy before buying is to run a controlled, vendor-blind benchmark using documents the vendor has never seen, with a verified ground-truth dataset.\n\nThe objective is to find out whether the software extracts the right information consistently\u2014not whether it produces impressive-looking demos.\n\nI would approach this as a mini procurement exercise, with measurable pass/fail criteria.\n\n1. Build a blind-test dataset\n\nPrepare 50\u2013200 real documents representative of your actual workload.\n\nDon't let the vendor choose the documents.\n\nInclude a mix of:\n\nDocument type\n\nWhat to test\n\nInvoices\n\nSupplier, invoice number, dates, totals, tax\n\nPurchase orders\n\nPO number, line items, quantities\n\nContracts\n\nParties, dates, clauses, obligations\n\nForms\n\nNames, addresses, checkboxes\n\nStatements\n\nAccount details, balances, transactions\n\nScanned PDFs\n\nOCR and layout recognition\n\nComplex documents\n\nTables, multi-page records, handwritten fields\n\nInclude difficult examples deliberately:\n\nLow-resolution scans.\n\nRotated or skewed pages.\n\nDifferent document templates.\n\nMissing fields.\n\nMultiple currencies and date formats.\n\nTables spanning multiple pages.\n\nDocuments containing contradictory or ambiguous values.\n\nSimilar-looking fields, such as invoice date versus due date.\n\nImportant: Keep perhaps 20% of your dataset as a hidden holdout set. Never share these documents with vendors during configuration or demonstrations.\n\n2. Establish ground truth\n\nBefore testing, manually extract the correct answers for every document.\n\nThis becomes your reference dataset.\n\nFor example:\n\nField\n\nGround truth\n\nAI extraction\n\nInvoice number\n\nINV-2026-001\n\nINV-2026-001\n\nInvoice date\n\n15/11/2026\n\n15/11/2026\n\nSupplier\n\nABC Supplies Ltd\n\nABC Supply Ltd\n\nSubtotal\n\n1,000.00\n\n1,000.00\n\nTax\n\n100.00\n\n100.00\n\nTotal\n\n1,100.00\n\n1,100.00\n\nCurrency\n\nAUD\n\nAUD\n\nStore the ground truth separately from the AI output.\n\nHave a second person verify at least 10\u201320% of the manually labelled dataset to reduce human labelling errors.\n\n3. Run the blind test\n\nGive every vendor exactly the same test conditions.\n\nMy recommended rules:\n\nNo vendor sees the hidden test documents beforehand.\n\nNo manual corrections during the test.\n\nNo vendor-specific tuning using the hidden dataset.\n\nSame extraction schema for every vendor.\n\nSame document files and input quality.\n\nRecord every output, including failed or incomplete extractions.\n\nRun the same documents through each solution.\n\nAsk vendors to return structured JSON or CSV, rather than just a formatted report.\n\nFor example:\n\njson\n\n{\n\"document_id\": \"DOC001\",\n\"invoice_number\": \"INV-2026-001\",\n\"invoice_date\": \"2026-11-15\",\n\"supplier\": \"ABC Supplies Ltd\",\n\"subtotal\": 1000.00,\n\"tax\": 100.00,\n\"total\": 1100.00,\n\"currency\": \"AUD\"\n}\n\nAlso request:\n\nConfidence score per extracted field.\n\nPage number and source location for each field.\n\nProcessing time.\n\nError messages.\n\nWhether human intervention was required.\n\n4. Measure accuracy properly\n\nThis is where many AI document extraction evaluations go wrong.\n\nDon't rely on one overall accuracy percentage.\n\nMeasure at least these six metrics:\n\nMetric\n\nWhat it tells you\n\nField-level accuracy\n\nHow many individual fields are correct\n\nPrecision\n\nHow many extracted values are actually correct\n\nRecall\n\nHow many required values were successfully extracted\n\nF1 score\n\nBalance between precision and recall\n\nDocument-level accuracy\n\nHow many entire documents are 100% correct\n\nHallucination rate\n\nHow often the system invents information\n\nFor example:\n\nSuppose the system extracts 1,000 fields.\n\n950 are correct.\n\n30 are incorrect.\n\n20 are missing.\n\nThen:\n\nPrecision = 950 / 980 = 96.94%\n\nRecall = 950 / 1,000 = 95%\n\nF1 = approximately 95.96%\n\nNotice that 95% field accuracy does not mean 95% of documents are entirely correct.\n\nAlso score fields differently according to their type:\n\nInvoice numbers: exact match.\n\nFinancial amounts: numerical comparison, including currency.\n\nDates: normalized date comparison.\n\nNames: normalized text comparison.\n\nTables: correct values AND correct row/column relationships.\n\nA particularly important metric is complete-document accuracy: the percentage of documents where every critical field is correct.\n\nThese distinctions are also reflected in document extraction benchmarks such as DocILE .\n\n5. Create a vendor comparison scorecard\n\nI would use the following procurement scorecard as a starting point.\n\nEvaluation criteria\n\nWeight\n\nField extraction accuracy\n\n25%\n\nComplete-document accuracy\n\n20%\n\nAccuracy on difficult documents\n\n15%\n\nTable and line-item extraction\n\n10%\n\nMissing-field and hallucination handling\n\n10%\n\nConfidence and source traceability\n\n5%\n\nProcessing speed\n\n5%\n\nCost per successfully processed document\n\n10%\n\nTotal\n\n100%\n\nUse the same scoring rules for every vendor.\n\n6. Test the failure scenarios\n\nThis is arguably more important than testing normal documents.\n\nCreate a separate challenge set.\n\nChallenge\n\nWhat you want to discover\n\nMissing information\n\nDoes AI leave fields blank or invent values?\n\nIllegible text\n\nDoes it flag uncertainty?\n\nConflicting values\n\nDoes it select the correct source?\n\nDuplicate documents\n\nDoes it identify duplicates?\n\nUnfamiliar layouts\n\nDoes accuracy deteriorate?\n\nMulti-page tables\n\nDoes it preserve row relationships?\n\nSimilar field names\n\nDoes it confuse invoice and due dates?\n\nHandwritten entries\n\nCan it recognize or flag them?\n\nI would particularly test hallucination.\n\nFor example, give the AI an invoice that doesn't contain a purchase order number.\n\nThe correct result should be:\n\njson\n\n{\n\"purchase_order_number\": null\n}\n\nNot an invented PO number.\n\n7. Make vendors compete without knowing the results\n\nAn effective way to do this is to give each vendor a unique identifier.\n\nFor example:\n\nVendor A\n\nVendor B\n\nVendor C\n\nVendor D\n\nHave an independent evaluator run the tests and score the results.\n\nDon't reveal which vendor achieved which score until the evaluation is complete.\n\nThis reduces the risk of subjective bias influencing the procurement decision.\n\n8. Set acceptance thresholds before testing\n\nHere is an example of thresholds you could use for an invoice-processing solution.\n\nIllustrative procurement targets, not universal industry standards.\n\nMetric\n\nSuggested minimum\n\nCritical field accuracy\n\n99%\n\nOverall field accuracy\n\n97%\n\nComplete-document accuracy\n\n90%\n\nTable extraction accuracy\n\n95%\n\nHallucination rate\n\nBelow 0.5%\n\nDifficult document accuracy\n\n90%\n\nSource traceability\n\n100% of extracted fields\n\nFor financial workflows, I'd place particular emphasis on critical fields such as supplier, invoice number, currency, tax and total.\n\nA single incorrect financial amount can be more costly than several minor text errors.\n\nAlso, don't treat a result of 99% on 100 fields as proof of 99% real-world accuracy. Small samples have considerable statistical uncertainty.\n\n9. My recommended blind-test process\n\nAI document extraction procurement test\n\nPrepare the dataset\n\n100\u2013200 representative documents, with ground-truth values.\n\nDivide the dataset\n\n60% standard documents\n\n20% difficult documents\n\n20% hidden holdout documents\n\nInvite vendors\n\nGive every vendor the same schema, instructions and standard test set.\n\nRun extraction\n\nCollect machine-readable results without manual correction.\n\nScore independently\n\nCompare extracted values against the ground truth automatically.\n\nRun hidden validation\n\nTest unseen documents and layouts.\n\nCalculate total cost\n\nInclude licences, API usage, human verification, exception handling and reprocessing.\n\nMake the purchasing decision\n\nSelect based on verified performance and operational cost, not vendor demonstrations.\n\n10. One important procurement trick\n\nAsk vendors this question:\n\n\"If we provide 100 documents and your system achieves 98% accuracy, will you contractually guarantee that performance on an agreed document population, using an agreed measurement methodology?\"\n\nThen negotiate:\n\nA defined accuracy measurement.\n\nA minimum performance guarantee.\n\nA remediation process if accuracy drops.\n\nA mechanism for testing new document formats.\n\nClear pricing for reprocessing and human review.\n\nThis helps prevent a vendor quoting an impressive benchmark that cannot be reproduced in production.\n\nA useful next step: build an actual blind-testing framework\n\nI can help create a vendor-neutral AI Document Extraction Benchmarking Toolkit containing:\n\nExcel ground-truth template.\n\nDocument test-case register.\n\nAutomated field-by-field accuracy scoring.\n\nVendor A/B/C comparison dashboard.\n\nHallucination and missing-field detection.\n\nWeighted procurement scorecard.\n\nFinal vendor recommendation report.\n\nOne question that would help shape the benchmark: What type of documents are you primarily looking to extract data from \u2014 invoices, contracts, financial statements, forms, or a mixture of document types?",
+        "sources": [
+          {
+            "position": 1,
+            "label": "How to test document extraction accuracy before you buy: full report",
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy/report",
+            "footnote": false
+          },
+          {
+            "position": 2,
+            "label": "GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark",
+            "url": "https://github.com/rossumai/docile",
+            "footnote": false
+          },
+          {
+            "position": 3,
+            "label": "JusticeBench",
+            "url": "https://www.justicebench.org/task/data-extract",
+            "footnote": false
+          },
+          {
+            "position": 4,
+            "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+            "url": "https://arxiv.org/abs/2606.07401",
+            "footnote": true
+          },
+          {
+            "position": 5,
+            "label": "Benchmarks | DataDistill",
+            "url": "https://datadistill.co/benchmarks/",
+            "footnote": true
+          },
+          {
+            "position": 6,
+            "label": "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations",
+            "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ouyang_OmniDocBench_Benchmarking_Diverse_PDF_Document_Parsing_with_Comprehensive_Annotations_CVPR_2025_paper.pdf#page=1",
+            "footnote": true
+          },
+          {
+            "position": 7,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=10",
+            "footnote": true
+          },
+          {
+            "position": 8,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=3",
+            "footnote": true
+          },
+          {
+            "position": 9,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=4",
+            "footnote": true
+          },
+          {
+            "position": 10,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=5",
+            "footnote": true
+          },
+          {
+            "position": 11,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=6",
+            "footnote": true
+          },
+          {
+            "position": 12,
+            "label": "How to test document extraction accuracy before you buy | Rillor",
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy",
+            "footnote": true
+          },
+          {
+            "position": 13,
+            "label": "How to Evaluate Document Parsing APIs: Accuracy, Speed, and Cost",
+            "url": "https://www.itechguides.com/how-to-evaluate-document-parsing-apis-for-accuracy-speed-and-cost/",
+            "footnote": true
+          },
+          {
+            "position": 14,
+            "label": "Evaluating AI Agent prompting and fine-tuning strategies for structured data extraction from industrial PDFs",
+            "url": "https://www.sciencedirect.com/science/article/pii/S2590005626004418",
+            "footnote": true
+          }
+        ],
+        "entities": [],
+        "map": [],
+        "followUpForm": null,
+        "markdown": "The best way to blind-test AI document extraction accuracy before buying is to run a controlled, vendor-blind benchmark using documents the vendor has never seen, with a verified ground-truth dataset.\n\nThe objective is to find out whether the software extracts the right information consistently\u2014not whether it produces impressive-looking demos.\n\nI would approach this as a mini procurement exercise, with measurable pass/fail criteria.\n\n# 1. Build a blind-test dataset\n\nPrepare 50\u2013200 real documents representative of your actual workload.\n\nDon't let the vendor choose the documents.\n\nInclude a mix of:\n\n| Document type | What to test |\n| --- | --- |\n| Invoices | Supplier, invoice number, dates, totals, tax |\n| Purchase orders | PO number, line items, quantities |\n| Contracts | Parties, dates, clauses, obligations |\n| Forms | Names, addresses, checkboxes |\n| Statements | Account details, balances, transactions |\n| Scanned PDFs | OCR and layout recognition |\n| Complex documents | Tables, multi-page records, handwritten fields |\n\nInclude difficult examples deliberately:\n\n- Low-resolution scans.\n- Rotated or skewed pages.\n- Different document templates.\n- Missing fields.\n- Multiple currencies and date formats.\n- Tables spanning multiple pages.\n- Documents containing contradictory or ambiguous values.\n- Similar-looking fields, such as invoice date versus due date.\n\nImportant: Keep perhaps 20% of your dataset as a hidden holdout set. Never share these documents with vendors during configuration or demonstrations.\n\n# 2. Establish ground truth\n\nBefore testing, manually extract the correct answers for every document.\n\nThis becomes your reference dataset.\n\nFor example:\n\n| Field | Ground truth | AI extraction |\n| --- | --- | --- |\n| Invoice number | INV-2026-001 | INV-2026-001 |\n| Invoice date | 15/11/2026 | 15/11/2026 |\n| Supplier | ABC Supplies Ltd | ABC Supply Ltd |\n| Subtotal | 1,000.00 | 1,000.00 |\n| Tax | 100.00 | 100.00 |\n| Total | 1,100.00 | 1,100.00 |\n| Currency | AUD | AUD |\n\nStore the ground truth separately from the AI output.\n\nHave a second person verify at least 10\u201320% of the manually labelled dataset to reduce human labelling errors.\n\n# 3. Run the blind test\n\nGive every vendor exactly the same test conditions.\n\nMy recommended rules:\n\n1. No vendor sees the hidden test documents beforehand.\n2. No manual corrections during the test.\n3. No vendor-specific tuning using the hidden dataset.\n4. Same extraction schema for every vendor.\n5. Same document files and input quality.\n6. Record every output, including failed or incomplete extractions.\n7. Run the same documents through each solution.\n\nAsk vendors to return structured JSON or CSV, rather than just a formatted report.\n\nFor example:\n\njson\n\n```\n{\n  \"document_id\": \"DOC001\",\n  \"invoice_number\": \"INV-2026-001\",\n  \"invoice_date\": \"2026-11-15\",\n  \"supplier\": \"ABC Supplies Ltd\",\n  \"subtotal\": 1000.00,\n  \"tax\": 100.00,\n  \"total\": 1100.00,\n  \"currency\": \"AUD\"\n}\n```\n\nAlso request:\n\n- Confidence score per extracted field.\n- Page number and source location for each field.\n- Processing time.\n- Error messages.\n- Whether human intervention was required.\n\n# 4. Measure accuracy properly\n\nThis is where many AI document extraction evaluations go wrong.\n\nDon't rely on one overall accuracy percentage.\n\nMeasure at least these six metrics:\n\n| Metric | What it tells you |\n| --- | --- |\n| Field-level accuracy | How many individual fields are correct |\n| Precision | How many extracted values are actually correct |\n| Recall | How many required values were successfully extracted |\n| F1 score | Balance between precision and recall |\n| Document-level accuracy | How many entire documents are 100% correct |\n| Hallucination rate | How often the system invents information |\n\nFor example:\n\nSuppose the system extracts 1,000 fields.\n\n- 950 are correct.\n- 30 are incorrect.\n- 20 are missing.\n\nThen:\n\n- Precision = 950 / 980 = 96.94%\n- Recall = 950 / 1,000 = 95%\n- F1 = approximately 95.96%\n\nNotice that 95% field accuracy does not mean 95% of documents are entirely correct.\n\nAlso score fields differently according to their type:\n\n- Invoice numbers: exact match.\n- Financial amounts: numerical comparison, including currency.\n- Dates: normalized date comparison.\n- Names: normalized text comparison.\n- Tables: correct values AND correct row/column relationships.\n\nA particularly important metric is complete-document accuracy: the percentage of documents where every critical field is correct.\n\nThese distinctions are also reflected in document extraction benchmarks such as [DocILE](https://github.com/rossumai/docile?utm_source=chatgpt.com). [How to test document extraction accuracy before you buy: full report](https://rillor.com/insights/testing-document-extraction-accuracy/report)[GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark](https://github.com/rossumai/docile)\n\n# 5. Create a vendor comparison scorecard\n\nI would use the following procurement scorecard as a starting point.\n\n| Evaluation criteria | Weight |\n| --- | --- |\n| Field extraction accuracy | 25% |\n| Complete-document accuracy | 20% |\n| Accuracy on difficult documents | 15% |\n| Table and line-item extraction | 10% |\n| Missing-field and hallucination handling | 10% |\n| Confidence and source traceability | 5% |\n| Processing speed | 5% |\n| Cost per successfully processed document | 10% |\n| Total | 100% |\n\nUse the same scoring rules for every vendor.\n\n## 6. Test the failure scenarios\n\nThis is arguably more important than testing normal documents.\n\nCreate a separate challenge set.\n\n| Challenge | What you want to discover |\n| --- | --- |\n| Missing information | Does AI leave fields blank or invent values? |\n| Illegible text | Does it flag uncertainty? |\n| Conflicting values | Does it select the correct source? |\n| Duplicate documents | Does it identify duplicates? |\n| Unfamiliar layouts | Does accuracy deteriorate? |\n| Multi-page tables | Does it preserve row relationships? |\n| Similar field names | Does it confuse invoice and due dates? |\n| Handwritten entries | Can it recognize or flag them? |\n\nI would particularly test hallucination.\n\nFor example, give the AI an invoice that doesn't contain a purchase order number.\n\nThe correct result should be:\n\njson\n\n```\n{\n  \"purchase_order_number\": null\n}\n```\n\nNot an invented PO number.\n\n## 7. Make vendors compete without knowing the results\n\nAn effective way to do this is to give each vendor a unique identifier.\n\nFor example:\n\n- Vendor A\n- Vendor B\n- Vendor C\n- Vendor D\n\nHave an independent evaluator run the tests and score the results.\n\nDon't reveal which vendor achieved which score until the evaluation is complete.\n\nThis reduces the risk of subjective bias influencing the procurement decision.\n\n## 8. Set acceptance thresholds before testing\n\nHere is an example of thresholds you could use for an invoice-processing solution.\n\nIllustrative procurement targets, not universal industry standards.\n\n| Metric | Suggested minimum |\n| --- | --- |\n| Critical field accuracy | 99% |\n| Overall field accuracy | 97% |\n| Complete-document accuracy | 90% |\n| Table extraction accuracy | 95% |\n| Hallucination rate | Below 0.5% |\n| Difficult document accuracy | 90% |\n| Source traceability | 100% of extracted fields |\n\nFor financial workflows, I'd place particular emphasis on critical fields such as supplier, invoice number, currency, tax and total.\n\nA single incorrect financial amount can be more costly than several minor text errors.\n\nAlso, don't treat a result of 99% on 100 fields as proof of 99% real-world accuracy. Small samples have considerable statistical uncertainty. [How to test document extraction accuracy before you buy: full report](https://rillor.com/insights/testing-document-extraction-accuracy/report)[JusticeBench](https://www.justicebench.org/task/data-extract)\n\n# 9. My recommended blind-test process\n\n## AI document extraction procurement test\n\n1. Prepare the dataset\n\n   100\u2013200 representative documents, with ground-truth values.\n2. Divide the dataset\n\n   - 60% standard documents\n   - 20% difficult documents\n   - 20% hidden holdout documents\n3. Invite vendors\n\n   Give every vendor the same schema, instructions and standard test set.\n4. Run extraction\n\n   Collect machine-readable results without manual correction.\n5. Score independently\n\n   Compare extracted values against the ground truth automatically.\n6. Run hidden validation\n\n   Test unseen documents and layouts.\n7. Calculate total cost\n\n   Include licences, API usage, human verification, exception handling and reprocessing.\n8. Make the purchasing decision\n\n   Select based on verified performance and operational cost, not vendor demonstrations.\n\n## 10. One important procurement trick\n\nAsk vendors this question:\n\n\"If we provide 100 documents and your system achieves 98% accuracy, will you contractually guarantee that performance on an agreed document population, using an agreed measurement methodology?\"\n\nThen negotiate:\n\n- A defined accuracy measurement.\n- A minimum performance guarantee.\n- A remediation process if accuracy drops.\n- A mechanism for testing new document formats.\n- Clear pricing for reprocessing and human review.\n\nThis helps prevent a vendor quoting an impressive benchmark that cannot be reproduced in production.\n\n## A useful next step: build an actual blind-testing framework\n\nI can help create a vendor-neutral AI Document Extraction Benchmarking Toolkit containing:\n\n1. Excel ground-truth template.\n2. Document test-case register.\n3. Automated field-by-field accuracy scoring.\n4. Vendor A/B/C comparison dashboard.\n5. Hallucination and missing-field detection.\n6. Weighted procurement scorecard.\n7. Final vendor recommendation report.\n\nOne question that would help shape the benchmark: What type of documents are you primarily looking to extract data from \u2014 invoices, contracts, financial statements, forms, or a mixture of document types?",
+        "citationPills": [
+          {
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy/report",
+            "label": "How to test document extraction accuracy before you buy: full report",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 1
+          },
+          {
+            "url": "https://github.com/rossumai/docile",
+            "label": "GitHub - rossumai/docile: DocILE: Document Information Localization and Extraction Benchmark",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 2
+          },
+          {
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy/report",
+            "label": "How to test document extraction accuracy before you buy: full report",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 1
+          },
+          {
+            "url": "https://www.justicebench.org/task/data-extract",
+            "label": "JusticeBench",
+            "domain": "justicebench.org",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 3
+          },
+          {
+            "url": "https://arxiv.org/abs/2606.07401",
+            "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+            "domain": "arxiv.org",
+            "type": "groupedWebpage",
+            "citationPillId": 2,
+            "position": 4
+          },
+          {
+            "url": "https://datadistill.co/benchmarks/",
+            "label": "Benchmarks | DataDistill",
+            "domain": "datadistill.co",
+            "type": "groupedWebpage",
+            "citationPillId": 3,
+            "position": 5
+          },
+          {
+            "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ouyang_OmniDocBench_Benchmarking_Diverse_PDF_Document_Parsing_with_Comprehensive_Annotations_CVPR_2025_paper.pdf#page=1",
+            "label": "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations",
+            "domain": "openaccess.thecvf.com",
+            "type": "groupedWebpage",
+            "citationPillId": 4,
+            "position": 6
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=10",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 5,
+            "position": 7
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=3",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 6,
+            "position": 8
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=4",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 7,
+            "position": 9
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=5",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 8,
+            "position": 10
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=6",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 9,
+            "position": 11
+          },
+          {
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy",
+            "label": "How to test document extraction accuracy before you buy | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 10,
+            "position": 12
+          },
+          {
+            "url": "https://www.itechguides.com/how-to-evaluate-document-parsing-apis-for-accuracy-speed-and-cost/",
+            "label": "How to Evaluate Document Parsing APIs: Accuracy, Speed, and Cost",
+            "domain": "itechguides.com",
+            "type": "groupedWebpage",
+            "citationPillId": 11,
+            "position": 13
+          },
+          {
+            "url": "https://www.sciencedirect.com/science/article/pii/S2590005626004418",
+            "label": "Evaluating AI Agent prompting and fine-tuning strategies for structured data extraction from industrial PDFs",
+            "domain": "sciencedirect.com",
+            "type": "groupedWebpage",
+            "citationPillId": 12,
+            "position": 14
+          }
+        ]
+      }
+    },
+    "_treg": {
+      "served_by": "cloro.ai-search.chatgpt.scrape",
+      "provider": "cloro",
+      "tier": "platform",
+      "outcome": "hit",
+      "tried": [
+        {
+          "endpoint_id": "cloro.ai-search.chatgpt.scrape",
+          "provider": "cloro",
+          "outcome": "hit",
+          "status": 200,
+          "charged_micro": 2800
+        }
+      ],
+      "charged_micro": 2800
+    }
+  }
+}

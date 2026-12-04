@@ -1,0 +1,545 @@
+{
+  "id": "q012-netsuite-ai-integration",
+  "query": "netsuite ai integration",
+  "surface": "chatgpt",
+  "fetched_at": "2026-12-04T22:51:24.217040+00:00",
+  "cost_usd": 0.0028,
+  "payload": {
+    "output": {
+      "answer": "NetSuite AI Integration\n\nThere are several ways to connect AI to Oracle NetSuite, depending on whether you want AI to analyze financial data, automate accounting, answer business questions, or execute ERP transactions.\n\nThe most important development is Oracle's NetSuite AI Connector Service, which uses the Model Context Protocol (MCP) to connect AI assistants directly to NetSuite.\n\n1. Integration options\n\nAI assistant connected to NetSuite\n\nConnect ChatGPT or another supported AI client to NetSuite to query records, run reports, analyze data, and perform authorized actions.\n\nBest starting point\n\nAI financial analysis\n\nAnalyze accounts payable, accounts receivable, cash flow, general ledger, expenses, budgets, and financial performance.\n\nAI workflow automation\n\nAutomate invoice processing, purchase order workflows, customer communications, reconciliations, and exception reporting.\n\nCustom AI integration\n\nBuild your own AI application using NetSuite REST APIs, SuiteScript, SuiteQL, and AI models.\n\n2. NetSuite's native AI Connector\n\nOracle provides an official integration that supports:\n\nChatGPT\n\nClaude\n\nOther compatible MCP clients\n\nIt can support:\n\nSearching NetSuite records.\n\nReading and updating authorized records.\n\nRunning saved searches.\n\nRunning reports.\n\nExecuting read-only SuiteQL queries.\n\nDiscovering and executing supported record actions.\n\nThe connector uses OAuth 2.0 and NetSuite role-based permissions.\n\n3. How to connect ChatGPT to NetSuite\n\nEnable NetSuite features\n\nIn NetSuite, go to Setup \u2192 Company \u2192 Enable Features \u2192 SuiteCloud.\n\nEnable:\n\nServer SuiteScript\n\nOAuth 2.0\n\nREST Web Services\n\nInstall the MCP Standard Tools SuiteApp\n\nFind it in the NetSuite SuiteApps marketplace and install it.\n\nConfigure security permissions\n\nCreate a dedicated non-Administrator role with:\n\nMCP Server Connection\n\nOAuth 2.0 Access Tokens\n\nREST Web Services\n\nConfigure the AI connection\n\nUse this NetSuite MCP endpoint:\n\ntext\n\nhttps://ACCOUNTID.suitetalk.api.netsuite.com/services/mcp/v1/all\n\nConfigure OAuth 2.0 authorization with PKCE in a compatible AI client.\n\nTest the integration\n\nStart with read-only queries, saved searches, and financial reports before allowing record modifications.\n\nOfficial documentation: NetSuite AI Connector setup guide .\n\n4. What could you build?\n\nAI application\n\nExample\n\nAI Controller\n\nReview financial statements and identify anomalies\n\nAP automation\n\nIdentify overdue vendor invoices\n\nAR automation\n\nAnalyze outstanding customer balances\n\nCFO assistant\n\nGenerate cash flow forecasts\n\nInventory AI\n\nIdentify slow-moving inventory\n\nSales AI\n\nAnalyze customer purchasing trends\n\nExecutive assistant\n\nAnswer questions about company performance\n\n5. Let's narrow down your integration\n\nWhat exactly are you looking to accomplish?\n\nI can help develop the integration architecture, API connections, security model, and implementation plan.",
+      "markdown": "# NetSuite AI Integration\n\nThere are several ways to connect AI to Oracle NetSuite, depending on whether you want AI to analyze financial data, automate accounting, answer business questions, or execute ERP transactions.\n\nThe most important development is Oracle's NetSuite AI Connector Service, which uses the Model Context Protocol (MCP) to connect AI assistants directly to NetSuite.\n\n## 1. Integration options\n\nAI assistant connected to NetSuite\n\nConnect ChatGPT or another supported AI client to NetSuite to query records, run reports, analyze data, and perform authorized actions.\n\nBest starting point\n\nAI financial analysis\n\nAnalyze accounts payable, accounts receivable, cash flow, general ledger, expenses, budgets, and financial performance.\n\nAI workflow automation\n\nAutomate invoice processing, purchase order workflows, customer communications, reconciliations, and exception reporting.\n\nCustom AI integration\n\nBuild your own AI application using NetSuite REST APIs, SuiteScript, SuiteQL, and AI models.\n\n## 2. NetSuite's native AI Connector\n\nOracle provides an official integration that supports:\n\n- ChatGPT\n- Claude\n- Other compatible MCP clients\n\nIt can support:\n\n- Searching NetSuite records.\n- Reading and updating authorized records.\n- Running saved searches.\n- Running reports.\n- Executing read-only SuiteQL queries.\n- Discovering and executing supported record actions.\n\nThe connector uses OAuth 2.0 and NetSuite role-based permissions. [NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html)[NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html?trk=article-ssr-frontend-pulse_little-text-block)[NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_143403258.html)\n\n## 3. How to connect ChatGPT to NetSuite\n\n1. Enable NetSuite features\n\n   In NetSuite, go to Setup \u2192 Company \u2192 Enable Features \u2192 SuiteCloud.\n\n   Enable:\n\n   - Server SuiteScript\n   - OAuth 2.0\n   - REST Web Services\n2. Install the MCP Standard Tools SuiteApp\n\n   Find it in the NetSuite SuiteApps marketplace and install it.\n3. Configure security permissions\n\n   Create a dedicated non-Administrator role with:\n\n   - MCP Server Connection\n   - OAuth 2.0 Access Tokens\n   - REST Web Services\n4. Configure the AI connection\n\n   Use this NetSuite MCP endpoint:\n\n   text\n\n   ```\n   https://ACCOUNTID.suitetalk.api.netsuite.com/services/mcp/v1/all\n   ```\n\n   Configure OAuth 2.0 authorization with PKCE in a compatible AI client.\n5. Test the integration\n\n   Start with read-only queries, saved searches, and financial reports before allowing record modifications.\n\n[NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html)[NetSuite Applications Suite - Connect to the NetSuite AI Connector Service](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714082142.html?trk=article-ssr-frontend-pulse_little-text-block)[NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_143403258.html)\n\nOfficial documentation: [NetSuite AI Connector setup guide](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_3200541651.html?source=%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A%2C%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A&utm_source=chatgpt.com).\n\n## 4. What could you build?\n\n| AI application | Example |\n| --- | --- |\n| AI Controller | Review financial statements and identify anomalies |\n| AP automation | Identify overdue vendor invoices |\n| AR automation | Analyze outstanding customer balances |\n| CFO assistant | Generate cash flow forecasts |\n| Inventory AI | Identify slow-moving inventory |\n| Sales AI | Analyze customer purchasing trends |\n| Executive assistant | Answer questions about company performance |\n\n## 5. Let's narrow down your integration\n\nWhat exactly are you looking to accomplish?\n\nI can help develop the integration architecture, API connections, security model, and implementation plan.",
+      "sources": [
+        {
+          "position": 1,
+          "label": "NetSuite Applications Suite",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_143403258.html",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "label": "NetSuite Applications Suite",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html?trk=article-ssr-frontend-pulse_little-text-block",
+          "footnote": false
+        },
+        {
+          "position": 3,
+          "label": "NetSuite Applications Suite",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html",
+          "footnote": false
+        },
+        {
+          "position": 4,
+          "label": "NetSuite Applications Suite - Connect to the NetSuite AI Connector Service",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714082142.html?trk=article-ssr-frontend-pulse_little-text-block",
+          "footnote": false
+        },
+        {
+          "position": 5,
+          "label": "NetSuite AI Connector setup guide",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_3200541651.html?source=%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A%2C%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A",
+          "footnote": false
+        },
+        {
+          "position": 6,
+          "label": "ERP AI Chatbots: Maximizing Business Efficiency - Markovate",
+          "url": "https://markovate.com/blog/erp-ai-chatbots/",
+          "footnote": true
+        },
+        {
+          "position": 7,
+          "label": "Fast Data | Automa\u00e7\u00e3o com IA & Software Sob Medida",
+          "url": "https://fastdata.net.br/",
+          "footnote": true
+        },
+        {
+          "position": 8,
+          "label": "NetSuite Hospitality ERP Software | NetSuite",
+          "url": "https://www.netsuite.co.uk/portal/uk/industries/hospitality-erp.shtml",
+          "footnote": true
+        },
+        {
+          "position": 9,
+          "label": "NORTH Data Hub | Integrationsplattform f\u00fcr Ihre Systemlandschaft",
+          "url": "https://www.nordfabrik.ch/north-data-hub",
+          "footnote": true
+        },
+        {
+          "position": 10,
+          "label": "How to Configure and Secure the NetSuite AI Connector Service",
+          "url": "https://community.oracle.com/netsuite/english/media/secure/download/FW8GT5CAQWKF/how-to-configure-and-secure-the-netsuite-ai-connector-service.pdf#page=3",
+          "footnote": true
+        },
+        {
+          "position": 11,
+          "label": "How to Configure and Secure the NetSuite AI Connector Service",
+          "url": "https://community.oracle.com/netsuite/english/media/secure/download/FW8GT5CAQWKF/how-to-configure-and-secure-the-netsuite-ai-connector-service.pdf#page=4",
+          "footnote": true
+        },
+        {
+          "position": 12,
+          "label": "NetSuite Applications Suite - AI Agent Plug-ins Introduction",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0331053010.html",
+          "footnote": true
+        },
+        {
+          "position": 13,
+          "label": "NetSuite Applications Suite - AI Agent Plug-ins and SuiteCloud Agent Skills",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4123813814.html?source=%3Aem%3Anw%3Amt%3A%3A%3A%3ARC_DEVT230612P00023C00001%3ANSL400295704",
+          "footnote": true
+        },
+        {
+          "position": 14,
+          "label": "NetSuite Applications Suite - AI Agent Plug-ins and SuiteCloud Agent Skills",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_7122549123.html",
+          "footnote": true
+        },
+        {
+          "position": 15,
+          "label": "NetSuite Applications Suite - AI-Powered Customizations",
+          "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1529089998.html",
+          "footnote": true
+        },
+        {
+          "position": 16,
+          "label": "NetSuite AI in 2026: Every Option, Cost and Where to Start",
+          "url": "https://seamset.com/guides/netsuite-ai",
+          "footnote": true
+        },
+        {
+          "position": 17,
+          "label": "NetSuite AI Connector Service",
+          "url": "https://www.netsuite.com/portal/collateral/public/ds-ns-ai-connector-service.pdf#page=1",
+          "footnote": true
+        },
+        {
+          "position": 18,
+          "label": "Artificial Intelligence in NetSuite | NetSuite",
+          "url": "https://www.netsuite.com/portal/products/artificial-intelligence-ai.shtml",
+          "footnote": true
+        },
+        {
+          "position": 19,
+          "label": "Artificial Intelligence in NetSuite | NetSuite",
+          "url": "https://www.netsuite.com/portal/products/artificial-intelligence-ai.shtml?cid=Online_OrgSoc_Global_Champions",
+          "footnote": true
+        }
+      ]
+    },
+    "raw": {
+      "success": true,
+      "result": {
+        "model": null,
+        "text": "NetSuite AI Integration\n\nThere are several ways to connect AI to Oracle NetSuite, depending on whether you want AI to analyze financial data, automate accounting, answer business questions, or execute ERP transactions.\n\nThe most important development is Oracle's NetSuite AI Connector Service, which uses the Model Context Protocol (MCP) to connect AI assistants directly to NetSuite.\n\n1. Integration options\n\nAI assistant connected to NetSuite\n\nConnect ChatGPT or another supported AI client to NetSuite to query records, run reports, analyze data, and perform authorized actions.\n\nBest starting point\n\nAI financial analysis\n\nAnalyze accounts payable, accounts receivable, cash flow, general ledger, expenses, budgets, and financial performance.\n\nAI workflow automation\n\nAutomate invoice processing, purchase order workflows, customer communications, reconciliations, and exception reporting.\n\nCustom AI integration\n\nBuild your own AI application using NetSuite REST APIs, SuiteScript, SuiteQL, and AI models.\n\n2. NetSuite's native AI Connector\n\nOracle provides an official integration that supports:\n\nChatGPT\n\nClaude\n\nOther compatible MCP clients\n\nIt can support:\n\nSearching NetSuite records.\n\nReading and updating authorized records.\n\nRunning saved searches.\n\nRunning reports.\n\nExecuting read-only SuiteQL queries.\n\nDiscovering and executing supported record actions.\n\nThe connector uses OAuth 2.0 and NetSuite role-based permissions.\n\n3. How to connect ChatGPT to NetSuite\n\nEnable NetSuite features\n\nIn NetSuite, go to Setup \u2192 Company \u2192 Enable Features \u2192 SuiteCloud.\n\nEnable:\n\nServer SuiteScript\n\nOAuth 2.0\n\nREST Web Services\n\nInstall the MCP Standard Tools SuiteApp\n\nFind it in the NetSuite SuiteApps marketplace and install it.\n\nConfigure security permissions\n\nCreate a dedicated non-Administrator role with:\n\nMCP Server Connection\n\nOAuth 2.0 Access Tokens\n\nREST Web Services\n\nConfigure the AI connection\n\nUse this NetSuite MCP endpoint:\n\ntext\n\nhttps://ACCOUNTID.suitetalk.api.netsuite.com/services/mcp/v1/all\n\nConfigure OAuth 2.0 authorization with PKCE in a compatible AI client.\n\nTest the integration\n\nStart with read-only queries, saved searches, and financial reports before allowing record modifications.\n\nOfficial documentation: NetSuite AI Connector setup guide .\n\n4. What could you build?\n\nAI application\n\nExample\n\nAI Controller\n\nReview financial statements and identify anomalies\n\nAP automation\n\nIdentify overdue vendor invoices\n\nAR automation\n\nAnalyze outstanding customer balances\n\nCFO assistant\n\nGenerate cash flow forecasts\n\nInventory AI\n\nIdentify slow-moving inventory\n\nSales AI\n\nAnalyze customer purchasing trends\n\nExecutive assistant\n\nAnswer questions about company performance\n\n5. Let's narrow down your integration\n\nWhat exactly are you looking to accomplish?\n\nI can help develop the integration architecture, API connections, security model, and implementation plan.",
+        "sources": [
+          {
+            "position": 1,
+            "label": "NetSuite Applications Suite",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_143403258.html",
+            "footnote": false
+          },
+          {
+            "position": 2,
+            "label": "NetSuite Applications Suite",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html?trk=article-ssr-frontend-pulse_little-text-block",
+            "footnote": false
+          },
+          {
+            "position": 3,
+            "label": "NetSuite Applications Suite",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html",
+            "footnote": false
+          },
+          {
+            "position": 4,
+            "label": "NetSuite Applications Suite - Connect to the NetSuite AI Connector Service",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714082142.html?trk=article-ssr-frontend-pulse_little-text-block",
+            "footnote": false
+          },
+          {
+            "position": 5,
+            "label": "NetSuite AI Connector setup guide",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_3200541651.html?source=%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A%2C%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A",
+            "footnote": false
+          },
+          {
+            "position": 6,
+            "label": "ERP AI Chatbots: Maximizing Business Efficiency - Markovate",
+            "url": "https://markovate.com/blog/erp-ai-chatbots/",
+            "footnote": true
+          },
+          {
+            "position": 7,
+            "label": "Fast Data | Automa\u00e7\u00e3o com IA & Software Sob Medida",
+            "url": "https://fastdata.net.br/",
+            "footnote": true
+          },
+          {
+            "position": 8,
+            "label": "NetSuite Hospitality ERP Software | NetSuite",
+            "url": "https://www.netsuite.co.uk/portal/uk/industries/hospitality-erp.shtml",
+            "footnote": true
+          },
+          {
+            "position": 9,
+            "label": "NORTH Data Hub | Integrationsplattform f\u00fcr Ihre Systemlandschaft",
+            "url": "https://www.nordfabrik.ch/north-data-hub",
+            "footnote": true
+          },
+          {
+            "position": 10,
+            "label": "How to Configure and Secure the NetSuite AI Connector Service",
+            "url": "https://community.oracle.com/netsuite/english/media/secure/download/FW8GT5CAQWKF/how-to-configure-and-secure-the-netsuite-ai-connector-service.pdf#page=3",
+            "footnote": true
+          },
+          {
+            "position": 11,
+            "label": "How to Configure and Secure the NetSuite AI Connector Service",
+            "url": "https://community.oracle.com/netsuite/english/media/secure/download/FW8GT5CAQWKF/how-to-configure-and-secure-the-netsuite-ai-connector-service.pdf#page=4",
+            "footnote": true
+          },
+          {
+            "position": 12,
+            "label": "NetSuite Applications Suite - AI Agent Plug-ins Introduction",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0331053010.html",
+            "footnote": true
+          },
+          {
+            "position": 13,
+            "label": "NetSuite Applications Suite - AI Agent Plug-ins and SuiteCloud Agent Skills",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4123813814.html?source=%3Aem%3Anw%3Amt%3A%3A%3A%3ARC_DEVT230612P00023C00001%3ANSL400295704",
+            "footnote": true
+          },
+          {
+            "position": 14,
+            "label": "NetSuite Applications Suite - AI Agent Plug-ins and SuiteCloud Agent Skills",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_7122549123.html",
+            "footnote": true
+          },
+          {
+            "position": 15,
+            "label": "NetSuite Applications Suite - AI-Powered Customizations",
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1529089998.html",
+            "footnote": true
+          },
+          {
+            "position": 16,
+            "label": "NetSuite AI in 2026: Every Option, Cost and Where to Start",
+            "url": "https://seamset.com/guides/netsuite-ai",
+            "footnote": true
+          },
+          {
+            "position": 17,
+            "label": "NetSuite AI Connector Service",
+            "url": "https://www.netsuite.com/portal/collateral/public/ds-ns-ai-connector-service.pdf#page=1",
+            "footnote": true
+          },
+          {
+            "position": 18,
+            "label": "Artificial Intelligence in NetSuite | NetSuite",
+            "url": "https://www.netsuite.com/portal/products/artificial-intelligence-ai.shtml",
+            "footnote": true
+          },
+          {
+            "position": 19,
+            "label": "Artificial Intelligence in NetSuite | NetSuite",
+            "url": "https://www.netsuite.com/portal/products/artificial-intelligence-ai.shtml?cid=Online_OrgSoc_Global_Champions",
+            "footnote": true
+          }
+        ],
+        "entities": [],
+        "map": [],
+        "followUpForm": {
+          "questions": [
+            {
+              "label": "1. What is your primary objective?",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Connect ChatGPT directly to NetSuite",
+                  "value": "Connect ChatGPT directly to NetSuite",
+                  "selected": true
+                },
+                {
+                  "label": "Build an AI accounting assistant",
+                  "value": "Build an AI accounting assistant",
+                  "selected": false
+                },
+                {
+                  "label": "Automate AP and AR",
+                  "value": "Automate AP and AR",
+                  "selected": false
+                },
+                {
+                  "label": "AI financial reporting and analytics",
+                  "value": "AI financial reporting and analytics",
+                  "selected": false
+                },
+                {
+                  "label": "Automate NetSuite business processes",
+                  "value": "Automate NetSuite business processes",
+                  "selected": false
+                },
+                {
+                  "label": "Build a custom AI application",
+                  "value": "Build a custom AI application",
+                  "selected": false
+                }
+              ],
+              "name": "goal"
+            },
+            {
+              "label": "2. Which AI platform?",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "ChatGPT / OpenAI",
+                  "value": "ChatGPT / OpenAI",
+                  "selected": true
+                },
+                {
+                  "label": "Microsoft Copilot",
+                  "value": "Microsoft Copilot",
+                  "selected": false
+                },
+                {
+                  "label": "Claude",
+                  "value": "Claude",
+                  "selected": false
+                },
+                {
+                  "label": "Custom AI model",
+                  "value": "Custom AI model",
+                  "selected": false
+                },
+                {
+                  "label": "Not sure yet",
+                  "value": "Not sure yet",
+                  "selected": false
+                }
+              ],
+              "name": "system"
+            },
+            {
+              "label": "3. What access should AI have?",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Read and analyze data",
+                  "value": "Read and analyze data",
+                  "selected": true
+                },
+                {
+                  "label": "Read, analyze, and create records",
+                  "value": "Read, analyze, and create records",
+                  "selected": false
+                },
+                {
+                  "label": "Full workflow automation with approval controls",
+                  "value": "Full workflow automation with approval controls",
+                  "selected": false
+                }
+              ],
+              "name": "access"
+            },
+            {
+              "label": "4. Additional details (optional)",
+              "type": "textarea",
+              "options": [],
+              "placeholder": "NetSuite version, modules, specific workflows, or integration requirements...",
+              "name": "other"
+            }
+          ],
+          "submitLabel": "Design my NetSuite AI integration",
+          "followUpPrompt": "Help me design my NetSuite AI integration. Objective: {goal}. AI platform: {system}. Access: {access}. Additional details: {other}"
+        },
+        "markdown": "# NetSuite AI Integration\n\nThere are several ways to connect AI to Oracle NetSuite, depending on whether you want AI to analyze financial data, automate accounting, answer business questions, or execute ERP transactions.\n\nThe most important development is Oracle's NetSuite AI Connector Service, which uses the Model Context Protocol (MCP) to connect AI assistants directly to NetSuite.\n\n## 1. Integration options\n\nAI assistant connected to NetSuite\n\nConnect ChatGPT or another supported AI client to NetSuite to query records, run reports, analyze data, and perform authorized actions.\n\nBest starting point\n\nAI financial analysis\n\nAnalyze accounts payable, accounts receivable, cash flow, general ledger, expenses, budgets, and financial performance.\n\nAI workflow automation\n\nAutomate invoice processing, purchase order workflows, customer communications, reconciliations, and exception reporting.\n\nCustom AI integration\n\nBuild your own AI application using NetSuite REST APIs, SuiteScript, SuiteQL, and AI models.\n\n## 2. NetSuite's native AI Connector\n\nOracle provides an official integration that supports:\n\n- ChatGPT\n- Claude\n- Other compatible MCP clients\n\nIt can support:\n\n- Searching NetSuite records.\n- Reading and updating authorized records.\n- Running saved searches.\n- Running reports.\n- Executing read-only SuiteQL queries.\n- Discovering and executing supported record actions.\n\nThe connector uses OAuth 2.0 and NetSuite role-based permissions. [NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html)[NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html?trk=article-ssr-frontend-pulse_little-text-block)[NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_143403258.html)\n\n## 3. How to connect ChatGPT to NetSuite\n\n1. Enable NetSuite features\n\n   In NetSuite, go to Setup \u2192 Company \u2192 Enable Features \u2192 SuiteCloud.\n\n   Enable:\n\n   - Server SuiteScript\n   - OAuth 2.0\n   - REST Web Services\n2. Install the MCP Standard Tools SuiteApp\n\n   Find it in the NetSuite SuiteApps marketplace and install it.\n3. Configure security permissions\n\n   Create a dedicated non-Administrator role with:\n\n   - MCP Server Connection\n   - OAuth 2.0 Access Tokens\n   - REST Web Services\n4. Configure the AI connection\n\n   Use this NetSuite MCP endpoint:\n\n   text\n\n   ```\n   https://ACCOUNTID.suitetalk.api.netsuite.com/services/mcp/v1/all\n   ```\n\n   Configure OAuth 2.0 authorization with PKCE in a compatible AI client.\n5. Test the integration\n\n   Start with read-only queries, saved searches, and financial reports before allowing record modifications.\n\n[NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html)[NetSuite Applications Suite - Connect to the NetSuite AI Connector Service](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714082142.html?trk=article-ssr-frontend-pulse_little-text-block)[NetSuite Applications Suite](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_143403258.html)\n\nOfficial documentation: [NetSuite AI Connector setup guide](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_3200541651.html?source=%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A%2C%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A&utm_source=chatgpt.com).\n\n## 4. What could you build?\n\n| AI application | Example |\n| --- | --- |\n| AI Controller | Review financial statements and identify anomalies |\n| AP automation | Identify overdue vendor invoices |\n| AR automation | Analyze outstanding customer balances |\n| CFO assistant | Generate cash flow forecasts |\n| Inventory AI | Identify slow-moving inventory |\n| Sales AI | Analyze customer purchasing trends |\n| Executive assistant | Answer questions about company performance |\n\n## 5. Let's narrow down your integration\n\nWhat exactly are you looking to accomplish?\n\nI can help develop the integration architecture, API connections, security model, and implementation plan.",
+        "citationPills": [
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html",
+            "label": "NetSuite Applications Suite",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 3
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html?trk=article-ssr-frontend-pulse_little-text-block",
+            "label": "NetSuite Applications Suite",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 2
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_143403258.html",
+            "label": "NetSuite Applications Suite",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 1
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html",
+            "label": "NetSuite Applications Suite",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 3
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0714082142.html?trk=article-ssr-frontend-pulse_little-text-block",
+            "label": "NetSuite Applications Suite - Connect to the NetSuite AI Connector Service",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 4
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_143403258.html",
+            "label": "NetSuite Applications Suite",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 1
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_3200541651.html?source=%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A%2C%3Aso%3Atw%3Aor%3Aawr%3Aocorp%3A",
+            "label": "NetSuite AI Connector setup guide",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 2,
+            "position": 5
+          },
+          {
+            "url": "https://markovate.com/blog/erp-ai-chatbots/",
+            "label": "ERP AI Chatbots: Maximizing Business Efficiency - Markovate",
+            "domain": "markovate.com",
+            "type": "groupedWebpage",
+            "citationPillId": 3,
+            "position": 6
+          },
+          {
+            "url": "https://fastdata.net.br/",
+            "label": "Fast Data | Automa\u00e7\u00e3o com IA & Software Sob Medida",
+            "domain": "fastdata.net.br",
+            "type": "groupedWebpage",
+            "citationPillId": 4,
+            "position": 7
+          },
+          {
+            "url": "https://www.netsuite.co.uk/portal/uk/industries/hospitality-erp.shtml",
+            "label": "NetSuite Hospitality ERP Software | NetSuite",
+            "domain": "netsuite.co.uk",
+            "type": "groupedWebpage",
+            "citationPillId": 5,
+            "position": 8
+          },
+          {
+            "url": "https://www.nordfabrik.ch/north-data-hub",
+            "label": "NORTH Data Hub | Integrationsplattform f\u00fcr Ihre Systemlandschaft",
+            "domain": "nordfabrik.ch",
+            "type": "groupedWebpage",
+            "citationPillId": 6,
+            "position": 9
+          },
+          {
+            "url": "https://community.oracle.com/netsuite/english/media/secure/download/FW8GT5CAQWKF/how-to-configure-and-secure-the-netsuite-ai-connector-service.pdf#page=3",
+            "label": "How to Configure and Secure the NetSuite AI Connector Service",
+            "domain": "community.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 7,
+            "position": 10
+          },
+          {
+            "url": "https://community.oracle.com/netsuite/english/media/secure/download/FW8GT5CAQWKF/how-to-configure-and-secure-the-netsuite-ai-connector-service.pdf#page=4",
+            "label": "How to Configure and Secure the NetSuite AI Connector Service",
+            "domain": "community.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 8,
+            "position": 11
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0331053010.html",
+            "label": "NetSuite Applications Suite - AI Agent Plug-ins Introduction",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 9,
+            "position": 12
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4123813814.html?source=%3Aem%3Anw%3Amt%3A%3A%3A%3ARC_DEVT230612P00023C00001%3ANSL400295704",
+            "label": "NetSuite Applications Suite - AI Agent Plug-ins and SuiteCloud Agent Skills",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 10,
+            "position": 13
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_7122549123.html",
+            "label": "NetSuite Applications Suite - AI Agent Plug-ins and SuiteCloud Agent Skills",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 11,
+            "position": 14
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1529089998.html",
+            "label": "NetSuite Applications Suite - AI-Powered Customizations",
+            "domain": "docs.oracle.com",
+            "type": "groupedWebpage",
+            "citationPillId": 12,
+            "position": 15
+          },
+          {
+            "url": "https://seamset.com/guides/netsuite-ai",
+            "label": "NetSuite AI in 2026: Every Option, Cost and Where to Start",
+            "domain": "seamset.com",
+            "type": "groupedWebpage",
+            "citationPillId": 13,
+            "position": 16
+          },
+          {
+            "url": "https://www.netsuite.com/portal/collateral/public/ds-ns-ai-connector-service.pdf#page=1",
+            "label": "NetSuite AI Connector Service",
+            "domain": "netsuite.com",
+            "type": "groupedWebpage",
+            "citationPillId": 14,
+            "position": 17
+          },
+          {
+            "url": "https://www.netsuite.com/portal/products/artificial-intelligence-ai.shtml",
+            "label": "Artificial Intelligence in NetSuite | NetSuite",
+            "domain": "netsuite.com",
+            "type": "groupedWebpage",
+            "citationPillId": 15,
+            "position": 18
+          },
+          {
+            "url": "https://www.netsuite.com/portal/products/artificial-intelligence-ai.shtml?cid=Online_OrgSoc_Global_Champions",
+            "label": "Artificial Intelligence in NetSuite | NetSuite",
+            "domain": "netsuite.com",
+            "type": "groupedWebpage",
+            "citationPillId": 16,
+            "position": 19
+          }
+        ]
+      }
+    },
+    "_treg": {
+      "served_by": "cloro.ai-search.chatgpt.scrape",
+      "provider": "cloro",
+      "tier": "platform",
+      "outcome": "hit",
+      "tried": [
+        {
+          "endpoint_id": "cloro.ai-search.chatgpt.scrape",
+          "provider": "cloro",
+          "outcome": "hit",
+          "status": 200,
+          "charged_micro": 2800
+        }
+      ],
+      "charged_micro": 2800
+    }
+  }
+}

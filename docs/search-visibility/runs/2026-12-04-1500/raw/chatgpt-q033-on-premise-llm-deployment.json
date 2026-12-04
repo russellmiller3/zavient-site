@@ -1,0 +1,526 @@
+{
+  "id": "q033-on-premise-llm-deployment",
+  "query": "on premise llm deployment",
+  "surface": "chatgpt",
+  "fetched_at": "2026-12-04T22:53:45.559268+00:00",
+  "cost_usd": 0.0028,
+  "payload": {
+    "output": {
+      "answer": "On-Premise LLM Deployment\n\nOn-premise LLM deployment means hosting and running a Large Language Model (LLM) entirely within your organization's own infrastructure rather than relying on external cloud AI services such as OpenAI API, Azure OpenAI, or AWS Bedrock.\n\nIt allows organizations to maintain control over their data, infrastructure, security, model selection, and operational costs.\n\n1. High-level architecture\n\nEnterprise applications\n\nWeb apps \u00b7 Chatbots \u00b7 APIs \u00b7 Internal tools\n\nLLM application layer\n\nAuthentication \u00b7 API Gateway \u00b7 Prompt management \u00b7 Guardrails\n\nLLM inference server\n\nvLLM \u00b7 Ollama \u00b7 Hugging Face TGI \u00b7 NVIDIA Triton\n\nModel layer\n\nLlama \u00b7 Mistral \u00b7 Qwen \u00b7 Gemma\n\nOn-premise infrastructure\n\nGPU servers \u00b7 CPU \u00b7 RAM \u00b7 NVMe storage \u00b7 Kubernetes\n\nEnterprise data\n\nDocuments \u00b7 Databases \u00b7 Vector DB \u00b7 Knowledge repositories\n\n2. Recommended technology stack\n\nLayer\n\nRecommended technologies\n\nLLM models\n\nLlama, Qwen, Mistral, Gemma\n\nInference engine\n\nvLLM, Ollama, SGLang\n\nUser interface\n\nOpen WebUI, custom React app\n\nAPI gateway\n\nLiteLLM, Kong\n\nRAG framework\n\nLangChain, LlamaIndex\n\nVector database\n\nMilvus, Qdrant, PostgreSQL/pgvector\n\nEmbeddings\n\nBGE, E5\n\nContainerization\n\nDocker\n\nOrchestration\n\nKubernetes\n\nGPU monitoring\n\nPrometheus, Grafana\n\nAuthentication\n\nKeycloak, Active Directory, LDAP\n\nFor enterprise production, I would start with vLLM, Kubernetes, LiteLLM, and an appropriate open-weight model. vLLM provides an OpenAI-compatible serving API and supports Kubernetes deployment.\n\n3. Hardware requirements\n\nIndicative configurations:\n\nDeployment\n\nHardware\n\nDevelopment / POC\n\n1 GPU, 24 GB VRAM\n\nSmall enterprise\n\n1\u20132 GPUs, 48\u201396 GB total VRAM\n\nMedium enterprise\n\n2\u20134 GPUs, 80 GB VRAM each\n\nLarge enterprise\n\n4\u20138+ GPUs, high-bandwidth GPU interconnect\n\nActual requirements depend on model size, quantization, context length, concurrent users, and throughput.\n\nFor example, a 70B parameter model needs approximately:\n\nFP16: 140 GB just for model weights.\n\nINT8: 70 GB.\n\nINT4: 35 GB.\n\nAdditional memory is required for KV cache and inference overhead.\n\n4. Deployment approaches\n\nOption A: Ollama\n\nBest for local development, proof of concept, and small deployments.\n\nSimple installation and model management.\n\nOllama website\n\nOption B: vLLM\n\nBest for production inference, concurrent users, and GPU utilization.\n\nHigh-throughput model serving.\n\nvLLM documentation\n\nOption C: Kubernetes-based deployment\n\nBest for enterprise-scale deployments with multiple models, GPU nodes, high availability, and centralized operations.\n\nKubernetes deployment guide\n\n5. Enterprise security considerations\n\nA production deployment should include:\n\nNetwork isolation: Keep inference endpoints on internal networks.\n\nAuthentication: Integrate with Active Directory, LDAP, or SSO.\n\nRole-based access control: Restrict model and document access.\n\nEncryption: TLS for communication and encryption at rest.\n\nAudit logging: Record user access and relevant AI activity.\n\nData governance: Define prompt and response retention policies.\n\nModel governance: Validate model licenses, versions, and updates.\n\nMonitoring: Track GPU utilization, latency, throughput, and failures.\n\nFor completely disconnected environments, consider an air-gapped architecture with controlled model and container artifact transfers.\n\n6. Let's define your deployment architecture\n\nI can help design a complete on-premise LLM solution, including infrastructure sizing, architecture diagrams, technology selection, deployment scripts, and production-readiness requirements.\n\nWhat type of deployment are you planning?",
+      "markdown": "# On-Premise LLM Deployment\n\nOn-premise LLM deployment means hosting and running a Large Language Model (LLM) entirely within your organization's own infrastructure rather than relying on external cloud AI services such as OpenAI API, Azure OpenAI, or AWS Bedrock.\n\nIt allows organizations to maintain control over their data, infrastructure, security, model selection, and operational costs.\n\n## 1. High-level architecture\n\nEnterprise applications\n\nWeb apps \u00b7 Chatbots \u00b7 APIs \u00b7 Internal tools\n\nLLM application layer\n\nAuthentication \u00b7 API Gateway \u00b7 Prompt management \u00b7 Guardrails\n\nLLM inference server\n\nvLLM \u00b7 Ollama \u00b7 Hugging Face TGI \u00b7 NVIDIA Triton\n\nModel layer\n\nLlama \u00b7 Mistral \u00b7 Qwen \u00b7 Gemma\n\nOn-premise infrastructure\n\nGPU servers \u00b7 CPU \u00b7 RAM \u00b7 NVMe storage \u00b7 Kubernetes\n\nEnterprise data\n\nDocuments \u00b7 Databases \u00b7 Vector DB \u00b7 Knowledge repositories\n\n## 2. Recommended technology stack\n\n| Layer | Recommended technologies |\n| --- | --- |\n| LLM models | Llama, Qwen, Mistral, Gemma |\n| Inference engine | vLLM, Ollama, SGLang |\n| User interface | Open WebUI, custom React app |\n| API gateway | LiteLLM, Kong |\n| RAG framework | LangChain, LlamaIndex |\n| Vector database | Milvus, Qdrant, PostgreSQL/pgvector |\n| Embeddings | BGE, E5 |\n| Containerization | Docker |\n| Orchestration | Kubernetes |\n| GPU monitoring | Prometheus, Grafana |\n| Authentication | Keycloak, Active Directory, LDAP |\n\nFor enterprise production, I would start with vLLM, Kubernetes, LiteLLM, and an appropriate open-weight model. vLLM provides an OpenAI-compatible serving API and supports Kubernetes deployment. [Using Kubernetes](https://docs.vllm.ai/en/stable/deployment/k8s/)[Production stack](https://docs.vllm.ai/en/latest/deployment/integrations/production-stack/)[How to deploy an LLM on-premise in 2026: architecture, stack, cost](https://nanobase.ai/insights/on-premise-llm-deployment-guide-2026)\n\n## 3. Hardware requirements\n\nIndicative configurations:\n\n| Deployment | Hardware |\n| --- | --- |\n| Development / POC | 1 GPU, 24 GB VRAM |\n| Small enterprise | 1\u20132 GPUs, 48\u201396 GB total VRAM |\n| Medium enterprise | 2\u20134 GPUs, 80 GB VRAM each |\n| Large enterprise | 4\u20138+ GPUs, high-bandwidth GPU interconnect |\n\nActual requirements depend on model size, quantization, context length, concurrent users, and throughput.\n\nFor example, a 70B parameter model needs approximately:\n\n- FP16: 140 GB just for model weights.\n- INT8: 70 GB.\n- INT4: 35 GB.\n\nAdditional memory is required for KV cache and inference overhead.\n\n## 4. Deployment approaches\n\nOption A: Ollama\n\nBest for local development, proof of concept, and small deployments.\n\nSimple installation and model management.\n\n[Ollama website](https://ollama.com/?utm_source=chatgpt.com)\n\nOption B: vLLM\n\nBest for production inference, concurrent users, and GPU utilization.\n\nHigh-throughput model serving.\n\n[vLLM documentation](https://docs.vllm.ai/?utm_source=chatgpt.com)\n\nOption C: Kubernetes-based deployment\n\nBest for enterprise-scale deployments with multiple models, GPU nodes, high availability, and centralized operations.\n\n[Kubernetes deployment guide](https://docs.vllm.ai/en/stable/deployment/k8s/?utm_source=chatgpt.com)\n\n## 5. Enterprise security considerations\n\nA production deployment should include:\n\n- Network isolation: Keep inference endpoints on internal networks.\n- Authentication: Integrate with Active Directory, LDAP, or SSO.\n- Role-based access control: Restrict model and document access.\n- Encryption: TLS for communication and encryption at rest.\n- Audit logging: Record user access and relevant AI activity.\n- Data governance: Define prompt and response retention policies.\n- Model governance: Validate model licenses, versions, and updates.\n- Monitoring: Track GPU utilization, latency, throughput, and failures.\n\nFor completely disconnected environments, consider an air-gapped architecture with controlled model and container artifact transfers. [Open Weight Models reference architecture on GDC air-gapped \u00a0|\u00a0 Google Distributed Cloud air-gapped \u00a0|\u00a0 Google Cloud Documentation](https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/solutions/open-weight-models/reference-architecture)[On-Premise LLM Deployment: A Reference Architecture](https://maxim-articles.ghost.io/on-premise-llm-deployment-a-reference-architecture/)\n\n## 6. Let's define your deployment architecture\n\nI can help design a complete on-premise LLM solution, including infrastructure sizing, architecture diagrams, technology selection, deployment scripts, and production-readiness requirements.\n\nWhat type of deployment are you planning?",
+      "sources": [
+        {
+          "position": 1,
+          "label": "Production stack",
+          "url": "https://docs.vllm.ai/en/latest/deployment/integrations/production-stack/",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "label": "Using Kubernetes",
+          "url": "https://docs.vllm.ai/en/stable/deployment/k8s/",
+          "footnote": false
+        },
+        {
+          "position": 3,
+          "label": "How to deploy an LLM on-premise in 2026: architecture, stack, cost",
+          "url": "https://nanobase.ai/insights/on-premise-llm-deployment-guide-2026",
+          "footnote": false
+        },
+        {
+          "position": 4,
+          "label": "Ollama website",
+          "url": "https://ollama.com/",
+          "footnote": false
+        },
+        {
+          "position": 5,
+          "label": "vLLM documentation",
+          "url": "https://docs.vllm.ai/",
+          "footnote": false
+        },
+        {
+          "position": 6,
+          "label": "On-Premise LLM Deployment: A Reference Architecture",
+          "url": "https://maxim-articles.ghost.io/on-premise-llm-deployment-a-reference-architecture/",
+          "footnote": false
+        },
+        {
+          "position": 7,
+          "label": "Open Weight Models reference architecture on GDC air-gapped \u00a0|\u00a0 Google Distributed Cloud air-gapped \u00a0|\u00a0 Google Cloud Documentation",
+          "url": "https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/solutions/open-weight-models/reference-architecture",
+          "footnote": false
+        },
+        {
+          "position": 8,
+          "label": "Distributed Inference with vLLM | vLLM Blog",
+          "url": "https://vllm-project.github.io/2025/02/17/distributed-inference.html",
+          "footnote": true
+        },
+        {
+          "position": 9,
+          "label": "PaperMC/Velocity - k8s \u4e2d\u6587\u6587\u6863",
+          "url": "https://www.k8src.cn/en/Velocity.html",
+          "footnote": true
+        },
+        {
+          "position": 10,
+          "label": "library",
+          "url": "https://ollama.com/library?q=code&sort=popular",
+          "footnote": true
+        },
+        {
+          "position": 11,
+          "label": "On-premises LLM inference with vLLM and LiteLLM | Frybad",
+          "url": "https://frybad.de/en/insights/on-premises-llm-inference-vllm-litellm/",
+          "footnote": true
+        },
+        {
+          "position": 12,
+          "label": "vllm/docs/deployment/k8s.md at main \u00b7 vllm-project/vllm \u00b7 GitHub",
+          "url": "https://github.com/vllm-project/vllm/blob/main/docs/deployment/k8s.md",
+          "footnote": true
+        },
+        {
+          "position": 13,
+          "label": "How to Deploy an LLM On Premises: Steps and Checklist | Hyperlake",
+          "url": "https://hyperlake.cloud/answers/how-to-deploy-an-llm-on-premises",
+          "footnote": true
+        },
+        {
+          "position": 14,
+          "label": "On-Premise LLM Deployment Guide \u2014 Production Architecture (2026)",
+          "url": "https://llmconfigurator.com/en/enterprise/on-premise-llm-deployment",
+          "footnote": true
+        },
+        {
+          "position": 15,
+          "label": "On-Premises AI Architecture for Enterprise LLMs | SysArt",
+          "url": "https://sysart.consulting/on-premises-ai/reference-architecture/",
+          "footnote": true
+        },
+        {
+          "position": 16,
+          "label": "Deploy Local LLMs on Kubernetes with vLLM and Helm: Complete Guide",
+          "url": "https://www.itechguides.com/deploy-local-llms-on-kubernetes-with-vllm-and-helm-complete-guide/",
+          "footnote": true
+        },
+        {
+          "position": 17,
+          "label": "How to deploy an LLM in production | llm.build",
+          "url": "https://www.llm.build/deploy",
+          "footnote": true
+        }
+      ]
+    },
+    "raw": {
+      "success": true,
+      "result": {
+        "model": null,
+        "text": "On-Premise LLM Deployment\n\nOn-premise LLM deployment means hosting and running a Large Language Model (LLM) entirely within your organization's own infrastructure rather than relying on external cloud AI services such as OpenAI API, Azure OpenAI, or AWS Bedrock.\n\nIt allows organizations to maintain control over their data, infrastructure, security, model selection, and operational costs.\n\n1. High-level architecture\n\nEnterprise applications\n\nWeb apps \u00b7 Chatbots \u00b7 APIs \u00b7 Internal tools\n\nLLM application layer\n\nAuthentication \u00b7 API Gateway \u00b7 Prompt management \u00b7 Guardrails\n\nLLM inference server\n\nvLLM \u00b7 Ollama \u00b7 Hugging Face TGI \u00b7 NVIDIA Triton\n\nModel layer\n\nLlama \u00b7 Mistral \u00b7 Qwen \u00b7 Gemma\n\nOn-premise infrastructure\n\nGPU servers \u00b7 CPU \u00b7 RAM \u00b7 NVMe storage \u00b7 Kubernetes\n\nEnterprise data\n\nDocuments \u00b7 Databases \u00b7 Vector DB \u00b7 Knowledge repositories\n\n2. Recommended technology stack\n\nLayer\n\nRecommended technologies\n\nLLM models\n\nLlama, Qwen, Mistral, Gemma\n\nInference engine\n\nvLLM, Ollama, SGLang\n\nUser interface\n\nOpen WebUI, custom React app\n\nAPI gateway\n\nLiteLLM, Kong\n\nRAG framework\n\nLangChain, LlamaIndex\n\nVector database\n\nMilvus, Qdrant, PostgreSQL/pgvector\n\nEmbeddings\n\nBGE, E5\n\nContainerization\n\nDocker\n\nOrchestration\n\nKubernetes\n\nGPU monitoring\n\nPrometheus, Grafana\n\nAuthentication\n\nKeycloak, Active Directory, LDAP\n\nFor enterprise production, I would start with vLLM, Kubernetes, LiteLLM, and an appropriate open-weight model. vLLM provides an OpenAI-compatible serving API and supports Kubernetes deployment.\n\n3. Hardware requirements\n\nIndicative configurations:\n\nDeployment\n\nHardware\n\nDevelopment / POC\n\n1 GPU, 24 GB VRAM\n\nSmall enterprise\n\n1\u20132 GPUs, 48\u201396 GB total VRAM\n\nMedium enterprise\n\n2\u20134 GPUs, 80 GB VRAM each\n\nLarge enterprise\n\n4\u20138+ GPUs, high-bandwidth GPU interconnect\n\nActual requirements depend on model size, quantization, context length, concurrent users, and throughput.\n\nFor example, a 70B parameter model needs approximately:\n\nFP16: 140 GB just for model weights.\n\nINT8: 70 GB.\n\nINT4: 35 GB.\n\nAdditional memory is required for KV cache and inference overhead.\n\n4. Deployment approaches\n\nOption A: Ollama\n\nBest for local development, proof of concept, and small deployments.\n\nSimple installation and model management.\n\nOllama website\n\nOption B: vLLM\n\nBest for production inference, concurrent users, and GPU utilization.\n\nHigh-throughput model serving.\n\nvLLM documentation\n\nOption C: Kubernetes-based deployment\n\nBest for enterprise-scale deployments with multiple models, GPU nodes, high availability, and centralized operations.\n\nKubernetes deployment guide\n\n5. Enterprise security considerations\n\nA production deployment should include:\n\nNetwork isolation: Keep inference endpoints on internal networks.\n\nAuthentication: Integrate with Active Directory, LDAP, or SSO.\n\nRole-based access control: Restrict model and document access.\n\nEncryption: TLS for communication and encryption at rest.\n\nAudit logging: Record user access and relevant AI activity.\n\nData governance: Define prompt and response retention policies.\n\nModel governance: Validate model licenses, versions, and updates.\n\nMonitoring: Track GPU utilization, latency, throughput, and failures.\n\nFor completely disconnected environments, consider an air-gapped architecture with controlled model and container artifact transfers.\n\n6. Let's define your deployment architecture\n\nI can help design a complete on-premise LLM solution, including infrastructure sizing, architecture diagrams, technology selection, deployment scripts, and production-readiness requirements.\n\nWhat type of deployment are you planning?",
+        "sources": [
+          {
+            "position": 1,
+            "label": "Production stack",
+            "url": "https://docs.vllm.ai/en/latest/deployment/integrations/production-stack/",
+            "footnote": false
+          },
+          {
+            "position": 2,
+            "label": "Using Kubernetes",
+            "url": "https://docs.vllm.ai/en/stable/deployment/k8s/",
+            "footnote": false
+          },
+          {
+            "position": 3,
+            "label": "How to deploy an LLM on-premise in 2026: architecture, stack, cost",
+            "url": "https://nanobase.ai/insights/on-premise-llm-deployment-guide-2026",
+            "footnote": false
+          },
+          {
+            "position": 4,
+            "label": "Ollama website",
+            "url": "https://ollama.com/",
+            "footnote": false
+          },
+          {
+            "position": 5,
+            "label": "vLLM documentation",
+            "url": "https://docs.vllm.ai/",
+            "footnote": false
+          },
+          {
+            "position": 6,
+            "label": "On-Premise LLM Deployment: A Reference Architecture",
+            "url": "https://maxim-articles.ghost.io/on-premise-llm-deployment-a-reference-architecture/",
+            "footnote": false
+          },
+          {
+            "position": 7,
+            "label": "Open Weight Models reference architecture on GDC air-gapped \u00a0|\u00a0 Google Distributed Cloud air-gapped \u00a0|\u00a0 Google Cloud Documentation",
+            "url": "https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/solutions/open-weight-models/reference-architecture",
+            "footnote": false
+          },
+          {
+            "position": 8,
+            "label": "Distributed Inference with vLLM | vLLM Blog",
+            "url": "https://vllm-project.github.io/2025/02/17/distributed-inference.html",
+            "footnote": true
+          },
+          {
+            "position": 9,
+            "label": "PaperMC/Velocity - k8s \u4e2d\u6587\u6587\u6863",
+            "url": "https://www.k8src.cn/en/Velocity.html",
+            "footnote": true
+          },
+          {
+            "position": 10,
+            "label": "library",
+            "url": "https://ollama.com/library?q=code&sort=popular",
+            "footnote": true
+          },
+          {
+            "position": 11,
+            "label": "On-premises LLM inference with vLLM and LiteLLM | Frybad",
+            "url": "https://frybad.de/en/insights/on-premises-llm-inference-vllm-litellm/",
+            "footnote": true
+          },
+          {
+            "position": 12,
+            "label": "vllm/docs/deployment/k8s.md at main \u00b7 vllm-project/vllm \u00b7 GitHub",
+            "url": "https://github.com/vllm-project/vllm/blob/main/docs/deployment/k8s.md",
+            "footnote": true
+          },
+          {
+            "position": 13,
+            "label": "How to Deploy an LLM On Premises: Steps and Checklist | Hyperlake",
+            "url": "https://hyperlake.cloud/answers/how-to-deploy-an-llm-on-premises",
+            "footnote": true
+          },
+          {
+            "position": 14,
+            "label": "On-Premise LLM Deployment Guide \u2014 Production Architecture (2026)",
+            "url": "https://llmconfigurator.com/en/enterprise/on-premise-llm-deployment",
+            "footnote": true
+          },
+          {
+            "position": 15,
+            "label": "On-Premises AI Architecture for Enterprise LLMs | SysArt",
+            "url": "https://sysart.consulting/on-premises-ai/reference-architecture/",
+            "footnote": true
+          },
+          {
+            "position": 16,
+            "label": "Deploy Local LLMs on Kubernetes with vLLM and Helm: Complete Guide",
+            "url": "https://www.itechguides.com/deploy-local-llms-on-kubernetes-with-vllm-and-helm-complete-guide/",
+            "footnote": true
+          },
+          {
+            "position": 17,
+            "label": "How to deploy an LLM in production | llm.build",
+            "url": "https://www.llm.build/deploy",
+            "footnote": true
+          }
+        ],
+        "entities": [],
+        "map": [],
+        "followUpForm": {
+          "questions": [
+            {
+              "label": "1. Deployment purpose",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Enterprise production deployment",
+                  "value": "Enterprise production deployment",
+                  "selected": true
+                },
+                {
+                  "label": "Proof of concept (POC)",
+                  "value": "Proof of concept (POC)",
+                  "selected": false
+                },
+                {
+                  "label": "Private enterprise AI platform",
+                  "value": "Private enterprise AI platform",
+                  "selected": false
+                },
+                {
+                  "label": "Air-gapped environment",
+                  "value": "Air-gapped / highly restricted environment",
+                  "selected": false
+                }
+              ],
+              "name": "purpose"
+            },
+            {
+              "label": "2. Infrastructure",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Bare-metal GPU servers",
+                  "value": "Bare-metal GPU servers",
+                  "selected": true
+                },
+                {
+                  "label": "VMware / virtualized infrastructure",
+                  "value": "VMware / virtualized infrastructure",
+                  "selected": false
+                },
+                {
+                  "label": "Existing Kubernetes cluster",
+                  "value": "Kubernetes cluster",
+                  "selected": false
+                },
+                {
+                  "label": "Not yet decided",
+                  "value": "Not yet decided",
+                  "selected": false
+                }
+              ],
+              "name": "infra"
+            },
+            {
+              "label": "3. Expected users",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Under 50",
+                  "value": "Under 50 users",
+                  "selected": false
+                },
+                {
+                  "label": "50\u2013100",
+                  "value": "50\u2013100 users",
+                  "selected": false
+                },
+                {
+                  "label": "100\u2013500",
+                  "value": "100\u2013500 users",
+                  "selected": true
+                },
+                {
+                  "label": "500\u20132,000",
+                  "value": "500\u20132000 users",
+                  "selected": false
+                },
+                {
+                  "label": "More than 2,000",
+                  "value": "More than 2000 users",
+                  "selected": false
+                }
+              ],
+              "name": "users"
+            },
+            {
+              "label": "4. Enterprise document integration (RAG)",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Yes",
+                  "value": "Yes, internal document RAG",
+                  "selected": true
+                },
+                {
+                  "label": "No",
+                  "value": "No, standalone LLM",
+                  "selected": false
+                },
+                {
+                  "label": "RAG and fine-tuning",
+                  "value": "Both RAG and fine-tuning",
+                  "selected": false
+                }
+              ],
+              "name": "rag"
+            },
+            {
+              "label": "5. Model size",
+              "type": "radio",
+              "options": [
+                {
+                  "label": "Small (3B\u20138B)",
+                  "value": "Small (3B\u20138B models)",
+                  "selected": false
+                },
+                {
+                  "label": "Medium (7B\u201370B)",
+                  "value": "Medium (7B\u201370B models)",
+                  "selected": true
+                },
+                {
+                  "label": "Large (70B+)",
+                  "value": "Large (70B+ models)",
+                  "selected": false
+                },
+                {
+                  "label": "Not yet decided",
+                  "value": "Not yet decided",
+                  "selected": false
+                }
+              ],
+              "name": "scale"
+            }
+          ],
+          "submitLabel": "Design my deployment architecture",
+          "followUpPrompt": "Design my on-premise LLM deployment architecture with these requirements: {purpose}. Include hardware sizing, software stack, architecture diagram, security, deployment steps and estimated costs."
+        },
+        "markdown": "# On-Premise LLM Deployment\n\nOn-premise LLM deployment means hosting and running a Large Language Model (LLM) entirely within your organization's own infrastructure rather than relying on external cloud AI services such as OpenAI API, Azure OpenAI, or AWS Bedrock.\n\nIt allows organizations to maintain control over their data, infrastructure, security, model selection, and operational costs.\n\n## 1. High-level architecture\n\nEnterprise applications\n\nWeb apps \u00b7 Chatbots \u00b7 APIs \u00b7 Internal tools\n\nLLM application layer\n\nAuthentication \u00b7 API Gateway \u00b7 Prompt management \u00b7 Guardrails\n\nLLM inference server\n\nvLLM \u00b7 Ollama \u00b7 Hugging Face TGI \u00b7 NVIDIA Triton\n\nModel layer\n\nLlama \u00b7 Mistral \u00b7 Qwen \u00b7 Gemma\n\nOn-premise infrastructure\n\nGPU servers \u00b7 CPU \u00b7 RAM \u00b7 NVMe storage \u00b7 Kubernetes\n\nEnterprise data\n\nDocuments \u00b7 Databases \u00b7 Vector DB \u00b7 Knowledge repositories\n\n## 2. Recommended technology stack\n\n| Layer | Recommended technologies |\n| --- | --- |\n| LLM models | Llama, Qwen, Mistral, Gemma |\n| Inference engine | vLLM, Ollama, SGLang |\n| User interface | Open WebUI, custom React app |\n| API gateway | LiteLLM, Kong |\n| RAG framework | LangChain, LlamaIndex |\n| Vector database | Milvus, Qdrant, PostgreSQL/pgvector |\n| Embeddings | BGE, E5 |\n| Containerization | Docker |\n| Orchestration | Kubernetes |\n| GPU monitoring | Prometheus, Grafana |\n| Authentication | Keycloak, Active Directory, LDAP |\n\nFor enterprise production, I would start with vLLM, Kubernetes, LiteLLM, and an appropriate open-weight model. vLLM provides an OpenAI-compatible serving API and supports Kubernetes deployment. [Using Kubernetes](https://docs.vllm.ai/en/stable/deployment/k8s/)[Production stack](https://docs.vllm.ai/en/latest/deployment/integrations/production-stack/)[How to deploy an LLM on-premise in 2026: architecture, stack, cost](https://nanobase.ai/insights/on-premise-llm-deployment-guide-2026)\n\n## 3. Hardware requirements\n\nIndicative configurations:\n\n| Deployment | Hardware |\n| --- | --- |\n| Development / POC | 1 GPU, 24 GB VRAM |\n| Small enterprise | 1\u20132 GPUs, 48\u201396 GB total VRAM |\n| Medium enterprise | 2\u20134 GPUs, 80 GB VRAM each |\n| Large enterprise | 4\u20138+ GPUs, high-bandwidth GPU interconnect |\n\nActual requirements depend on model size, quantization, context length, concurrent users, and throughput.\n\nFor example, a 70B parameter model needs approximately:\n\n- FP16: 140 GB just for model weights.\n- INT8: 70 GB.\n- INT4: 35 GB.\n\nAdditional memory is required for KV cache and inference overhead.\n\n## 4. Deployment approaches\n\nOption A: Ollama\n\nBest for local development, proof of concept, and small deployments.\n\nSimple installation and model management.\n\n[Ollama website](https://ollama.com/?utm_source=chatgpt.com)\n\nOption B: vLLM\n\nBest for production inference, concurrent users, and GPU utilization.\n\nHigh-throughput model serving.\n\n[vLLM documentation](https://docs.vllm.ai/?utm_source=chatgpt.com)\n\nOption C: Kubernetes-based deployment\n\nBest for enterprise-scale deployments with multiple models, GPU nodes, high availability, and centralized operations.\n\n[Kubernetes deployment guide](https://docs.vllm.ai/en/stable/deployment/k8s/?utm_source=chatgpt.com)\n\n## 5. Enterprise security considerations\n\nA production deployment should include:\n\n- Network isolation: Keep inference endpoints on internal networks.\n- Authentication: Integrate with Active Directory, LDAP, or SSO.\n- Role-based access control: Restrict model and document access.\n- Encryption: TLS for communication and encryption at rest.\n- Audit logging: Record user access and relevant AI activity.\n- Data governance: Define prompt and response retention policies.\n- Model governance: Validate model licenses, versions, and updates.\n- Monitoring: Track GPU utilization, latency, throughput, and failures.\n\nFor completely disconnected environments, consider an air-gapped architecture with controlled model and container artifact transfers. [Open Weight Models reference architecture on GDC air-gapped \u00a0|\u00a0 Google Distributed Cloud air-gapped \u00a0|\u00a0 Google Cloud Documentation](https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/solutions/open-weight-models/reference-architecture)[On-Premise LLM Deployment: A Reference Architecture](https://maxim-articles.ghost.io/on-premise-llm-deployment-a-reference-architecture/)\n\n## 6. Let's define your deployment architecture\n\nI can help design a complete on-premise LLM solution, including infrastructure sizing, architecture diagrams, technology selection, deployment scripts, and production-readiness requirements.\n\nWhat type of deployment are you planning?",
+        "citationPills": [
+          {
+            "url": "https://docs.vllm.ai/en/stable/deployment/k8s/",
+            "label": "Using Kubernetes",
+            "domain": "docs.vllm.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 2
+          },
+          {
+            "url": "https://docs.vllm.ai/en/latest/deployment/integrations/production-stack/",
+            "label": "Production stack",
+            "domain": "docs.vllm.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 1
+          },
+          {
+            "url": "https://nanobase.ai/insights/on-premise-llm-deployment-guide-2026",
+            "label": "How to deploy an LLM on-premise in 2026: architecture, stack, cost",
+            "domain": "nanobase.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 3
+          },
+          {
+            "url": "https://docs.cloud.google.com/distributed-cloud/hosted/docs/latest/gdcag/solutions/open-weight-models/reference-architecture",
+            "label": "Open Weight Models reference architecture on GDC air-gapped \u00a0|\u00a0 Google Distributed Cloud air-gapped \u00a0|\u00a0 Google Cloud Documentation",
+            "domain": "docs.cloud.google.com",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 7
+          },
+          {
+            "url": "https://maxim-articles.ghost.io/on-premise-llm-deployment-a-reference-architecture/",
+            "label": "On-Premise LLM Deployment: A Reference Architecture",
+            "domain": "maxim-articles.ghost.io",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 6
+          },
+          {
+            "url": "https://ollama.com/",
+            "label": "Ollama website",
+            "domain": "ollama.com",
+            "type": "groupedWebpage",
+            "citationPillId": 2,
+            "position": 4
+          },
+          {
+            "url": "https://docs.vllm.ai/",
+            "label": "vLLM documentation",
+            "domain": "docs.vllm.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 3,
+            "position": 5
+          },
+          {
+            "url": "https://vllm-project.github.io/2025/02/17/distributed-inference.html",
+            "label": "Distributed Inference with vLLM | vLLM Blog",
+            "domain": "vllm-project.github.io",
+            "type": "groupedWebpage",
+            "citationPillId": 4,
+            "position": 8
+          },
+          {
+            "url": "https://www.k8src.cn/en/Velocity.html",
+            "label": "PaperMC/Velocity - k8s \u4e2d\u6587\u6587\u6863",
+            "domain": "k8src.cn",
+            "type": "groupedWebpage",
+            "citationPillId": 5,
+            "position": 9
+          },
+          {
+            "url": "https://ollama.com/library?q=code&sort=popular",
+            "label": "library",
+            "domain": "ollama.com",
+            "type": "groupedWebpage",
+            "citationPillId": 6,
+            "position": 10
+          },
+          {
+            "url": "https://frybad.de/en/insights/on-premises-llm-inference-vllm-litellm/",
+            "label": "On-premises LLM inference with vLLM and LiteLLM | Frybad",
+            "domain": "frybad.de",
+            "type": "groupedWebpage",
+            "citationPillId": 7,
+            "position": 11
+          },
+          {
+            "url": "https://github.com/vllm-project/vllm/blob/main/docs/deployment/k8s.md",
+            "label": "vllm/docs/deployment/k8s.md at main \u00b7 vllm-project/vllm \u00b7 GitHub",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 8,
+            "position": 12
+          },
+          {
+            "url": "https://hyperlake.cloud/answers/how-to-deploy-an-llm-on-premises",
+            "label": "How to Deploy an LLM On Premises: Steps and Checklist | Hyperlake",
+            "domain": "hyperlake.cloud",
+            "type": "groupedWebpage",
+            "citationPillId": 9,
+            "position": 13
+          },
+          {
+            "url": "https://llmconfigurator.com/en/enterprise/on-premise-llm-deployment",
+            "label": "On-Premise LLM Deployment Guide \u2014 Production Architecture (2026)",
+            "domain": "llmconfigurator.com",
+            "type": "groupedWebpage",
+            "citationPillId": 10,
+            "position": 14
+          },
+          {
+            "url": "https://sysart.consulting/on-premises-ai/reference-architecture/",
+            "label": "On-Premises AI Architecture for Enterprise LLMs | SysArt",
+            "domain": "sysart.consulting",
+            "type": "groupedWebpage",
+            "citationPillId": 11,
+            "position": 15
+          },
+          {
+            "url": "https://www.itechguides.com/deploy-local-llms-on-kubernetes-with-vllm-and-helm-complete-guide/",
+            "label": "Deploy Local LLMs on Kubernetes with vLLM and Helm: Complete Guide",
+            "domain": "itechguides.com",
+            "type": "groupedWebpage",
+            "citationPillId": 12,
+            "position": 16
+          },
+          {
+            "url": "https://www.llm.build/deploy",
+            "label": "How to deploy an LLM in production | llm.build",
+            "domain": "llm.build",
+            "type": "groupedWebpage",
+            "citationPillId": 13,
+            "position": 17
+          }
+        ]
+      }
+    },
+    "_treg": {
+      "served_by": "cloro.ai-search.chatgpt.scrape",
+      "provider": "cloro",
+      "tier": "platform",
+      "outcome": "hit",
+      "tried": [
+        {
+          "endpoint_id": "cloro.ai-search.chatgpt.scrape",
+          "provider": "cloro",
+          "outcome": "hit",
+          "status": 200,
+          "charged_micro": 2800
+        }
+      ],
+      "charged_micro": 2800
+    }
+  }
+}
