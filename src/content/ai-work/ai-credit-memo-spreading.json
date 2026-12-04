@@ -1,7 +1,7 @@
 {
  "title": "Can AI do financial spreading and draft credit memos you can trust?",
- "seoTitle": "AI Financial Spreading & Credit Memos: 12 Vendors Checked",
- "description": "TD cut first-draft credit memos to under 30 minutes with 95% expert pass rate across 220 cases. Compare 10 spreading tools, accuracy claims and checks.",
+ "seoTitle": "AI Financial Spreading & Credit Memos: Controls & Tests",
+ "description": "TD cut first-draft credit memos to under 30 minutes with 95% expert pass rate across 220 cases. See failure modes, accuracy checks and lending controls.",
  "type": "usecase",
  "templateVersion": 1,
  "topic": "AI credit memos and financial spreading",
@@ -22,7 +22,7 @@
   },
   {
    "to": "table-1",
-   "text": "Spreading and memo tools, with published prices where they exist"
+   "text": "Five failure modes in AI spreading and the control for each"
   },
   {
    "to": "own-data",
@@ -53,7 +53,7 @@
   "faq": "Questions lenders ask about financial spreading and credit memos",
   "buy-or-build": "Should you buy spreading software or build your own?"
  },
- "summary": "Financial spreading is keying each line of a borrower's returns and statements into one template, so ratios compare across years and borrowers[^40][^32]. The credit memo is the write-up that documents the lending decision[^1][^2]. AI now takes the first pass at both, and checking its numbers decides whether it works[^21][^28].",
+ "summary": "Financial spreading is keying each line of a borrower's returns and statements into one template, so ratios compare across years and borrowers[^37][^31]. The credit memo is the write-up that documents the lending decision[^1][^2]. AI now takes the first pass at both, and checking its numbers decides whether it works[^21][^28].",
  "humanRole": [
   "Credit officer: makes and signs the lending decision. The file must still show repayment ability and the borrower's financial condition, whoever drafted it[^1][^30].",
   "Credit analyst: checks every flagged figure against its source page and edits the narrative[^28][^29]. In TD's reported 2026 test, 95% of evaluated outputs passed expert review, so 1 in 20 did not[^17].",
@@ -61,112 +61,58 @@
   "COO or vendor owner: validates the vendor tool and tracks its results over time[^5]. Using a vendor doesn't reduce the bank's responsibility[^11]."
  ],
  "teamAfter": [
-  "Analysts move from keying lines to clearing flags and testing the credit. At one credit union, a single analyst cut spreading to 30-45 minutes as commercial loans grew 25% (vendor case)[^41].",
+  "Analysts move from keying lines to clearing flags and testing the credit. At one credit union, a single analyst cut spreading to 30-45 minutes as commercial loans grew 25% (vendor case)[^38].",
   "Credit staff get more time for risk and clients: TD says that is what Credit Assist frees[^17]. NAB reports bankers moving freed time to customers[^18].",
   "Freed hours go to fraud checks: FinCEN warns of AI-made fake identity documents that show up as inconsistencies between them[^14]. IRS transcripts confirm the returns you spread[^15].",
   "Headcount isn't the goal: of US firms using AI, 66% only use it to augment tasks[^16]."
  ],
  "example": {
-  "input": "Illustrative: a real estate loan to a 60-person manufacturer. The file holds three years of business returns, an interim statement, two guarantors' personal returns and a debt schedule. By hand, the spread takes 2-4 hours and the memo 4-8 more, in vendor estimates[^33][^30].",
-  "output": "A spread with each line linked to its page, subtotals recalculated, and a flag list of unmapped lines and totals that don't tie[^28][^38]. A draft memo with debt service coverage, cash flow across the business and guarantors, and risks, each figure cited[^30]. The analyst clears the flags and edits, and the credit officer decides[^1]."
+  "input": "Illustrative: a real estate loan to a 60-person manufacturer. The file holds three years of business returns, an interim statement, two guarantors' personal returns and a debt schedule. By hand, the spread takes 2-4 hours and the memo 4-8 more, in vendor estimates[^32][^30].",
+  "output": "A spread with each line linked to its page, subtotals recalculated, and a flag list of unmapped lines and totals that don't tie[^28][^35]. A draft memo with debt service coverage, cash flow across the business and guarantors, and risks, each figure cited[^30]. The analyst clears the flags and edits, and the credit officer decides[^1]."
  },
  "tables": [
   {
-   "title": "Which spreading and credit memo tools can you buy?",
-   "intro": "Tools range from modules inside your loan system to self-serve tools listed from $99 a month[^35][^26]. Every claim below is the vendor's own, read 26 Nov 2026.",
+   "title": "Where do AI spreads and credit memos break, and what controls catch each?",
+   "intro": "General AI models failed about two in three table-reading tests, and errors split across extraction, reasoning and math.[^22][^21] Commercial lending builds need five controls between the borrower PDF and the credit officer's signature.[^1][^9]",
    "headers": [
-    "Tool",
-    "What it does",
-    "Price",
-    "Worth knowing"
+    "Failure mode",
+    "What studies and cases show",
+    "Control in the loan file"
    ],
    "rows": [
     {
-     "name": "nCino Automated Spreading",
-     "url": "https://www.ncino.com/solutions/automated-spreading",
+     "name": "Table extraction errors",
      "cells": [
-      "Spreads returns, audits and statements inside nCino; its assistant drafts memo narratives[^26][^27]",
-      "Not published[^26]",
-      "Says over 99% of US tax data is categorized correctly, with no method given[^27]"
+      "General chatbots got only about 31% of annual-report table tests right.[^22]",
+      "Link every spread figure to its source page; aim for zero uncited numbers.[^30][^13]"
      ]
     },
     {
-     "name": "Abrigo Credit Analysis",
-     "url": "https://www.abrigo.com/software/lending-and-credit-risk/sageworks-credit-risk-software/credit-analysis",
+     "name": "Broken subtotals and math",
      "cells": [
-      "Auto-spreading, global cash flow and automated credit memos[^32]",
-      "Not published[^32]",
-      "Says its Auto-Spreading generates spreads in minutes[^32]"
+      "Large language model (LLM) financial errors split across extraction, reasoning and arithmetic.[^21]",
+      "Recalculate all subtotals and ratios in fixed code rather than prompting.[^35][^21]"
      ]
     },
     {
-     "name": "Moody's Lending Suite and credit memo agents",
-     "url": "https://www.moodys.com/web/en/us/capabilities/gen-ai/agentic-solutions/credit-memo.html",
+     "name": "Single-pass eye-checking misses",
      "cells": [
-      "Spreading, scoring and memo drafting[^43][^44]",
-      "Not published[^44]",
-      "Says memos arrive in minutes, ready for expert review[^44]"
+      "Checking by eye was no more accurate than single keying in research.[^25]",
+      "Build answer keys by double entry and verify returns via IRS transcripts ($4 each).[^25][^15]"
      ]
     },
     {
-     "name": "Uptiq",
-     "url": "https://www.uptiq.ai/document-ai/automated-financial-statement-spreading",
+     "name": "Rubber-stamped AI narratives",
      "cells": [
-      "Spreading agent and credit memo agent[^28][^29]",
-      "Not published[^28]",
-      "Says 95%+ extraction accuracy and 5-30 days to deploy[^28]"
+      "TD reported 95% expert pass rate on 220 deals, meaning 1 in 20 outputs failed.[^17]",
+      "Keep loan review independent of origination and approval; sample AI files quarterly.[^9][^10]"
      ]
     },
     {
-     "name": "Aloan",
-     "url": "https://aloan.ai/solutions/ai-credit-memo-generation",
+     "name": "Fake or altered borrower PDFs",
      "cells": [
-      "Spreading and cited credit memos, beside your loan system or as one[^30]",
-      "Custom: monthly minimum plus per-document overage[^31]",
-      "Says live in 2-4 weeks, with every figure cited to its page[^30]"
-     ]
-    },
-    {
-     "name": "Crediflow",
-     "url": "https://www.crediflow.ai/glossary/financial-spreading",
-     "cells": [
-      "Spreading, plus a credit memo product launched October 2026[^34]",
-      "Not published[^33]",
-      "Says spreads drop from 2-4 hours to under 10 minutes[^33]"
-     ]
-    },
-    {
-     "name": "LenderAnalyzer",
-     "cells": [
-      "Self-serve extraction and spreading, billed by pages processed[^35]",
-      "$99, $199, from $399 or $3,990 a month[^35]",
-      "Says 30-60 minutes by hand drops to 2-15 minutes[^36]"
-     ]
-    },
-    {
-     "name": "Floowed",
-     "cells": [
-      "Spreading that also runs your credit rules[^38]",
-      "From $100 a month, with $80 of free credit[^37]",
-      "Recalculates subtotals instead of trusting them[^38]"
-     ]
-    },
-    {
-     "name": "Cync Spreading",
-     "url": "https://www.cyncsoftware.com/",
-     "cells": [
-      "Spreading for banks, credit unions and specialty lenders: statements in, spreads out[^45]",
-      "Not published[^45]",
-      "Its customer story says many review tasks fell from 5-10 minutes to under 30 seconds[^45]"
-     ]
-    },
-    {
-     "name": "Azure AI Document Intelligence",
-     "url": "https://azure.microsoft.com/en-us/pricing/details/document-intelligence/",
-     "cells": [
-      "General document reading to build on, with no credit template[^47]",
-      "$10 per 1,000 pages prebuilt, $30 per 1,000 custom[^47]",
-      "You write the template mapping and the checks yourself[^47]"
+      "FinCEN warns of AI-made fake documents showing cross-document inconsistencies.[^14]",
+      "Verify business and guarantor tax returns against IRS Form 4506-C transcripts.[^15][^14]"
      ]
     }
    ]
@@ -204,7 +150,7 @@
      "name": "Clinical data error-rate review, 2024",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13078370",
      "cells": [
-      "Clinical research data keyed by one person had 4-650 errors per 10,000 fields, and double entry 4-33[^24]. The 6.5% 'keying' rate Botminds quotes matches the review's pooled 6.57% for abstracting medical records, not data entry[^24][^39]."
+      "Clinical research data keyed by one person had 4-650 errors per 10,000 fields, and double entry 4-33[^24]. The 6.5% 'keying' rate Botminds quotes matches the review's pooled 6.57% for abstracting medical records, not data entry[^24][^36]."
      ]
     },
     {
@@ -218,7 +164,7 @@
   },
   {
    "title": "What have lenders reported from AI spreading and memos?",
-   "intro": "Lenders report first drafts in minutes and spreads in under an hour, with people still reviewing[^17][^41]. Bank results are each bank's own; cases marked vendor come from the vendor.",
+   "intro": "Lenders report first drafts in minutes and spreads in under an hour, with people still reviewing[^17][^38]. Bank results are each bank's own; cases marked vendor come from the vendor.",
    "headers": [
     "Who",
     "Reported result",
@@ -245,16 +191,16 @@
      "name": "1st Community Federal Credit Union, undated",
      "url": "https://assets.ctfassets.net/ze344jjyx19q/3lzvMFoysllaweofrBdUqF/8a62d8f83150312657c234323cf4ee0f/1st_Community_Case_Study_FINAL_AWS_revision_clean.pdf",
      "cells": [
-      "Larger, complex statements spread in 30-45 minutes, down from 3-4 hours, as the commercial loan portfolio grew 25%[^41].",
-      "nCino case, vendor[^41]"
+      "Larger, complex statements spread in 30-45 minutes, down from 3-4 hours, as the commercial loan portfolio grew 25%[^38].",
+      "nCino case, vendor[^38]"
      ]
     },
     {
      "name": "Dieterich Bank, 2023",
      "url": "https://assets.ctfassets.net/ze344jjyx19q/52lVGDOWDCAGBtp9FtCeOO/7cbc1f7f68bdb4cc7d44c4b7fcbb5961/Dieterich_Bank_AWS_Case_Study.pdf",
      "cells": [
-      "A bank with over $1.3B in assets went live on automated spreading in 8 weeks, setting it up itself[^42].",
-      "nCino case, vendor[^42]"
+      "A bank with over $1.3B in assets went live on automated spreading in 8 weeks, setting it up itself[^39].",
+      "nCino case, vendor[^39]"
      ]
     },
     {
@@ -271,20 +217,20 @@
  "recipes": [
   {
    "name": "1. Small lender, a few commercial deals a month",
-   "when": "One to three credit analysts on a loan system with no spreading built in. 1st Community Federal Credit Union ran commercial lending with one credit analyst[^41].",
+   "when": "One to three credit analysts on a loan system with no spreading built in. 1st Community Federal Credit Union ran commercial lending with one credit analyst[^38].",
    "flow": [
     "Loan processor: collect the returns and the borrower's signed IRS Form 4506-C, the consent for tax transcripts",
-    "Analyst: upload the package to a self-serve spreading tool",
+    "Analyst: run document extraction into your spread template using fixed subtotal math",
     "AI: read each line, map it to your template and recalculate subtotals",
     "Analyst: clear every flag and compare key lines with the IRS transcript",
     "Analyst: edit the AI-drafted memo narrative in your template",
     "Credit officer: approve or decline"
    ],
-   "cost": "LenderAnalyzer lists $99 to $399 a month and Floowed from $100 a month, read 26 Nov 2026[^35][^37]. IRS transcripts cost $4 each[^15]."
+   "cost": "Azure AI Document Intelligence lists $10 per 1,000 pages prebuilt and $30 custom, read 26 Nov 2026.[^43] IRS transcripts cost $4 each.[^15]"
   },
   {
    "name": "2. Mid-size lender already on nCino, Abrigo or Moody's",
-   "when": "Steady commercial volume and several analysts on a loan system that sells its own spreading and memo module[^26][^32].",
+   "when": "Steady commercial volume and several analysts on a loan system that sells its own spreading and memo module[^26][^31].",
    "flow": [
     "COO: turn on the module, with contract notice of new AI features and limits on training with your data[^8]",
     "Analyst lead: run the test steps below on 20-50 files you already approved",
@@ -293,11 +239,11 @@
     "Credit officer: approve or decline",
     "Loan review: sample AI-drafted files each quarter[^9]"
    ],
-   "cost": "nCino, Abrigo and Moody's publish no price[^26][^32][^44]. Dieterich Bank set up nCino's spreading itself in 8 weeks in 2023 (vendor case)[^42]."
+   "cost": "nCino, Abrigo and Moody's publish no price[^26][^31][^41]. Dieterich Bank set up nCino's spreading itself in 8 weeks in 2023 (vendor case)[^39]."
   },
   {
    "name": "3. Private credit or document-heavy lender with its own template",
-   "when": "A custom spread template, borrowers with several entities, and someone in-house who handles data. Cloud document reading is priced by the page[^47].",
+   "when": "A custom spread template, borrowers with several entities, and someone in-house who handles data. Cloud document reading is priced by the page[^43].",
    "flow": [
     "Data lead: set up document reading into your own spread template",
     "AI: draft memo sections with a page citation on every figure",
@@ -305,7 +251,7 @@
     "Credit officer: approve or decline",
     "Model owner: log the tool under your model governance and track its results[^5]"
    ],
-   "cost": "Azure Document Intelligence lists $10 per 1,000 pages prebuilt and $30 per 1,000 custom, read 26 Nov 2026[^47]. Add your own staff time to build and validate it[^5]."
+   "cost": "Azure Document Intelligence lists $10 per 1,000 pages prebuilt and $30 per 1,000 custom, read 26 Nov 2026[^43]. Add your own staff time to build and validate it[^5]."
   }
  ],
  "ownData": {
@@ -318,34 +264,34 @@
   ],
   "rows": [
    [
-    "A price",
-    "2[^35][^37]",
-    "LenderAnalyzer and Floowed. Aloan gives its price structure only[^31]."
+    "A public benchmark test set",
+    "0[^27][^28]",
+    "None of the 12 vendors published a public test set or document count.[^27][^28]"
    ],
    [
     "An accuracy figure",
     "5[^27][^28]",
-    "nCino over 99%, Uptiq 95%+, Crediflow 99%+, Infrrd 95%+ from its mortgage platform, Kaaj 99.7%[^27][^28][^33][^40][^46]."
+    "nCino over 99%, Uptiq 95%+, Crediflow 99%+, Infrrd 95%+ from its mortgage platform, Kaaj 99.7%[^27][^28][^32][^37][^42]."
    ],
    [
     "How many documents that figure was measured on",
     "0[^27][^28]",
-    "Kaaj gives the month and scope but no count[^46]. Uptiq says a knowledge team certified it[^28]."
+    "Kaaj gives the month and scope but no count[^42]. Uptiq says a knowledge team certified it[^28]."
    ],
    [
     "A before-and-after time-saving figure",
-    "7[^38][^30]",
-    "Uptiq, Aloan, Crediflow, LenderAnalyzer, Floowed, Cync and Botminds, from 54% less review time on clean cases (Floowed) to 4-8 hours down to minutes (Aloan)[^38][^30]. Kaaj gives 5-7 minutes with no before figure[^46]."
+    "7[^35][^30]",
+    "Uptiq, Aloan, Crediflow, LenderAnalyzer, Floowed, Cync and Botminds, from 54% less review time on clean cases (Floowed) to 4-8 hours down to minutes (Aloan)[^35][^30]. Kaaj gives 5-7 minutes with no before figure[^42]."
    ],
    [
     "A person reviews before the decision",
-    "8[^29][^36]",
-    "Moody's, Uptiq, Aloan, Crediflow, LenderAnalyzer, Botminds, Infrrd, Kaaj[^44][^34][^39]. nCino flags unclear fields; Floowed lets you pick which cases it decides alone[^26][^38]."
+    "8[^29][^34]",
+    "Moody's, Uptiq, Aloan, Crediflow, LenderAnalyzer, Botminds, Infrrd, Kaaj[^41][^33][^36]. nCino flags unclear fields; Floowed lets you pick which cases it decides alone[^26][^35]."
    ],
    [
     "Every figure linked to its source page",
     "5[^28][^30]",
-    "Uptiq, Aloan, Crediflow, Botminds and Kaaj[^34][^39][^46]. Moody's says its memos are clearly sourced; Floowed shows mismatches against the page[^44][^38]."
+    "Uptiq, Aloan, Crediflow, Botminds and Kaaj[^33][^36][^42]. Moody's says its memos are clearly sourced; Floowed shows mismatches against the page[^41][^35]."
    ]
   ],
   "note": "Public marketing pages only, read on one date. Vendors may share test data in demos or under a nondisclosure agreement, and we did not test accuracy ourselves. The list is page one of search for \"financial spreading\" and \"ai credit memo\", plus nCino and Abrigo."
@@ -398,15 +344,15 @@
   "Record today's numbers on your last 20-50 commercial files: hours per spread, hours per memo and errors your second reviewer caught. Keying error rates vary widely, so you need your own[^24].",
   "Pilot with one lending team on files it already spread and your credit officer signed, so a right answer exists. TD tested on 220 curated deals[^17].",
   "Build the answer key by double entry: two people key the key lines and a third settles differences. Double entry beats checking by eye[^25][^24].",
-  "Score extraction, mapping and calculation separately, plus whether each figure traces to its page[^40][^21].",
+  "Score extraction, mapping and calculation separately, plus whether each figure traces to its page[^37][^21].",
   "Test your hardest documents on their own: scanned partner income schedules (K-1s), multi-entity returns and handwritten interim statements. Accuracy falls as tasks get harder[^23].",
-  "Count every figure in the draft memo with no source page. The target is zero[^13][^39].",
+  "Count every figure in the draft memo with no source page. The target is zero[^13][^36].",
   "Pull IRS transcripts for a sample and compare them with the returns the AI read[^15].",
   "Price the lift: hours saved per spread and memo, times files a year, plus how many more deals each analyst can take[^17][^18].",
   "Decide with your chief credit officer to keep, change or stop, and have loan review sample AI-drafted files after go-live[^9]."
  ],
  "watchOuts": [
-  "Confident wrong numbers: general chatbots got about two in three table tests wrong, and NIST names this risk confabulation[^22][^13]. Recalculate totals and require a source page for every figure[^38].",
+  "Confident wrong numbers: general chatbots got about two in three table tests wrong, and NIST names this risk confabulation[^22][^13]. Recalculate totals and require a source page for every figure[^35].",
   "Accuracy claims with no denominator: none of the 12 vendors we checked says how many documents its figure covers[^27][^28]. Ask for the test set, then run your own.",
   "Fake or altered documents: FinCEN warns of AI-made fake identity documents, flagged by inconsistencies between them[^14]. Check returns against IRS transcripts[^15].",
   "Rubber-stamping: in a 2026 field experiment, targeted human disagreement with the algorithm improved accuracy, but excessive overrides hurt[^20]. Have analysts sign specific checks, and keep loan review independent[^9].",
@@ -415,11 +361,11 @@
  "faq": [
   {
    "q": "What is financial spreading?",
-   "a": "Financial spreading is keying each line of a borrower's tax returns and statements into one standard template[^40][^32]. Ratios and cash flow then compare across years and borrowers[^40]."
+   "a": "Financial spreading is keying each line of a borrower's tax returns and statements into one standard template[^37][^31]. Ratios and cash flow then compare across years and borrowers[^37]."
   },
   {
    "q": "How long does it take to spread financial statements?",
-   "a": "By hand, a spread takes 30 minutes to 4 hours depending on the file, in vendor estimates[^36][^33]. One credit union cut it from 3-4 hours to 30-45 minutes with automation (vendor case)[^41]."
+   "a": "By hand, a spread takes 30 minutes to 4 hours depending on the file, in vendor estimates[^34][^32]. One credit union cut it from 3-4 hours to 30-45 minutes with automation (vendor case)[^38]."
   },
   {
    "q": "Can AI write a credit memo?",
@@ -427,7 +373,7 @@
   },
   {
    "q": "What does financial spreading software cost?",
-   "a": "Published prices start at $99 a month (LenderAnalyzer) and $100 a month (Floowed), read 26 Nov 2026[^35][^37]. nCino, Abrigo and Moody's publish no price[^26][^32][^44]."
+   "a": "Cloud document reading starts at $10 per 1,000 pages prebuilt on Azure ($30 custom), plus $4 per IRS transcript, read 26 Nov 2026.[^43][^15] Core loan-system modules such as nCino, Abrigo and Moody's publish no standalone price.[^26][^31][^41]"
   },
   {
    "q": "How accurate is AI financial spreading?",
@@ -439,14 +385,14 @@
   }
  ],
  "buyVsBuild": {
-  "buy": "Buy if your spread template is standard, your loan system sells a module and you have no data team. Most US enterprises buy their AI tools[^48], and vendor-built or partnered tools reach daily use about twice as often as internal builds[^51]. Vendors and cases put go-live at 2-8 weeks[^30][^42].",
-  "build": "Build if your own template and credit policy are the edge, or your borrowers have many entities. Cloud document reading costs $10 per 1,000 pages, but validation stays with you[^47][^5]."
+  "buy": "Buy if your spread template is standard, your loan system sells a module and you have no data team. Most US enterprises buy their AI tools[^44], and vendor-built or partnered tools reach daily use about twice as often as internal builds[^47]. Vendors and cases put go-live at 2-8 weeks[^30][^39].",
+  "build": "Build if your own template and credit policy are the edge, or your borrowers have many entities. Cloud document reading costs $10 per 1,000 pages, but validation stays with you[^43][^5]."
  },
  "pickElse": [
   "Only a handful of commercial deals a year: stay in Excel and double-key the key lines. Double entry beats checking by eye[^25][^24].",
-  "Mostly simple tax returns: your loan system's own auto-spreading plus IRS transcripts may be enough[^32][^15].",
-  "Already on nCino, Abrigo or Moody's: turn on its own spreading and memo module before buying another tool[^26][^32][^43].",
-  "Peer ratios are the gap, not keying: ProSight Statement Studies give industry ratios for 750+ industries, from statements its member institutions contribute[^50]."
+  "Mostly simple tax returns: your loan system's own auto-spreading plus IRS transcripts may be enough[^31][^15].",
+  "Already on nCino, Abrigo or Moody's: turn on its own spreading and memo module before buying another tool[^26][^31][^40].",
+  "Peer ratios are the gap, not keying: ProSight Statement Studies give industry ratios for 750+ industries, from statements its member institutions contribute[^46]."
  ],
  "resources": [
   {
@@ -659,11 +605,6 @@
    "what": "Vendor: memo prep of 4-8 hours drops to minutes; memo covers DSCR, global cash flow and risk factors; every figure cited to its page; humans make the credit decision; live in 2-4 weeks. Read 26 Nov 2026."
   },
   {
-   "name": "Aloan, pricing (vendor)",
-   "url": "https://aloan.ai/pricing",
-   "what": "Vendor: custom quote, a monthly minimum plus per-document overage; no figure published. Read 26 Nov 2026."
-  },
-  {
    "name": "Abrigo, Sageworks Credit Analysis (vendor)",
    "url": "https://www.abrigo.com/software/lending-and-credit-risk/sageworks-credit-risk-software/credit-analysis",
    "what": "Vendor: Auto-Spreading generates financial spreads in minutes; global cash flow and automated credit memos; no price published. Read 26 Nov 2026."
@@ -679,19 +620,9 @@
    "what": "Vendor: source traceability for figures and ratios; analysts review and validate each memo. Read 26 Nov 2026."
   },
   {
-   "name": "LenderAnalyzer, pricing (vendor)",
-   "url": "https://lenderanalyzer.com/pricing",
-   "what": "Vendor: $99, $199, from $399 and $3,990 a month, billed by pages processed. Read 26 Nov 2026."
-  },
-  {
    "name": "LenderAnalyzer, What is financial spreading (vendor)",
    "url": "https://lenderanalyzer.com/blog/what-is-financial-spreading",
    "what": "Vendor: 30-60 minutes by hand, 2-15 minutes with software; the analyst reviews the spread and keeps the decision. Read 26 Nov 2026."
-  },
-  {
-   "name": "Floowed, pricing (vendor)",
-   "url": "https://www.floowed.com/pricing",
-   "what": "Vendor: priced on credits, $80 free, then from $100 a month. Read 26 Nov 2026."
   },
   {
    "name": "Floowed, financial spreading software guide (vendor)",
@@ -727,11 +658,6 @@
    "name": "Moody's, credit memo solutions (vendor)",
    "url": "https://www.moodys.com/web/en/us/capabilities/gen-ai/agentic-solutions/credit-memo.html",
    "what": "Vendor: memos in minutes, clearly sourced, ready for expert review; no accuracy figure or price. Read 26 Nov 2026."
-  },
-  {
-   "name": "Cync Software, home page: Cync Spreading and a customer story (vendor)",
-   "url": "https://www.cyncsoftware.com/",
-   "what": "Vendor: spreading, statements in, spreads out; a customer story reports 5-10 minutes to under 30 seconds for many review tasks and 10-30 minutes of manual entry removed per file; no accuracy figure or price. Read 26 Nov 2026."
   },
   {
    "name": "Kaaj, best financial spreading software (vendor-written guide)",
@@ -775,13 +701,13 @@
   "human-role": "Your credit officer still decides and signs, analysts check every flagged figure against its source page, and loan review stays independent of approval[^1][^28][^9].",
   "team-after": "Credit staff get more time for risk and clients, clear flagged figures and check documents for fraud, and headcount isn't the goal.[^17][^18][^14][^16]",
   "example": "Borrower returns, an interim statement and guarantor files go in, and a cited spread, a flag list and a draft memo come out for the analyst[^28][^30].",
-  "recipes": "Start with a self-serve tool if deals are few, your loan system's module if you already run one, or a custom build for unusual borrowers[^35][^26][^47].",
+  "recipes": "Start with cloud extraction into your template if deals are few, your loan system's module if you run one, or a custom build for multi-entity borrowers.[^43][^26][^31]",
   "own-data": "Of the 12 vendors we checked, 5 state an accuracy figure, but none says how many documents it was measured on[^27][^28].",
   "rules": "Lending rules require documented analysis and independent loan review, while model risk and vendor guidance cover the AI tool itself[^1][^2][^9][^5].",
-  "benchmark": "Run 20-50 files your analysts already signed through the tool, score each step against a double-keyed answer key, and trace every memo figure to a page[^40][^25].",
+  "benchmark": "Run 20-50 files your analysts already signed through the tool, score each step against a double-keyed answer key, and trace every memo figure to a page[^37][^25].",
   "what-goes-wrong": "AI spreads and memos go wrong through confident wrong numbers, untested accuracy claims, fake documents and rubber-stamped drafts[^22][^14][^20].",
-  "buy-or-build": "Buy spreading software if your template is standard, and build only when your own template and borrower mix are the edge[^48][^49].",
-  "something-else": "Pick something else if you close few deals, mostly spread simple returns, already own a loan system module, or need peer ratios more than faster keying[^25][^32][^50]."
+  "buy-or-build": "Buy spreading software if your template is standard, and build only when your own template and borrower mix are the edge[^44][^45].",
+  "something-else": "Pick something else if you close few deals, mostly spread simple returns, already own a loan system module, or need peer ratios more than faster keying[^25][^31][^46]."
  },
  "offer": {
   "heading": "Are your analysts keying returns instead of judging credit? Get a free diagnostic",
@@ -842,9 +768,9 @@
    "Dieterich labelled 2023, 1st Community labelled undated; IACPM 'one bank' to 'one case'",
    "Census and NAB wording matched to source; Uptiq and Kaaj notes corrected",
    "Sources 32 and 52 dropped, footnotes renumbered",
-   "2026-11-28 padding cleanup, verdict[2]: moved [^17] (TD) off 20% to the TD clause it states",
-   "2026-11-28 padding cleanup, buyVsBuild.buy: moved [^48] (Menlo Ventures) off \"twice\" to the most-buy clause it states",
-   "Independent check 28 Nov: source [^49] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%"
+   "2026-11-28 padding cleanup, verdict[2]: moved fn-17 (TD) off 20% to the TD clause it states",
+   "2026-11-28 padding cleanup, buyVsBuild.buy: moved fn-48 (Menlo Ventures) off \"twice\" to the most-buy clause it states",
+   "Independent check 28 Nov: source fn-49 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%"
   ]
  }
 }

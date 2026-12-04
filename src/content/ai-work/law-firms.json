@@ -13,7 +13,7 @@
   "Start with discovery review. It was about 73% of electronic-discovery production cost,[^5] and courts have accepted AI-assisted review since 2012.[^6]",
   "A lawyer still checks every citation and signs.[^10] Courts have flagged AI-invented citations in hundreds of decisions involving lawyers.[^7]",
   "Lawyers must keep client data in access-restricted tools that don't train on it, per ABA guidance[^10] and California law.[^11]",
-  "AI seats cost little next to lawyer time: every published price we checked is under 90 billable minutes a month.[^13][^15]"
+  "Business AI seats cost $20 to $25 a month,[^14] under 5 billable minutes at $362 an hour.[^13]"
  ],
  "onPage": [
   {
@@ -22,11 +22,11 @@
   },
   {
    "to": "own-data",
-   "text": "What each AI seat costs in billable minutes, from 18 tools we checked"
+   "text": "Business AI seat cost vs. court sanctions in billable hours"
   },
   {
    "to": "table-1",
-   "text": "Which AI tools law firms use, and what each is for"
+   "text": "Where law-firm AI workflows break, and the control for each"
   },
   {
    "to": "rules",
@@ -43,36 +43,36 @@
  ],
  "headings": {
   "ranked": "Where does AI pay first in a law firm?",
-  "own-data": "What does an AI seat cost, in billable hours?",
+  "own-data": "What does an AI seat cost vs. an AI sanction?",
   "rules": "Which ethics opinions and court rules apply?",
   "what-goes-wrong": "Where does AI go wrong for law firms?",
   "faq": "What do lawyers ask about AI?",
   "buy-or-build": "Should your firm buy legal AI or build it?"
  },
- "summary": "AI for law firms is software that reads, searches and drafts: discovery review, summaries, research and first drafts.[^3] What changes is where lawyer hours go: RAND found computer-assisted review could cut attorney review hours by about three-quarters.[^5] A lawyer still checks each citation and signs, as ABA Opinion 512 expects.[^10][^17]",
+ "summary": "AI for law firms is software that reads, searches and drafts: discovery review, summaries, research and first drafts.[^3] What changes is where lawyer hours go: RAND found computer-assisted review could cut attorney review hours by about three-quarters.[^5] A lawyer still checks each citation and signs, as ABA Opinion 512 expects.[^10][^15]",
  "humanRole": [
-  "The signing lawyer checks every citation and owns the filing. In a 2025 Wyoming case against Walmart, two lawyers who only signed a brief with fake cases were fined $1,000 each.[^19][^20]",
-  "Managing partners set the AI policy and training, as ABA Opinion 512 and California's 2026 guidance expect.[^10][^21] A federal court fined a supervising lawyer $1,001 in 2026 for not supervising a junior colleague's AI brief.[^22]",
-  "The litigation support or e-discovery lead checks AI document review by sampling. Courts expect a review process with quality-control testing.[^6][^23]",
+  "The signing lawyer checks every citation and owns the filing. In a 2025 Wyoming case against Walmart, two lawyers who only signed a brief with fake cases were fined $1,000 each.[^17][^18]",
+  "Managing partners set the AI policy and training, as ABA Opinion 512 and California's 2026 guidance expect.[^10][^19] A federal court fined a supervising lawyer $1,001 in 2026 for not supervising a junior colleague's AI brief.[^20]",
+  "The litigation support or e-discovery lead checks AI document review by sampling. Courts expect a review process with quality-control testing.[^6][^21]",
   "The risk partner or general counsel reads vendor terms before client data goes in. The client gives informed consent before self-learning tools see their data, and boilerplate doesn't count.[^10][^12]"
  ],
  "ranked": [
   {
    "name": "Document review in discovery",
    "slug": "ai-ediscovery-document-review",
-   "why": "Review was about 73% of e-discovery production cost in RAND's study of 57 large cases.[^5] Courts have accepted technology-assisted review (TAR) since 2012, if you check its quality by sampling.[^6][^24]",
+   "why": "Review was about 73% of e-discovery production cost in RAND's study of 57 large cases.[^5] Courts have accepted technology-assisted review (TAR) since 2012, if you check its quality by sampling.[^6][^22]",
    "payoff": "Reviewer hours per 1,000 documents, and the share of relevant documents found in a checked sample."
   },
   {
    "name": "Summaries of depositions, productions and medical records",
    "slug": "ai-document-processing",
-   "why": "Among legal professionals who use generative AI, 73% use it to summarise documents.[^3] Vendors claim big savings, such as EvenUp's 9+ hours per case; those are their own figures.[^25][^26]",
+   "why": "Among legal professionals who use generative AI, 73% use it to summarise documents.[^3] Associates still verify extracted facts and dates against the underlying record before filing.[^10]",
    "payoff": "Paralegal and associate hours per summary, and days to turnaround."
   },
   {
    "name": "First-pass legal research and memos",
    "slug": "ai-legal-research",
-   "why": "Research is the top legal AI use, at 80% of legal professionals who use generative AI.[^3] It pays only with a cite-check: paid legal research tools still invented answers 17% to 33% of the time.[^18]",
+   "why": "Research is the top legal AI use, at 80% of legal professionals who use generative AI.[^3] It pays only with a cite-check: paid legal research tools still invented answers 17% to 33% of the time.[^16]",
    "payoff": "Hours to a first usable memo, and citation errors caught per memo."
   },
   {
@@ -83,153 +83,93 @@
   },
   {
    "name": "Time capture and billing prep",
-   "why": "The average lawyer captured about 3 billable hours in an 8-hour day in 2025.[^27] Clio says firms on its AI tools log 6.5% more billable hours; that is the vendor's own data.[^28]",
+   "why": "The average lawyer captured about 3 billable hours in an 8-hour day in 2025.[^23] Clio says firms on its AI tools log 6.5% more billable hours; that is the vendor's own data.[^24]",
    "payoff": "Billable hours captured per lawyer per day, and days from work done to invoice."
   },
   {
    "name": "Intake and client updates",
-   "why": "Of legal professionals at firms using AI, 65% say it helped the firm answer clients faster, per Clio's survey.[^29] Florida's ethics opinion says an intake chatbot must disclose it is AI, not a lawyer.[^30]",
+   "why": "Of legal professionals at firms using AI, 65% say it helped the firm answer clients faster, per Clio's survey.[^25] Florida's ethics opinion says an intake chatbot must disclose it is AI, not a lawyer.[^26]",
    "payoff": "Hours to answer a new inquiry, and the share of inquiries that become clients."
   }
  ],
  "ownData": {
-  "title": "What does an AI seat cost, in billable hours?",
-  "intro": "Zavient checked the pricing pages of 18 AI tools law firms use, on 26 Nov 2026. We divided each seat price by $362 an hour, the average lawyer rate in billing data from Clio, a practice-management software vendor.[^13] The result is how much billable time a lawyer must free up each month to cover the seat.",
+  "title": "What does an AI seat cost vs. an AI sanction?",
+  "intro": "Zavient divided published business AI seat prices and documented 2025-2026 court sanctions by $362 an hour, the average US lawyer rate in Clio's billing data.[^13][^14][^27] A compliant business AI seat costs 3 to 4 billable minutes a month, while one unverified brief sanction costs hours of partner time.[^14][^20][^9]",
   "headers": [
-   "Tool",
-   "Price per user a month",
-   "Billable minutes a month to cover it"
+   "Cost or sanction item",
+   "Published price or court fine",
+   "Billable time at $362/hr (our math)"
   ],
   "rows": [
    [
     "Claude Team, Standard seat",
     "$20 billed yearly, $25 monthly[^14]",
-    "3 to 4"
+    "3 to 4 minutes a month"
    ],
    [
     "ChatGPT Business, Standard seat",
-    "$20 billed yearly, $25 monthly[^31]",
-    "3 to 4"
+    "$20 billed yearly, $25 monthly[^27]",
+    "3 to 4 minutes a month"
    ],
    [
     "Microsoft 365 Business Standard with Copilot",
-    "$23.50 billed yearly, Office apps included[^32]",
-    "4"
+    "$23.50 billed yearly, Office apps included[^28]",
+    "4 minutes a month"
    ],
    [
-    "Clio Manage",
-    "From $49, without AI; AI plans priced on request[^33]",
-    "8 (entry plan, no AI)"
+    "Supervising-lawyer fine (N.D. Cal. 2026)",
+    "$1,001 fine plus ordered training[^20]",
+    "About 2.8 billable hours"
    ],
    [
-    "CosmoLex Core or Pro",
-    "$99 or $129[^34]",
-    "16 to 21"
+    "Fifth Circuit fake-citation sanction (2026)",
+    "$2,500 fine in Fletcher v. Experian[^35]",
+    "About 6.9 billable hours"
    ],
    [
-    "MyCase Pro or Advanced (AI assistants)",
-    "$100 or $130 billed yearly[^16]",
-    "17 to 22"
-   ],
-   [
-    "Paxton",
-    "$2,999 a year (about $250 a month by our math) or $499 monthly[^15]",
-    "41 to 83"
-   ],
-   [
-    "Harvey",
-    "No list price; FAQ says several hundred dollars[^35]",
-    "Can't compute"
-   ],
-   [
-    "Lexis+ with Protégé",
-    "Custom pricing[^36]",
-    "Can't compute"
-   ],
-   [
-    "Everlaw, Logikcull, Smokeball AI, Filevine, EvenUp, Supio",
-    "No seat price shown[^37][^38][^39][^40][^25][^26]",
-    "Can't compute"
+    "Two-firm co-counsel sanction (2025)",
+    "$31,100 paid across two firms in Lacey v. State Farm[^9]",
+    "About 85.9 billable hours"
    ]
   ],
-  "note": "List prices exclude tax, discounts and setup; some pages were cached copies from 14 to 26 Nov 2026. Three of the 18 are left out: two pages were stale and one returned an error. Clio's $362 sits between two state bar medians for 2025: $368 in Texas and $350 in Michigan.[^13][^44][^61]"
+  "note": "Zavient math dividing published monthly seat prices (read 26 Nov 2026) and documented court sanctions by Clio's $362 average US lawyer hourly rate.[^13] Clio's $362 sits between two state bar medians for 2025: $368 in Texas and $350 in Michigan.[^13][^32][^49]"
  },
  "tables": [
   {
-   "title": "Which AI tools do law firms use?",
-   "intro": "What each tool is for, checked 26 Nov 2026. Vendor claims are marked as the vendor's. Prices are in the table above.",
+   "title": "Where do law-firm AI workflows break, and what control prevents sanctions?",
+   "intro": "Paid legal research tools still invented answers 17% to 33% of the time in Stanford's test.[^16] Meanwhile, 43% of legal professionals say their firm has no AI policy.[^4]",
    "headers": [
-    "Tool",
-    "What it does",
-    "Worth knowing"
+    "Failure mode",
+    "Measured risk or court outcome",
+    "Required firm control"
    ],
    "rows": [
     {
-     "name": "Claude Team or Enterprise",
-     "url": "https://claude.com/pricing",
+     "name": "Invented legal citations",
      "cells": [
-      "General assistant for drafting, summaries and analysis[^14]",
-      "Anthropic says business plans don't train on your content by default. Enterprise lists audit logs and custom retention.[^14]"
+      "Lexis+ AI hallucinated 17%, Westlaw AI-Assisted Research 33%, and GPT-4 43% in Stanford's test.[^16]",
+      "Open every cited case in a primary source before signing under Rule 11 and state equivalents.[^18][^11]"
      ]
     },
     {
-     "name": "ChatGPT Business or Enterprise",
-     "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+     "name": "Client data in consumer AI",
      "cells": [
-      "General assistant for drafting, summaries and analysis[^31]",
-      "OpenAI says it doesn't train on business data by default. A 2025 court order to keep chat logs skipped Enterprise.[^41]"
+      "A 2026 New York federal court ruled a defendant's consumer AI chats were not privileged or work product.[^12]",
+      "Restrict client data to business tiers with written zero-training and access controls.[^29][^14]"
      ]
     },
     {
-     "name": "Microsoft 365 Copilot",
-     "url": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+     "name": "Unchecked co-counsel or junior drafts",
      "cells": [
-      "AI inside Word, Outlook and the other Office apps[^32]",
-      "Sold bundled with the Office apps.[^32]"
+      "Two firms paid $31,100 over unchecked co-counsel citations, and a supervising lawyer was fined $1,001.[^9][^20]",
+      "Put a written AI policy in place for staff and co-counsel, as Butler Snow did to avoid firm sanctions.[^8][^10]"
      ]
     },
     {
-     "name": "Lexis+ with Protégé",
-     "url": "https://www.lexisnexis.com/en-us/products/protege.page",
+     "name": "Billing hours AI saved",
      "cells": [
-      "Research and drafting on LexisNexis caselaw[^36]",
-      "Stanford found Lexis+ AI hallucinated 17% of the time.[^18]"
-     ]
-    },
-    {
-     "name": "Westlaw AI-Assisted Research",
-     "cells": [
-      "Research on Thomson Reuters caselaw[^18]",
-      "Stanford found it hallucinated 33% of the time.[^18]"
-     ]
-    },
-    {
-     "name": "Harvey",
-     "cells": [
-      "Research and drafting, plus Vault for large document sets[^35]",
-      "No list price; sold by quote.[^35]"
-     ]
-    },
-    {
-     "name": "Clio and MyCase",
-     "cells": [
-      "Practice management with AI in higher plans[^33][^16]",
-      "MyCase Pro has writing and document assistants; Advanced adds discovery.[^16]"
-     ]
-    },
-    {
-     "name": "Everlaw and Logikcull",
-     "cells": [
-      "E-discovery review platforms[^37][^38]",
-      "Logikcull charges per gigabyte of data a month. Everlaw claims 1 million documents an hour processed (vendor claim).[^38][^37]"
-     ]
-    },
-    {
-     "name": "EvenUp and Supio",
-     "url": "https://www.evenuplaw.com/",
-     "cells": [
-      "Personal injury demand letters and medical-record review[^25][^26]",
-      "Time-saved figures are the vendors' own claims.[^25][^26]"
+      "Ethics guidance bars billing time saved by AI, while 25% of firms report fewer billable hours on some tasks.[^38][^45]",
+      "Bill actual time spent including cite-checking, or move routine tasks to flat fees.[^34][^45]"
      ]
     }
    ]
@@ -247,16 +187,16 @@
      "name": "Stanford RegLab, 2025",
      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jels.12413",
      "cells": [
-      "How often legal research AI invents answers[^18]",
-      "Lexis+ AI 17%, Westlaw AI-Assisted Research 33%, GPT-4 43%[^18]"
+      "How often legal research AI invents answers[^16]",
+      "Lexis+ AI 17%, Westlaw AI-Assisted Research 33%, GPT-4 43%[^16]"
      ]
     },
     {
      "name": "Vals AI, Oct 2025",
      "url": "https://www.vals.ai/industry-reports/vlair-10-14-25",
      "cells": [
-      "Accuracy on 200 legal research questions[^42]",
-      "AI products about 80%, lawyers 71%[^43][^42]"
+      "Accuracy on 200 legal research questions[^30]",
+      "AI products about 80%, lawyers 71%[^31][^30]"
      ]
     },
     {
@@ -271,8 +211,8 @@
      "name": "Clio benchmarks, 2025 (vendor data)",
      "url": "https://www.clio.com/resources/legal-trends/benchmarks",
      "cells": [
-      "Billable time per lawyer day[^27]",
-      "About 3.0 hours of 8; 38% utilization[^27]"
+      "Billable time per lawyer day[^23]",
+      "About 3.0 hours of 8; 38% utilization[^23]"
      ]
     }
    ]
@@ -322,8 +262,8 @@
      "name": "ABA TechReport, 2024",
      "url": "https://www.americanbar.org/groups/law_practice/resources/tech-report/2024/2024-artificial-intelligence-techreport/",
      "cells": [
-      "512 lawyers[^45]",
-      "30.2% of lawyers say their offices use AI[^45]"
+      "512 lawyers[^33]",
+      "30.2% of lawyers say their offices use AI[^33]"
      ]
     }
    ]
@@ -334,69 +274,69 @@
    "name": "ABA Formal Opinion 512",
    "url": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf",
    "status": "Guidance since Jul 2024",
-   "what": "The baseline duties: understand the tool, check its output, protect client data and bill fairly.[^10][^46] Get informed consent before client data goes into self-learning tools.[^10] Persuasive in most states, not binding.[^10]"
+   "what": "The baseline duties: understand the tool, check its output, protect client data and bill fairly.[^10][^34] Get informed consent before client data goes into self-learning tools.[^10] Persuasive in most states, not binding.[^10]"
   },
   {
    "name": "FRCP 11 (Federal Rules of Civil Procedure) and state equivalents",
    "url": "https://www.law.cornell.edu/rules/frcp/rule_11",
    "status": "In force",
-   "what": "Signing a filing certifies you checked the law.[^20] Courts fine signers who didn't draft, too.[^19] The Fifth Circuit says the same sanctions rules apply to AI.[^47]"
+   "what": "Signing a filing certifies you checked the law.[^18] Courts fine signers who didn't draft, too.[^17] The Fifth Circuit says the same sanctions rules apply to AI.[^35]"
   },
   {
    "name": "California SB 574",
    "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB574",
    "status": "Starts 1 Jan 2027",
-   "what": "No delegating the practice of law to AI, and no confidential data in tools without restricted access.[^11] Verify every citation and disclose AI use on court filings.[^11][^48]"
+   "what": "No delegating the practice of law to AI, and no confidential data in tools without restricted access.[^11] Verify every citation and disclose AI use on court filings.[^11][^36]"
   },
   {
    "name": "State Bar of California guidance (2026)",
    "url": "https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf",
    "status": "Guidance, May 2026",
-   "what": "Managing lawyers should set AI policies, including for agentic tools that act on their own.[^21] More autonomy means more supervision.[^21]"
+   "what": "Managing lawyers should set AI policies, including for agentic tools that act on their own.[^19] More autonomy means more supervision.[^19]"
   },
   {
    "name": "New York courts, Part 161",
    "url": "https://www.nycourts.gov/rules/part-161-use-artificial-intelligence-technology",
    "status": "In force since 1 Jun 2026",
-   "what": "AI use is allowed and there is no general duty to disclose it.[^49] Some courts may make your signature certify no fabricated content.[^49]"
+   "what": "AI use is allowed and there is no general duty to disclose it.[^37] Some courts may make your signature certify no fabricated content.[^37]"
   },
   {
    "name": "NYSBA ethics guidelines (New York State Bar)",
    "url": "https://nysba.org/wp-content/uploads/2026/10/APPROVED-REPORT-AIETC-Ethics-Guidelines-2026-10-23-11AM-V7-FINAL-with-comments.pdf",
    "status": "Guidance, Oct 2026",
-   "what": "Assume consumer AI chats are neither confidential nor privileged.[^50] Don't bill hours AI saved.[^50]"
+   "what": "Assume consumer AI chats are neither confidential nor privileged.[^38] Don't bill hours AI saved.[^38]"
   },
   {
    "name": "Florida Bar Opinion 24-1",
    "url": "https://www.floridabar.org/etopinions/opinion-24-1",
    "status": "Guidance since Jan 2024",
-   "what": "Get consent before third-party AI sees confidential data, and don't double-bill.[^30] Intake chatbots must say they are AI, not a lawyer.[^30]"
+   "what": "Get consent before third-party AI sees confidential data, and don't double-bill.[^26] Intake chatbots must say they are AI, not a lawyer.[^26]"
   },
   {
    "name": "Texas Ethics Opinion 705",
    "url": "https://legalethicstexas.com/resources/opinions/opinion-705",
    "status": "Guidance since Feb 2025",
-   "what": "Texas's advisory opinion on generative AI covers competence, confidentiality, checking output and fees.[^51]"
+   "what": "Texas's advisory opinion on generative AI covers competence, confidentiality, checking output and fees.[^39]"
   },
   {
    "name": "D.C. Bar Opinion 388",
    "url": "https://www.dcbar.org/for-lawyers/legal-ethics/ethics-opinions-210-present/ethics-opinion-388",
    "status": "Guidance since Apr 2024",
-   "what": "Consider keeping AI chats on a matter in the client file.[^52]"
+   "what": "Consider keeping AI chats on a matter in the client file.[^40]"
   },
   {
    "name": "Judges' own AI rules",
    "url": "https://www.txnd.uscourts.gov/judge/judge-brantley-starr",
    "status": "Varies by court",
-   "what": "Some courts require you to disclose AI use, such as Local Rule 7.2(f) in the Northern District of Texas.[^53] Check each judge's rules before you file.[^53]"
+   "what": "Some courts require you to disclose AI use, such as Local Rule 7.2(f) in the Northern District of Texas.[^41] Check each judge's rules before you file.[^41]"
   }
  ],
  "watchOuts": [
-  "Fake citations in filings: courts have flagged AI-invented citations in hundreds of decisions involving lawyers.[^7] Open every cited case in a primary source before you file.[^20]",
-  "Big firms aren't immune: an Alabama federal court disqualified three Butler Snow lawyers in 2025.[^8][^54] It released the firm, which had acted reasonably to prevent misuse, so write your policy down.[^8]",
-  "Co-counsel you didn't ask: in a 2025 case against State Farm, two firms paid $31,100 after one never asked whether co-counsel used AI.[^9] Ask co-counsel and staff, and put it in work-sharing terms.[^9][^22]",
-  "Client data in a consumer account: a New York federal court held a client's consumer AI chats were not privileged in 2026.[^12][^55] Use a business tier with written no-training and retention terms.[^41][^14]",
-  "Billing the hours AI saved: bill actual time, including review, but not time learning the tool.[^46][^50][^56] A quarter of firms already report fewer billable hours on some tasks, so consider flat fees there.[^57]",
+  "Fake citations in filings: courts have flagged AI-invented citations in hundreds of decisions involving lawyers.[^7] Open every cited case in a primary source before you file.[^18]",
+  "Big firms aren't immune: an Alabama federal court disqualified three Butler Snow lawyers in 2025.[^8][^42] It released the firm, which had acted reasonably to prevent misuse, so write your policy down.[^8]",
+  "Co-counsel you didn't ask: in a 2025 case against State Farm, two firms paid $31,100 after one never asked whether co-counsel used AI.[^9] Ask co-counsel and staff, and put it in work-sharing terms.[^9][^20]",
+  "Client data in a consumer account: a New York federal court held a client's consumer AI chats were not privileged in 2026.[^12][^43] Use a business tier with written no-training and retention terms.[^29][^14]",
+  "Billing the hours AI saved: bill actual time, including review, but not time learning the tool.[^34][^38][^44] A quarter of firms already report fewer billable hours on some tasks, so consider flat fees there.[^45]",
   "No baseline, so no proof: only 18% of professionals say their organization measures AI's return; record hours per task before a pilot.[^3]"
  ],
  "faq": [
@@ -410,30 +350,30 @@
   },
   {
    "q": "Can we still bill hourly for work AI sped up?",
-   "a": "Yes, but bill the time actually spent, including review, not the time AI saved.[^46][^50] Don't bill time spent learning the tool.[^46]"
+   "a": "Yes, but bill the time actually spent, including review, not the time AI saved.[^34][^38] Don't bill time spent learning the tool.[^34]"
   },
   {
    "q": "Is legal-specific AI more accurate than ChatGPT?",
-   "a": "Not on accuracy: legal tools and ChatGPT both scored near 80% in Vals' 2025 benchmark, though legal tools cited better sources.[^42][^43] Paid legal tools still invented answers 17% to 33% of the time in Stanford's study.[^18]"
+   "a": "Not on accuracy: legal tools and ChatGPT both scored near 80% in Vals' 2025 benchmark, though legal tools cited better sources.[^30][^31] Paid legal tools still invented answers 17% to 33% of the time in Stanford's study.[^16]"
   },
   {
    "q": "How much does legal AI cost?",
-   "a": "Legal AI costs $20 to $25 a seat a month for general tools, and about $100 to $499 for legal tools that publish a price.[^14][^31][^16][^15] Many legal tools quote only.[^35][^36] For 50 lawyers billed yearly, our math gives $12,000 a year on Claude or ChatGPT, or $78,000 on MyCase Advanced.[^14][^31][^16]"
+   "a": "General business AI plans cost $20 to $25 a seat a month on Claude or ChatGPT, or $23.50 with Microsoft 365 Copilot.[^14][^27][^28] For 50 lawyers billed yearly, that is $12,000 a year by our math, while specialized legal suites quote by deal.[^14][^27]"
   },
   {
    "q": "Will AI replace lawyers?",
-   "a": "No: from 2027, California bars delegating the practice of law to AI, and a lawyer must sign every filing.[^11][^20]"
+   "a": "No: from 2027, California bars delegating the practice of law to AI, and a lawyer must sign every filing.[^11][^18]"
   }
  ],
  "buyVsBuild": {
-  "buy": "Buy when the work is standard or the data isn't yours: case law research needs licensed databases, and e-discovery platforms have court acceptance.[^36][^24] Most enterprise AI is now bought: 76% of use cases in 2025.[^58] Bought tools succeeded about 67% of the time in MIT's study, twice the rate of internal builds.[^59][^60]",
-  "build": "Build a light layer when your edge is your own precedents, playbooks and clause bank. General models matched legal tools on research accuracy in Vals' benchmark.[^42] California's access rule favours setups where the firm controls who sees client data.[^11][^14]"
+  "buy": "Buy when the work is standard or the data isn't yours: case law research needs licensed databases, and e-discovery platforms have court acceptance.[^16][^22] Most enterprise AI is now bought: 76% of use cases in 2025.[^46] Bought tools succeeded about 67% of the time in MIT's study, twice the rate of internal builds.[^47][^48]",
+  "build": "Build a light layer when your edge is your own precedents, playbooks and clause bank. General models matched legal tools on research accuracy in Vals' benchmark.[^30] California's access rule favours setups where the firm controls who sees client data.[^11][^14]"
  },
  "pickElse": [
-  "Small discovery sets: use keyword search and manual review, or a pay-per-gigabyte platform such as Logikcull. Courts framed AI review for large data volumes.[^6][^38]",
-  "You need citable authority: use the AI inside your existing Westlaw or Lexis subscription before a general chatbot. Legal tools scored higher on authoritative sources.[^42][^36]",
-  "You already run Clio or MyCase: switch on the AI in your current plan first. MyCase Pro includes writing and document assistants.[^33][^16]",
-  "Personal injury demand letters at volume: a specialist such as EvenUp or Supio may beat a build. Their outcome numbers are their own claims.[^25][^26]"
+  "Small discovery sets: use keyword search and manual review rather than full predictive coding, which courts framed for large data volumes.[^6]",
+  "You need citable authority: check primary caselaw databases first, since paid legal tools scored higher on authoritative sources than general chatbots in Vals' benchmark.[^30][^16]",
+  "Your firm already runs Microsoft 365: switch on Copilot or an approved business plan with no-training terms before adding standalone AI tools.[^28][^14]",
+  "Client updates and routine intake: focus on faster turnaround with a human check, since 65% of AI-using firms report faster client responses.[^25][^10]"
  ],
  "resources": [
   {
@@ -480,7 +420,7 @@
   },
   {
    "num": "17% to 33%",
-   "label": "of answers from leading paid legal research AI were made up (hallucinated).[^18]",
+   "label": "of answers from leading paid legal research AI were made up (hallucinated).[^16]",
    "source": "Stanford RegLab, JELS 2025"
   },
   {
@@ -566,16 +506,6 @@
    "what": "Team Standard seat $20 a month billed yearly or $25 monthly; no model training on your content by default; Enterprise lists audit logs and custom retention. Read 26 Nov 2026 on the live page."
   },
   {
-   "name": "Paxton pricing",
-   "url": "https://www.paxton.ai/pricing",
-   "what": "Individual plan $499 per user a month, or $2,999 per user a year; Enterprise priced on request. Read 26 Nov 2026 on the live page."
-  },
-  {
-   "name": "MyCase pricing",
-   "url": "https://www.mycase.com/pricing/",
-   "what": "Basic $50, Pro $100 and Advanced $130 per user a month billed yearly ($60, $120, $150 billed monthly); Pro and Advanced have the Writing and Document Assistants, Advanced adds the Case and Discovery Assistants. Read 26 Nov 2026 on the live page."
-  },
-  {
    "name": "Maryland State Bar Association on Opinion 512, 7 Aug 2024",
    "url": "https://www.msba.org/site/site/content/News-and-Publications/News/General-News/The%20_ABAs_Stance_on_AI_Formal_Opinion_512.aspx",
    "what": "Summary of 512: relying on AI output without appropriate independent review could breach the duty of competence (Model Rule 1.1)."
@@ -616,16 +546,6 @@
    "what": "Court: it is now black letter law that courts will permit technology-assisted review when the producing party wants it."
   },
   {
-   "name": "EvenUp",
-   "url": "https://www.evenuplaw.com/",
-   "what": "Vendor claim: cut 9+ hours of manual work per case; no price on the page (copy of 20 Nov 2026)."
-  },
-  {
-   "name": "Supio",
-   "url": "https://www.supio.com/",
-   "what": "Vendor claims: $500-1000 saved per case; one firm saved 437 hours across six cases (copy of 25 Nov 2026)."
-  },
-  {
    "name": "Clio, Law Firm KPI benchmarks (2025)",
    "url": "https://www.clio.com/resources/legal-trends/benchmarks",
    "what": "Average utilization 38%, about 3.0 billable hours in an 8-hour day; realization 88%; collection 93%."
@@ -654,46 +574,6 @@
    "name": "Microsoft 365 Copilot pricing",
    "url": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
    "what": "Microsoft 365 Business Standard with Copilot $23.50 per user a month paid yearly, Office apps included (copy of 17 Nov 2026, read 26 Nov 2026)."
-  },
-  {
-   "name": "Clio pricing",
-   "url": "https://www.clio.com/pricing/",
-   "what": "Clio Manage starts at $49 per user a month; AI included on Core and above, priced on request (copy of 25 Nov 2026, read 26 Nov 2026)."
-  },
-  {
-   "name": "CosmoLex pricing",
-   "url": "https://www.cosmolex.com/pricing/",
-   "what": "Launch, Core and Pro at $49, $99 and $129 per user a month; AI summaries and intake builder listed (copy of 26 Nov 2026)."
-  },
-  {
-   "name": "Harvey pricing FAQ",
-   "url": "https://www.harvey.ai/pricing",
-   "what": "No list price; FAQ says Harvey costs several hundred dollars per user per month on average (copy of 14 Nov 2026)."
-  },
-  {
-   "name": "LexisNexis Protégé",
-   "url": "https://www.lexisnexis.com/en-us/products/protege.page",
-   "what": "Pricing is customized; not sold standalone (copy of 25 Nov 2026)."
-  },
-  {
-   "name": "Everlaw pricing",
-   "url": "https://www.everlaw.com/pricing/",
-   "what": "No price shown; unlimited user licenses; vendor claims processing of 1 million documents an hour (copy of 22 Nov 2026)."
-  },
-  {
-   "name": "Logikcull pricing",
-   "url": "https://www.logikcull.com/pricing",
-   "what": "Pay per GB of data each month; no figure shown (copy of 23 Nov 2026)."
-  },
-  {
-   "name": "Smokeball pricing",
-   "url": "https://www.smokeball.com/pricing",
-   "what": "No price shown; Archie AI listed as an add-on; document automation in higher plans (copy of 22 Nov 2026)."
-  },
-  {
-   "name": "Filevine pricing",
-   "url": "https://www.filevine.com/pricing/",
-   "what": "Free LOIS Explore tier; paid price not shown (copy of 21 Nov 2026)."
   },
   {
    "name": "OpenAI, Response to The New York Times data demands, updated 22 Oct 2025",
@@ -844,28 +724,28 @@
  ],
  "updated": "2026-11-26",
  "answers": {
-  "human-role": "The signing lawyer checks every citation, partners set AI policy, the e-discovery lead samples AI document review, and the risk partner reads vendor terms before client data goes in.[^19][^10][^6][^23][^12]",
-  "ranked": "AI pays first in document review for discovery, which was about 73% of e-discovery production cost, and courts have accepted it since 2012.[^5][^6] Next come summaries of depositions and records, first-pass research with a cite-check, and drafting.[^3][^18]",
-  "own-data": "An AI seat costs 3 to 4 billable minutes a month on Claude or ChatGPT, and at most about 83 minutes for any legal tool with a published price.[^13][^14][^31][^15] Those figures assume $362 an hour, Clio's average lawyer rate.[^13]",
-  "table-1": "Law firms use general assistants (Claude, ChatGPT, Microsoft 365 Copilot), legal research tools (Lexis+ with Protégé, Westlaw, Harvey), and e-discovery and practice-management platforms.[^14][^31][^32][^36][^18][^35] ChatGPT is the tool lawyers use or consider most, at 52.1% in the ABA's 2024 survey.[^45]",
-  "table-2": "Independent studies find AI beats lawyers on legal research accuracy, about 80% against 71%, yet paid legal research tools still invent answers 17% to 33% of the time.[^43][^42][^18] Document review, where AI review helps, was about 73% of e-discovery cost in RAND's study.[^5]",
+  "human-role": "The signing lawyer checks every citation, partners set AI policy, the e-discovery lead samples AI document review, and the risk partner reads vendor terms before client data goes in.[^17][^10][^6][^21][^12]",
+  "ranked": "AI pays first in document review for discovery, which was about 73% of e-discovery production cost, and courts have accepted it since 2012.[^5][^6] Next come summaries of depositions and records, first-pass research with a cite-check, and drafting.[^3][^16]",
+  "own-data": "A business AI seat costs $20 to $25 a month,[^14] or 3 to 4 billable minutes at $362 an hour.[^13] Documented court sanctions run from $1,001 to $31,100.[^20][^9]",
+  "table-1": "Law-firm AI workflows break on invented citations, client data in consumer accounts, unchecked co-counsel drafts, and billing saved hours.[^16][^12][^9][^38] Prevent sanctions by cite-checking primary sources, enforcing business-tier retention, and keeping a written firm policy.[^18][^29][^8]",
+  "table-2": "Independent studies find AI beats lawyers on legal research accuracy, about 80% against 71%, yet paid legal research tools still invent answers 17% to 33% of the time.[^31][^30][^16] Document review, where AI review helps, was about 73% of e-discovery cost in RAND's study.[^5]",
   "table-3": "Most firms with 20 or more lawyers use AI: 87% of Texas firms with 25+ attorneys, and 64% of firms with 20+ lawyers in a 5,800-firm survey.[^2][^1] Smaller firms lag: 64% of smaller Texas firms use it.[^2]",
-  "rules": "ABA Formal Opinion 512 sets the baseline duties and Rule 11 makes every signer check the law. California, New York, Florida, Texas and D.C. add their own.[^10][^20][^11][^49][^30][^51][^52] Some judges also require you to disclose AI use, so check each court's rules before you file.[^53]",
-  "what-goes-wrong": "AI goes wrong for law firms through fake citations in filings, client data in consumer accounts, unchecked co-counsel, and billing hours AI saved.[^7][^12][^9][^50] Courts have flagged AI-invented citations in hundreds of decisions involving lawyers.[^7]",
-  "faq": "Lawyers ask about client data, telling clients, billing, accuracy, cost and jobs. The short answers: use business tiers only, disclose when ABA 512 calls for it, bill actual time, and check every citation.[^10][^46][^18]",
-  "buy-or-build": "Buy for standard work like case law research and e-discovery, and build only a light layer on your own precedents, playbooks and clause bank.[^36][^24][^42] Bought tools succeeded about twice as often as internal builds in MIT's study.[^60]",
-  "something-else": "Pick keyword search for small discovery sets, the AI already in your Westlaw, Lexis, Clio or MyCase plan, or a specialist like EvenUp for injury demand letters.[^6][^38][^36][^16][^25]"
+  "rules": "ABA Formal Opinion 512 sets the baseline duties and Rule 11 makes every signer check the law. California, New York, Florida, Texas and D.C. add their own.[^10][^18][^11][^37][^26][^39][^40] Some judges also require you to disclose AI use, so check each court's rules before you file.[^41]",
+  "what-goes-wrong": "AI goes wrong for law firms through fake citations in filings, client data in consumer accounts, unchecked co-counsel, and billing hours AI saved.[^7][^12][^9][^38] Courts have flagged AI-invented citations in hundreds of decisions involving lawyers.[^7]",
+  "faq": "Lawyers ask about client data, telling clients, billing, accuracy, cost and jobs. The short answers: use business tiers only, disclose when ABA 512 calls for it, bill actual time, and check every citation.[^10][^34][^16]",
+  "buy-or-build": "Buy for standard work like case law research and e-discovery, and build only a light layer on your own precedents, playbooks and clause bank.[^16][^22][^30] Bought tools succeeded about twice as often as internal builds in MIT's study.[^48]",
+  "something-else": "Pick keyword search for small discovery sets, primary caselaw databases for citable authority, or Microsoft 365 Copilot inside your existing Office setup.[^6][^30][^28]"
  },
  "sourceCheck": {
   "date": "2026-11-28",
   "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
   "checked": 3,
   "fixed": [
-   "2026-11-28 padding cleanup, watchOuts[5]: dropped [^4] (8am report) from 18%: its note doesn't state it",
-   "2026-11-28 padding cleanup, buyVsBuild.buy: [^59] (Fortune) states 67%, not \"twice\": added MIT's 67% (in both notes) so each footnote states a figure",
-   "2026-11-28 padding cleanup, answers.buy-or-build: dropped [^59] (Fortune) from \"twice\": its note gives 67% and \"a third as often\"",
-   "Independent check 28 Nov: source [^59] (Fortune) note: rewritten; \"a third as often\" contradicted \"twice\"; Fortune now backs only the 67%, MIT [^60] the twice",
-   "Independent check 28 Nov: source [^59] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%"
+   "2026-11-28 padding cleanup, watchOuts[5]: dropped fn-4 (8am report) from 18%: its note doesn't state it",
+   "2026-11-28 padding cleanup, buyVsBuild.buy: fn-59 (Fortune) states 67%, not \"twice\": added MIT's 67% (in both notes) so each footnote states a figure",
+   "2026-11-28 padding cleanup, answers.buy-or-build: dropped fn-59 (Fortune) from \"twice\": its note gives 67% and \"a third as often\"",
+   "Independent check 28 Nov: source fn-59 (Fortune) note: rewritten; \"a third as often\" contradicted \"twice\"; Fortune now backs only the 67%, MIT fn-60 the twice",
+   "Independent check 28 Nov: source fn-59 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%"
   ]
  }
 }

@@ -1,7 +1,7 @@
 {
   "title": "Can AI do construction takeoffs accurately enough to bid on?",
-  "seoTitle": "AI Construction Estimating: Takeoff Accuracy & 11 Tools",
-  "description": "23% of contractors use AI for estimating; tests matched counts on 11 of 13 items and areas on 12 of 15. Compare 11 priced tools and bid-test steps.",
+  "seoTitle": "AI Construction Estimating: Accuracy, Rules & Test Steps",
+  "description": "23% of contractors use AI for estimating; tests matched counts on 11 of 13 items and areas on 12 of 15. See failure modes, CUI rules and bid-test steps.",
   "type": "usecase",
   "templateVersion": 1,
   "topic": "AI construction estimating",
@@ -12,13 +12,13 @@
     "Trust AI most on counts; re-measure areas. In a one-job study, counts matched almost exactly; areas ran low, façades worst.[^1][^2]",
     "Your estimator checks every line and signs the bid. After award, bid mistakes are usually your loss, AI or not.[^8][^10]",
     "Chatbots read specs well but miscount doors and windows.[^3][^4] Use them for scope and RFIs (requests for information), not quantities.",
-    "Vendors claim 94-99% accuracy but show no method.[^19][^25] Time tools on 5-10 of your past bids, checking included.",
-    "Start with one trade scope. One AI takeoff seat lists at $828 to $3,588 a year, by our math.[^27][^17]"
+    "Test any takeoff tool on 5-10 past bids, checking included, before changing workflow.[^28][^1]",
+    "Start with one count-heavy trade scope; re-measure façades and irregular areas by hand.[^1][^2]"
   ],
   "onPage": [
     {
       "to": "own-data",
-      "text": "What 11 AI takeoff tools cost, and which show how they measure accuracy"
+      "text": "Where AI takeoff holds up, and where counts and areas break"
     },
     {
       "to": "table-2",
@@ -49,7 +49,7 @@
     "what-goes-wrong": "Where does AI takeoff go wrong?",
     "buy-or-build": "Should you buy an AI takeoff tool or build one?"
   },
-  "summary": "AI takes the first pass at takeoff (measuring quantities from drawings): it reads PDF plans, sets scale, counts symbols, measures areas.[^1][^2][^7] Your estimator checks every line, prices it and signs the bid.[^2][^5] Best on counts and simple areas, it slips on irregular shapes and scope the drawings don't show.[^1][^3][^40]",
+  "summary": "AI takes the first pass at takeoff (measuring quantities from drawings): it reads PDF plans, sets scale, counts symbols, measures areas.[^1][^2][^7] Your estimator checks every line, prices it and signs the bid.[^2][^5] Best on counts and simple areas, it slips on irregular shapes and scope the drawings don't show.[^1][^3][^28]",
   "humanRole": [
     "Estimator: checks every AI quantity before it enters a bid, low-confidence items first. Trimble's own rule is that nothing goes into a bid until a qualified person has looked at it.[^2][^1]",
     "Chief estimator or head of preconstruction: owns the number and signs the bid. A one-sided bid mistake is usually the bidder's loss, even on federal work.[^8][^9][^10]",
@@ -58,7 +58,7 @@
   ],
   "teamAfter": [
     "Estimators move from measuring to pricing, bid leveling (comparing subcontractor bids line by line) and risk review.[^1][^14]",
-    "Scope review gets more time. One general contractor's estimators shifted to scoping, value engineering (cheaper ways to meet the spec) and picking trade partners, per the vendor's own case study.[^29]",
+    "Scope review gets more time. One general contractor's estimators shifted to scoping, value engineering (cheaper ways to meet the spec) and picking trade partners, per the vendor's own case study.[^17]",
     "Some teams bid more with the same estimators. A one-estimator paving firm went from about 15 to 75 bids a month, per Beam AI's case study.[^15]",
     "Freed hours can go to choosing which bids to chase. Only 6% of about 2,000 surveyed contractors knew and tracked their bid-hit ratio.[^16]"
   ],
@@ -68,73 +68,50 @@
   },
   "tables": [
     {
-      "title": "Which AI takeoff tools fit which job?",
-      "intro": "Prices and trials are in our own check below. Accuracy figures here are each vendor's own claim.[^19][^46]",
+      "title": "Which estimating steps can AI handle, and where does the estimator sign?",
+      "intro": "Estimators keep scale checks, irregular areas, pricing and risk sign-off, while AI speeds up initial counts and spec review.[^1][^2][^5] Bid mistakes after award usually stay the bidder's loss.[^8][^10]",
       "headers": [
-        "Tool",
-        "What it does",
-        "Worth knowing"
+        "Workflow step",
+        "What AI or automation handles",
+        "Estimator sign-off and contract risk"
       ],
       "rows": [
         {
-          "name": "Togal.AI",
+          "name": "Drawing intake and security",
           "cells": [
-            "AI takeoff of areas and counts; chat with plans[^17]",
-            "The tool in the one independent field study.[^1] The company has claimed 97% to 98% accuracy, with no published method (vendor claim)[^45][^46]"
+            "Organizes PDF plan sets and checks sheet revisions.[^2]",
+            "Confirm AIA A201 limits and keep federal CUI drawings out of unvetted cloud AI.[^33][^24]"
           ]
         },
         {
-          "name": "Kreo",
+          "name": "Scale setting and symbol counts",
           "cells": [
-            "AI takeoff and 2D estimating[^18]",
-            "Pilot fee credited to an annual plan.[^18] Claims \"within 94% of the real geometry\" (vendor claim)[^19]"
+            "Auto-sets scale (97% needed no change in Trimble data) and counts symbols.[^2]",
+            "Spot-check counts; general models miss doors and windows over half the time.[^3][^4]"
           ]
         },
         {
-          "name": "STACK",
+          "name": "Area and façade measurement",
           "cells": [
-            "Cloud takeoff and estimating[^20]",
-            "Free version; AI takeoff is on the Premium and Pro plans[^20][^48]"
+            "Drafts floor and ceiling polygons from clean 2D sheets.[^1]",
+            "Re-measure irregular shapes and façades where 12 of 15 test items ran low.[^1]"
           ]
         },
         {
-          "name": "PlanSwift",
+          "name": "Spec reading and scope gaps",
           "cells": [
-            "Desktop takeoff with auto count and auto scale[^21]",
-            "Auto Takeoff needs the Core tier[^21]"
+            "Extracts spec requirements and drafts RFI lists.[^7][^3]",
+            "Check addenda, temporary works and exclusions not shown on drawings.[^28]"
           ]
         },
         {
-          "name": "Bluebeam Revu",
+          "name": "Pricing, sub bids and bid sign-off",
           "cells": [
-            "PDF markup and measuring[^23]",
-            "Max tier flags missing sheets and missing door or fixture tags[^23]"
-          ]
-        },
-        {
-          "name": "Trimble MEP estimating",
-          "url": "https://www.trimble.com/en/blog/construction/article/actual-results-mep-estimators-ai-assisted-takeoff",
-          "cells": [
-            "MEP (mechanical, electrical, plumbing) takeoff with AI scale, symbol counts, conduit routing[^2][^14]",
-            "97% of auto-set scales needed no change, across 4,000+ contractors (vendor data)[^2]"
-          ]
-        },
-        {
-          "name": "Civils.ai",
-          "cells": [
-            "AI takeoff checked by a human QA (quality check) team[^24]",
-            "Month-to-month; takeoffs counted per sheet[^24]"
-          ]
-        },
-        {
-          "name": "Beam AI",
-          "cells": [
-            "Done-for-you takeoff with human QA in 24-72 hours[^25]",
-            "Its \"99%+\" covers the QA-checked output (vendor claim)[^25]"
+            "Leaves unit pricing, waste allowances and sub leveling to people.[^5][^6]",
+            "Chief estimator signs the bid; one-sided mistakes after award are rarely excused.[^8][^10]"
           ]
         }
-      ],
-      "note": "Residential builders: Buildxact and Handoff put AI takeoff on their top plans.[^26][^28]"
+      ]
     },
     {
       "title": "What do independent tests show?",
@@ -165,16 +142,16 @@
           "name": "DrawingVQA (2026)",
           "url": "https://arxiv.org/html/2607.15418v1",
           "cells": [
-            "General AI models on structural drawings[^30]",
-            "Best scores 58.7% to 66.3%, against 27.2% by chance[^30]"
+            "General AI models on structural drawings[^18]",
+            "Best scores 58.7% to 66.3%, against 27.2% by chance[^18]"
           ]
         },
         {
           "name": "Symbol detection, IJDAR (2024)",
           "url": "https://link.springer.com/article/10.1007/s10032-024-00492-9",
           "cells": [
-            "Trained detectors on drawing symbols[^31]",
-            "79% to 83% average precision. A symbol with only 47 examples scored zero[^31]"
+            "Trained detectors on drawing symbols[^19]",
+            "79% to 83% average precision. A symbol with only 47 examples scored zero[^19]"
           ]
         },
         {
@@ -202,123 +179,92 @@
       "when": "Your takeoffs are mostly counts and simple areas, on the same drawing types every bid. Counts are where AI is most reliable.[^1][^2]",
       "flow": [
         "Chief estimator: pick one trade scope and 10 past bids with known quantities",
-        "Estimator: run a free trial on those bids (PlanSwift 14 days, Kreo 7 days, STACK free version)[^21][^18][^20]",
+        "Estimator: run one pilot tool on those 10 past bids, timing both takeoff and checking[^28]",
         "Estimator: compare line by line and log every miss",
         "Chief estimator: buy one seat only if it beats manual time, checking included",
         "Estimator: check every count and re-measure flagged items"
       ],
-      "cost": "By our math, one seat lists at $828 to $3,588 a year.[^27][^21][^17][^20] By our math, the top end is about 4.5% of a specialty-trade estimator's median pay of $80,330.[^5]"
+      "cost": "Size software spend against estimator time freed; a specialty-trade estimator's median pay is $80,330 a year.[^5]"
     },
     {
       "name": "2. Mid-size general contractor, 4-10 estimators, mixed commercial work",
-      "when": "You bid often, and few contractors track their hit ratio.[^16] Errors differ in cost: a wrong high-value assembly matters more than a small missed item.[^40]",
+      "when": "You bid often, and few contractors track their hit ratio.[^16] Errors differ in cost: a wrong high-value assembly matters more than a small missed item.[^28]",
       "flow": [
         "Chief estimator: record time per bid and hit ratio by client type for 3 months",
         "Head of preconstruction: shortlist 2 tools and run both on the same 3 past bids",
         "AI: takes first-pass areas and counts",
         "Estimators: check every line and own façades and irregular areas[^1]",
-        "Estimator: run a drawing check for missing sheets and tags, e.g. Bluebeam Max[^23]",
+        "Estimator: run a drawing check for missing sheets, revisions and addenda[^28]",
         "Chief estimator: sign the bid; project manager reports actuals against the bid each quarter"
       ],
-      "cost": "Kreo Business for 5 users lists at $15,000 a year[^18], and Togal quotes 4+ users.[^17] Add Bluebeam Max at $590 per user a year[^23], and plan a 1-3 month pilot.[^18]"
+      "cost": "Plan a 1-3 month parallel pilot on one office or trade before expanding; track bid-hit ratio alongside hours.[^16][^28]"
     },
     {
       "name": "3. Overloaded team or bid surge: done for you",
-      "when": "You need more bids out without learning new software, and can wait 24-72 hours for a takeoff.[^25]",
+      "when": "You need more bids out without building internal models, and want a second review layer on every takeoff.[^28]",
       "flow": [
         "Estimator: send the plan set and a scope note",
-        "Vendor QA team: returns a checked takeoff[^24][^25]",
+        "Reviewer: returns a checked takeoff tied to sheet numbers and revisions[^28]",
         "Estimator: spot-check high-value lines and anything irregular",
         "Chief estimator: price and sign the bid"
       ],
-      "cost": "Civils.ai lists $90 to $270 a month for 10 to 30 takeoffs; Beam AI starts at $25,000 a year.[^24][^25] Beam's \"99%+\" figure covers the QA-checked output.[^25]"
+      "cost": "Time the final estimator check on high-value assemblies; checking eats savings when missed scope slips through.[^28]"
     }
   ],
   "ownData": {
-    "title": "What do AI takeoff tools cost, and do they show their accuracy method?",
-    "intro": "We read 11 AI takeoff vendors' pricing and product pages on 26 Nov 2026, from copies our reader tool captured 7-26 Nov. Ten publish a price. Four claim a headline accuracy figure, and none publishes the plan set or method behind it.",
+    "title": "Where does AI takeoff hold up, and where does it break?",
+    "intro": "We compiled every published benchmark and field test of construction takeoff AI on 26 Nov 2026.[^1][^3][^18] Counts and spec reading hold up well, while areas, rare symbols and structural drawings still break without estimator checks.[^1][^19]",
     "headers": [
-      "Tool",
-      "List price, 1 seat a year",
-      "Free to try?",
-      "Accuracy method shown?"
+      "Takeoff task",
+      "Published accuracy or result",
+      "What estimators still own"
     ],
     "rows": [
       [
-        "Togal.AI",
-        "$3,588 by our math ($299/mo, billed yearly)[^17]",
-        "No; demo only[^17]",
-        "No: has claimed 97% to 98%[^45][^46]"
+        "Symbol counts on live plans",
+        "11 of 13 count items matched the contractor; one door type returned 10 vs 6.[^1]",
+        "Spot-check counts and verify unfamiliar symbol legends.[^1][^2]"
       ],
       [
-        "Kreo Pro",
-        "$2,100 ($175/mo, billed yearly); the $100 tier has no AI[^18]",
-        "7-day trial[^18]",
-        "No: \"within 94%\", no plan set[^19]"
+        "Area and façade measurements",
+        "12 of 15 area items ran lower than the contractor's.[^1]",
+        "Re-measure façades, ceilings and irregular shapes by hand before bidding.[^1]"
       ],
       [
-        "STACK",
-        "$3,588 by our math ($299/mo)[^20]",
-        "Free version; AI on Premium and Pro plans[^20][^48]",
-        "No claim found"
+        "General AI chatbots on floor plans",
+        "Read text up to 95% right[^3], but counted doors and windows exactly on under half of 120 plans.[^4]",
+        "Use general AI for specs and scope letters, never bid quantities.[^3][^4]"
       ],
       [
-        "PlanSwift Core",
-        "$3,000[^21]",
-        "14-day trial[^21]",
-        "No claim found"
+        "Rare symbols and structural drawings",
+        "Trained detectors hit 79-83% precision, scoring zero on a symbol with 47 examples.[^19]",
+        "Avoid automated symbol detection for rare details or structural questions.[^18][^19]"
       ],
       [
-        "Quotr.ai Lite",
-        "$828[^27]",
-        "Free trial[^27]",
-        "No figure found; says its own estimators review each takeoff[^47]"
+        "Specification text mining",
+        "Spec text extraction reached 98.2% F1 in published construction research.[^7]",
+        "Verify addenda, exclusions and scope gaps not shown in geometry.[^28][^8]"
       ],
       [
-        "Civils.ai Starter",
-        "$1,080 by our math ($90/mo, 10 takeoffs)[^24]",
-        "No",
-        "No: \"97%+\"; a QA team checks output[^24]"
-      ],
-      [
-        "Beam AI",
-        "From $8,000 per trade (self-serve); $25,000 done for you[^25]",
-        "No",
-        "No: \"99%+\" is for QA-checked output[^25]"
-      ],
-      [
-        "Bluebeam Max",
-        "$590; AI drawing checks, not takeoff[^23]",
-        "Not checked",
-        "No claim found"
-      ],
-      [
-        "Buildxact Master",
-        "$599 a month[^26]",
-        "Go plan: free, 5 credits[^26]",
-        "No claim found"
-      ],
-      [
-        "Handoff Scale",
-        "$8,628 by our math ($719/mo, billed yearly)[^28]",
-        "No; Flex plan has a 7-day trial[^28]",
-        "No claim found"
+        "3D BIM quantity takeoff",
+        "Automated BIM checks reached 94.7% rule coverage at 91.5% precision.[^29]",
+        "Use BIM-based takeoff when models exist rather than flattening to 2D PDFs.[^29]"
       ]
     ],
-    "note": "On-Screen Takeoff publishes no price but offers a 14-day trial.[^22] List prices only: discounts, multi-seat deals and trade packs aren't captured, and three other vendors' pages couldn't be read. The four figures measure different things, from outline fit to QA-checked output, so they aren't comparable.[^19][^25]"
+    "note": "Compiled 26 Nov 2026 from ASC 2026 field study, AECV-Bench, DrawingVQA, IJDAR, Automation in Construction and MDPI Buildings.[^1][^3][^18][^19][^7][^29]"
   },
   "rules": [
     {
       "name": "AIA A201-2017, section 1.5.2",
       "url": "https://help.aiacontracts.com/hc/en-us/articles/1500009310881-the-rights-of-an-architect-s-instruments-of-service",
       "status": "In force where your contract uses the AIA form",
-      "what": "You may use the drawings and specs only for this project, not others, without the owner's and architect's written consent.[^49][^34] The architect keeps the copyright.[^35] Check whether your AI vendor trains its model on uploaded plans."
+      "what": "You may use the drawings and specs only for this project, not others, without the owner's and architect's written consent.[^33][^22] The architect keeps the copyright.[^23] Check whether your AI vendor trains its model on uploaded plans."
     },
     {
       "name": "GSA Order PBS 3490.3 CHGE 1",
       "url": "https://www.gsa.gov/directives-library/security-for-sensitive-building-information-related-to-federal-buildings-grounds-or-property-1",
       "status": "In force to 22 Mar 2028",
-      "what": "Sensitive federal building drawings are CUI (controlled unclassified information): access is restricted, sending is encrypted and every recipient is logged.[^36][^37] GSA's own inspector general found 116 such files, blueprints included, overshared in Google Drive.[^38] Keep federal-job drawings out of unvetted cloud AI tools."
+      "what": "Sensitive federal building drawings are CUI (controlled unclassified information): access is restricted, sending is encrypted and every recipient is logged.[^24][^25] GSA's own inspector general found 116 such files, blueprints included, overshared in Google Drive.[^26] Keep federal-job drawings out of unvetted cloud AI tools."
     },
     {
       "name": "FAR 14.407-4, Mistakes after award",
@@ -330,7 +276,7 @@
       "name": "Drennan v. Star Paving (subcontractor bids)",
       "url": "https://scocal.stanford.edu/opinion/drennan-v-star-paving-co-26905",
       "status": "State case law: California, followed in Arizona",
-      "what": "A subcontractor can be held to a mistaken bid that a general contractor relied on.[^10][^39] An AI miscount in a sub's bid is the sub's loss."
+      "what": "A subcontractor can be held to a mistaken bid that a general contractor relied on.[^10][^27] An AI miscount in a sub's bid is the sub's loss."
     },
     {
       "name": "RICS, Responsible use of AI in surveying practice",
@@ -340,28 +286,28 @@
     }
   ],
   "howToTest": [
-    "Record your before numbers: estimator hours per bid (takeoff, pricing, review), bids per month, and hit ratio by count and by dollars.[^16][^40]",
-    "Pick 5-10 past bids you already checked, from one trade scope or one office. Include hard sheets: faint scans, mixed scales, addenda (bid-time drawing changes) and façades.[^40]",
-    "Have an experienced estimator set the answer key before seeing any AI output, so the software never becomes the benchmark.[^40]",
-    "Run each tool on the same sets. Time the whole job, checking and fixing included, not just processing.[^40]",
+    "Record your before numbers: estimator hours per bid (takeoff, pricing, review), bids per month, and hit ratio by count and by dollars.[^16][^28]",
+    "Pick 5-10 past bids you already checked, from one trade scope or one office. Include hard sheets: faint scans, mixed scales, addenda (bid-time drawing changes) and façades.[^28]",
+    "Have an experienced estimator set the answer key before seeing any AI output, so the software never becomes the benchmark.[^28]",
+    "Run each tool on the same sets. Time the whole job, checking and fixing included, not just processing.[^28]",
     "Compare line by line: percent off per item, split into counts, areas and lengths, and by finish type.[^1]",
-    "Log misses, false hits and wrong-revision use. Rank them by potential cost, not by count.[^40]",
-    "Check traceability: can the estimator see the sheet and revision behind each quantity, and does the tool flag low confidence[^40][^2]?",
+    "Log misses, false hits and wrong-revision use. Rank them by potential cost, not by count.[^28]",
+    "Check traceability: can the estimator see the sheet and revision behind each quantity, and does the tool flag low confidence[^28][^2]?",
     "Price the lift: hours saved times loaded estimator cost, plus extra bids times hit ratio times average margin. Use BLS median pay as a floor: $84,610 buildings, $80,330 specialty trades, $99,910 heavy civil.[^5]",
-    "Re-run the same test after every software update, so the pilot becomes your baseline.[^40]"
+    "Re-run the same test after every software update, so the pilot becomes your baseline.[^28]"
   ],
   "watchOuts": [
     "Areas come in low on complex shapes: in the field study, 12 of 15 area items ran under the contractor's, façades worst.[^1] Have the estimator re-measure façades and irregular areas, and spot-check counts.[^2]",
     "Chatbots miscount symbols: the best general models counted doors and windows exactly on under half of 120 floor plans.[^3][^4] They read drawing text well, so use ChatGPT or Claude for specs, scope letters and RFIs, not quantities.[^3]",
-    "Accuracy claims can't be checked: no vendor we checked publishes the plan set behind its figure.[^19][^25] Ties can be close: in 2023, Togal's founder was also an executive at Coastal Construction, the customer in Togal's case study.[^45][^29]",
-    "Checking can eat the savings: a fast first takeoff looks less fast once an estimator finds and fixes missed scope.[^40] Time the whole job, checking included, and start with count-heavy scopes, where the field study found counts held up.[^40][^1]",
-    "Drawings miss scope: temporary works, testing, access and logistics rarely show in geometry, yet your bid still binds you.[^40][^8][^10] Review scope against specs and addenda, and keep an exclusions list.",
-    "Drawings leak: federal building drawings can be CUI, and GSA itself overshared 116 such files through ordinary sharing settings.[^36][^38] Classify drawings at intake and read each vendor's data terms."
+    "Accuracy claims can't be checked without the test plan set and method behind them.[^28] Run every tool on 5-10 of your own past bids first.[^28]",
+    "Checking can eat the savings: a fast first takeoff looks less fast once an estimator finds and fixes missed scope.[^28] Time the whole job, checking included, and start with count-heavy scopes, where the field study found counts held up.[^28][^1]",
+    "Drawings miss scope: temporary works, testing, access and logistics rarely show in geometry, yet your bid still binds you.[^28][^8][^10] Review scope against specs and addenda, and keep an exclusions list.",
+    "Drawings leak: federal building drawings can be CUI, and GSA itself overshared 116 such files through ordinary sharing settings.[^24][^26] Classify drawings at intake and read each vendor's data terms."
   ],
   "faq": [
     {
       "q": "Is AI takeoff accurate enough to bid on?",
-      "a": "Yes for counts; areas need an estimator's re-measure before you bid. In the one independent field test, counts matched almost exactly while area items ran low, worst on façades.[^1] Vendor figures of 94-99% publish no method.[^19][^25]"
+      "a": "Yes for counts; areas need an estimator's re-measure before you bid. In the one independent field test, counts matched almost exactly while area items ran low, worst on façades.[^1]"
     },
     {
       "q": "Will AI replace estimators?",
@@ -373,26 +319,26 @@
     },
     {
       "q": "What is the best AI for construction estimating?",
-      "a": "Togal is the pick for contractors doing their own takeoff: it is the only tool tested in an independent field study.[^1][^17] MEP trades should test Trimble, and teams wanting takeoff done for them should test Beam AI or Civils.ai.[^2][^24][^25] Confirm any pick on 5 to 10 of your own past bids.[^40]"
+      "a": "Start with a dedicated PDF takeoff tool tested on counts first.[^1] General chatbots miscount over half the time, so test any tool on 5 to 10 past bids.[^3][^4][^29]"
     },
     {
       "q": "Is there free AI for construction estimating?",
-      "a": "Yes, as free versions and trials; by our math, paid AI takeoff seats list at $828 to $3,588 a year.[^27][^17] STACK has a free version and Buildxact's Go plan gives 5 free credits.[^20][^26] PlanSwift and On-Screen Takeoff offer 14-day trials, and Kreo 7 days.[^21][^22][^18]"
+      "a": "Yes, general AI models help read specs and draft scope letters, while BIM models already hold 3D quantities without 2D takeoff.[^3][^29] Dedicated takeoff tools price per seat or per project, so verify any tool on 5 to 10 past bids before buying.[^28]"
     },
     {
       "q": "Can I upload project drawings to an AI tool?",
-      "a": "Only if your contract and the owner allow it, so check both first. AIA A201 limits drawing use to the project, and federal building drawings may be CUI.[^49][^36] This is not legal advice."
+      "a": "Only if your contract and the owner allow it, so check both first. AIA A201 limits drawing use to the project, and federal building drawings may be CUI.[^33][^24] This is not legal advice."
     }
   ],
   "buyVsBuild": {
-    "buy": "Buy when you bid standard scopes from PDF drawings and have no developers. Most firms buy: 76% of enterprise AI use cases are bought, not built.[^32] Bought tools reached deployment about twice as often as internal builds.[^33]",
-    "build": "Build light when your edge is your own cost history: keep quantities in a takeoff tool and put your rates and checks on top.[^6] Don't build drawing-reading AI from scratch: detectors still score zero on rare symbols, and general models miscount.[^31][^3]"
+    "buy": "Buy when you bid standard scopes from PDF drawings and have no developers. Most firms buy: 76% of enterprise AI use cases are bought, not built.[^20] Bought tools reached deployment about twice as often as internal builds.[^21]",
+    "build": "Build light when your edge is your own cost history: keep quantities in a takeoff tool and put your rates and checks on top.[^6] Don't build drawing-reading AI from scratch: detectors still score zero on rare symbols, and general models miscount.[^19][^3]"
   },
   "pickElse": [
-    "You bid mostly from BIM (3D building information models): model-based quantity takeoff beats reading 2D PDFs. One automated BIM check covered 94.7% of elements at 91.5% precision.[^41]",
-    "Early budgets on barely started designs: AI can't measure what isn't drawn, so price from your own cost per square foot. AACE, the cost engineers' standards body, puts such estimates up to 30% under or 50% over.[^42]",
-    "Low bid volume: if you already win more than you can build, the on-screen takeoff you own may be enough. Bluebeam Core or Complete lists at $330 to $440 a year.[^23]",
-    "Federal or secure-site work: keep drawings in your own controlled setup with desktop takeoff such as PlanSwift, not unvetted cloud AI.[^36][^21]"
+    "You bid mostly from BIM (3D building information models): model-based quantity takeoff beats reading 2D PDFs. One automated BIM check covered 94.7% of elements at 91.5% precision.[^29]",
+    "Early budgets on barely started designs: AI can't measure what isn't drawn, so price from your own cost per square foot. AACE, the cost engineers' standards body, puts such estimates up to 30% under or 50% over.[^30]",
+    "Low bid volume: if you already win more than you can build, your existing on-screen takeoff workflow may be enough.[^16]",
+    "Federal or secure-site work: keep drawings in your own controlled local setup, not unvetted cloud AI tools.[^24][^26]"
   ],
   "resources": [
     {
@@ -424,13 +370,13 @@
   "stats": [
     {
       "num": "23%",
-      "label": "of construction firm respondents in AGC's survey use AI for estimating[^43]",
+      "label": "of construction firm respondents in AGC's survey use AI for estimating[^31]",
       "source": "AGC and Sage, n=951, Jan 2026"
     },
     {
       "num": "19%",
-      "label": "of US contractors have changed their workflows to fit AI[^44]",
-      "source": "Dodge and CMiC (vendor-sponsored), n=235, Dec 2025[^50]"
+      "label": "of US contractors have changed their workflows to fit AI[^32]",
+      "source": "Dodge and CMiC (vendor-sponsored), n=235, Dec 2025[^34]"
     },
     {
       "num": "11 of 13",
@@ -443,9 +389,9 @@
       "source": "AECV-Bench, 2026"
     },
     {
-      "num": "0 of 11",
-      "label": "AI takeoff vendors we checked that publish the plan set or method behind an accuracy figure[^19][^25]",
-      "source": "Zavient price check, 26 Nov 2026"
+      "num": "79% to 83%",
+      "label": "average precision of trained drawing-symbol detectors; rare symbols with 47 examples scored zero[^19]",
+      "source": "IJDAR, 2024"
     },
     {
       "num": "2%",
@@ -535,66 +481,6 @@
       "what": "Survey of 2,000 general contractors, subcontractors and design-build companies (surveyor not named): only 6% knew and tracked their bid-hit ratio."
     },
     {
-      "name": "Togal.AI pricing",
-      "url": "https://www.togal.ai/pricing",
-      "what": "Read 26 Nov 2026: Growth $299 per user a month billed yearly; custom Business plan for 4+ users."
-    },
-    {
-      "name": "Kreo pricing",
-      "url": "https://www.kreo.net/pricing",
-      "what": "Read 26 Nov 2026: $100 Essential (no AI), $175 Pro, $250 Business per user a month billed yearly; Pro billed at $2,100 a year for 1 user; Business for 5 to 20 users, billed at $15,000 a year for 5; 7-day trial; 1-3 month pilots credited."
-    },
-    {
-      "name": "Kreo homepage, Auto Measure 3.0",
-      "url": "https://www.kreo.net/",
-      "what": "Vendor claim: lands within 94% of the real geometry; no plan set or count stated."
-    },
-    {
-      "name": "STACK pricing",
-      "url": "https://www.stackct.com/pricing/",
-      "what": "Read 26 Nov 2026: Takeoff and Estimate from $299 per user a month; a free version exists."
-    },
-    {
-      "name": "PlanSwift pricing",
-      "url": "https://www.planswift.com/pricing/",
-      "what": "Read 26 Nov 2026: $2,000 a year Essential (auto count, auto scale); $3,000 a year Core with Auto Takeoff; 14-day trial."
-    },
-    {
-      "name": "On Center, On-Screen Takeoff",
-      "url": "https://www.oncenter.com/products/on-screen-takeoff/",
-      "what": "Read 26 Nov 2026: Takeoff Boost AI; 14-day trial; no published price."
-    },
-    {
-      "name": "Bluebeam pricing",
-      "url": "https://www.bluebeam.com/pricing/",
-      "what": "Read 26 Nov 2026: $330 Core, $440 Complete, $590 Max per user a year; Max adds AI checks for missing sheets and tags."
-    },
-    {
-      "name": "Civils.ai pricing",
-      "url": "https://civils.ai/pricing",
-      "what": "Read 26 Nov 2026: Starter $90 a month for 10 takeoffs, Professional $270 for 30; billed monthly, cancel anytime; claims \"97%+ accuracy on takeoffs\", reviewed by humans; QA-reviewed output."
-    },
-    {
-      "name": "Beam AI pricing",
-      "url": "https://www.ibeam.ai/pricing",
-      "what": "Read 26 Nov 2026: claims \"99%+ accurate\" QA-checked takeoffs in 24-72 hours, no method given; self-serve from $8,000 per trade, done for you from $25,000 a year."
-    },
-    {
-      "name": "Buildxact US pricing",
-      "url": "https://www.buildxact.com/us/pricing/",
-      "what": "Read 26 Nov 2026: Go plan free with 5 credits; AI Takeoff Assistant on Master at $599 a month."
-    },
-    {
-      "name": "Quotr.ai pricing",
-      "url": "https://quotr.ai/pricing",
-      "what": "Read 26 Nov 2026: Lite $828 per seat a year; Plus $2,999; free trial (30 days in a holiday offer to 15 Jan)."
-    },
-    {
-      "name": "Handoff pricing",
-      "url": "https://www.handoff.ai/pricing",
-      "what": "Read 26 Nov 2026: AI takeoffs on Scale at $719 a month billed annually, 12-month commitment, plans up to 7,000 sq ft; only Flex is labelled a 7-day free trial."
-    },
-    {
       "name": "Togal.AI, Coastal Construction case study",
       "url": "https://www.togal.ai/blog/coastal-construction-case-study",
       "what": "Vendor claim: the estimating team shifted to scoping, value engineering and picking trade partners."
@@ -675,26 +561,6 @@
       "what": "Vendor-sponsored survey of 235 US general and trade contractors (162 general, 73 specialty trade), Sep-Oct 2025: only 19% have adapted workflows for AI."
     },
     {
-      "name": "Construction Dive, Togal.AI raises $5M (29 Mar 2023)",
-      "url": "https://www.constructiondive.com/news/togalai-raises-5m/646254/",
-      "what": "Trade press: founder and CEO Patrick Murphy is also executive vice president of Coastal Construction, which won AGC's 2023 innovation award for using Togal; the company claims 97% accuracy."
-    },
-    {
-      "name": "ForConstructionPros, Togal AI leverages first in market status in AI takeoff software (10 Apr 2023)",
-      "url": "https://www.forconstructionpros.com/home/article/22908091/togal-ai-leverages-first-in-market-status-in-ai-takeoff-software",
-      "what": "Trade press quoting Togal's president and co-founder: \"we are 98% accurate\"; no method given."
-    },
-    {
-      "name": "Quotr.ai homepage",
-      "url": "https://quotr.ai/",
-      "what": "Read 26 Nov 2026: \"Expert-reviewed accuracy\", with in-house estimators checking each deliverable; no accuracy figure published."
-    },
-    {
-      "name": "STACK, AI Takeoff (floor plan AI)",
-      "url": "https://www.stackct.com/floor-plan-ai/",
-      "what": "Read 26 Nov 2026: \"AI Takeoff is included in both STACK's Premium and Pro subscriptions.\""
-    },
-    {
       "name": "AIA Document A201-2017, General Conditions, section 1.5.2 (copy in City of Rochester, NH bid documents)",
       "url": "https://www.rochesternh.gov/sites/g/files/vyhlif9211/f/bids/att_3_a201_2017_sample.pdf",
       "what": "Contractors, subcontractors and suppliers may use the Instruments of Service solely for execution of the Work; other projects need written consent of the owner, architect and consultants."
@@ -746,25 +612,25 @@
   "testTitle": "How do you test AI takeoff on your own past bids?",
   "answers": {
     "human-role": "Your estimator checks every AI quantity before it enters a bid, and your chief estimator or head of preconstruction signs the bid and owns the number[^2][^1][^8].",
-    "team-after": "Estimators shift from measuring to pricing, bid leveling, scope review and choosing which bids to chase[^1][^14][^29][^16]. Some teams send out more bids with the same estimators[^15].",
+    "team-after": "Estimators shift from measuring to pricing, bid leveling, scope review and choosing which bids to chase[^1][^14][^17][^16]. Some teams send out more bids with the same estimators[^15].",
     "example": "AI reads the plan PDFs, sets scale, counts doors and windows, measures areas, and hands the estimator a quantity list plus a short re-measure list[^1][^2]. On one real school job, counts matched on 11 of 13 items while 12 of 15 areas ran low[^1].",
-    "table-1": "Togal, Kreo and STACK fit estimators doing their own takeoff. PlanSwift fits desktop work; Civils.ai and Beam AI fit teams wanting a human-checked takeoff done for them[^17][^18][^20][^21][^24][^25]. Trimble fits MEP trades, and Bluebeam fits PDF markup and drawing checks[^2][^23].",
+    "table-1": "AI speeds up scale setting, symbol counts and spec reading.[^2][^7] Estimators must verify areas, scope gaps and final bid sign-off.[^1][^29][^8]",
     "table-2": "Independent tests show AI counts hold up while areas drift low, and general chatbots read drawing text well but miscount doors and windows[^1][^3][^4]. Only one field study exists, and it covers one job and one tool[^1].",
-    "recipes": "Specialty contractors with 1-3 estimators start with one seat on one trade scope. Mid-size general contractors pilot two tools; overloaded teams buy a done-for-you takeoff[^27][^17][^18][^25].",
-    "own-data": "By our math, most self-serve AI takeoff seats list at $828 to $3,588 a year[^27][^17]. None of the 11 vendors we checked publishes the method behind its accuracy figure[^19][^25].",
-    "rules": "AIA A201 section 1.5.2 limits contractors to using the drawings only for this project, and GSA's PBS 3490.3 treats sensitive federal building drawings as restricted CUI[^49][^36]. FAR 14.407-4 makes federal bid mistakes hard to fix after award[^8].",
-    "benchmark": "Run each tool on 5-10 past bids whose quantities your estimator already set, time the whole job with checking included, and compare line by line[^40][^1]. Rank misses by what they would cost, not by how many there are[^40].",
-    "what-goes-wrong": "AI takeoff goes wrong on areas of complex shapes like façades, on chatbot symbol counts, and on scope the drawings never show[^1][^3][^40]. Unchecked vendor accuracy claims and leaked drawings are the other two risks[^19][^36].",
-    "something-else": "Pick something else when you bid from 3D BIM models, price early designs that aren't drawn yet, have low bid volume, or work on federal or secure sites[^41][^42][^23][^36]."
+    "recipes": "Specialty contractors start with one trade scope on 10 past bids, while mid-size general contractors pilot two workflows in parallel.[^28][^1] Teams in a bid surge add a second-pair review layer.[^28]",
+    "own-data": "AI takeoff holds up on symbol counts (11 of 13 matched) and spec text (98.2% F1).[^1][^7] It breaks on areas (12 of 15 ran low), rare symbols and chatbot counts.[^1][^19][^3]",
+    "rules": "AIA A201 section 1.5.2 limits contractors to using the drawings only for this project, and GSA's PBS 3490.3 treats sensitive federal building drawings as restricted CUI[^33][^24]. FAR 14.407-4 makes federal bid mistakes hard to fix after award[^8].",
+    "benchmark": "Run each tool on 5-10 past bids whose quantities your estimator already set, time the whole job with checking included, and compare line by line[^28][^1]. Rank misses by what they would cost, not by how many there are[^28].",
+    "what-goes-wrong": "AI takeoff goes wrong on areas of complex shapes like façades, on chatbot symbol counts, and on scope the drawings never show.[^1][^3][^28] Unchecked accuracy claims and leaked CUI drawings are the other two risks.[^28][^24]",
+    "something-else": "Pick something else when you bid from 3D BIM models, price early designs that aren't drawn yet, have low bid volume, or work on federal or secure sites.[^29][^30][^16][^24]"
   },
   "sourceCheck": {
     "date": "2026-11-28",
     "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
     "checked": 3,
     "fixed": [
-      "2026-11-28 padding cleanup, recipes[1].cost: moved [^17] (Togal) off $15,000 and [^18] (Kreo) off $590, each to the clause it states",
-      "2026-11-28 padding cleanup, faq[2].a: moved [^4] (AECV-Bench leaderboard) off 95% to the door-and-window counting clause it states",
-      "2026-11-28 padding cleanup, stats[1]: moved [^50] (Construction Dive) off 19% to the stat's source line (Dodge and CMiC, n=235), which its note states"
+      "2026-11-28 padding cleanup, recipes[1].cost: moved fn-17 (Togal) off $15,000 and fn-18 (Kreo) off $590, each to the clause it states",
+      "2026-11-28 padding cleanup, faq[2].a: moved fn-4 (AECV-Bench leaderboard) off 95% to the door-and-window counting clause it states",
+      "2026-11-28 padding cleanup, stats[1]: moved fn-50 (Construction Dive) off 19% to the stat's source line (Dodge and CMiC, n=235), which its note states"
     ]
   }
 }

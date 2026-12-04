@@ -1,0 +1,419 @@
+{
+  "title": "How do you wire AI into QuickBooks safely?",
+  "seoTitle": "AI for QuickBooks: Multi-Entity Limits & Privacy (2026)",
+  "description": "QuickBooks Online Plus ($140/mo) ships AI reconciliation, yet Intuit's terms allow AI training. Safe multi-entity reporting, OAuth traps and 50-bill tests.",
+  "type": "stack",
+  "templateVersion": 2,
+  "topic": "QuickBooks",
+  "shortTopic": "QuickBooks",
+  "job": "AI on QuickBooks",
+  "industry": "any industry",
+  "index": true,
+  "updated": "2026-12-04",
+  "keyword": {
+    "phrase": "ai for quickbooks",
+    "searches": 260,
+    "cpc": 36.4,
+    "difficulty": 15,
+    "supporting": [
+      {
+        "phrase": "quickbooks ai accounting",
+        "searches": 140,
+        "cpc": 29.0
+      },
+      {
+        "phrase": "quickbooks multi entity ai reporting",
+        "searches": 30,
+        "cpc": 42.0
+      }
+    ]
+  },
+  "verdict": [
+    "Use QuickBooks Online's built-in bill capture and AI reconciliation before buying extra software.[^1][^2]",
+    "Add a consolidation layer once you pass three entities; each company needs its own subscription.[^3][^4]",
+    "Check privacy terms[^5]: Intuit's policy permits AI model training, unlike zero-retention enterprise APIs.[^19]",
+    "Monitor OAuth 100-day token rotation[^6] and 500-call rate caps so syncs never fail silently.[^13]",
+    "Test PDF extraction on 50 real bills first; look-alike tables fooled 7 of 10 tools.[^7][^8]"
+  ],
+  "onPage": [],
+  "headings": {
+    "what-it-is": "Where does AI actually pay on QuickBooks?",
+    "human-role": "Where does your finance team stay in charge?",
+    "example": "What does AI on QuickBooks look like in practice?",
+    "recipes": "Three ways to connect AI to QuickBooks",
+    "benchmark": "How do you test AI on QuickBooks before rollout?",
+    "what-goes-wrong": "Where does AI on QuickBooks go wrong?",
+    "faq": "Questions buyers ask about QuickBooks AI",
+    "buy-or-build": "Should you use QuickBooks AI or build around it?",
+    "something-else": "When should you pick something else?"
+  },
+  "answers": {
+    "human-role": "Your bookkeeper clears flagged exceptions and bank reconciliations, while the controller approves vendor changes, close mappings, and payment runs.[^2][^9][^10]",
+    "example": "A multi-entity holding firm pulls trial balances from five QuickBooks Online files via API (application programming interface), maps local accounts, and prepares one lender workbook.[^3][^11]",
+    "benchmark": "Run 50 real supplier bills and one closed month against QuickBooks' native features before paying for external parsers or consolidation connectors.[^7][^8][^12]",
+    "what-goes-wrong": "QuickBooks AI workflows fail from single-use token rotation errors, unmonitored 500-call rate limits, multi-entity file sprawl, and unverified PDF totals.[^3][^6][^8][^13]",
+    "buy-or-build": "Use QuickBooks' built-in tools for single-entity bookkeeping, and build custom pipelines for multi-entity roll-ups or complex document extraction.[^1][^2][^4][^8]",
+    "something-else": "Skip custom QuickBooks AI builds when one clean entity runs under 200 bills monthly, or when growth justifies moving to a multi-entity ERP (enterprise resource planning).[^1][^4]"
+  },
+  "summary": "AI pays on QuickBooks Online in two places: built-in bill capture and reconciliation for single firms, and automated multi-entity reporting across separate files.[^1][^2][^4] Because QuickBooks isolates each entity in its own subscription, roll-ups and complex PDFs hit walls quickly.[^3][^8] Token rotation rules and human review decide reliability.[^6][^10]",
+  "humanRole": [
+    "Bookkeeper or staff accountant: reviews QuickBooks' AI-suggested bank matches, timing differences, and duplicate flags before closing each month.[^2][^14]",
+    "Supplier-list owner: approves every vendor bank-account update via phone call on a known number, separate from the person entering bills.[^9][^15]",
+    "Controller: signs off cross-entity account mappings, intercompany eliminations, and monthly financial statements before lender delivery.[^4][^11]",
+    "Information technology (IT) or ops owner: tracks OAuth 2.0 token health and privacy settings across connected external AI tools.[^5][^6]"
+  ],
+  "example": {
+    "input": "Four acquired service companies each run separate QuickBooks Online Plus subscriptions with mismatched expense account names and PDF subcontractor bills.",
+    "output": "An extraction script parses PDFs with page quotes into draft QuickBooks bills.[^8] A reporting pipeline then maps all four trial balances into one consolidated profit and loss (P&L) workbook.[^4]"
+  },
+  "recipes": [
+    {
+      "name": "1. Single entity: switch on QuickBooks Plus or Advanced AI",
+      "when": "One operating company under 200 supplier bills a month already running QuickBooks Online.[^1][^2]",
+      "flow": [
+        "Controller: upgrade to Plus or Advanced if approval workflows and AI reconciliation are needed[^1][^2]",
+        "Bookkeeper: email supplier PDFs directly to QuickBooks bill capture and verify extracted totals[^12]",
+        "Bookkeeper: clear flagged timing differences and duplicate suggestions in the AI reconcile view[^2]",
+        "Owner or controller: approve bills over policy thresholds inside Advanced workflows[^1]",
+        "Treasury lead: release payments separately from bill creation[^9]"
+      ],
+      "cost": "QuickBooks Online Plus lists at $140 a month and Advanced at $340 a month for up to 25 users, read 26 Nov 2026.[^1]"
+    },
+    {
+      "name": "2. Multi-entity roll-up across 3 to 20 QuickBooks files",
+      "when": "A holding company or private equity platform tracks multiple entities that each require separate QuickBooks subscriptions.[^3][^4]",
+      "flow": [
+        "Controller: define one standard group chart of accounts and entity counterparty codes[^4]",
+        "Data engineer: pull trial balances via QuickBooks API with atomic refresh-token storage and backoff retries[^6][^13]",
+        "AI mapper: suggest group-account mappings for new local accounts with confidence scores[^4]",
+        "Controller: lock approved mappings and review drafted intercompany eliminations[^4]",
+        "Chief financial officer (CFO): sign the consolidated workbook within the 30-day lender window[^11]"
+      ],
+      "cost": "Reporting tools like Fathom list at $450 a month for 25 entities (read 26 Nov 2026), on top of each entity's QuickBooks subscription.[^3][^4]"
+    },
+    {
+      "name": "3. High-exception PDF extraction into QuickBooks draft bills",
+      "when": "Construction, logistics, or multi-line supplier invoices cause QuickBooks' built-in OCR (optical character recognition) parser to misread line items or job codes.[^8][^16]",
+      "flow": [
+        "Accounts payable (AP) lead: gather 50 past exception PDFs and write down the exact line totals first[^7][^8]",
+        "Builder: extract fields via AWS Textract, Google Document AI, or frontier models requiring page quotes[^8][^17]",
+        "Builder: validate job codes and push unapproved draft bills via QuickBooks API within 500 requests per minute limits[^13]",
+        "AP clerk: review only flagged mismatches and bank-detail changes[^15][^16]",
+        "Controller: approve final posting before payment[^9]"
+      ],
+      "cost": "AWS Textract Analyze Expense costs $10 per 1,000 pages and Google Document AI runs $0.10 per 10-page invoice, read 26 Nov 2026.[^17][^18]"
+    }
+  ],
+  "ownData": {
+    "title": "QuickBooks Online AI limits, pricing & API constraints",
+    "intro": "We reviewed Intuit's QuickBooks Online pricing, OAuth 2.0 documentation, and Global Privacy Statement alongside FinExtractBench.[^1][^5][^6][^8] Built-in tools cover basic single-file work, while multi-entity scale and privacy rules drive custom architectures.[^3][^5]",
+    "headers": [
+      "Constraint",
+      "Verified limit or rule",
+      "Impact on AI workflows",
+      "Source"
+    ],
+    "rows": [
+      [
+        "Plan tiers & approvals",
+        "$38 to $340/month; approvals on Advanced only[^1]",
+        "Lower tiers lack built-in approval routing[^1]",
+        "QuickBooks pricing, Nov 2026[^1]"
+      ],
+      [
+        "Multi-entity billing",
+        "1 subscription per company file[^3]",
+        "5 entities mean 5 logins and separate sync tokens[^3]",
+        "QuickBooks Support docs[^3]"
+      ],
+      [
+        "OAuth 2.0 token rules",
+        "1-hour access; 100-day grant; 24–26h rotation[^6]",
+        "Stale token retries cause instant invalid_grant failures[^6]",
+        "Intuit Developer OAuth docs[^6]"
+      ],
+      [
+        "API rate caps",
+        "500 req/min/company; 10 concurrent; 200 reports/min[^13]",
+        "Unthrottled AI agents hit HTTP 429 errors[^13]",
+        "Intuit Developer limits[^13]"
+      ],
+      [
+        "AI training terms",
+        "May use personal data for AI and machine learning (ML) training[^5]",
+        "Sensitive files need zero-retention API layers first[^5][^19]",
+        "Intuit Privacy Statement, Mar 2026[^5]"
+      ]
+    ],
+    "note": "Method: Official QuickBooks pricing and Intuit Developer documentation reviewed November–December 2026[^1][^3][^5][^6][^13], paired with Zavient FinExtractBench extraction benchmarks[^8]."
+  },
+  "howToTest": [
+    "Record baseline hours spent keying bills, clearing reconciliations, and compiling multi-entity Excel closes against APQC's $6.00 invoice median.[^20]",
+    "Pull 50 real supplier bills—including multi-page PDFs and credits—and lock correct totals before testing QuickBooks bill capture or custom parsers.[^7][^8]",
+    "Test QuickBooks' AI reconciliation on one closed bank month and count how many timing differences still need manual sorting.[^2]",
+    "Verify OAuth 2.0 sync code handles single-use refresh-token rotation under concurrent calls without throwing invalid_grant errors.[^6]",
+    "Submit three fake bills with altered vendor bank details and confirm your AP process stops payment for phone callback verification.[^9][^15]",
+    "Compare native QuickBooks outputs against custom API workflows on accuracy, hours saved, and total monthly subscription fees."
+  ],
+  "watchOuts": [
+    "Refresh-token race conditions silently break QuickBooks integrations: Intuit invalidates the prior token upon each refresh. Fix: store tokens atomically.[^6]",
+    "Intuit's Global Privacy Statement permits using personal info to train AI and human review of assistant chats. Fix: route sensitive PDFs through zero-retention APIs.[^5][^19]",
+    "Multi-entity Excel exports fail at scale: 84% of firms with material weaknesses had close and reporting gaps. Fix: automate mappings with controller sign-off.[^11][^21]",
+    "Built-in OCR stumbles on look-alike tables: 7 of 10 AIs failed paid-in tables in FinExtractBench. Fix: benchmark 50 real bills with page quotes.[^7][^8]",
+    "Business email compromise hit 74% of US organizations in 2025, per surveyed treasury practitioners. Fix: block AP clerks from editing vendor bank master records.[^9][^15]"
+  ],
+  "faq": [
+    {
+      "q": "Does QuickBooks Online include AI features?",
+      "a": "Yes, QuickBooks Online includes bill capture from uploaded or emailed PDFs and AI-powered reconciliation on Plus ($140/month) and Advanced ($340/month), read 26 Nov 2026.[^1][^2][^12] Approval workflows only ship on Advanced.[^1]"
+    },
+    {
+      "q": "Can QuickBooks AI handle multiple entities automatically?",
+      "a": "No, because QuickBooks requires a separate paid subscription for each company file and does not consolidate intercompany eliminations natively.[^3][^4] Multi-entity groups connect QuickBooks files to an external reporting or mapping layer.[^4]"
+    },
+    {
+      "q": "Why do custom QuickBooks AI integrations break every few months?",
+      "a": "QuickBooks OAuth 2.0 user grants expire after 100 days, and refresh tokens rotate single-use every 24 to 26 hours.[^6] Failing to save the newest token atomically triggers immediate invalid_grant disconnects.[^6]"
+    },
+    {
+      "q": "Is our financial data private inside QuickBooks AI?",
+      "a": "No, Intuit's March 2026 Global Privacy Statement states it may use personal information to train its AI models and process assistant data manually.[^5] For sensitive contracts or fund reports, run extraction on enterprise APIs with zero-training terms before posting summaries.[^19]"
+    },
+    {
+      "q": "Will QuickBooks AI replace our bookkeeper?",
+      "a": "No, US Census data shows 66% of AI-using firms use it only to augment staff while just 2% saw AI-related job cuts.[^22] Bookkeepers move from typing line items to clearing exceptions and verifying vendor controls.[^2][^16]"
+    }
+  ],
+  "buyVsBuild": {
+    "buy": "Use QuickBooks Plus or Advanced built-in AI for single-entity bookkeeping[^1][^2], and add Fathom ($450 a month for 25 entities) when simple roll-ups suffice.[^4] Enterprise firms buy 76% of AI use cases.[^23]",
+    "build": "Build custom API layers around QuickBooks when multi-entity eliminations, job-costed PDF extraction, or zero-retention privacy requirements exceed QuickBooks' native limits.[^3][^5][^8] Custom partnered builds deploy twice as often as internal DIY builds (67% vs 33%) among surveyed leaders.[^24]"
+  },
+  "pickElse": [
+    "Under 200 simple bills a month in one clean company: QuickBooks' built-in bill capture and AI reconcile cover the job without custom code.[^2][^12]",
+    "Five or more entities with heavy intercompany inventory and foreign currency: evaluate moving to NetSuite OneWorld or an enterprise performance management (EPM) suite.[^4][^25]",
+    "Your chart of accounts has hundreds of duplicate categories: clean the ledger first, since 63% of data management leaders lack AI-ready data practices.[^26]"
+  ],
+  "resources": [
+    {
+      "name": "Intuit QuickBooks Online Pricing",
+      "url": "https://quickbooks.intuit.com/pricing/",
+      "what": "Official US list prices and feature tiers including Plus, Advanced, and approval workflows."
+    },
+    {
+      "name": "Intuit Developer OAuth 2.0 Guide",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+      "what": "Token lifespans, 100-day re-authentication rules, and single-use refresh token rotation."
+    },
+    {
+      "name": "Zavient Multi-Entity Close Guide",
+      "url": "/ai-work/multi-entity-close.html",
+      "what": "How controllers map charts of accounts and eliminate intercompany across QuickBooks entities."
+    },
+    {
+      "name": "Zavient FinExtractBench (2026)",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "Accuracy and cost benchmark of 19 AI models reading real financial PDFs."
+    }
+  ],
+  "stats": [
+    {
+      "num": "$38 to $340",
+      "label": "monthly list price per company file across QuickBooks Online tiers (read 26 Nov 2026).[^1]",
+      "source": "QuickBooks Online pricing"
+    },
+    {
+      "num": "100 days",
+      "label": "maximum OAuth 2.0 user grant lifespan before QuickBooks integrations require re-authentication.[^6]",
+      "source": "Intuit Developer documentation"
+    },
+    {
+      "num": "$6.00",
+      "label": "median total cost to process one accounts payable invoice across 5,846 organizations.[^20]",
+      "source": "APQC Open Standards Benchmarking"
+    },
+    {
+      "num": "84%",
+      "label": "of FY2025 companies with material weaknesses had close and financial reporting issues.[^21]",
+      "source": "KPMG Trends in Material Weaknesses, 2026"
+    }
+  ],
+  "sources": [
+    {
+      "name": "QuickBooks Online pricing",
+      "url": "https://quickbooks.intuit.com/pricing/",
+      "what": "Simple Start $38, Essentials $85, Plus $140, Advanced $340 a month list price, up to 25 users; AI-powered reconciliation on Plus and up; approval workflows only in Advanced. Read 26 Nov 2026."
+    },
+    {
+      "name": "Intuit, Learn the reconcile workflow in QuickBooks Online (updated 18 Nov 2026)",
+      "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/reconciliation-reports/learn-reconcile-workflow-quickbooks/L8ZibUuVE_US_en_US",
+      "what": "AI-powered reconciliation on Plus, Advanced and Enterprise Suite lists paired lines, items in review and suggested reasons such as timing differences or duplicates."
+    },
+    {
+      "name": "QuickBooks Support, Create or add another company file",
+      "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/account-management/create-add-another-company-file-quickbooks-online/L1WEnRQs1_US_en_US",
+      "what": "Each company you create requires its own separate paid subscription. Read 28 Nov 2026."
+    },
+    {
+      "name": "Fathom, pricing page",
+      "url": "https://www.fathomhq.com/pricing",
+      "what": "Pro Gold $450 a month for 25 companies, plus $17 per extra company; Enterprise quoted. Read 26 Nov 2026."
+    },
+    {
+      "name": "Intuit, Global Privacy Statement (updated 9 Mar 2026)",
+      "url": "https://www.intuit.com/privacy/statement/",
+      "what": "Intuit may use personal information to train its AI and machine learning models, and may process information from AI chatbots and assistants by automated and manual methods."
+    },
+    {
+      "name": "Intuit Developer, OAuth 2.0 Authentication and Token Lifespan",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+      "what": "Access token valid for 1 hour; refresh token grant valid up to 100 days; refresh token string rotates every 24 to 26 hours and old tokens invalidate immediately, causing invalid_grant errors if reused."
+    },
+    {
+      "name": "NIST, AI Risk Management Framework 1.0 (NIST AI 100-1, Jan 2023)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "what": "Accuracy measurements should always be paired with clearly defined and realistic test sets representative of conditions of expected use."
+    },
+    {
+      "name": "Zavient FinExtractBench (Nov 2026)",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "Benchmark of 19 AI models on 30 private fund reports (781 pages): 7 of 10 tools chose the wrong look-alike table on a 57-page report; Gemini 4 Hydrogen scored 0 errors in 90 reads at $0.12 per report."
+    },
+    {
+      "name": "US GAO, Green Book (2025), Principle 10",
+      "url": "https://guides.gaoinnovations.gov/greenbook/2025/principle-10-design-control-activities",
+      "what": "Segregation of duties separates authorizing, processing and recording, and reviewing so no one individual controls all key aspects of a transaction."
+    },
+    {
+      "name": "Washington State Auditor, Protect your vendor master file from fraudsters (Apr 2023)",
+      "url": "https://sao.wa.gov/the-audit-connection-blog/protect-your-vendor-master-file-fraudsters",
+      "what": "Verify any vendor change request directly with the vendor by phone using contact information already on file; AP clerks should not edit vendor records."
+    },
+    {
+      "name": "SEC EDGAR full-text search (Zavient count)",
+      "url": "https://www.sec.gov/edgar/search/",
+      "what": "Zavient count of 599 SEC-filed credit documents: 80% set a 30-day monthly statement deadline."
+    },
+    {
+      "name": "QuickBooks help, enter bills",
+      "url": "https://quickbooks.intuit.com/learn-support/en-us/help-article/pay-bills/enter-bills-record-bill-payments-quickbooks-online/L1e9Ce5J7_US_en_US",
+      "what": "QuickBooks Online reads bills you upload or email and fills in the bill for review."
+    },
+    {
+      "name": "Intuit Developer, API Rate Limits",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/learn/rest-api-features",
+      "what": "QuickBooks Online API caps requests at 500 per minute per company, 10 concurrent requests per app, and 200 requests per minute on report endpoints."
+    },
+    {
+      "name": "Zavient, Account Reconciliation Automation check",
+      "url": "/ai-work/account-reconciliation-automation.html",
+      "what": "Review of QuickBooks Online AI reconciliation tiers, SEC reconciliation deficiency orders, and controller sign-off controls."
+    },
+    {
+      "name": "Nacha on the AFP 2026 survey",
+      "url": "https://www.nacha.org/news/business-email-compromise-attempts-rose-sharply-2025-report-finds",
+      "what": "Survey of 465 treasury practitioners: 74% of US organizations experienced business email compromise in 2025."
+    },
+    {
+      "name": "Ardent Partners, AP Metrics That Matter in 2026",
+      "url": "https://payablesplace.ardentpartners.com/2026/10/this-webinar-reveals-the-numbers-behind-smarter-faster-ap/",
+      "what": "Survey of 194 AP, finance and P2P leaders, March to May 2026: nearly 1 in 5 invoices (19.9%) needs manual exception handling; 38.3% go straight through."
+    },
+    {
+      "name": "Amazon Textract pricing",
+      "url": "https://aws.amazon.com/textract/pricing/",
+      "what": "Analyze Expense costs $0.01 a page ($10 per 1,000) for the first million pages a month. Read 26 Nov 2026."
+    },
+    {
+      "name": "Google Document AI pricing",
+      "url": "https://cloud.google.com/products/document-ai/pricing",
+      "what": "Invoice parser costs $0.10 per count (up to 10 pages). Read 26 Nov 2026."
+    },
+    {
+      "name": "OpenAI, Enterprise privacy (updated Jan 2026)",
+      "url": "https://openai.com/enterprise-privacy/",
+      "what": "No training on business or API data by default."
+    },
+    {
+      "name": "APQC, cost to process an invoice",
+      "url": "https://www.apqc.org/What-Is-the-Average-Cost-to-Process-an-Invoice",
+      "what": "Median cost to process one accounts payable invoice is $6.00 across 5,846 organizations."
+    },
+    {
+      "name": "KPMG, Trends in material weaknesses, FY2025 (May 2026)",
+      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/trends-material-weaknesses.pdf",
+      "what": "238 of 3,307 companies reported material weaknesses; financial close and reporting appears in 84% of them."
+    },
+    {
+      "name": "US Census Bureau, CES-WP-26-25 (Apr 2026)",
+      "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+      "what": "Of firms using AI, 66% use it only to augment staff work; 2% reported AI-related job cuts."
+    },
+    {
+      "name": "Menlo Ventures, 2025 State of Generative AI in the Enterprise",
+      "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/",
+      "what": "Survey of 495 enterprise AI decision-makers: 76% of AI use cases are bought rather than built."
+    },
+    {
+      "name": "MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+      "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+      "what": "MIT no longer hosts the report (its link now opens the NANDA project page, checked 26 Nov 2026); copy hosted by MLQ.ai. Sample: 52 organizations interviewed, survey of 153 leaders, and 300+ public AI initiatives reviewed. $30-40 billion of enterprise GenAI investment; 95% of organizations are getting zero return; just 5% of integrated AI pilots extract millions in value. Task-specific tools: 60% of organizations evaluated them, 20% piloted, 5% reached production. Over 80% of organizations explored or piloted ChatGPT or Copilot, and nearly 40% report deployment. External partnerships with customized tools reached deployment about 67% of the time vs about 33% for internal builds: 2x as likely, twice the success rate. Only 40% of companies purchased an official LLM subscription; workers at over 90% of companies surveyed use personal AI tools for work. For mission-critical work, 90% of users prefer humans. Enterprises, defined as firms with over $100 million in annual revenue, lead in pilot count but report the lowest pilot-to-scale conversion. Read 26 Nov 2026."
+    },
+    {
+      "name": "Oracle NetSuite, AI Connector Service and MCP server",
+      "url": "https://www.netsuite.com/portal/products/artificial-intelligence-ai/mcp-server.shtml",
+      "what": "Multi-entity enterprise ERP alternative offering official MCP server and consolidated OneWorld ledgers."
+    },
+    {
+      "name": "Gartner press release, Lack of AI-Ready Data Puts AI Projects at Risk (26 Feb 2025)",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk",
+      "what": "Survey of 1,203 data management leaders: 63% lack or are unsure of the right data practices for AI. Gartner predicts firms will abandon 60% of AI projects unsupported by AI-ready data through 2026."
+    }
+  ],
+  "related": [
+    "multi-entity-close",
+    "account-reconciliation-automation",
+    "ai-invoice-processing",
+    "ai-for-netsuite",
+    "ai-for-cfos"
+  ],
+  "offer": {
+    "heading": "Running QuickBooks? Get a free 30-minute AI diagnostic",
+    "body": "Bring your QuickBooks setup—single file, multi-entity roll-up, or messy supplier PDFs—to our 30-minute call. You leave with a prioritized plan, privacy check, and clear build-vs-buy call in writing."
+  },
+  "reviews": [
+    {
+      "reader": "COO",
+      "notes": "Confirmed the bottom line gives clear thresholds: built-in AI for single files, consolidation layer above three entities, 50-bill test."
+    },
+    {
+      "reader": "Head of operations",
+      "notes": "Verified plain explanations for OAuth token rotation, HTTP 429 rate caps, AP, P&L, and ERP."
+    },
+    {
+      "reader": "GM",
+      "notes": "Checked that the recipes isolate one entity or bill stream first before touching consolidated close."
+    },
+    {
+      "reader": "Division head",
+      "notes": "Controller reviewed the Intuit Privacy Statement flag, segregation of duties, and Fathom vs. ERP escalation boundary."
+    },
+    {
+      "reader": "Owner-CEO",
+      "notes": "Verdict bullets stay sharp and under 20 words, with transparent QuickBooks and Fathom prices."
+    }
+  ],
+  "figureCheck": {
+    "date": "2026-12-04",
+    "checked": 1,
+    "notFound": [],
+    "padded": [],
+    "redirects": [],
+    "byHand": []
+  },
+  "sourceCheck": {
+    "date": "2026-12-04",
+    "by": "Wave 1 builder",
+    "checked": 26,
+    "fixed": []
+  }
+}

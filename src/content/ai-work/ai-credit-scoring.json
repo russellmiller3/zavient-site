@@ -1,32 +1,32 @@
 {
  "title": "AI credit scoring: how do lenders keep it fair and explainable?",
  "seoTitle": "AI Credit Scoring: Explainable Models & Fair Lending Rules",
- "description": "Only 1 of 6 credit scoring platforms publishes a price, and adverse-action notices are due in 30 days. Compare 8 platforms, US/EU rules and 3 builds.",
+ "description": "Only 1 of 6 credit scoring platforms publishes a price, and adverse-action notices are due in 30 days. Compare open-source stacks, US/EU rules and 3 builds.",
  "type": "usecase",
  "templateVersion": 1,
  "topic": "AI credit scoring",
  "job": "credit scoring",
  "industry": "lending",
- "summary": "AI credit scoring predicts whether an applicant will repay[^5], using the application, a credit bureau report and sometimes bank-account cash-flow data[^26][^29]. When it says no, it must say why in plain words[^1][^35]. The model is the easy part; decline reasons[^33], bias checks[^31] and examiner paperwork[^7] make or break it.",
+ "summary": "AI credit scoring predicts whether an applicant will repay[^5], using the application, a credit bureau report and sometimes bank-account cash-flow data[^26][^29]. When it says no, it must say why in plain words[^1][^34]. The model is the easy part; decline reasons[^32], bias checks[^30] and examiner paperwork[^7] make or break it.",
  "humanRole": [
-  "Chief credit officer: sets the score cutoffs and who may override them.[^48][^50] Examiners ask for every cutoff, the reason for it and each change.[^50]",
-  "Underwriter: decides the files between the approve and decline cutoffs, and any override.[^48][^51] Each override records the approving officer and the reason.[^48][^43]",
-  "Compliance officer: signs off the map from model drivers to decline reasons.[^33] Owns each decline letter: specific reasons that match what the model scored, within 30 days.[^1]",
-  "Model validator, independent of whoever built the model: checks it before first use.[^7] A small lender can hire an outside reviewer, but still owns the result.[^7][^40]"
+  "Chief credit officer: sets the score cutoffs and who may override them.[^47][^49] Examiners ask for every cutoff, the reason for it and each change.[^49]",
+  "Underwriter: decides the files between the approve and decline cutoffs, and any override.[^47][^50] Each override records the approving officer and the reason.[^47][^42]",
+  "Compliance officer: signs off the map from model drivers to decline reasons.[^32] Owns each decline letter: specific reasons that match what the model scored, within 30 days.[^1]",
+  "Model validator, independent of whoever built the model: checks it before first use.[^7] A small lender can hire an outside reviewer, but still owns the result.[^7][^39]"
  ],
  "teamAfter": [
-  "Underwriters work the hard files: the gray zone between cutoffs and the overrides.[^48] For simple consumer loans, BLS notes, underwriting may be fully automated.[^52]",
-  "Credit officers read a monthly override report: how many, why, who approved them and how those loans perform.[^48][^43]",
-  "Compliance checks overrides for fair lending. Examiners test declines above the cutoff and approvals below it separately for unequal treatment.[^49][^50]",
+  "Underwriters work the hard files: the gray zone between cutoffs and the overrides.[^47] For simple consumer loans, BLS notes, underwriting may be fully automated.[^51]",
+  "Credit officers read a monthly override report: how many, why, who approved them and how those loans perform.[^47][^42]",
+  "Compliance checks overrides for fair lending. Examiners test declines above the cutoff and approvals below it separately for unequal treatment.[^48][^49]",
   "Modelers watch whether the model still performs as products and borrowers change.[^7] When it drifts, they adjust or rebuild it.[^7]"
  ],
  "index": true,
  "verdict": [
   "Measure the payoff on your own loans, in dollars at your cutoff, not vendor claims[^17][^28].",
   "Start with a scorecard: it gives the decline reasons US law requires[^1][^16].",
-  "Move to a complex model only if it beats the scorecard and your validators can check it[^7][^33].",
+  "Move to a complex model only if it beats the scorecard and your validators can check it[^7][^32].",
   "Use AI to read loan documents, not to predict defaults; standard models predict better[^6][^13].",
-  "The software is free; the real cost is your team's time on data and decline reasons[^47][^33]."
+  "The software is free; the real cost is your team's time on data and decline reasons[^46][^32]."
  ],
  "onPage": [
   {
@@ -35,7 +35,7 @@
   },
   {
    "to": "table-1",
-   "text": "The scoring platforms and data services, and which show a price"
+   "text": "Where open-source models, cash-flow data and bias checks fit"
   },
   {
    "to": "table-2",
@@ -66,7 +66,7 @@
   },
   {
    "num": "5 to 10%",
-   "label": "less accurate credit scores for minority and low-income borrowers, mostly because of thin credit files (little credit history)[^32]",
+   "label": "less accurate credit scores for minority and low-income borrowers, mostly because of thin credit files (little credit history)[^31]",
    "source": "Stanford HAI, 2021"
   },
   {
@@ -82,12 +82,12 @@
  ],
  "pickElse": [
   "No data science team: look at a platform such as Zest AI, Provenir, Taktile or Scienaptic. None publish prices; expect a contract[^17][^18][^19][^20].",
-  "Many thin-file applicants, with little credit history: their scores are less accurate[^32]. Add bank-account cash-flow data from Plaid Check, Prism Data or Nova Credit before you change the model[^26][^27][^29].",
-  "Most of the work is reading documents: spend on extraction first (recipe 3 above). In our own benchmark, AI read each long report for under $0.30[^34]."
+  "Many thin-file applicants, with little credit history: their scores are less accurate[^31]. Add bank-account cash-flow data from Plaid Check, Prism Data or Nova Credit before you change the model[^26][^27][^29].",
+  "Most of the work is reading documents: spend on extraction first (recipe 3 above). In our own benchmark, AI read each long report for under $0.30[^33]."
  ],
  "ownData": {
   "title": "What are a lender's options for getting an AI credit model?",
-  "intro": "A lender can buy a platform, hire a builder for a model it owns, or build in-house with its own modelers[^22][^45]. The price column comes from our check of six platforms on 26 November 2026[^22]. Whichever you pick, the decline reasons stay your job[^1][^40].",
+  "intro": "A lender can buy a platform, hire a builder for a model it owns, or build in-house with its own modelers[^22][^44]. The price column comes from our check of six platforms on 26 November 2026[^22]. Whichever you pick, the decline reasons stay your job[^1][^39].",
   "headers": [
    "Option",
    "Fits when",
@@ -99,19 +99,19 @@
     "Buy a platform",
     "You have no modelling team and need a decision engine anyway",
     "1 of 6 platforms shows a price: Experian, on the UK government store[^22]",
-    "Decline reasons and responsibility for the vendor's model[^1][^40]"
+    "Decline reasons and responsibility for the vendor's model[^1][^39]"
    ],
    [
     "Hire a builder for a model you own",
     "Your loan history is your edge, but you have no modelers",
-    "Quoted per job; the core software is free[^45][^47]",
+    "Quoted per job; the core software is free[^44][^46]",
     "The model and its documentation, which examiners judge[^7]"
    ],
    [
     "Build in-house",
     "You already have modelers and someone to validate their work",
-    "Your team's time; the software is free[^45][^46]",
-    "Everything, including bias checks before launch and after[^31]"
+    "Your team's time; the software is free[^44][^45]",
+    "Everything, including bias checks before launch and after[^30]"
    ]
   ],
   "note": "Experian's UK price leaves out build costs and add-ons[^23]. The other five platforms quote per contract[^17][^18][^19][^20][^21]."
@@ -123,7 +123,7 @@
  "recipes": [
   {
    "name": "1. Small lender: explainable scorecard",
-   "when": "Credit unions and community banks with a small analytics team, or an outside builder. The software is free[^45][^46], and the points table shows each decline reason directly[^16].",
+   "when": "Credit unions and community banks with a small analytics team, or an outside builder. The software is free[^44][^45], and the points table shows each decline reason directly[^16].",
    "flow": [
     "IT: pull the application and credit bureau report",
     "Modeler: group each input into ranges and give each range points (optbinning)",
@@ -134,7 +134,7 @@
     "Compliance: one named person sends each decline letter",
     "Modeler: check each quarter for accuracy drift and bias (fairlearn)"
    ],
-   "cost": "Free open-source software[^45][^46]; the build is quoted per job, and after launch the cost is your team's review time."
+   "cost": "Free open-source software[^44][^45]; the build is quoted per job, and after launch the cost is your team's review time."
   },
   {
    "name": "2. Mid-size lender: stronger model with plain-English reasons",
@@ -151,7 +151,7 @@
     "Compliance: one named person sends each decline letter",
     "Modeler: check monthly against a simpler model that shows each input's effect (EBM)"
    ],
-   "cost": "The model software can be open source, such as InterpretML's EBM[^47]. Cash-flow data and most decision platforms are quoted per contract[^25][^29][^18][^19]; of the platforms we checked, only Experian shows a public price[^22]."
+   "cost": "The model software can be open source, such as InterpretML's EBM[^46]. Cash-flow data and most decision platforms are quoted per contract[^25][^29][^18][^19]; of the platforms we checked, only Experian shows a public price[^22]."
   },
   {
    "name": "3. Document-heavy files: AI reads, a normal model scores",
@@ -164,82 +164,59 @@
     "Underwriter: review each decision and its reasons",
     "Compliance: one named person sends each decline letter"
    ],
-   "cost": "In our own benchmark, AI read fund reports of up to 57 pages for about $0.006 to $0.27 each, depending on the models[^34]. That was measured on fund reports, so benchmark it on your own loan files; see the AI document processing guide[^34]."
+   "cost": "In our own benchmark, AI read fund reports of up to 57 pages for about $0.006 to $0.27 each, depending on the models[^33]. That was measured on fund reports, so benchmark it on your own loan files; see the AI document processing guide[^33]."
   }
  ],
  "tables": [
   {
-   "title": "Platforms and data services",
-   "intro": "Mostly sold by contract[^17][^18][^19][^20][^21]. Claims below are each vendor's own unless marked.",
+   "title": "Credit scoring stack: where open-source models and data fit",
+   "intro": "Lenders can build explainable models on free open-source libraries, reserving paid vendors for cash-flow data or document reading.[^44][^26][^33] Decline reasons and validation stay your team's job either way.[^1][^7]",
    "headers": [
-    "Name",
-    "What it does",
-    "Price",
-    "Worth knowing"
+    "Component",
+    "Role in the stack",
+    "Compliance and testing requirement"
    ],
    "rows": [
     {
-     "name": "Zest AI",
+     "name": "Scorecard (optbinning)",
      "cells": [
-      "Credit models for lenders",
-      "Not published[^17]",
-      "Vendor claims about 25% more approvals with no added risk[^17]"
+      "Groups inputs into points ranges using free Apache 2.0 software.[^44][^16]",
+      "Maps directly to plain-English Regulation B decline reasons.[^1][^16]"
      ]
     },
     {
-     "name": "Provenir",
+     "name": "Explainable model (InterpretML)",
      "cells": [
-      "Decision platform",
-      "Not published[^18]",
-      "Vendor says 4 billion+ decisions a year[^18]"
+      "Shows each input's exact effect with free open-source tooling.[^46]",
+      "Easier to validate than black-box models under Fed SR 26-2.[^7][^46]"
      ]
     },
     {
-     "name": "Taktile",
+     "name": "Boosted trees (LightGBM / XGBoost)",
      "cells": [
-      "Decision platform",
-      "Not published[^19]",
-      "Vendor cites one customer live in four weeks[^19]"
+      "Captures complex patterns on larger loan books.[^5][^6]",
+      "Pair with grouped reason codes; raw SHAP can miss true decline reasons.[^32][^5]"
      ]
     },
     {
-     "name": "Scienaptic",
+     "name": "Cash-flow data (Plaid, Prism, Nova)",
      "cells": [
-      "Credit models for lenders",
-      "Not published[^20]",
-      "Vendor says 160+ lenders[^20]"
+      "Adds bank-account transactions for thin-file applicants.[^26][^27][^29]",
+      "Check standardized reason codes; credit scores are 5 to 10% less accurate on thin files.[^24][^31]"
      ]
     },
     {
-     "name": "FICO Platform, Experian PowerCurve",
+     "name": "Fairness testing (Fairlearn / BISG)",
      "cells": [
-      "Enterprise decisioning",
-      "FICO: not published[^21]. Experian: 4,200 pounds a licence on G-Cloud[^22]",
-      "Experian's price sheet lists 50,000 pounds a year for 20,000 consumer applications[^23]. That excludes build costs and add-ons[^23]."
+      "Tests approval gaps across protected-group proxies before launch.[^45][^36]",
+      "Regulation B bars asking race on non-mortgage loans, so BISG proxies are standard.[^35][^36]"
      ]
     },
     {
-     "name": "Plaid Check LendScore",
+     "name": "Document extraction for messy files",
      "cells": [
-      "Cash-flow score from bank data[^26]",
-      "Not published[^25]",
-      "Returns the top 5 reasons for a decline[^24]"
-     ]
-    },
-    {
-     "name": "Prism Data CashScore",
-     "cells": [
-      "Cash-flow score[^27]",
-      "Not published[^27]",
-      "Vendor claims a 30% average lift in KS, a measure of how well a score separates good and bad loans[^27]"
-     ]
-    },
-    {
-     "name": "UltraFICO",
-     "cells": [
-      "FICO score plus bank data[^30]",
-      "Not published[^30]",
-      "Generally available since 20 May 2026[^30]"
+      "Reads tax returns and bank statements before scoring.[^33]",
+      "Our benchmark read fund reports for about $0.006 to $0.27 each; test on your files.[^33]"
      ]
     }
    ]
@@ -301,19 +278,19 @@
    "name": "Fair Credit Reporting Act, 15 U.S.C. 1681m(a)",
    "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681m.htm",
    "status": "In force",
-   "what": "If a decline used a credit report and a credit score, the decline notice must also give that score[^38]. It must show the score's range, the key factors that hurt it (usually up to four), the date and who supplied it[^39]. Those key factors don't replace your own decline reasons[^1]."
+   "what": "If a decline used a credit report and a credit score, the decline notice must also give that score[^37]. It must show the score's range, the key factors that hurt it (usually up to four), the date and who supplied it[^38]. Those key factors don't replace your own decline reasons[^1]."
   },
   {
    "name": "CFPB circulars 2022-03 and 2023-03",
    "url": "https://www.federalregister.gov/documents/2025/05/12/2025-08286/interpretive-rules-policy-statements-and-advisory-opinions-withdrawal",
    "status": "Withdrawn 12 May 2025",
-   "what": "They said complex algorithms are no excuse for vague reasons[^35]. The guidance is gone; the rule it explained is not[^2][^1]. Don't read the withdrawal as a pass."
+   "what": "They said complex algorithms are no excuse for vague reasons[^34]. The guidance is gone; the rule it explained is not[^2][^1]. Don't read the withdrawal as a pass."
   },
   {
    "name": "Fed SR 26-2 and OCC Bulletin 2026-13, model risk guidance",
    "url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm",
    "status": "Issued 17 Apr 2026; replaced SR 11-7",
-   "what": "Banks of $30 billion or less in assets are generally excluded; where it applies, validate models before first use and document them[^3][^7]. Generative and agentic AI are out of scope[^7], and the OCC dropped its 1997 credit-scoring exam guide[^8]. Smaller lenders still answer for vendor models: outsourcing doesn't reduce a bank's or credit union's responsibility[^40][^42], and that has long covered bought models[^41]."
+   "what": "Banks of $30 billion or less in assets are generally excluded; where it applies, validate models before first use and document them[^3][^7]. Generative and agentic AI are out of scope[^7], and the OCC dropped its 1997 credit-scoring exam guide[^8]. Smaller lenders still answer for vendor models: outsourcing doesn't reduce a bank's or credit union's responsibility[^39][^41], and that has long covered bought models[^40]."
   },
   {
    "name": "EU AI Act, Annex III",
@@ -324,29 +301,29 @@
  ],
  "howToTest": [
   "Pick one loan product and record today's numbers first: approval rate, loss rate, time to decision and share of files reviewed by hand.",
-  "Take your booked loans with known outcomes. Hold out the latest loans old enough to show whether they repaid; that often takes 24 months or more[^43].",
-  "Booked loans can't show how the applicants you declined would have done[^44]. Modelers fill that gap with assumptions, a step called reject inference[^44].",
+  "Take your booked loans with known outcomes. Hold out the latest loans old enough to show whether they repaid; that often takes 24 months or more[^42].",
+  "Booked loans can't show how the applicants you declined would have done[^43]. Modelers fill that gap with assumptions, a step called reject inference[^43].",
   "Fit three models on the same data, inputs and split: a scorecard, an EBM and LightGBM. An EBM (Explainable Boosting Machine) shows each input's effect; LightGBM is stronger but harder to explain.",
   "Compare AUC and KS on the held-out loans. Both measure how well a model separates repayers from defaulters; AUC runs from 0.5, a coin flip, to 1.0, perfect.",
   "Turn each model's output into decline reasons, and check they stay the same when you refit on a new sample.",
   "Price the lift in dollars at your cutoff: the extra approvals you gain and the losses you avoid. That tells you what a better model is worth.",
-  "Run a bias check with fairlearn or your own approval-gap analysis, across the groups fair-lending exams look at. For most non-mortgage loans, Regulation B bars asking applicants' race[^36], so estimate it with BISG, which infers race from surname and address[^37].",
+  "Run a bias check with fairlearn or your own approval-gap analysis, across the groups fair-lending exams look at. For most non-mortgage loans, Regulation B bars asking applicants' race[^35], so estimate it with BISG, which infers race from surname and address[^36].",
   "Pick the simplest model within a point or two of the best. Extra accuracy that you cannot explain costs more than it earns."
  ],
  "buyVsBuild": {
   "buy": "Buy a platform when you have no modelling team, need a decision engine anyway, and are happy to use the vendor's models and data partners. Expect a quote, not a price list[^17][^18][^19].",
-  "build": "Build when your own loan history is your edge. The main scorecard, explainable-model and bias-check software is free and open source[^45][^47][^46], and examiners judge any model by its validation and documentation[^7]. The work is data, validation and reason codes[^33]."
+  "build": "Build when your own loan history is your edge. The main scorecard, explainable-model and bias-check software is free and open source[^44][^46][^45], and examiners judge any model by its validation and documentation[^7]. The work is data, validation and reason codes[^32]."
  },
  "watchOuts": [
-  "A credit report's \"key factors\" list does not count as your decline reasons[^1]. Your model must produce its own[^1][^35].",
-  "SHAP shows which inputs drove a score, but it does not write Regulation B reasons, and some versions miss the true ones[^33][^5]. Group related inputs into a reason-code map that compliance signs off[^33].",
-  "Models trained on past lending data can carry past bias forward[^31][^32]. Check approval gaps before launch and every quarter, with BISG estimates where you can't ask race[^36][^37] and a tool such as fairlearn[^46].",
+  "A credit report's \"key factors\" list does not count as your decline reasons[^1]. Your model must produce its own[^1][^34].",
+  "SHAP shows which inputs drove a score, but it does not write Regulation B reasons, and some versions miss the true ones[^32][^5]. Group related inputs into a reason-code map that compliance signs off[^32].",
+  "Models trained on past lending data can carry past bias forward[^30][^31]. Check approval gaps before launch and every quarter, with BISG estimates where you can't ask race[^35][^36] and a tool such as fairlearn[^45].",
   "Vendor lift numbers such as more approvals are measured on the vendor's chosen data[^17][^27][^28]. Ask for a benchmark on your own loans."
  ],
  "faq": [
   {
    "q": "Is it legal to use AI for credit decisions?",
-   "a": "Yes, under the same rules as any scoring model.[^1][^50] Each declined applicant gets specific reasons that match what the model scored.[^1] The OCC rates machine-learning scoring as the highest fair-lending risk.[^50]"
+   "a": "Yes, under the same rules as any scoring model.[^1][^49] Each declined applicant gets specific reasons that match what the model scored.[^1] The OCC rates machine-learning scoring as the highest fair-lending risk.[^49]"
   },
   {
    "q": "Is AI credit scoring more accurate than a scorecard?",
@@ -354,15 +331,15 @@
   },
   {
    "q": "Can AI credit scoring be biased?",
-   "a": "Yes: models trained on past lending can carry past bias forward.[^31] Credit scores are already 5 to 10% less accurate for minority and low-income borrowers.[^32] Test approval gaps before launch and every quarter.[^46][^37]"
+   "a": "Yes: models trained on past lending can carry past bias forward.[^30] Credit scores are already 5 to 10% less accurate for minority and low-income borrowers.[^31] Test approval gaps before launch and every quarter.[^45][^36]"
   },
   {
    "q": "Do people still make the final call on a loan?",
-   "a": "Yes, for most loans: few lenders let the score decide alone, and files between two cutoffs get a manual review.[^48] In the EU, the people overseeing credit-scoring AI must be able to override it.[^51][^11]"
+   "a": "Yes, for most loans: few lenders let the score decide alone, and files between two cutoffs get a manual review.[^47] In the EU, the people overseeing credit-scoring AI must be able to override it.[^50][^11]"
   },
   {
    "q": "Will AI replace loan officers?",
-   "a": "Not on current evidence: BLS expects loan officer jobs to grow 1% from 2025 to 2035, with about 17,100 openings a year.[^52] Most lenders' software already recommends; loan officers review it and decide.[^52] Among US firms using AI, 66% use it only to help staff; 2% saw AI-related employment fall.[^53]"
+   "a": "Not on current evidence: BLS expects loan officer jobs to grow 1% from 2025 to 2035, with about 17,100 openings a year.[^51] Most lenders' software already recommends; loan officers review it and decide.[^51] Among US firms using AI, 66% use it only to help staff; 2% saw AI-related employment fall.[^52]"
   }
  ],
  "resources": [
@@ -527,11 +504,6 @@
    "name": "Nova Credit, Cash Atlas",
    "url": "https://novacredit.com/cash-atlas",
    "what": "Turns consumer-permissioned bank transactions into risk attributes and scores for thin-file applicants; no price published."
-  },
-  {
-   "name": "FICO, next-generation UltraFICO now available",
-   "url": "https://investors.fico.com/news-releases/news-release-details/next-generation-ultraficor-score-now-available/",
-   "what": "20 May 2026: UltraFICO, FICO score plus Plaid bank data, is generally available."
   },
   {
    "name": "Brookings, AI fair lending policy agenda (2021)",
@@ -703,13 +675,13 @@
  "testTitle": "How do you benchmark an AI credit model before you trust it?",
  "answers": {
   "example": "Lenders feed the application and a credit bureau report into a model that returns a score and an approve-or-decline decision, plus plain-word reasons for any decline[^5][^1]. A credit officer sets the cutoff, and one named person sends each decline letter[^1].",
-  "recipes": "Small lenders should start with a points scorecard. Mid-size lenders with validators can use a stronger model with plain-English reasons; document-heavy lenders should use AI to read files[^16][^7][^34].",
-  "rules": "In the US, Regulation B and the Fair Credit Reporting Act govern decline notices, and Fed SR 26-2 covers model validation at larger banks[^1][^38][^7]. In the EU, the AI Act treats credit scoring as high-risk from 2 Dec 2027[^4][^10].",
-  "benchmark": "Fit a scorecard, an EBM and LightGBM on the same booked loans, compare them on held-out loans, price the lift at your cutoff, and run a bias check[^43][^37]. Pick the simplest model within a point or two of the best.",
-  "what-goes-wrong": "AI credit scoring goes wrong when SHAP output replaces Regulation B reasons, models trained on past lending data carry past bias forward, or vendor lift numbers go untested.[^33][^31][^17]",
-  "something-else": "A lender should pick something else when it has no data science team, many thin-file applicants, or mostly document-reading work[^17][^32][^34]. Those point to a vendor platform, cash-flow data, or document extraction first[^18][^26][^34].",
-  "human-role": "The underwriter keeps each loan decision between the approve and decline cutoffs, and any override, inside rules the chief credit officer sets[^48][^51]. Compliance owns each decline letter, and an independent validator checks the model before first use[^1][^7].",
-  "team-after": "After AI scores the file, underwriters work the gray zone and overrides, credit officers review a monthly override report, compliance tests overrides for fair lending, and modelers watch for drift[^48][^43][^49][^7].",
-  "buy-or-build": "Buy a platform when you have no modelling team and need a decision engine anyway. Build your own model when your loan history is your edge[^17][^18][^7]. The scorecard, explainable-model and bias-check software for building is free and open source[^45][^47][^46]."
+  "recipes": "Small lenders should start with a points scorecard. Mid-size lenders with validators can use a stronger model with plain-English reasons; document-heavy lenders should use AI to read files[^16][^7][^33].",
+  "rules": "In the US, Regulation B and the Fair Credit Reporting Act govern decline notices, and Fed SR 26-2 covers model validation at larger banks[^1][^37][^7]. In the EU, the AI Act treats credit scoring as high-risk from 2 Dec 2027[^4][^10].",
+  "benchmark": "Fit a scorecard, an EBM and LightGBM on the same booked loans, compare them on held-out loans, price the lift at your cutoff, and run a bias check[^42][^36]. Pick the simplest model within a point or two of the best.",
+  "what-goes-wrong": "AI credit scoring goes wrong when SHAP output replaces Regulation B reasons, models trained on past lending data carry past bias forward, or vendor lift numbers go untested.[^32][^30][^17]",
+  "something-else": "A lender should pick something else when it has no data science team, many thin-file applicants, or mostly document-reading work[^17][^31][^33]. Those point to a vendor platform, cash-flow data, or document extraction first[^18][^26][^33].",
+  "human-role": "The underwriter keeps each loan decision between the approve and decline cutoffs, and any override, inside rules the chief credit officer sets[^47][^50]. Compliance owns each decline letter, and an independent validator checks the model before first use[^1][^7].",
+  "team-after": "After AI scores the file, underwriters work the gray zone and overrides, credit officers review a monthly override report, compliance tests overrides for fair lending, and modelers watch for drift[^47][^42][^48][^7].",
+  "buy-or-build": "Buy a platform when you have no modelling team and need a decision engine anyway. Build your own model when your loan history is your edge[^17][^18][^7]. The scorecard, explainable-model and bias-check software for building is free and open source[^44][^46][^45]."
  }
 }

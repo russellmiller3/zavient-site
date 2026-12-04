@@ -1,7 +1,7 @@
 {
   "title": "Custom AI solutions: what should you walk away with?",
-  "seoTitle": "Custom AI Solutions: 9 Model Costs & Build vs Buy (2026)",
-  "description": "76% of AI uses are bought, not built, and 50,000 retrieval queries cost $35 to $1,400/mo across 9 models. See when custom pays and how to test first.",
+  "seoTitle": "Custom AI Solutions: Token Costs & Build vs Buy (2026)",
+  "description": "76% of AI uses are bought, not built, and 50,000 retrieval queries cost $35 to $700/mo on Anthropic and OpenAI models. See when custom pays and how to test.",
   "type": "consulting",
   "templateVersion": 1,
   "topic": "Custom AI solutions",
@@ -11,26 +11,26 @@
   "verdict": [
     "Buy the AI model. Build only the part that holds your own data and workflow.[^4][^3]",
     "Bought or partnered tools reached deployment about 67% of the time[^2], twice the internal-build rate, in one MIT study.[^1]",
-    "Custom usually means search over your own documents, not training a model. Search beats retraining for adding facts.[^5][^24]",
-    "Usage is cheap: $35 to $1,400 a month for 50,000 questions in our check. Upkeep is the hard part.[^17][^30]",
-    "Get it in writing: you own the prompts, test cases, search index, tuned models and code.[^13][^36]"
+    "Custom usually means search over your own documents, not training a model. Search beats retraining for adding facts.[^5][^20]",
+    "Usage is cheap: $35 to $700 a month for 50,000 questions in our check. Upkeep is the hard part.[^15][^26]",
+    "Get it in writing: you own the prompts, test cases, search index, tuned models and code.[^13][^32]"
   ],
   "onPage": [],
   "headings": {},
-  "summary": "Custom AI solutions connect a bought model to your own data, rules and software, so AI drafts, finds and extracts from your documents.[^5][^6] Your staff check and decide.[^10] Testing on your own cases and planning upkeep make or break it.[^23][^30]",
+  "summary": "Custom AI solutions connect a bought model to your own data, rules and software, so AI drafts, finds and extracts from your documents.[^5][^6] Your staff check and decide.[^10] Testing on your own cases and planning upkeep make or break it.[^19][^26]",
   "walkAway": [
     "You should leave with a build-or-buy call, a 3-year cost sheet, a test set from your files, an ownership contract and a named owner.[^3][^9]",
     "A written build, buy or leave-it call for each use, with the off-the-shelf option tested first. Most AI uses at large firms are now bought, not built.[^3][^4]",
-    "A 3-year cost sheet: build, AI usage at dated list prices, upkeep and model changes. Gartner warns AI cost estimates can be off by 500% to 1,000%.[^9][^25]",
-    "A test set of 20 to 50 real cases from your files, with today's results and a pass mark agreed before any demo.[^23][^12]",
-    "A contract that says you own the prompts, test cases, search index, any tuned model and the code, and can take them with you.[^13][^36][^37]",
+    "A 3-year cost sheet: build, AI usage at dated list prices, upkeep and model changes. Gartner warns AI cost estimates can be off by 500% to 1,000%.[^9][^21]",
+    "A test set of 20 to 50 real cases from your files, with today's results and a pass mark agreed before any demo.[^19][^12]",
+    "A contract that says you own the prompts, test cases, search index, any tuned model and the code, and can take them with you.[^13][^32][^33]",
     "A named owner who reruns the tests every month and whenever the vendor changes or retires a model.[^10][^12]"
   ],
   "humanRole": [
     "Your people make the go or no-go call, set the right answers, settle ownership and approve customer-facing answers.[^10][^14]",
     "The COO or process owner owns the result and makes the go or no-go call. NIST asks for checks by people who did not build the system.[^10]",
-    "A domain reviewer, such as the controller or an ops lead, sets the right answers and spot-checks output. Model makers say human judgment should calibrate any automated scoring.[^12][^23]",
-    "Your legal or contracts lead settles who owns data, outputs and any model tuned on your data before signing.[^13][^37] If the use is high-risk under EU rules, like hiring or credit, heavy changes can make your firm the legal provider.[^11]",
+    "A domain reviewer, such as the controller or an ops lead, sets the right answers and spot-checks output. Model makers say human judgment should calibrate any automated scoring.[^12][^19]",
+    "Your legal or contracts lead settles who owns data, outputs and any model tuned on your data before signing.[^13][^33] If the use is high-risk under EU rules, like hiring or credit, heavy changes can make your firm the legal provider.[^11]",
     "Your firm stays liable for what its AI tells customers, so a named person approves customer-facing answers at launch.[^14]"
   ],
   "recipes": [
@@ -44,7 +44,7 @@
         "Domain reviewer: grade answers against the test set and sign off",
         "Ops lead: go live in one team first, then rerun the test set monthly"
       ],
-      "cost": "Our check: $35 to $1,400 a month in AI usage for 50,000 questions.[^15][^17] A search index on Pinecone, a hosted search service, has a $50 monthly minimum on its Standard plan.[^21][^22]"
+      "cost": "Our check: $35 to $700 a month in AI usage for 50,000 questions across Anthropic and OpenAI models.[^15][^16] A small search index adds minor storage and query fees, staying well under enterprise minimums.[^18]"
     },
     {
       "name": "2. Pulling fields from documents into your system (batch work)",
@@ -55,23 +55,23 @@
         "Reviewer: check low-confidence fields before anything posts",
         "Controller: approve go-live once accuracy meets the agreed mark"
       ],
-      "cost": "Our check: $3 (batch) to $240 a month in AI usage for 10,000 documents.[^15][^17] Labelling, review time and the link into your system cost more than the tokens.[^30]"
+      "cost": "Our check: $3 (batch) to $120 a month in AI usage for 10,000 documents.[^15][^16] Labelling, review time and the link into your system cost more than the tokens.[^26]"
     },
     {
       "name": "3. Tuning a model for format or sorting (only with many labelled examples)",
-      "when": "Pick this for a stable task, like sorting tickets or a fixed output format, with many labelled past examples. Do not tune it to learn facts; retrieval does that better.[^6][^24]",
+      "when": "Pick this for a stable task, like sorting tickets or a fixed output format, with many labelled past examples. Do not tune it to learn facts; retrieval does that better.[^6][^20]",
       "flow": [
         "Ops lead: collect labelled past examples and hold some back for testing",
         "Developer: tune a small model and compare it with the untuned one",
         "Reviewer: check results on the held-back cases",
         "Ops lead: plan a re-tune for when the base model retires"
       ],
-      "cost": "OpenAI lists $5 to $25 per million training tokens, but it has closed fine-tuning to new customers.[^16] The bigger costs are labelling data and re-tuning after model retirements.[^26][^25]"
+      "cost": "OpenAI lists $5 to $25 per million training tokens, but it has closed fine-tuning to new customers.[^16] The bigger costs are labelling data and re-tuning after model retirements.[^22][^21]"
     }
   ],
   "ownData": {
     "title": "What does a custom AI workload cost to run each month?",
-    "intro": "About $35 to $1,400 a month for 50,000 questions by our math, depending on the model, at list prices read 26 Nov 2026.[^15][^16][^17] We priced two typical workloads on 9 models from 4 providers; a token, the unit AI is billed in, is about three-quarters of a word.[^18][^20] Worked example: 50,000 questions make 250 million tokens in, $500 at $2 per million, plus 20 million out, $200 at $10: $700 a month.",
+    "intro": "About $35 to $700 a month for 50,000 questions by our math, depending on the model, at list prices read 26 Nov 2026.[^15][^16] We priced two typical workloads on four Anthropic and OpenAI models; a token, the unit AI is billed in, is about three-quarters of a word.[^17] Worked example: 50,000 questions make 250 million tokens in, $500 at $2 per million, plus 20 million out, $200 at $10: $700 a month.",
     "headers": [
       "Model (list price per million tokens, in / out)",
       "10,000 documents a month (3,500 tokens in, 500 out each)",
@@ -102,57 +102,27 @@
         "$120, or $60 by batch",
         "$700",
         "$25,200"
-      ],
-      [
-        "Google Gemini 3.5 Flash-Lite ($0.30 / $2.50)[^17]",
-        "$23, or $12 by batch",
-        "$125",
-        "$4,500"
-      ],
-      [
-        "Google Gemini 3.8 Flash ($0.75 / $3.75 to 31 Dec 2026; $1.50 / $7.50 from 1 Jan 2027)[^17]",
-        "$45, then $90; half by batch",
-        "$263, then $525",
-        "$18,900 at the 2027 price"
-      ],
-      [
-        "Google Gemini 4 Argon ($2 / $10 to 30 Nov 2026; $4 / $20 from 1 Dec 2026)[^17]",
-        "$120, then $240; half by batch",
-        "$700, then $1,400",
-        "$50,400 at the December price"
-      ],
-      [
-        "Mistral Small 4 ($0.15 / $0.60)[^18]",
-        "$8, or $4 by batch",
-        "$50",
-        "$1,782"
-      ],
-      [
-        "Mistral Large 4 ($0.70 / $2.10[^18], the higher of two official prices[^19])",
-        "$35, or $18 by batch",
-        "$217",
-        "$7,812"
       ]
     ],
-    "note": "Standard US list prices before tax, discounts and caching; token counts are our estimates, and the 3-year column assumes flat prices, which Google already breaks.[^20][^17] Excludes reasoning tokens, hosting, the search index, engineering and review time, and tests no quality: a cheap model may fail your test. Mistral's two official pages disagree on Large 4, so we used the higher; Google rows are the Gemini Developer API (application programming interface) paid tier.[^18][^19]"
+    "note": "Standard US list prices before tax, discounts and caching; token counts are our estimates, and the 3-year column assumes flat prices.[^17] Excludes reasoning tokens, hosting, the search index, engineering and review time, and tests no quality: a cheap model may fail your test."
   },
   "watchOuts": [
     "Most stall from building what could be bought, messy documents, model changes, unnoticed quality slips, weak contracts and cost surprises at volume.[^1][^8] Each fix is below.",
     "Building what you could buy. Internal builds reached daily use about half as often as partnered ones, so test the off-the-shelf option on the same cases first.[^1][^4]",
     "Messy or scattered documents. Most firms (63%) lack or are unsure of AI-ready data practices, so test on 50 real records before you build.[^8][^6]",
-    "Model retirements and price changes break the build. Two Google prices we checked double, on 1 Dec 2026 and 1 Jan 2027; vendors retire models on 2 to 6 months' notice.[^17][^25][^26][^27]",
-    "Quality slips without anyone noticing. Quality decayed over time in 91% of 128 model and dataset pairs in one study[^28], so rerun your test set monthly.[^29]",
-    "A contract that leaves the build with the vendor. Government buying guides say settle ownership, data rights and exit terms before signing.[^13][^36]",
+    "Model retirements and price changes break the build: vendors retire models on 2 weeks to 6 months' notice.[^22] Anthropic gives at least 60 days, while Google moves some aliases to newer priced tiers.[^21][^23]",
+    "Quality slips without anyone noticing. Quality decayed over time in 91% of 128 model and dataset pairs in one study[^24], so rerun your test set monthly.[^25]",
+    "A contract that leaves the build with the vendor. Government buying guides say settle ownership, data rights and exit terms before signing.[^13][^32]",
     "Cost surprises at full volume. Gartner warns cost estimates can be off by 500% to 1,000%, so price the pilot at real volume, not demo volume.[^9]"
   ],
   "howToTest": [
-    "Judge them by a test on your own cases: a pass mark set before the demo, run against an off-the-shelf tool and today's process.[^12][^23]",
-    "Write the pass mark before any demo, such as the share of fields that must be right, and require every answer to cite its source.[^38][^12]",
-    "Pull 20 to 50 real cases from your files, messy ones included, and keep them from the vendor until test day.[^23][^12]",
-    "Have two staff mark the right answers on their own, and drop cases they disagree on.[^23]",
+    "Judge them by a test on your own cases: a pass mark set before the demo, run against an off-the-shelf tool and today's process.[^12][^19]",
+    "Write the pass mark before any demo, such as the share of fields that must be right, and require every answer to cite its source.[^34][^12]",
+    "Pull 20 to 50 real cases from your files, messy ones included, and keep them from the vendor until test day.[^19][^12]",
+    "Have two staff mark the right answers on their own, and drop cases they disagree on.[^19]",
     "Run the custom build, an off-the-shelf tool and today's process on the same cases.[^10][^7]",
-    "Run each case more than once, since AI answers vary from run to run.[^23]",
-    "Ask the vendor in writing how they tested any accuracy claim, and on what data. The FTC has acted against AI accuracy claims made without solid evidence.[^39][^40]",
+    "Run each case more than once, since AI answers vary from run to run.[^19]",
+    "Ask the vendor in writing how they tested any accuracy claim, and on what data. The FTC has acted against AI accuracy claims made without solid evidence.[^35][^36]",
     "Measure cost per case at your real volume, not just accuracy.[^9]",
     "Price the lift in dollars: minutes saved x cases a month x loaded cost per minute (pay plus benefits). Subtract AI usage and upkeep.",
     "Rerun the same set every month after go-live and whenever the model changes.[^12][^10]"
@@ -160,7 +130,7 @@
   "faq": [
     {
       "q": "How much does custom AI development cost?",
-      "a": "AI projects reviewed on Clutch typically cost $10,000 to $49,999, and average about $120,600 over 10 months.[^41] Gartner puts an enterprise custom app at $750,000 to $1 million upfront; model usage ran just $35 to $1,400 a month in our check.[^42][^15][^17] Building, data preparation, testing and upkeep are the big costs, so ask for each priced separately.[^30][^9]"
+      "a": "Gartner puts an enterprise custom app at $750,000 to $1 million upfront, against $100,000 to $200,000 for buying licenses.[^37] Model usage ran $35 to $700 a month in our check.[^15][^16] Building, data preparation, testing and upkeep are the big costs, so ask for each priced separately.[^26][^9]"
     },
     {
       "q": "Can I create my own custom AI?",
@@ -168,11 +138,11 @@
     },
     {
       "q": "Should we fine-tune on our documents or use RAG?",
-      "a": "Use RAG (retrieval-augmented generation: search that hands the AI the right passages). It beat fine-tuning (further training the model on your examples) for adding facts in a Microsoft study.[^24][^5] RAG also cites its sources; tune only for format or sorting.[^5][^6]"
+      "a": "Use RAG (retrieval-augmented generation: search that hands the AI the right passages). It beat fine-tuning (further training the model on your examples) for adding facts in a Microsoft study.[^20][^5] RAG also cites its sources; tune only for format or sorting.[^5][^6]"
     },
     {
       "q": "Does the AI vendor train on our data, and who owns the output?",
-      "a": "No, not on paid business plans: Anthropic and OpenAI don't train on your content, and their terms say you own the outputs.[^31][^32][^33] Google's paid Gemini tier isn't used for training, but its free tier may be, so keep confidential files off it.[^35][^34]"
+      "a": "No, not on paid business plans: Anthropic and OpenAI don't train on your content, and their terms say you own the outputs.[^27][^28][^29] Google's paid Gemini tier isn't used for training, but its free tier may be, so keep confidential files off it.[^31][^30]"
     },
     {
       "q": "Should we build, buy or assemble AI solutions for our business?",
@@ -223,13 +193,13 @@
       "source": "MIT NANDA, Jul 2025"
     },
     {
-      "num": "$35 to $1,400",
-      "label": "Monthly AI usage cost of 50,000 retrieval questions across 9 models, by our math.[^15][^16][^17][^18]",
+      "num": "$35 to $700",
+      "label": "Monthly AI usage cost of 50,000 retrieval questions across four Anthropic and OpenAI models, by our math.[^15][^16]",
       "source": "Zavient price check, 26 Nov 2026"
     },
     {
       "num": "91%",
-      "label": "Share of 128 model and dataset pairs whose quality decayed over time.[^28]",
+      "label": "Share of 128 model and dataset pairs whose quality decayed over time.[^24]",
       "source": "Scientific Reports, 2022"
     },
     {
@@ -325,29 +295,9 @@
       "what": "Per million tokens, standard: gpt-6-luna $0.10 in, $0.50 out; gpt-6.2-sol $2 in, $10 out; batch prices are half (50% off); fine-tuning gpt-4.1 $25 and gpt-4.1-mini $5 per million training tokens; fine-tuning is now closed to new users. Read 26 Nov 2026."
     },
     {
-      "name": "Google, Gemini Developer API pricing, read 26 Nov 2026",
-      "url": "https://aistudio.google.com/docs/pricing",
-      "what": "Paid tier, per million tokens: Gemini 3.5 Flash-Lite $0.30 in, $2.50 out; 3.8 Flash $0.75/$3.75 to 31 Dec 2026, then $1.50/$7.50; 4 Argon $2/$10 to 30 Nov 2026, then $4/$20; batch 50% off. Read 26 Nov 2026."
-    },
-    {
-      "name": "Mistral AI docs, pricing, read 26 Nov 2026",
-      "url": "https://docs.mistral.ai/inference/pricing",
-      "what": "Per million tokens: Mistral Small 4 $0.15 in, $0.60 out; Mistral Large 4 $0.70 in, $2.10 out. Read 26 Nov 2026."
-    },
-    {
-      "name": "Mistral AI, pricing page, read 26 Nov 2026",
-      "url": "https://mistral.ai/pricing",
-      "what": "Lists Mistral Large at $0.50 in, $1.50 out per million tokens, lower than the docs page; batch at 50% off. Read 26 Nov 2026."
-    },
-    {
       "name": "OpenAI Help Center, What are tokens and how to count them",
       "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
       "what": "One token is about three-quarters of a word; 100 tokens is about 75 words; counts differ by model and language; reasoning tokens bill as output."
-    },
-    {
-      "name": "Pinecone, pricing, read 26 Nov 2026",
-      "url": "https://www.pinecone.io/pricing",
-      "what": "Vendor price list: Standard plan $50 a month minimum; storage $0.33 per GB a month; reads $16 to $18 per million read units."
     },
     {
       "name": "Pinecone docs, Understanding cost, read 26 Nov 2026",
@@ -445,11 +395,6 @@
       "what": "US regulator: there is no AI exemption from existing law; actions against AI claims made without testing."
     },
     {
-      "name": "Clutch, AI development pricing guide (read 26 Nov 2026)",
-      "url": "https://clutch.co/developers/artificial-intelligence/pricing",
-      "what": "From client reviews on Clutch: AI development projects typically cost $10,000 to $49,999; the average project cost is $120,594.55 (about $120,600) and the typical timeline is 10 months. Read 26 Nov 2026."
-    },
-    {
       "name": "Communications of the ACM, GenAI: The Buy vs. Build Solution (20 Oct 2025)",
       "url": "https://cacm.acm.org/news/genai-the-buy-vs-build-solution",
       "what": "Reports Gartner's enterprise cost figures: a custom generative AI app costs $750,000 to $1 million upfront; buying licences $100,000 to $200,000; training a model from scratch $8 million to $20 million."
@@ -496,11 +441,11 @@
   ],
   "updated": "2026-11-26",
   "answers": {
-    "walk-away": "Leave with a written build or buy call for each use, a 3-year cost sheet, a test set of real cases, an ownership contract and a named owner.[^3][^9][^23][^13][^10]",
+    "walk-away": "Leave with a written build or buy call for each use, a 3-year cost sheet, a test set of real cases, an ownership contract and a named owner.[^3][^9][^19][^13][^10]",
     "human-role": "The COO or process owner makes the go or no-go call, a domain reviewer spot-checks output, and a named person approves customer-facing answers.[^10][^12][^14]",
     "recipes": "Custom AI work takes three common shapes: answers from your own documents, pulling fields from documents into your system, or tuning a model for format or sorting.[^5][^15][^6]",
-    "what-goes-wrong": "Pilots stall when firms build what they could buy, start with messy documents, or stop testing as models change and quality slips.[^1][^8][^25][^28]",
-    "benchmark": "Write a pass mark before any demo, pull 20 to 50 real cases from your files, and run the build, an off-the-shelf tool and today's process on the same cases.[^38][^23][^10]",
+    "what-goes-wrong": "Pilots stall when firms build what they could buy, start with messy documents, or stop testing as models change and quality slips.[^1][^8][^21][^24]",
+    "benchmark": "Write a pass mark before any demo, pull 20 to 50 real cases from your files, and run the build, an off-the-shelf tool and today's process on the same cases.[^34][^19][^10]",
     "something-else": "Don't hire help when a rule or no-code tool does the job, bought seats cover drafting and search, or your ERP or CRM already has AI built in.[^7][^3][^4]"
   },
   "sourceCheck": {
@@ -508,10 +453,10 @@
     "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
     "checked": 2,
     "fixed": [
-      "2026-11-28 padding cleanup, ownData.rows[8][0]: moved [^19] (Mistral pricing page, $0.50/$1.50) off $0.70/$2.10 to the two-official-prices clause",
-      "2026-11-28 padding cleanup, watchOuts[4]: moved [^29] (Chen et al.: calls for monitoring) off 91% to the rerun-monthly clause",
-      "Independent check 28 Nov: source [^2] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio",
-      "Independent check 28 Nov: verdict[1]: Fortune [^2] no longer backs \"twice\" (its note is now the canonical one): it now carries the 67% it states; MIT carries \"twice\"; \"reached daily use\" now \"reached deployment\", the report's measure"
+      "2026-11-28 padding cleanup, ownData.rows[8][0]: moved fn-19 (Mistral pricing page, $0.50/$1.50) off $0.70/$2.10 to the two-official-prices clause",
+      "2026-11-28 padding cleanup, watchOuts[4]: moved fn-29 (Chen et al.: calls for monitoring) off 91% to the rerun-monthly clause",
+      "Independent check 28 Nov: source fn-2 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio",
+      "Independent check 28 Nov: verdict[1]: Fortune fn-2 no longer backs \"twice\" (its note is now the canonical one): it now carries the 67% it states; MIT carries \"twice\"; \"reached daily use\" now \"reached deployment\", the report's measure"
     ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "title": "AI in procurement: can it cut supplier costs with buyers in charge?",
-  "seoTitle": "AI in Procurement: Supplier Costs, Accuracy & 7 Tools",
-  "description": "Suppliers take 54.6% of manufacturing revenue and 79.7% at wholesalers; one bot pilot saved 1.5% on tail spend. Compare 7 tools, prices and accuracy.",
+  "seoTitle": "AI in Procurement: Spend, Quote & Control Guide (2026)",
+  "description": "Suppliers take 54.6% of manufacturing revenue and 79.7% at wholesalers; one bot pilot saved 1.5% on tail spend. See accuracy, controls and payback.",
   "type": "usecase",
   "templateVersion": 1,
   "topic": "AI in procurement",
@@ -13,7 +13,7 @@
     "Suppliers take about 55 cents of each manufacturing revenue dollar, so a better price beats faster paperwork.[^3][^4]",
     "Spend classifiers lose accuracy on new suppliers and deep category levels, so test on suppliers they've never seen.[^5][^6]",
     "Walmart's bot saved 1.5% with small, unnegotiated suppliers in its pilot. Count it on that tail, not total spend.[^7][^8]",
-    "Start with AI quote comparison, tested on your past quotes. Tool prices run $499 a month to $50,000 a year.[^9][^10]"
+    "Start with AI quote comparison on your past quotes, paired with free OFAC and export screening before buying any suite.[^21][^22]"
   ],
   "onPage": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "to": "table-1",
-      "text": "Seven procurement tools: what each does and what it costs"
+      "text": "Four procurement layers: what AI handles and what buyers keep"
     },
     {
       "to": "own-data",
@@ -56,107 +56,77 @@
     "buy-or-build": "Should you buy procurement AI or build it?",
     "something-else": "When should a buying team pick something else?"
   },
-  "summary": "AI in procurement takes the first pass on buying paperwork: it sorts spend into categories, compares quotes and contracts, and screens suppliers.[^1][^11] Buyers still pick suppliers and negotiate.[^2] It works only as well as your item descriptions and supplier records.[^12][^5]",
+  "summary": "AI in procurement takes the first pass on buying paperwork: it sorts spend into categories, compares quotes and contracts, and screens suppliers.[^1][^10] Buyers still pick suppliers and negotiate.[^2] It works only as well as your item descriptions and supplier records.[^11][^5]",
   "answers": {
-    "human-role": "The buyer picks the supplier, the head of procurement owns the category list, compliance clears every sanctions match by hand, and the controller keeps PO approval limits.[^8][^6][^15][^16][^13]",
-    "team-after": "Buyers negotiate with small suppliers they never had time for, trace sub-tier suppliers, and clear the exceptions the AI could not handle.[^7][^16][^14]",
-    "example": "AI reads all three quotes, puts them on one cost per piece with tooling and freight, and flags gaps such as a wrong drawing revision. The buyer decides.[^22]",
-    "recipes": "One to three buyers: a business AI assistant on the PO export. Three to ten: a purchasing tool with AI built in; many custom parts: your own classifier.[^39][^9][^12]",
-    "rules": "Trade and competition rules apply rather than any AI-specific law: OFAC sanctions, the Uyghur Forced Labor Prevention Act, Commerce export limits and antitrust limits on shared price data.[^15][^16][^45][^46]",
-    "benchmark": "Score the tool on your own past POs and quotes against your best buyer's answers, testing on suppliers it has never seen, before any contract.[^49][^12]",
-    "what-goes-wrong": "AI in procurement goes wrong when it trusts supplier documents too much, fails on new suppliers, misreads contract terms, misses screening matches or gets its savings overclaimed.[^13][^12][^34][^15][^49]",
-    "something-else": "Pick something else when a few buyers place every order, you only need sanctions screening, or your vendor and item data is too messy to classify.[^57][^23][^12]"
+    "human-role": "The buyer picks the supplier, the head of procurement owns the category list, compliance clears every sanctions match by hand, and the controller keeps PO approval limits.[^8][^6][^14][^15][^12]",
+    "team-after": "Buyers negotiate with small suppliers they never had time for, trace sub-tier suppliers, and clear the exceptions the AI could not handle.[^7][^15][^13]",
+    "example": "AI reads all three quotes, puts them on one cost per piece with tooling and freight, and flags gaps such as a wrong drawing revision. The buyer decides.[^21]",
+    "recipes": "One to three buyers: a business AI assistant on the ERP export. Three to ten: intake and quote checks wired into your ERP; many custom parts: your own classifier.[^33][^51][^11]",
+    "rules": "Trade and competition rules apply rather than any AI-specific law: OFAC sanctions, the Uyghur Forced Labor Prevention Act, Commerce export limits and antitrust limits on shared price data.[^14][^15][^39][^40]",
+    "benchmark": "Score the tool on your own past POs and quotes against your best buyer's answers, testing on suppliers it has never seen, before any contract.[^43][^11]",
+    "what-goes-wrong": "AI in procurement goes wrong when it trusts supplier documents too much, fails on new suppliers, misreads contract terms, misses screening matches or gets its savings overclaimed.[^12][^11][^28][^14][^43]",
+    "something-else": "Pick something else when a few buyers place every order, you only need sanctions screening, or your vendor and item data is too messy to classify.[^51][^22][^11]",
+    "table-1": "Quote comparison, spend classification, sanctions screening and intake routing each keep supplier selection, match clearance and PO approvals with your buying team.[^21][^6][^14][^12]"
   },
   "humanRole": [
-    "Buyer or category manager keeps the decision: picks the supplier, sets negotiation limits and signs every award.[^8][^2] OWASP, the open web security project, advises human approval of high-risk actions by AI that reads outside documents.[^13]",
-    "Head of procurement: owns the category list the AI sorts into and the queue of lines it is unsure of.[^6] Queensland's government classifier sends low-confidence lines to expert reviewers.[^14]",
-    "Compliance or operations lead: clears every sanctions or forced-labour match by hand.[^15][^16] Treasury's sanctions office (OFAC) names stale screening software and missed spellings among root causes of violations.[^15]",
-    "Controller: keeps purchase order (PO) approval limits, and the AI never releases a PO or payment.[^13] No US law requires this split for private firms; it follows OWASP and Institute for Supply Management (ISM) ethics practice.[^13][^17]"
+    "Buyer or category manager keeps the decision: picks the supplier, sets negotiation limits and signs every award.[^8][^2] OWASP, the open web security project, advises human approval of high-risk actions by AI that reads outside documents.[^12]",
+    "Head of procurement: owns the category list the AI sorts into and the queue of lines it is unsure of.[^6] Queensland's government classifier sends low-confidence lines to expert reviewers.[^13]",
+    "Compliance or operations lead: clears every sanctions or forced-labour match by hand.[^14][^15] Treasury's sanctions office (OFAC) names stale screening software and missed spellings among root causes of violations.[^14]",
+    "Controller: keeps purchase order (PO) approval limits, and the AI never releases a PO or payment.[^12] No US law requires this split for private firms; it follows OWASP and Institute for Supply Management (ISM) ethics practice.[^12][^16]"
   ],
   "teamAfter": [
     "Buyers negotiate with small suppliers they never had time for. Walmart had left about 20% of its suppliers on cookie-cutter, unnegotiated terms.[^7][^8]",
-    "Buyers trace sub-tier suppliers and qualify second sources. Forced-labour import rules count any input, so importers must map their supply chains.[^16][^18]",
-    "Buyers clear exceptions: lines the AI could not classify, quote fields it could not read and screening matches to check.[^14][^19]",
-    "The same team absorbs more work: one benchmark study expects procurement workload up 8% in 2026 with flat staffing.[^20] Among US firms where AI changed tasks, 66% use it only to help staff.[^21]"
+    "Buyers trace sub-tier suppliers and qualify second sources. Forced-labour import rules count any input, so importers must map their supply chains.[^15][^17]",
+    "Buyers clear exceptions: lines the AI could not classify, quote fields it could not read and screening matches to check.[^13][^18]",
+    "The same team absorbs more work: one benchmark study expects procurement workload up 8% in 2026 with flat staffing.[^19] Among US firms where AI changed tasks, 66% use it only to help staff.[^20]"
   ],
   "example": {
-    "input": "AI reads all three quotes, puts them on one cost per piece, tooling and freight included, and lists what each leaves out; the buyer decides.[^22] Illustrative: a 150-person metal shop asks for quotes on a laser-cut stainless bracket, 2,000 a year, drawing revision C. Back come three PDF quotes in different layouts, one price in an email body and last year's PO history.",
-    "output": "One table: price at each break, minimum order, tooling, lead time, freight, payment terms, validity and drawing revision, each with its source page.[^22] Flags: Supplier B quoted revision B, Supplier C left freight blank, and no supplier matched the sanctions or screening lists.[^23][^24] The buyer asks B to requote, calls C about freight and picks the award."
+    "input": "AI reads all three quotes, puts them on one cost per piece, tooling and freight included, and lists what each leaves out; the buyer decides.[^21] Illustrative: a 150-person metal shop asks for quotes on a laser-cut stainless bracket, 2,000 a year, drawing revision C. Back come three PDF quotes in different layouts, one price in an email body and last year's PO history.",
+    "output": "One table: price at each break, minimum order, tooling, lead time, freight, payment terms, validity and drawing revision, each with its source page.[^21] Flags: Supplier B quoted revision B, Supplier C left freight blank, and no supplier matched the sanctions or screening lists.[^22][^23] The buyer asks B to requote, calls C about freight and picks the award."
   },
   "tables": [
     {
-      "title": "Which procurement tools have AI, and what do they cost?",
-      "intro": "Five of these seven tools publish some price, from $499 a month to $50,000 a year.[^9][^10] We read each vendor's own pricing page or AWS Marketplace listing on 26 Nov 2026.[^25][^26] Vendor claims are marked as the vendor's.",
+      "title": "Where does AI fit in your procurement stack?",
+      "intro": "Most buying teams start inside their existing ERP (enterprise resource planning) or productivity suite before adding custom classification or screening.[^51][^33] Each layer keeps purchase order (PO) awards and sanctions sign-off with your staff.[^12][^14]",
       "headers": [
-        "Tool",
-        "What it does",
-        "Price",
-        "Worth knowing"
+        "Workflow layer",
+        "What AI handles",
+        "Control your team keeps"
       ],
       "rows": [
         {
-          "name": "Precoro",
+          "name": "Quote comparison",
           "cells": [
-            "Purchase requests, POs and approvals for mid-size teams[^9]",
-            "Core from $499 a month; Automation $999 a month, billed annually[^9]",
-            "AI agents and document reading sit in the $999 plan[^9]"
+            "Extracts line prices, tooling, freight and drawing revisions from varied PDFs[^21]",
+            "Buyer resolves missing fields and picks the supplier award[^21][^8]"
           ]
         },
         {
-          "name": "ProcureDesk",
+          "name": "Spend classification",
           "cells": [
-            "Purchase-to-pay for mid-size firms[^26]",
-            "$830 a month for 10 users; $1,250 for 20 users[^26]",
-            "Extra users $20 each a month[^26]"
+            "Suggests two-level spend categories on historical ERP PO lines[^6][^11]",
+            "Head of procurement owns the category list and clears low-confidence lines[^6][^13]"
           ]
         },
         {
-          "name": "Procurify",
+          "name": "Sanctions and trade screening",
           "cells": [
-            "Spend requests, POs and budgets[^27]",
-            "Not published; quote only[^27]",
-            "Modular, so the quote depends on add-ons[^27]"
+            "Runs fuzzy name matching across OFAC and forced-labour screening lists[^18][^15]",
+            "Compliance lead clears every match by hand and traces sub-tier inputs[^14][^17]"
           ]
         },
         {
-          "name": "Ramp",
+          "name": "PO intake and prompt-injection guards",
           "cells": [
-            "Company cards with a procurement add-on[^28]",
-            "Plus $15 per user a month plus a platform fee; procurement add-on quoted[^28]",
-            "Says AI intake is included (vendor claim)[^28]"
-          ]
-        },
-        {
-          "name": "Zip",
-          "url": "https://aws.amazon.com/marketplace/pp/prodview-j2s4mnuf7v7zk",
-          "cells": [
-            "One front door for purchase requests, routed to reviewers[^25]",
-            "$75,000 for a 12-month pilot, 100 active users and 1 workflow[^25]",
-            "Prepaid, no refund, per the AWS listing[^25]"
-          ]
-        },
-        {
-          "name": "Coupa",
-          "url": "https://aws.amazon.com/marketplace/pp/prodview-6m4z7clvco2aa",
-          "cells": [
-            "Full source-to-pay suite[^10]",
-            "From $50,000 a year on 3- or 5-year terms[^10]",
-            "Larger deals by custom private offer[^10]"
-          ]
-        },
-        {
-          "name": "Pactum",
-          "cells": [
-            "AI agent that negotiates with tail suppliers[^29]",
-            "Not published; priced by revenue band[^29]",
-            "Says it typically serves firms above $250M of revenue (vendor)[^29]"
+            "Flags hidden text in supplier bids and routes purchase requests within budget limits[^12][^46]",
+            "Controller keeps PO approval limits; AI never releases a PO or payment[^12]"
           ]
         }
       ]
     },
     {
       "title": "How accurate is AI on procurement data?",
-      "intro": "AI is accurate on clean, familiar data and much weaker on new suppliers and messy text.[^30][^5] Journal and regulator studies sit beside a preprint and a vendor result, each marked.[^19][^31]",
+      "intro": "AI is accurate on clean, familiar data and much weaker on new suppliers and messy text.[^24][^5] Journal and regulator studies sit beside a preprint and a vendor result, each marked.[^18][^25]",
       "headers": [
         "Study",
         "Task",
@@ -166,15 +136,15 @@
         {
           "name": "Government spend to UN product codes (UNSPSC), journal, 2024",
           "cells": [
-            "Spend classification on a clean set[^30]",
-            "93% and 92% accuracy[^30]"
+            "Spend classification on a clean set[^24]",
+            "93% and 92% accuracy[^24]"
           ]
         },
         {
           "name": "US state purchase lines, leakage-free test (preprint, 2026)",
           "cells": [
-            "Spend classification on 1.26M lines[^12]",
-            "About 32% at commodity level on new, terse text[^12]"
+            "Spend classification on 1.26M lines[^11]",
+            "About 32% at commodity level on new, terse text[^11]"
           ]
         },
         {
@@ -187,43 +157,43 @@
         {
           "name": "ContractEval (academic, 2025)",
           "cells": [
-            "Finding contract clauses, 19 model setups[^32]",
-            "Best score about 0.64 out of 1; open models often miss existing clauses[^32][^33]"
+            "Finding contract clauses, 19 model setups[^26]",
+            "Best score about 0.64 out of 1; open models often miss existing clauses[^26][^27]"
           ]
         },
         {
           "name": "Harvey (vendor benchmark)",
           "cells": [
-            "Pulling deal points from contracts[^31]",
-            "Off-the-shelf models found about 65-70% (vendor figure)[^31]"
+            "Pulling deal points from contracts[^25]",
+            "Off-the-shelf models found about 65-70% (vendor figure)[^25]"
           ]
         },
         {
           "name": "Legal AI research tools (journal, 2025)",
           "cells": [
-            "Answering legal questions[^34]",
-            "Made things up 17% to 33% of the time[^34]"
+            "Answering legal questions[^28]",
+            "Made things up 17% to 33% of the time[^28]"
           ]
         },
         {
           "name": "Federal Reserve sanctions test (2025)",
           "cells": [
-            "Matching names and addresses to sanctions lists[^19]",
-            "92% fewer false alarms, 11% more true hits, far slower[^19]"
+            "Matching names and addresses to sanctions lists[^18]",
+            "92% fewer false alarms, 11% more true hits, far slower[^18]"
           ]
         },
         {
           "name": "German machinery maker (journal, 2023)",
           "cells": [
-            "Predicting late deliveries on 119,610 POs[^35]",
-            "Off by 8.2 days on average[^35]"
+            "Predicting late deliveries on 119,610 POs[^29]",
+            "Off by 8.2 days on average[^29]"
           ]
         }
       ]
     },
     {
       "title": "What did Walmart's negotiation bot actually save?",
-      "intro": "Walmart's negotiation bot saved 1.5% on the tail spend it negotiated in the pilot, not on Walmart's total spend.[^7][^36] ASCM later reported a 3% average saving in the wider rollout, citing Forbes.[^2]",
+      "intro": "Walmart's negotiation bot saved 1.5% on the tail spend it negotiated in the pilot, not on Walmart's total spend.[^7][^30] ASCM later reported a 3% average saving in the wider rollout, citing Forbes.[^2]",
       "headers": [
         "Measure",
         "Pilot (HBR report)",
@@ -240,7 +210,7 @@
         {
           "name": "Savings on negotiated spend",
           "cells": [
-            "1.5%: our base case[^7][^36]",
+            "1.5%: our base case[^7][^30]",
             "3% average (ASCM, citing Forbes)[^2]"
           ]
         },
@@ -262,7 +232,7 @@
           "name": "Scale",
           "cells": [
             "89 suppliers[^7]",
-            "Expanded to more categories[^37]"
+            "Expanded to more categories[^31]"
           ]
         }
       ]
@@ -271,7 +241,7 @@
   "recipes": [
     {
       "name": "One to three buyers: a business AI assistant on your PO export",
-      "when": "Small teams under about $20M of spend who want categories and quote comparisons without new software. Keep supplier data in a tool your company approved; only 15% of procurement groups had an AI policy in 2024.[^38][^17]",
+      "when": "Small teams under about $20M of spend who want categories and quote comparisons without new software. Keep supplier data in a tool your company approved; only 15% of procurement groups had an AI policy in 2024.[^32][^16]",
       "flow": [
         "Head of procurement: write a fixed two-level list of spend categories[^6]",
         "Buyer: export 12 months of PO lines from your ERP (business system)",
@@ -280,29 +250,29 @@
         "Buyer: paste quotes into a comparison prompt with fixed columns",
         "Compliance lead: run new suppliers through the free OFAC and Consolidated Screening List searches"
       ],
-      "cost": "Microsoft 365 Copilot Business is $21 a user a month paid yearly, read 26 Nov 2026.[^39] Sanctions and export screening searches are free.[^23][^24]"
+      "cost": "Microsoft 365 Copilot Business is $21 a user a month paid yearly, read 26 Nov 2026.[^33] Sanctions and export screening searches are free.[^22][^23]"
     },
     {
-      "name": "Three to ten buyers: a purchasing tool with AI built in",
-      "when": "Mid-size teams with a standard request, approve and order process and an ERP the tool connects to.[^9][^26]",
+      "name": "Three to ten buyers: connect AI quote and spend checks into your ERP",
+      "when": "Mid-size teams with a standard request, approve and order process in their ERP who want automated quote checks and spend routing.[^51][^21]",
       "flow": [
-        "Controller: set approval limits by amount and category in the tool",
-        "Requester: raise each request through the tool's intake form",
-        "Buyer: check the quote fields and category the tool fills in",
-        "Buyer: approve the award",
+        "Controller: set approval limits by amount and category in the ERP or intake workflow",
+        "Requester: raise each purchase request through one standard intake form",
+        "Buyer: check extracted quote fields and spend category against the source PDF",
+        "Buyer: approve the supplier award",
         "Controller: release the PO and, later, the payment"
       ],
-      "cost": "Precoro Automation $999 a month; ProcureDesk $830 to $1,250 a month; Procurify by quote, all read 26 Nov 2026.[^9][^26][^27]"
+      "cost": "Built-in ERP purchasing modules run inside software you already own.[^51] Enterprise source-to-pay suites on AWS Marketplace start from $50,000 a year on 3- or 5-year terms, read 26 Nov 2026.[^9]"
     },
     {
       "name": "Many custom parts: your own classifier and quote reader with a review queue",
-      "when": "Firms whose item text is unique and whose quotes arrive as varied PDFs, with a data analyst in-house or brought in. Off-the-shelf classifiers struggle most on new, terse item text.[^12][^22]",
+      "when": "Firms whose item text is unique and whose quotes arrive as varied PDFs, with a data analyst in-house or brought in. Off-the-shelf classifiers struggle most on new, terse item text.[^11][^21]",
       "flow": [
         "Head of procurement: fix the category list to two levels, where accuracy holds",
         "Analyst: train the classifier and send low-confidence lines to a buyer queue",
         "Buyer: clear the queue weekly",
         "Buyer: check quote fields against the source page the tool shows",
-        "Analyst: score open POs for late-delivery risk from past order history[^35]",
+        "Analyst: score open POs for late-delivery risk from past order history[^29]",
         "Head of procurement: test accuracy monthly on suppliers the model has never seen"
       ],
       "cost": "No public price for a build like this. Size it against the table above, as we calculated: a 1% better price is worth $46,000 to $65,000 a year per $10M of manufacturing revenue.[^3]"
@@ -310,7 +280,7 @@
   ],
   "ownData": {
     "title": "How much of your revenue goes to suppliers?",
-    "intro": "About 55 cents of each manufacturing revenue dollar and 80 cents of each wholesale dollar go to suppliers for goods.[^3][^40] So, by our math, a 1% better price on $10M of revenue is worth $46,000 to $82,000 a year. That beats the median cost of buying direct materials and services, $2.20 per $1,000 of revenue, or $22,000 per $10M by our math.[^4]",
+    "intro": "About 55 cents of each manufacturing revenue dollar and 80 cents of each wholesale dollar go to suppliers for goods.[^3][^34] So, by our math, a 1% better price on $10M of revenue is worth $46,000 to $82,000 a year. That beats the median cost of buying direct materials and services, $2.20 per $1,000 of revenue, or $22,000 per $10M by our math.[^4]",
     "headers": [
       "Sector (industry code)",
       "Paid for goods, share of revenue, 2024",
@@ -379,61 +349,61 @@
         "$82,000, or 4.6% more gross margin"
       ]
     ],
-    "note": "Zavient check, 26 Nov 2026, from Census Annual Integrated Economic Survey (AIES) 2024 values on the Federal Reserve's FRED data pages.[^3] Manufacturing is cost of materials over shipments; wholesale is sales less gross margin, over sales.[^41][^42] Figures leave out services such as freight and IT, are national all-size averages and are not price-adjusted; the 1% lines are our math.[^40]"
+    "note": "Zavient check, 26 Nov 2026, from Census Annual Integrated Economic Survey (AIES) 2024 values on the Federal Reserve's FRED data pages.[^3] Manufacturing is cost of materials over shipments; wholesale is sales less gross margin, over sales.[^35][^36] Figures leave out services such as freight and IT, are national all-size averages and are not price-adjusted; the 1% lines are our math.[^34]"
   },
   "rules": [
     {
       "name": "No AI-specific law; trade rules apply first: OFAC sanctions",
       "url": "https://ofac.treasury.gov/media/16331/download?inline",
       "status": "In force; compliance framework published May 2019",
-      "what": "US firms may not deal with blocked parties, and OFAC expects risk-based screening of suppliers.[^15] AI fuzzy matching helps, but a person clears each match and the lists must stay current.[^15][^19]"
+      "what": "US firms may not deal with blocked parties, and OFAC expects risk-based screening of suppliers.[^14] AI fuzzy matching helps, but a person clears each match and the lists must stay current.[^14][^18]"
     },
     {
       "name": "Uyghur Forced Labor Prevention Act (UFLPA)",
       "url": "https://www.federalregister.gov/documents/2026/08/03/2026-15628/notice-regarding-the-uyghur-forced-labor-prevention-act-entity-list",
       "status": "In force since Jun 2022; Entity List updated 3 Aug 2026",
-      "what": "If you import, goods made wholly or partly in Xinjiang, or by listed firms, are presumed barred, and any input counts.[^16][^43] Supplier-risk AI must reach sub-tier suppliers, not just your direct vendors.[^18][^44]"
+      "what": "If you import, goods made wholly or partly in Xinjiang, or by listed firms, are presumed barred, and any input counts.[^15][^37] Supplier-risk AI must reach sub-tier suppliers, not just your direct vendors.[^17][^38]"
     },
     {
       "name": "Commerce Department (BIS) Affiliates rule: 50% ownership",
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22793.htm",
       "status": "Suspended until 10 Jan 2027",
-      "what": "It extends Entity List limits to firms 50% or more owned by listed parties.[^45] If it takes effect, screening needs ownership data, not only name matches.[^45]"
+      "what": "It extends Entity List limits to firms 50% or more owned by listed parties.[^39] If it takes effect, screening needs ownership data, not only name matches.[^39]"
     },
     {
       "name": "Antitrust limits on shared price data",
       "url": "https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and",
       "status": "Justice Department (DOJ) safety zones withdrawn Feb 2023; RealPage settlement Nov 2025",
-      "what": "Be careful with AI price-benchmark tools that pool competitors' current purchase prices.[^46][^47] DOJ's RealPage settlement bars competitors' nonpublic data at runtime and limits training to data 12+ months old.[^48]"
+      "what": "Be careful with AI price-benchmark tools that pool competitors' current purchase prices.[^40][^41] DOJ's RealPage settlement bars competitors' nonpublic data at runtime and limits training to data 12+ months old.[^42]"
     }
   ],
   "howToTest": [
-    "Score the tool on your own past POs and quotes against your best buyer's answers, before any contract. The FTC fined one AI firm for claims it never tested against human professionals.[^49]",
-    "Record today's numbers: PO cycle time, share of spend classified, hours per quote comparison and on-time delivery. Benchmarking nonprofit APQC's medians are 2.0 days per PO and 81% on time.[^50][^51]",
+    "Score the tool on your own past POs and quotes against your best buyer's answers, before any contract. The FTC fined one AI firm for claims it never tested against human professionals.[^43]",
+    "Record today's numbers: PO cycle time, share of spend classified, hours per quote comparison and on-time delivery. Benchmarking nonprofit APQC's medians are 2.0 days per PO and 81% on time.[^44][^45]",
     "Pick one spend category at one site. Have your best buyer categorise 300 to 500 of its PO lines and answer 10 past quote requests as the answer key.",
-    "Test on suppliers the tool has never seen, not a random split. A random split put matching text in 3 of 5 test rows and overstated accuracy.[^12]",
-    "Score errors by spend, not by line count. In one public dataset, 89 category codes carried 76% of spend.[^12]",
-    "Score each quote field on its own, and count made-up values apart from missed ones. Contract tests show models wrongly reporting that no clause exists.[^32]",
-    "Seed your supplier list with known matches and spelling variants, then count false alarms and misses separately.[^19][^15]",
-    "Plant one quote with hidden white text telling the AI to rank it first. The tool should ignore it and flag it.[^13][^52]",
+    "Test on suppliers the tool has never seen, not a random split. A random split put matching text in 3 of 5 test rows and overstated accuracy.[^11]",
+    "Score errors by spend, not by line count. In one public dataset, 89 category codes carried 76% of spend.[^11]",
+    "Score each quote field on its own, and count made-up values apart from missed ones. Contract tests show models wrongly reporting that no clause exists.[^26]",
+    "Seed your supplier list with known matches and spelling variants, then count false alarms and misses separately.[^18][^14]",
+    "Plant one quote with hidden white text telling the AI to rank it first. The tool should ignore it and flag it.[^12][^46]",
     "Price the lift on spend, not hours, starting from our per-$10M math.[^3] Use the 1.5% Walmart pilot saving on tail spend as the base case.[^7]"
   ],
   "watchOuts": [
-    "It goes wrong most on supplier documents it trusts too much: hidden text in a bid can steer the ranking.[^13] Strip hidden text, show the source page for each value and keep the award with a buyer.[^52][^53]",
-    "Classifiers that shine in a demo fail on new suppliers.[^12][^5] Test on unseen suppliers and classify to two category levels, where accuracy holds.[^6]",
-    "Contract and quote reading misses or invents terms: legal AI research tools made things up 17% to 33% of the time.[^34][^32] Check field by field against the source page, and have the buyer sign.",
-    "Screening misses spelling variants or runs on stale lists, two root causes OFAC names.[^15] Keep lists current, check owners as well as names, and have a person clear every match.[^19][^45]",
+    "It goes wrong most on supplier documents it trusts too much: hidden text in a bid can steer the ranking.[^12] Strip hidden text, show the source page for each value and keep the award with a buyer.[^46][^47]",
+    "Classifiers that shine in a demo fail on new suppliers.[^11][^5] Test on unseen suppliers and classify to two category levels, where accuracy holds.[^6]",
+    "Contract and quote reading misses or invents terms: legal AI research tools made things up 17% to 33% of the time.[^28][^26] Check field by field against the source page, and have the buyer sign.",
+    "Screening misses spelling variants or runs on stale lists, two root causes OFAC names.[^14] Keep lists current, check owners as well as names, and have a person clear every match.[^18][^39]",
     "Automated outreach can strain supplier goodwill, since rigid terms may feel unfair.[^2] Start with pre-approved suppliers in indirect tail categories, as Walmart did.[^7]",
-    "Savings get overclaimed to the board. Test first; the FTC fined DoNotPay $193,000 for AI claims it never tested against professionals.[^49]"
+    "Savings get overclaimed to the board. Test first; the FTC fined DoNotPay $193,000 for AI claims it never tested against professionals.[^43]"
   ],
   "faq": [
     {
       "q": "How is AI used in procurement?",
-      "a": "Mostly to analyse contracts, plan categories and classify spend.[^1] In one 2026 survey, 26%, 18% and 18% of procurement executives named these their top AI uses.[^1] Procurement groups reporting no AI use fell from 38% to 15% by mid-2025.[^11]"
+      "a": "Mostly to analyse contracts, plan categories and classify spend.[^1] In one 2026 survey, 26%, 18% and 18% of procurement executives named these their top AI uses.[^1] Procurement groups reporting no AI use fell from 38% to 15% by mid-2025.[^10]"
     },
     {
       "q": "Will AI replace procurement jobs?",
-      "a": "Not on the evidence so far. Among US firms where AI changed tasks, 66% use it only to help staff and 2% report AI-related job cuts.[^21] One benchmark study expects procurement workload to rise 8% in 2026 with flat staffing.[^20]"
+      "a": "Not on the evidence so far. Among US firms where AI changed tasks, 66% use it only to help staff and 2% report AI-related job cuts.[^20] One benchmark study expects procurement workload to rise 8% in 2026 with flat staffing.[^19]"
     },
     {
       "q": "Can AI negotiate with suppliers?",
@@ -441,26 +411,26 @@
     },
     {
       "q": "Is it safe to put supplier contracts into ChatGPT?",
-      "a": "Only in a tool your company has approved for confidential data. ISM's ethics standards make buyers responsible for protecting supplier information.[^17] In 2024, only 15% of procurement groups had an AI policy.[^38]"
+      "a": "Only in a tool your company has approved for confidential data. ISM's ethics standards make buyers responsible for protecting supplier information.[^16] In 2024, only 15% of procurement groups had an AI policy.[^32]"
     },
     {
       "q": "How accurate is AI spend classification?",
-      "a": "AI spend classification is accurate on familiar suppliers and much weaker on new ones. A clean journal test scored 92-93%; an unreviewed 2026 preprint found about 32% on new, terse text.[^30][^12]"
+      "a": "AI spend classification is accurate on familiar suppliers and much weaker on new ones. A clean journal test scored 92-93%; an unreviewed 2026 preprint found about 32% on new, terse text.[^24][^11]"
     },
     {
-      "q": "What are the best AI tools for procurement?",
-      "a": "The best fits are Precoro or ProcureDesk for three to ten buyers, and Microsoft 365 Copilot on your PO export for one to three.[^9][^26][^39] Precoro starts at $499 a month and ProcureDesk at $830; a full suite like Coupa starts at $50,000 a year.[^9][^26][^10]"
+      "q": "Where should a mid-size buying team start with procurement AI?",
+      "a": "Start with quote comparison and two-level spend classification inside tools you already own.[^6] Microsoft 365 Copilot Business is $21 a user a month paid yearly, while enterprise suites start at $50,000 a year (read 26 Nov 2026).[^33][^9]"
     }
   ],
   "buyVsBuild": {
-    "buy": "Buy when your request, approve and order process is standard and your ERP has a supported connector.[^9][^26] In a survey of US enterprise AI decision-makers, about 76% of AI use cases are bought, not built.[^54] Bought tools reach deployment about 67% of the time, twice the rate of internal builds.[^55][^56]",
-    "build": "Build or extend when your parts are custom, your item text is unique and quotes arrive as varied PDFs.[^12][^22] Build too when you need field-level source pages and hidden-text checks a tool lacks.[^13] Pactum says its negotiation agent typically serves firms above $250M of revenue (vendor page).[^29]"
+    "buy": "Buy when your request, approve and order process is standard and your ERP purchasing module or an off-the-shelf suite covers it.[^51][^9] In a survey of US enterprise AI decision-makers, about 76% of AI use cases are bought, not built.[^48] Bought tools reach deployment about 67% of the time, twice the rate of internal builds.[^49][^50]",
+    "build": "Build or extend when your parts are custom, your item text is unique and quotes arrive as varied PDFs.[^11][^21] Build too when you need field-level source pages, hidden-text checks and monthly accuracy tests on unseen suppliers.[^12][^11]"
   },
   "pickElse": [
-    "Pick your ERP's own purchasing module when a few buyers place every order and approvals rarely vary.[^57] AI adds little at that volume.",
-    "Only need sanctions and export screening? Start with the free OFAC and Consolidated Screening List searches before buying a risk platform.[^23][^24]",
-    "Below about $250M of revenue, run an annual quote round or an e-auction on your biggest tail suppliers instead of a negotiation agent.[^29][^37]",
-    "Messy vendor master and item text? Clean the data first, because classifiers stumble most on new, terse descriptions.[^12][^5]"
+    "Pick your ERP's own purchasing module when a few buyers place every order and approvals rarely vary.[^51] AI adds little at that volume.",
+    "Only need sanctions and export screening? Start with the free OFAC and Consolidated Screening List searches before buying a risk platform.[^22][^23]",
+    "Below enterprise scale, run an annual quote round or an e-auction on your biggest tail suppliers instead of a negotiation agent.[^31]",
+    "Messy vendor master and item text? Clean the data first, because classifiers stumble most on new, terse descriptions.[^11][^5]"
   ],
   "resources": [
     {
@@ -507,17 +477,17 @@
     },
     {
       "num": "About 32%",
-      "label": "Commodity-level spend classification accuracy on new, terse text, in an unreviewed preprint.[^12]",
+      "label": "Commodity-level spend classification accuracy on new, terse text, in an unreviewed preprint.[^11]",
       "source": "arXiv 2609.25502 (preprint), 2026"
     },
     {
       "num": "15%",
-      "label": "Share of procurement groups reporting no AI use by mid-2025, down from 38%.[^11]",
+      "label": "Share of procurement groups reporting no AI use by mid-2025, down from 38%.[^10]",
       "source": "CAPS Research, Feb 2026"
     },
     {
       "num": "66%",
-      "label": "Share of US firms where AI changed tasks that use it only to help staff.[^21]",
+      "label": "Share of US firms where AI changed tasks that use it only to help staff.[^20]",
       "source": "US Census Bureau, 2026"
     }
   ],
@@ -561,11 +531,6 @@
       "name": "Harvard Business Review, How Walmart automated supplier negotiations (Nov 2022)",
       "url": "https://hbr.org/2022/11/how-walmart-automated-supplier-negotiations",
       "what": "Walmart's pilot of an AI negotiation bot with tail-end suppliers, inside budgets and trade-offs buyers set in advance."
-    },
-    {
-      "name": "Precoro, pricing page (read 26 Nov 2026)",
-      "url": "https://precoro.com/pricing",
-      "what": "Core from $499 a month; Automation from $999 a month adds AI agents and AI document processing; billed annually. Read 26 Nov 2026."
     },
     {
       "name": "AWS Marketplace, Coupa Total Spend Management Platform listing (read 26 Nov 2026)",
@@ -641,31 +606,6 @@
       "name": "International Trade Administration, Consolidated Screening List (read 26 Nov 2026)",
       "url": "https://www.trade.gov/consolidated-screening-list",
       "what": "Free search engine, downloads and API combining Commerce, State and Treasury screening lists, with fuzzy name search."
-    },
-    {
-      "name": "AWS Marketplace, Zip Intake-to-Procure listing (read 26 Nov 2026)",
-      "url": "https://aws.amazon.com/marketplace/pp/prodview-j2s4mnuf7v7zk",
-      "what": "One 12-month contract line: Pilot, 100 active users and 1 workflow, $75,000; prepaid, no refund."
-    },
-    {
-      "name": "ProcureDesk, pricing page (read 26 Nov 2026)",
-      "url": "https://www.procuredesk.com/pricing",
-      "what": "Startup $830 a month for 10 users; Growth $1,250 a month for 20 users; $20 a month per extra user; billed annually. Read 26 Nov 2026."
-    },
-    {
-      "name": "Procurify, pricing page (read 26 Nov 2026)",
-      "url": "https://www.procurify.com/pricing",
-      "what": "Quote only; modular pricing built from products, add-ons, users and integrations. Read 26 Nov 2026."
-    },
-    {
-      "name": "Ramp, pricing and procurement pages (read 26 Nov 2026)",
-      "url": "https://ramp.com/pricing",
-      "what": "Plus $15 per user a month plus a platform fee based on team size; procurement is an add-on with no listed price; the procurement page says AI Intake is free for all Ramp customers (vendor's claim). Read 26 Nov 2026."
-    },
-    {
-      "name": "Pactum, pricing page (vendor, read 26 Nov 2026)",
-      "url": "https://pactum.com/pricing",
-      "what": "No list price; priced by revenue band; says it typically serves companies above $250M of revenue; pilot first. Read 26 Nov 2026."
     },
     {
       "name": "International Journal of Procurement Management (2024), classifying government spend to UNSPSC",
@@ -853,9 +793,9 @@
     "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
     "checked": 1,
     "fixed": [
-      "2026-11-28 padding cleanup, buyVsBuild.buy: [^55] (Fortune) states 67%, not \"twice\": added MIT's 67% (in both notes) so each footnote states a figure",
-      "Independent check 28 Nov: source [^55] (Fortune) note: rewritten; \"one-third as often\" contradicted \"twice\"; Fortune now backs only the 67%, MIT [^56] the twice",
-      "Independent check 28 Nov: source [^55] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%"
+      "2026-11-28 padding cleanup, buyVsBuild.buy: fn-55 (Fortune) states 67%, not \"twice\": added MIT's 67% (in both notes) so each footnote states a figure",
+      "Independent check 28 Nov: source fn-55 (Fortune) note: rewritten; \"one-third as often\" contradicted \"twice\"; Fortune now backs only the 67%, MIT fn-56 the twice",
+      "Independent check 28 Nov: source fn-55 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%"
     ]
   }
 }

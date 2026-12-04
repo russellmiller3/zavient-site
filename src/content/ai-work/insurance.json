@@ -30,7 +30,7 @@
   },
   {
    "to": "table-1",
-   "text": "AI platforms carriers and MGAs buy, and how they are sold"
+   "text": "Where carrier and MGA AI workflows break before go-live"
   },
   {
    "to": "table-3",
@@ -153,49 +153,40 @@
  },
  "tables": [
   {
-   "title": "Which AI platforms do carriers and MGAs buy, and how are they sold?",
-   "intro": "How each vendor sells, checked 26 November 2026.[^25][^26] Speed and scale figures are the vendor's own claims. None of these four lists a price, so budget from a scoped quote.[^27][^28]",
+   "title": "Where do carrier and MGA AI workflows break before go-live?",
+   "intro": "Half (50%) of senior insurance executives cite legacy integration as their top scaling barrier.[^13] Another 68% of insurance leaders say governance evidence sits scattered across teams and tools.[^20]",
    "headers": [
-    "Product",
-    "What it does",
-    "Price",
-    "Worth knowing"
+    "Failure mode",
+    "Observed barrier or incident",
+    "Control checkpoint"
    ],
    "rows": [
     {
-     "name": "Cytora (Applied Systems)",
-     "url": "https://www1.appliedsystems.com/en-us/company/newsroom/press-releases/2025/applied-systems-acquires-cytora/",
+     "name": "Core-system integration stall",
      "cells": [
-      "Reads and structures submissions for carriers, MGAs and brokers[^28]",
-      "Not published",
-      "Bought by Applied Systems in Sep 2025[^28]"
+      "Legacy integration is named by 50% of insurance executives and data quality by 45% as top scaling barriers.[^13]",
+      "Wire AI outputs directly into Guidewire, Applied, or your claims ledger before adding standalone tools.[^27][^28]"
      ]
     },
     {
-     "name": "Federato",
-     "url": "https://www.federato.ai/articles/federato-raises-100-million-series-d-led-by-goldman-sachs",
+     "name": "Unscalable pilot sprawl",
      "cells": [
-      "Underwriting workbench for carriers and MGAs",
-      "Not published[^25]",
-      "Vendor claims 90% faster quotes; raised $100M in Nov 2025[^25]"
+      "Only 7% of carriers in a 2026 claims report achieved scalable AI success, and 5% of task-specific enterprise pilots reach production.[^38][^39]",
+      "Pilot one reading-heavy workflow with one team, one owner, and a measured baseline against expert calls.[^8]"
      ]
     },
     {
-     "name": "hyperexponential (hx)",
-     "url": "https://www.guidewire.com/en/about/press-center/press-releases/20261027/guidewire-signs-definitive-agreement-to-acquire-hyperexponential",
+     "name": "Rubber-stamp claim reviews",
      "cells": [
-      "Pricing and underwriting platform for commercial P&C insurers and MGAs[^27]",
-      "Not published",
-      "Guidewire agreed to buy it for $1.7B in Oct 2026[^27]"
+      "A lawsuit alleges doctors denied over 300,000 requests at about 1.2 seconds each, and no auto insurer surveyed uses AI to deny claims.[^9][^2]",
+      "Require a named adjuster on every denial and log override authority as asked in the NAIC supplement.[^2][^46]"
      ]
     },
     {
-     "name": "Hi Marley",
-     "url": "https://aws.amazon.com/marketplace/pp/prodview-tdxtqhwhbviik",
+     "name": "Scattered governance evidence",
      "cells": [
-      "Claims texting with AI helpers, for carriers",
-      "Not published; private offer per user[^26]",
-      "Sold through AWS Marketplace[^26]"
+      "Only 24% of insurance leaders feel very confident passing a 90-day governance review, and 68% say control evidence is fragmented.[^20]",
+      "Keep one central AI inventory, validation record, and vendor audit clause per system.[^8][^14]"
      ]
     }
    ]
@@ -877,7 +868,7 @@
   "human-role": "Your people keep every decision: underwriters accept, decline and price, MGA underwriters bind, and adjusters own every claim denial.[^14][^2][^8] Senior management and the board own the AI program, and a licensed person checks anything a client sees.[^12][^8][^16]",
   "ranked": "AI pays first in submission intake for underwriters, then claim file summaries and claims analytics for adjusters.[^3][^17][^4][^53] For MGAs the early win is bordereaux and carrier reporting; for large agencies, policy checking.[^5][^23]",
   "own-data": "Insurers ask for AI skills mostly in modeling jobs: about 1 in 4 actuary ads mention AI, against about 1 in 20 underwriter and claims ads.[^24] Agency sales and account ads mention AI least, about 1 in 40.[^24]",
-  "table-1": "Cytora, Federato, hyperexponential (hx) and Hi Marley are four AI platforms built for carriers and MGAs, all sold by quote or private offer with no published price.[^28][^25][^27][^26] Two now belong to bigger insurance software firms: Applied Systems bought Cytora, and Guidewire agreed to buy hx.[^28][^27]",
+  "table-1": "Carrier and MGA AI workflows break on legacy core integration, unscalable pilots, rubber-stamp claim reviews, and scattered governance files.[^13][^38][^9][^20] Fix them by wiring into core systems, keeping named human decision-makers, and centralizing the examiner inventory.[^27][^2][^8]",
   "table-2": "Auto insurers use or plan AI most for claims (80%), life insurers for underwriting (75%), and home insurers about equally for both (60% and 62%).[^18] Among health insurers, 54% use or plan AI for claim decisions.[^18]",
   "rules": "The NAIC AI model bulletin applies in 30 jurisdictions, per the NAIC map of 13 Nov 2026. California, Colorado and New York have their own rules.[^7] A new NAIC supplement sets out what regulators can ask, and the EU AI Act covers life and health pricing from Dec 2027.[^45][^49][^50] The NAIC vendor framework is still a draft.[^47]",
   "what-goes-wrong": "AI in insurance goes wrong when review becomes a rubber stamp, outcomes differ by group, or vendor models go unchecked.[^9][^37][^8] Scattered evidence of controls and pilots that never reach the desk are the other common failures.[^20][^38]",
@@ -890,10 +881,10 @@
   "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
   "checked": 2,
   "fixed": [
-   "2026-11-28 padding cleanup, buyVsBuild.buy: [^41] (Fortune) states 67%, not \"twice\": added MIT's 67% (in both notes) so each footnote states a figure",
-   "2026-11-28 padding cleanup, answers.buy-or-build: dropped [^41] (Fortune) from \"twice\": its note gives 67% and \"one-third as often\"",
-   "Independent check 28 Nov: source [^41] (Fortune) note: rewritten; \"one-third as often\" contradicted \"twice\"; Fortune now backs only the 67%, MIT [^39] the twice",
-   "Independent check 28 Nov: source [^41] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%"
+   "2026-11-28 padding cleanup, buyVsBuild.buy: fn-41 (Fortune) states 67%, not \"twice\": added MIT's 67% (in both notes) so each footnote states a figure",
+   "2026-11-28 padding cleanup, answers.buy-or-build: dropped fn-41 (Fortune) from \"twice\": its note gives 67% and \"one-third as often\"",
+   "Independent check 28 Nov: source fn-41 (Fortune) note: rewritten; \"one-third as often\" contradicted \"twice\"; Fortune now backs only the 67%, MIT fn-39 the twice",
+   "Independent check 28 Nov: source fn-41 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%"
   ]
  }
 }

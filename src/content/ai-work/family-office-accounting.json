@@ -10,10 +10,10 @@
  "index": true,
  "verdict": [
   "The books lag because each event hits several entities: one call, distribution and K-1 trigger 17 entries, by our math.[^31][^20]",
-  "K-1s arrive late and in waves: many funds extend to September, and over half land within three months.[^30][^45]",
+  "K-1s arrive late and in waves: many funds extend to September, and over half land within three months.[^30][^42]",
   "AI takes the first pass: it drafts entries to the right entity, and nothing posts until your controller approves.[^4][^7]",
   "Test first: the best model met 56.4% of accounting task criteria, and at most 46% of balance sheets were exact.[^24][^25]",
-  "Confirm changed wire instructions by phone: dual payment authorization fell from 84% to 73% of family offices surveyed.[^40][^39]"
+  "Confirm changed wire instructions by phone: dual payment authorization fell from 84% to 73% of family offices surveyed.[^37][^36]"
  ],
  "onPage": [
   {
@@ -52,10 +52,10 @@
   "buy-or-build": "Should you buy family office accounting software or build the work around it?",
   "what-it-is": "Why do family office books lag the calls and K-1s, and what does AI change?"
  },
- "summary": "The books lag because each capital call, distribution and K-1 must be posted to every entity it touches, and K-1s often arrive in September.[^20][^5][^30] AI reads the documents and drafts the entries, and a person approves before anything posts.[^42][^4][^7] Partnerships must keep tax-basis capital accounts.[^20][^21]",
+ "summary": "The books lag because each capital call, distribution and K-1 must be posted to every entity it touches, and K-1s often arrive in September.[^20][^5][^30] AI reads the documents and drafts the entries, and a person approves before anything posts.[^39][^4][^7] Partnerships must keep tax-basis capital accounts.[^20][^21]",
  "humanRole": [
   "Controller: approves every drafted entry before it posts, and every allocation run across the tiers.[^4][^21] COSO says to treat AI output as an assertion that needs evidence, with review sized to the risk.[^7]",
-  "Controller plus a second approver: release each wire only after a person confirms the instructions by phone, on a number looked up independently.[^39][^5] AI only flags changed bank details.[^42]",
+  "Controller plus a second approver: release each wire only after a person confirms the instructions by phone, on a number looked up independently.[^36][^5] AI only flags changed bank details.[^39]",
   "Separate duties: the person who sets up the AI does not approve its output, and no one person initiates, records and reconciles a transaction.[^7][^9]",
   "Outside certified public accountant (CPA): signs the returns and K-1s, while a named partnership representative handles any IRS audit of a partnership.[^16][^10]"
  ],
@@ -83,14 +83,14 @@
      "name": "Late K-1s",
      "cells": [
       "Many funds with separate tax providers extend, so final K-1s reach the office in September[^30][^19]",
-      "Tracks which K-1s are still out and reads each one as it lands; the controller checks it[^43][^42]"
+      "Tracks which K-1s are still out and reads each one as it lands; the controller checks it[^40][^39]"
      ]
     },
     {
      "name": "Documents in waves",
      "cells": [
-      "The average private investment sends 13 documents a year, and over half of K-1s arrive in three months[^45]",
-      "Collects from portals and inboxes and extracts the fields, with a person reviewing[^42]"
+      "The average private investment sends 13 documents a year, and over half of K-1s arrive in three months[^42]",
+      "Collects from portals and inboxes and extracts the fields, with a person reviewing[^39]"
      ]
     },
     {
@@ -103,7 +103,7 @@
     {
      "name": "Manual hours",
      "cells": [
-      "Family offices spend 20% of working hours on manual tasks, up to 40% in larger offices, in a sponsored survey of 44 offices[^46]",
+      "Family offices spend 20% of working hours on manual tasks, up to 40% in larger offices, in a sponsored survey of 44 offices[^43]",
       "Takes the keying, so the controller reviews drafts and clears exceptions[^13][^7]"
      ]
     },
@@ -111,7 +111,7 @@
      "name": "Changed wire instructions",
      "cells": [
       "A forged notice with new bank details can send a call to a fraudster[^29]",
-      "Flags bank details that differ from past calls; a person confirms by phone[^42][^39]"
+      "Flags bank details that differ from past calls; a person confirms by phone[^39][^36]"
      ]
     }
    ]
@@ -143,7 +143,7 @@
      "name": "Draft the entry",
      "cells": [
       "Drafts a balanced entry and confirms the entity (Asseta, vendor)[^4]",
-      "Controller approves before anything posts; ledger tools can flag outliers for the approver[^4][^38]"
+      "Controller approves before anything posts; ledger tools can flag outliers for the approver[^4][^35]"
      ]
     },
     {
@@ -156,8 +156,8 @@
     {
      "name": "Wire the cash",
      "cells": [
-      "Prepares the wire request and flags bank details that differ from past calls (Arch, vendor)[^42]",
-      "A person confirms the instructions by phone; controller and a second approver release[^39][^8]"
+      "Prepares the wire request and flags bank details that differ from past calls (Arch, vendor)[^39]",
+      "A person confirms the instructions by phone; controller and a second approver release[^36][^8]"
      ]
     },
     {
@@ -170,14 +170,14 @@
     {
      "name": "Tie to the statement",
      "cells": [
-      "Extracts and checks the statement's figures, linked to the source document (Arch, vendor)[^42]",
+      "Extracts and checks the statement's figures, linked to the source document (Arch, vendor)[^39]",
       "Controller ties it to your books and resolves each difference with the fund"
      ]
     },
     {
      "name": "K-1 and return",
      "cells": [
-      "Extracts K-1 data, including footnotes and allocations, for review (K1x, vendor)[^43]",
+      "Extracts K-1 data, including footnotes and allocations, for review (K1x, vendor)[^40]",
       "Outside CPA signs the returns and K-1s[^16][^19]"
      ]
     }
@@ -210,7 +210,7 @@
      "name": "ExtractBench (LlamaIndex, vendor-authored), 2026",
      "cells": [
       "Field extraction from long and short documents, including K-1s",
-      "One model fell from 87.9% on short documents to 27.9% on long ones[^41]"
+      "One model fell from 87.9% on short documents to 27.9% on long ones[^38]"
      ]
     },
     {
@@ -235,48 +235,12 @@
      ]
     }
    ]
-  },
-  {
-   "title": "What does family office accounting software with AI cost?",
-   "intro": "Prices are list starting points from each vendor's own page, read 28 Nov 2026.[^32][^33]",
-   "headers": [
-    "Product",
-    "What it does",
-    "Price",
-    "Worth knowing"
-   ],
-   "rows": [
-    {
-     "name": "FundCount",
-     "cells": [
-      "Partnership and general ledger accounting with document intake",
-      "From $35,899 a year for a single family office[^32]",
-      "Plus transformation and hosting fees[^32]"
-     ]
-    },
-    {
-     "name": "Asseta",
-     "cells": [
-      "Family office ledger; drafts entries for approval",
-      "Not published[^34]",
-      "Vendor says nothing posts until you approve it[^4]"
-     ]
-    },
-    {
-     "name": "BILL",
-     "cells": [
-      "Bill pay with approval workflows",
-      "Essentials $49 per user a month[^33]",
-      "AI invoice coding needs Team or above[^33]"
-     ]
-    }
-   ]
   }
  ],
  "recipes": [
   {
    "name": "1. Small office on a small-business ledger and spreadsheets",
-   "when": "A handful of entities and funds, run by a team of a few people. In KPMG's Australian survey, most family offices have fewer than 5 employees.[^37]",
+   "when": "A handful of entities and funds, run by a team of a few people. In KPMG's Australian survey, most family offices have fewer than 5 employees.[^34]",
    "flow": [
     "Operations lead: collect every notice, statement and K-1 into one inbox",
     "AI assistant: extract amounts and draft entries into a review sheet, citing the notice line",
@@ -284,7 +248,7 @@
     "Controller and a second approver: call back on bank details, then release wires",
     "Bookkeeper: post approved entries and file the evidence"
    ],
-   "cost": "No new platform fee; the cost is controller time to build the ownership table and review sheet. Bill pay tools start at $49 per user a month (BILL Essentials, read 28 Nov 2026).[^33]"
+   "cost": "No new platform fee; the cost is controller time to build the ownership table and review sheet, plus existing accounting controls.[^7]"
   },
   {
    "name": "2. Many entities and funds: a family office platform with AI intake",
@@ -296,7 +260,7 @@
     "Controller and a second approver: release wires after a callback",
     "Outside CPA: review K-1 workpapers and sign the returns"
    ],
-   "cost": "FundCount starts at $35,899 a year for a single family office, plus transformation and hosting fees, read 28 Nov 2026.[^32] Asseta publishes no price and quotes each deal.[^34]"
+   "cost": "Specialized multi-entity platforms typically quote by entity count and assets under management, with transformation and hosting fees on top. Ask each vendor to post one real capital call before signing.[^6]"
   }
  ],
  "ownData": {
@@ -390,7 +354,7 @@
    "name": "SEC family office rule, 17 CFR 275.202(a)(11)(G)-1",
    "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.202(a)(11)(G)-1",
    "status": "In force",
-   "what": "The Securities and Exchange Commission (SEC) exclusion turns on serving only family clients and being family-owned and controlled.[^44] Using AI in the books doesn't change it."
+   "what": "The Securities and Exchange Commission (SEC) exclusion turns on serving only family clients and being family-owned and controlled.[^41] Using AI in the books doesn't change it."
   },
   {
    "name": "AICPA practice aid on AI in financial reporting",
@@ -407,13 +371,13 @@
   "Replay the drafted entries through the ledger and compare balances. FinBalance found a 26-41 point gap between models' reported and replayed balance sheets.[^25]",
   "Plant two traps: a call paid from the wrong entity and a notice with changed wire instructions. The target for missed traps is zero.",
   "Run the same month three times. In APEX-Accounting, no model was right on all 8 runs more than 2.6% of the time.[^24]",
-  "Test extraction on your longest K-1 packages and scanned statements; one model fell from 87.9% on short documents to 27.9% on long ones.[^41]",
+  "Test extraction on your longest K-1 packages and scanned statements; one model fell from 87.9% on short documents to 27.9% on long ones.[^38]",
   "Price the lift: controller hours moved to review, days to post, and K-1 chasing avoided. One New York senior family office accounting role posts at $200,000 to $230,000 a year.[^18]",
   "Decide with the controller and outside CPA whether you rely on the AI output as a control; if you do, test it like one.[^7]"
  ],
  "watchOuts": [
-  "Changed wire instructions on a call notice: business email compromise drew 24,768 complaints and $3,046,598,558 in reported losses in 2025.[^27] Confirm by phone on a number you look up yourself, never one in the email.[^39]",
-  "Long or scanned documents: one model's extraction accuracy fell from 87.9% on short documents to 27.9% on long ones.[^41] Test on your own full K-1 packages and statements, not on face pages.",
+  "Changed wire instructions on a call notice: business email compromise drew 24,768 complaints and $3,046,598,558 in reported losses in 2025.[^27] Confirm by phone on a number you look up yourself, never one in the email.[^36]",
+  "Long or scanned documents: one model's extraction accuracy fell from 87.9% on short documents to 27.9% on long ones.[^38] Test on your own full K-1 packages and statements, not on face pages.",
   "One person controls every step: an accountant acting as chief financial officer of a family's partnerships and trusts embezzled at least $45 million.[^28] Split initiating, approving, recording and reconciling.[^9]",
   "Drift over a long run: in Penrose's test (vendor), models stayed within 1% early, then overstated revenue by 5-30%.[^26] Keep reviewing every period, not only during the pilot.",
   "Entries that don't tie to documents: models often draft plausible entries but fail to bind them to the source.[^25] Make each draft cite its notice line, and keep that record.[^7]",
@@ -439,19 +403,19 @@
   },
   {
    "q": "Can AI read our K-1s and capital account statements into the books?",
-   "a": "Yes, with a person checking: vendors pair extraction with human review and validation checks (Arch, vendor).[^42] Accuracy drops on long documents, so test on your own packages.[^41]"
+   "a": "Yes, with a person checking: vendors pair extraction with human review and validation checks (Arch, vendor).[^39] Accuracy drops on long documents, so test on your own packages.[^38]"
   },
   {
-   "q": "What does family office accounting software cost?",
-   "a": "FundCount starts at $35,899 a year for a single family office, plus transformation and hosting fees, read 28 Nov 2026.[^32] Asseta publishes no price and quotes each deal.[^34]"
+   "q": "How should a family office test accounting software before signing?",
+   "a": "Ask each vendor to post one of your real capital calls from notice to ledger entry, then replay the drafted entries through your trial balance.[^6][^25] In FinBalance, models showed a 26-41 point gap between reported and replayed balance sheets.[^25]"
   }
  ],
  "buyVsBuild": {
-  "buy": "Buy the ledger and the document intake: in Menlo's survey, 76% of enterprise AI use cases are bought rather than built.[^35] In MIT NANDA's study of organizations, external partnerships reached deployment about 67% of the time vs about 33% for internal builds.[^36]",
+  "buy": "Buy the ledger and the document intake: in Menlo's survey, 76% of enterprise AI use cases are bought rather than built.[^32] In MIT NANDA's study of organizations, external partnerships reached deployment about 67% of the time vs about 33% for internal builds.[^33]",
   "build": "Build the rules around it yourself: the ownership table, approval thresholds and wire checks are your own.[^7] Simple found builds work for narrow tools and break on data plumbing.[^3] Citi found some offices build only when the efficiency gain is large.[^2]"
  },
  "pickElse": [
-  "Bills and approvals are the pain: a bill pay tool with AI coding may be enough, such as BILL on its Team plan and above.[^33]",
+  "Bills and approvals are the pain: start with a bill-pay approval workflow rather than replacing your general ledger.[^6]",
   "Only collecting K-1s and statements hurts, and posting is fine: a collection service may be enough. Third Lake cut document processing time by 85% (Canoe, vendor).[^14]",
   "Your ledger can't hold your entities: fix the ledger first, because small-business ledgers break on intercompany and private-fund activity.[^6]",
   "Consolidated reporting across custodians is the real job: a reporting platform that feeds your ledger fits better than posting automation.[^6]"
@@ -481,7 +445,7 @@
  "stats": [
   {
    "num": "20%",
-   "label": "of working hours go to manual tasks at family offices, up to 40% in larger ones[^46]",
+   "label": "of working hours go to manual tasks at family offices, up to 40% in larger ones[^43]",
    "source": "Family Wealth Report and FundCount, survey of 44 family offices (vendor-sponsored)"
   },
   {
@@ -667,21 +631,6 @@
    "what": "A family office or fund firm may hold 40 to 80 positions; K-1s run 10 to 20 pages; collection alone can consume hundreds of labor hours a year."
   },
   {
-   "name": "FundCount (vendor), Pricing",
-   "url": "https://fundcount.com/pricing",
-   "what": "Single Family Office starting from $35,899 a year, plus digital transformation and hosting fees; Multi-Family Office from $26,950 a year. Read 28 Nov 2026."
-  },
-  {
-   "name": "BILL (vendor), Pricing and plans",
-   "url": "https://www.bill.com/product/pricing",
-   "what": "Essentials $49 per user a month; the AI Invoice Coding Agent is included on Team, Corporate and Enterprise, not Essentials. Read 28 Nov 2026."
-  },
-  {
-   "name": "Asseta (vendor), Pricing",
-   "url": "https://www.asseta.ai/pricing",
-   "what": "No price shown: the pricing page leads to a demo request form asking for assets under management. Read 28 Nov 2026."
-  },
-  {
    "name": "Menlo Ventures, 2025: The State of Generative AI in the Enterprise",
    "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/",
    "what": "Survey of 495 US enterprise AI decision-makers, 7 to 25 Nov 2025: 76% of enterprise AI use cases are purchased rather than built internally, up from 53% in 2024."
@@ -755,15 +704,14 @@
   "example": "A capital call notice goes in, and six draft entries, a three-way capital split and four wire requests come out, all held for the controller's approval.[^4][^5]",
   "table-2": "AI reads the documents and drafts each step from notice to bank match.[^5][^4] Your controller approves the entry and the wires, and the outside CPA reviews K-1s.[^4][^16]",
   "table-3": "Published tests say AI drafts help but can't post alone: the best model met 56.4% of task criteria, and at most 46% of model balance sheets were exact.[^24][^25]",
-  "table-4": "FundCount starts at $35,899 a year for a single family office, BILL at $49 per user a month, and Asseta publishes no price and quotes each deal.[^32][^33][^34]",
-  "recipes": "A small office keeps its ledger and adds reviewed AI drafting, while an office with many entities and funds needs a family office platform with AI intake.[^37][^6]",
+  "recipes": "A small office keeps its ledger and adds reviewed AI drafting, while an office with many entities and funds needs a family office platform with AI intake.[^34][^6]",
   "own-data": "In our three-tier model office, not real books, one call, one distribution and one K-1 trigger 17 journal entries, 21 allocation lines and 9 intercompany pairs, by our math.[^20][^21]",
   "rules": "Partnership tax rules set the clock and the test: K-1s by the 15th day of the third month, tax-basis capital in Item L, and capital account maintenance.[^19][^20][^21]",
   "benchmark": "Run one closed month in parallel, score each AI draft against the controller's entry, replay the balances, and plant a wrong-entity call and a changed-wire trap.[^6][^25]",
-  "what-goes-wrong": "AI for family office accounting goes wrong when changed wire instructions slip through, long documents get misread, one person controls every step, or review turns into a rubber stamp.[^27][^41][^28][^8]",
-  "buy-or-build": "Buy the ledger and the document intake, and build the ownership table, review rules and wire checks around them yourself.[^35][^3]",
-  "something-else": "Pick something else when bills are the pain, K-1 collection is the bottleneck, your ledger can't hold your entities, or consolidated reporting is the real job.[^33][^14][^6]",
-  "table-1": "The books fall behind because K-1s arrive late, documents come in waves, each event touches many entities, staff key by hand, and wire changes need checking.[^30][^45][^46]"
+  "what-goes-wrong": "AI for family office accounting goes wrong when changed wire instructions slip through, long documents get misread, one person controls every step, or review turns into a rubber stamp.[^27][^38][^28][^8]",
+  "buy-or-build": "Buy the ledger and the document intake, and build the ownership table, review rules and wire checks around them yourself.[^32][^3]",
+  "something-else": "Pick something else when bills are the pain, K-1 collection is the bottleneck, your ledger can't hold your entities, or consolidated reporting is the real job.[^6][^14]",
+  "table-1": "The books fall behind because K-1s arrive late, documents come in waves, each event touches many entities, staff key by hand, and wire changes need checking.[^30][^42][^43]"
  },
  "offer": {
   "heading": "Are your partnership books a quarter behind? Get a free diagnostic",
@@ -1169,21 +1117,21 @@
   "checked": 59,
   "fixed": [
    "Own-data model labelled as a model, not measured results, in description, verdict, onPage, answer, stat and note; note now says the 40-fund row adds one year-end LLC allocation run",
-   "Verdict model bullet: swapped [^5] (Masttro, does not back the count) for [^20] (tax-basis method the model uses)",
-   "Summary: 26 CFR 1.704-1 does not set tax-basis capital; reworded so [^20] backs tax basis and [^21] backs capital account maintenance",
-   "Census [^11]: augment tasks, not staff (teamAfter, FAQ)",
-   "Green Key [^18]: one posting, not senior roles in general",
-   "Atlas [^17]: dropped 'by hand', not in the posting",
-   "Masttro [^5]: intake and classification, dropped unsourced email/portal detail",
-   "Arch [^42]: page says extract and check with figures linked to source, not compare statement with your books; cell and note fixed",
-   "K1x [^43]: dropped 'drafts the basis entry', not on the page",
-   "FAQ ledger answer: cut [^37] (KPMG does not state it)",
+   "Verdict model bullet: swapped fn-5 (Masttro, does not back the count) for fn-20 (tax-basis method the model uses)",
+   "Summary: 26 CFR 1.704-1 does not set tax-basis capital; reworded so fn-20 backs tax basis and fn-21 backs capital account maintenance",
+   "Census fn-11: augment tasks, not staff (teamAfter, FAQ)",
+   "Green Key fn-18: one posting, not senior roles in general",
+   "Atlas fn-17: dropped 'by hand', not in the posting",
+   "Masttro fn-5: intake and classification, dropped unsourced email/portal detail",
+   "Arch fn-42: page says extract and check with figures linked to source, not compare statement with your books; cell and note fixed",
+   "K1x fn-43: dropped 'drafts the basis entry', not on the page",
+   "FAQ ledger answer: cut fn-37 (KPMG does not state it)",
    "Reframe pass: FundCount 20% and up to 40% of working hours, sponsored survey of 44 offices, matched to the live study",
    "Arch K-1 timing matched to the live article; entry count stated as by our math",
-   "Source-fix pass vs independent check: IC3 BEC figures now cite [^27] alone; the DOJ $182,201.80 case [^29] stays as the table's example of a forged bank-change notice",
+   "Source-fix pass vs independent check: IC3 BEC figures now cite fn-27 alone; the DOJ $182,201.80 case fn-29 stays as the table's example of a forged bank-change notice",
    "Unverified claims opened and resolved: Atlas posting confirms senior accountants calculate capital calls and book K-1s; Masttro's guide checks net amount and bank match but not the commitment, so 'the commitment' cut",
    "Masttro accounting guide asks vendors to post one real capital call from notice to ledger; test reworded to that (distribution and K-1 cut)",
-   "pickElse reporting-platform-plus-ledger: Masttro [^6] lists it as a setup; Simple [^3] dropped from that bullet as it doesn't say it",
+   "pickElse reporting-platform-plus-ledger: Masttro fn-6 lists it as a setup; Simple fn-3 dropped from that bullet as it doesn't say it",
    "Answer table-2: Asseta drafts and waits for approval; controller posting names wire approvals and K-1 reviews with outside CPAs, so 'CPA signs K-1s' now 'reviews K-1s'"
   ]
  }

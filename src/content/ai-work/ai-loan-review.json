@@ -1,7 +1,7 @@
 {
  "title": "Can AI widen loan review coverage without losing independence?",
- "seoTitle": "AI Loan Review for Community Banks: Exam Rules & Tools",
- "description": "5 of 9 failed-bank reviews flagged loan-book gaps a file check could spot, and automation lifts throughput 4.6 vs 3.6 files/wk. Compare 5 tools and rules.",
+ "seoTitle": "AI Loan Review for Community Banks: Exam Rules & Controls",
+ "description": "5 of 9 failed-bank reviews flagged loan-book gaps a file check could spot, and automation lifts throughput 4.6 vs 3.6 files/wk. See checkpoints and rules.",
  "type": "usecase",
  "templateVersion": 1,
  "topic": "AI loan review and credit risk monitoring",
@@ -22,7 +22,7 @@
   },
   {
    "to": "table-1",
-   "text": "Loan review tools with AI, and the one published price"
+   "text": "Four loan review checkpoints: what AI checks and what reviewers sign"
   },
   {
    "to": "own-data",
@@ -72,58 +72,40 @@
  },
  "tables": [
   {
-   "title": "Which loan review tools use AI today?",
-   "intro": "Claims are each vendor's own, read on 26 Nov 2026[^19][^45]. We list software only, not review services.",
+   "title": "What do automated loan review checks cover, and where must a reviewer sign?",
+   "intro": "Review tools draft write-ups and monitor covenants between annual samples, while examiners expect independent reviewers to validate every source page and own the grade.[^1][^16]",
    "headers": [
-    "Product",
-    "What it does",
-    "Price",
-    "Worth knowing"
+    "Review checkpoint",
+    "What AI or core rules check",
+    "Where human sign-off stays mandatory"
    ],
    "rows": [
     {
-     "name": "Abrigo Loan Review Assistant",
-     "url": "https://www.abrigo.com/ai-hub/products/loan-review-assistant",
+     "name": "Line-sheet drafting",
      "cells": [
-      "Drafts line sheets and summaries with citations (vendor)[^17][^19]",
-      "Not published[^19]",
-      "Vendor claim: speeds loan reviews up to 30%[^19]"
+      "Drafts borrower write-ups and spreads financial statements with page citations (vendor capability)[^17][^45]",
+      "Reviewer checks every cited page before anything enters the official file[^16][^17]"
      ]
     },
     {
-     "name": "nCino Continuous Credit Monitoring",
-     "url": "https://www.ncino.com/continuous-credit-monitoring",
+     "name": "Covenant and statement tracking",
      "cells": [
-      "Early warning indicators flag deteriorating credit, with automated risk insights (vendor)[^46]",
-      "Not published[^46]",
-      "Runs inside the nCino platform[^46]"
+      "Monitors statement due dates and flags deteriorating debt-service or financial covenants (vendor capability)[^47]",
+      "Lender answers each flag in writing; reviewer verifies raw borrower financials[^1][^2]"
      ]
     },
     {
-     "name": "Moody's Lending Suite, loan monitoring",
-     "url": "https://www.moodys.com/web/en/us/solutions/lending/loan-monitoring.html",
+     "name": "Core-data integrity flags",
      "cells": [
-      "Automated covenant tracking and AI early warning signals (vendor)[^47]",
-      "Not published[^47]",
-      "Covenants and early warning in one suite[^47]"
+      "Deterministic rules flag repeated extensions, deferrals, overdrafts and altered due dates[^34][^38][^49]",
+      "Internal audit reconciles core fields to signed loan documents to catch insider tampering[^34]"
      ]
     },
     {
-     "name": "Botminds Credit Risk Review",
-     "url": "https://www.botminds.ai/solutions/credit-risk-review",
+     "name": "Portfolio re-grading",
      "cells": [
-      "Suggests a grade for each loan; the reviewer sets the grade (vendor)[^48]",
-      "Not published[^48]",
-      "Vendor claim: re-grades every commercial loan, every quarter[^48]"
-     ]
-    },
-    {
-     "name": "LenderAnalyzer",
-     "url": "https://lenderanalyzer.com/loan-review-software",
-     "cells": [
-      "Re-spreads borrower financials so reviewers can re-test grades (vendor)[^45]",
-      "From $99 a month[^45]",
-      "The only published price we found[^45]"
+      "Flags potential rating gaps across commercial loans between annual reviews (vendor capability)[^46][^48]",
+      "Loan review sets the grade independently; chief credit officer settles lender appeals[^1][^2]"
      ]
     }
    ]
@@ -745,7 +727,7 @@
   "human-role": "Your reviewers stay in charge: AI drafts and flags, reviewers validate each line, the chief credit officer settles grade disputes and the board approves policy[^1][^2][^16].",
   "team-after": "Reviewers spend more time on trends for the board, make borrower calls and site visits on watch-list loans, and check flagged and larger credits instead of reading every page.[^1][^18][^21]",
   "example": "Core data and loan files go in, and a ranked flag list with page citations comes out for a reviewer to accept or reject[^17][^1].",
-  "table-1": "Several loan review and monitoring tools now draft line sheets, test covenants and suggest grades, vendors say, and only one publishes a price, from $99 a month[^17][^47][^48][^45].",
+  "table-1": "Loan review tools draft line sheets, track covenants and flag deteriorating credits.[^17][^47][^48] Human reviewers validate source pages, verify core records and set every grade.[^16][^1]",
   "table-2": "Most loan review teams are exploring AI, but under a quarter use it: 74.4% use, explore or plan it, and 23.1% already do[^18].",
   "table-3": "AI is accurate enough to draft and flag, not to grade alone: the best model scored 82.4% on financial spreadsheets, about one error in six[^24][^25].",
   "recipes": "Start with an add-on if you run loan review software, platform monitoring if it holds your covenants, or your own rules if you have core data and an analyst[^15][^47][^49].",
@@ -817,7 +799,7 @@
    "Recipe 1 no longer implies Old National and Seacoast are small banks",
    "FDIC manual edition date set to 11-2026",
    "Abrigo benchmark note names its 124 respondents",
-   "2026-11-28 padding cleanup, answers.table-2: dropped [^22] (CSBS survey) from 74.4%/23.1%: its note gives 53% and 9%, not these"
+   "2026-11-28 padding cleanup, answers.table-2: dropped fn-22 (CSBS survey) from 74.4%/23.1%: its note gives 53% and 9%, not these"
   ]
  }
 }

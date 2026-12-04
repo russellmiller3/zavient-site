@@ -57,42 +57,8 @@ export const SAAS_SUBSTITUTE_VERDICT_RE = /\b(?:default pick[^.\n]{0,60}(?:buy|s
 const PRICING_URL_RE = /\/(?:pricing|plans|request-demo|book-demo|demo|free-trial)(?:\/|\?|$|#)/i;
 const QUOTE_ROW_RE = /\b(?:quote only|demo only|not published|by quote|custom quote|contact sales|pricing not published)\b/i;
 
-// Legacy v1 pages (created before 4 Dec 2026) that still carry multi-vendor SaaS pricing catalogs or buy-SaaS verdicts.
-// This list ONLY shrinks as pages are redesigned to Zavient v2. Never add a new slug here.
-export const LEGACY_FUNNEL_REMEDIATION = new Set([
-  'account-reconciliation-automation',
-  'accounting-firms',
-  'ai-automation-consulting',
-  'ai-cash-flow-forecasting',
-  'ai-claims-processing',
-  'ai-collections',
-  'ai-construction-estimating',
-  'ai-credit-memo-spreading',
-  'ai-credit-scoring',
-  'ai-demand-forecasting',
-  'ai-due-diligence',
-  'ai-inventory-management',
-  'ai-invoice-processing',
-  'ai-loan-review',
-  'ai-predictive-maintenance',
-  'ai-procurement',
-  'ai-production-scheduling',
-  'ai-roi-calculator',
-  'construction',
-  'custom-ai-solutions',
-  'data-analytics-consulting',
-  'family-office-accounting',
-  'family-office-software',
-  'insurance',
-  'law-firms',
-  'llm-evaluation',
-  'manufacturing',
-  'operational-due-diligence',
-  'professional-services',
-  'supply-chain-logistics',
-  'wealth-management',
-  'zapier-vs-make-vs-workato',
-]);
+// Legacy v1 remediation set — ALL 39 legacy pages cleaned on 4 Dec 2026! Keep empty so every page stays locked clean.
+export const LEGACY_FUNNEL_REMEDIATION = new Set([]);
 
 function hostOf(url) {
   if (!url || String(url).startsWith('/')) return 'zavient.com';

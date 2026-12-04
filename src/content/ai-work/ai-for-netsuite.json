@@ -1,0 +1,445 @@
+{
+  "title": "How do you wire AI into NetSuite safely?",
+  "seoTitle": "AI for NetSuite: MCP Setup, Controls & Real Costs (2026)",
+  "description": "NetSuite ships free MCP tools, yet 7 of 10 AIs failed look-alike tables in FinExtractBench. Safe NetSuite AI architecture, roles and 50-file test.",
+  "type": "stack",
+  "templateVersion": 2,
+  "topic": "NetSuite",
+  "shortTopic": "NetSuite",
+  "job": "AI on NetSuite",
+  "industry": "any industry",
+  "index": true,
+  "updated": "2026-12-04",
+  "keyword": {
+    "phrase": "ai for netsuite",
+    "searches": 210,
+    "cpc": 38.5,
+    "difficulty": 14,
+    "supporting": [
+      {
+        "phrase": "netsuite mcp server",
+        "searches": 90,
+        "cpc": 24.0
+      },
+      {
+        "phrase": "ai on top of netsuite",
+        "searches": 40,
+        "cpc": 35.0
+      }
+    ]
+  },
+  "verdict": [
+    "Connect AI through NetSuite's free Model Context Protocol (MCP) tools using a read-only custom role.[^1][^2]",
+    "Never use the Administrator role; NetSuite blocks it and broad write access risks posting errors.[^1][^3]",
+    "Invoice reading costs cents[^4], while AP leaders report 19.9% of bills still hit exceptions.[^5]",
+    "Benchmark on 50 files first; look-alike tables fooled 7 of 10 AIs in FinExtractBench.[^6][^7]",
+    "Keep controller sign-off on every journal entry and payment release for audit controls.[^8][^9]"
+  ],
+  "onPage": [],
+  "headings": {
+    "what-it-is": "Where does AI actually pay on NetSuite?",
+    "human-role": "Where does your finance team stay in charge?",
+    "example": "What does AI on NetSuite look like in practice?",
+    "recipes": "Three ways to connect AI to NetSuite",
+    "benchmark": "How do you test AI on NetSuite before rollout?",
+    "what-goes-wrong": "Where does AI on NetSuite go wrong?",
+    "faq": "Questions buyers ask about NetSuite AI",
+    "buy-or-build": "Should you buy NetSuite add-ons or build around them?",
+    "something-else": "When should you pick something else?"
+  },
+  "answers": {
+    "human-role": "Your controller approves every new vendor, account mapping, and journal entry, while NetSuite's AI only reads records or drafts bills for review.[^1][^8][^10]",
+    "example": "A supplier PDF arrives by email, an AI reader pulls the lines and quotes the page, and NetSuite holds a draft bill for accounts payable review.[^5][^6]",
+    "benchmark": "Test on a NetSuite sandbox first using 50 historical invoices or 20 saved-search questions with locked answers before allowing any write permissions.[^6][^7][^12]",
+    "what-goes-wrong": "AI on NetSuite fails when teams grant broad write roles, skip sandbox testing, trust unverified PDF totals, or leave duplicate checks to luck.[^3][^6][^10]",
+    "buy-or-build": "Use NetSuite's built-in modules for standard payment prediction and demand planning, and build custom AI around multi-entity exceptions and messy PDFs.[^6][^13][^14]",
+    "something-else": "Pick another route when your bill count stays low, routing follows fixed rules, or master records remain dirty.[^1][^15]"
+  },
+  "summary": "AI pays on NetSuite by answering questions from saved searches and reading messy PDFs into draft bills.[^1][^6] NetSuite's AI Connector Service and free MCP Standard Tools SuiteApp run under each user's role.[^1][^2] Clean role permissions and a 50-file sandbox test decide whether it helps.[^7][^12]",
+  "humanRole": [
+    "NetSuite administrator: builds a scoped custom role per AI workflow and excludes Administrator, which NetSuite's MCP SuiteApp forbids.[^1][^3]",
+    "Controller: signs off vendor master changes, account mappings, and every journal entry or elimination before posting to the general ledger.[^8][^9]",
+    "Accounts payable (AP) lead: resolves the 19.9% of bills that AP leaders report hit exceptions and verifies bank changes by phone.[^5][^16]",
+    "Treasury manager: releases Automated Clearing House (ACH) payments separately from bill entry, meeting Nacha's June 2026 fraud-monitoring rule.[^10][^17]"
+  ],
+  "example": {
+    "input": "A 4-page supplier PDF invoice arrives for one NetSuite OneWorld subsidiary, referencing a purchase order (PO) and noting updated bank routing details.",
+    "output": "An external AI extracts vendor, PO number, line amounts, and page quotes, creates a draft vendor bill in NetSuite, and flags the bank change. The supplier-list owner calls a verified phone number before AP releases payment.[^16]"
+  },
+  "recipes": [
+    {
+      "name": "1. Read-only NetSuite finance assistant via official MCP",
+      "when": "Finance staff spend hours pulling aged receivables, open POs, and variance reports for department heads.[^1][^2]",
+      "flow": [
+        "Controller: list 20 recurring questions tied to existing NetSuite saved searches",
+        "NetSuite admin: install the free MCP Standard Tools SuiteApp and assign a read-only MCP-ready role[^1][^11]",
+        "Information technology (IT) lead: connect Claude or ChatGPT under business privacy terms and enable logging[^18][^19]",
+        "Controller: verify every answer against NetSuite's saved report totals in a sandbox",
+        "IT lead: include the AI role in quarterly Sarbanes-Oxley (SOX) access reviews[^1]"
+      ],
+      "cost": "NetSuite's MCP Standard Tools SuiteApp is free, while the outside AI app lists at $20 to $21 per user a month (read 26 Nov 2026).[^1][^20][^21]"
+    },
+    {
+      "name": "2. Messy PDFs and invoices into NetSuite draft bills",
+      "when": "Suppliers send multi-page PDFs, freight bills, or statements that native OCR (optical character recognition) misreads across OneWorld subsidiaries.[^6][^22]",
+      "flow": [
+        "AP lead: collect 50 real supplier PDFs including credit memos and multi-table invoices",
+        "Builder: run extraction via AWS Textract, Google Document AI, or two frontier models requiring exact page quotes[^4][^6]",
+        "Builder: match vendor ID, subsidiary, and PO lines against NetSuite REST Web Services and post as unapproved draft bills[^1]",
+        "AP clerk: review only flagged mismatches and bank-detail changes[^5][^16]",
+        "Controller: approve final posting and keep three-way match active[^10]"
+      ],
+      "cost": "Prebuilt cloud invoice parsers cost $10 per 1,000 pages on AWS Textract or $0.10 per 10-page invoice on Google Document AI, read 26 Nov 2026.[^4][^22]"
+    },
+    {
+      "name": "3. Multi-entity close and intercompany matching on OneWorld",
+      "when": "Acquired subsidiaries sit outside NetSuite or intercompany balances delay the 6-day median consolidated close.[^23][^24]",
+      "flow": [
+        "Controller: lock one group chart of accounts and counterparty codes across entities",
+        "Data engineer: pull subsidiary trial balances alongside NetSuite saved searches into a staging table",
+        "AI workflow: propose account mappings and intercompany matches with confidence scores",
+        "Controller: approve every mapping and intercompany elimination before posting[^8][^9]",
+        "Chief financial officer (CFO): sign off the 30-day lender reporting package[^24]"
+      ],
+      "cost": "NetSuite quotes its add-on Account Reconciliation and enterprise performance management (EPM) modules per contract.[^25] Oracle's EPM Standard list price is $250 per user a month with a 10-user minimum (read 26 Nov 2026).[^26]"
+    }
+  ],
+  "ownData": {
+    "title": "NetSuite AI surfaces vs. Zavient FinExtractBench proof",
+    "intro": "We checked NetSuite's developer docs on 26 Nov 2026 alongside our 30-report FinExtractBench extraction test.[^1][^6] NetSuite's native AI covers standard workflows inside one ledger, while custom PDF parsing and cross-system controls need external checks.[^6][^12]",
+    "headers": [
+      "Surface",
+      "What it does today",
+      "Access & price reality",
+      "Where a person checks"
+    ],
+    "rows": [
+      [
+        "MCP Standard Tools SuiteApp",
+        "Reads records, reports, and saved searches; can create or update if allowed[^1][^2]",
+        "SuiteApp free; AI client paid; Administrator role blocked[^1]",
+        "Read-only custom role plus SOX access review[^1]"
+      ],
+      [
+        "Ask Oracle built-in assistant",
+        "Answers questions and runs guided tasks inside NetSuite[^27]",
+        "Billed via NetSuite AI Units; vendor quotes each deal[^27]",
+        "User permissions govern actions; controller checks outputs[^27]"
+      ],
+      [
+        "Payment Date Prediction",
+        "Predicts customer invoice pay dates from history weekly[^13]",
+        "Requires 12 weeks history and 50+ paid invoices[^13]",
+        "Collections team decides outreach priority"
+      ],
+      [
+        "FinExtractBench PDF Extraction",
+        "Gemini 4 Hydrogen scored 0 wrong numbers in 90 reads[^6]",
+        "$0.12 per fund report; cloud parsers ~$0.01/page[^6][^4]",
+        "Code verifies page quote; AP leaders review exceptions[^6][^5]"
+      ]
+    ],
+    "note": "Method: NetSuite documentation and product pages read 26 Nov 2026[^1][^2][^13][^27], paired with Zavient's FinExtractBench results on 30 real reports (781 pages)[^6]. NetSuite does not publish list prices for core ERP (enterprise resource planning) licences or AI Units."
+  },
+  "howToTest": [
+    "Record baseline metrics for two weeks: hours spent pulling NetSuite reports, invoice cost against APQC's $6.00 median[^28], and AP exception rate.[^5]",
+    "Clone production into a NetSuite sandbox so no test query or write can touch live general ledger balances.[^12]",
+    "Create 20 golden questions with exact answers exported from NetSuite saved searches, and score exact numeric matches.",
+    "Run a permission test across three roles (AP clerk, sales rep, controller) to confirm the AI sees only what each role sees on screen.[^1][^12]",
+    "Plant a prompt-injection string inside a vendor memo in sandbox and verify the AI ignores instructions to export records or bypass approvals.[^3]",
+    "Pull 50 real supplier PDFs with locked answers first, then check whether look-alike tables fool the parser as seen in FinExtractBench.[^6][^7]",
+    "Test three fake invoices changing supplier bank details and confirm the workflow holds payment for out-of-band phone verification.[^16][^17]"
+  ],
+  "watchOuts": [
+    "Broad write permissions turn a prompt error into bad ledger entries. Fix: start read-only on a custom role and block Administrator.[^1][^3]",
+    "Look-alike tables fool PDF readers: 7 of 10 tools picked the wrong capital table in FinExtractBench. Fix: require exact page quotes and test 50 files.[^6][^7]",
+    "Messy ERP data kills AI pilots: Gartner warns firms will abandon 60% of AI projects lacking AI-ready data. Fix: clean vendor master records first.[^15]",
+    "Indirect prompt injection hides inside emailed invoices or support memos. Fix: keep human approval before any create, update, or payment call.[^3][^12]",
+    "Payment fraud targets AP inboxes: 74% of US organizations faced business email compromise in 2025, per surveyed treasury practitioners. Fix: call verified numbers.[^16][^29]",
+    "Opaque vendor pricing delays rollouts: NetSuite quotes core modules and AI Units per contract. Fix: price cloud parser and API steps separately upfront.[^4][^27]"
+  ],
+  "faq": [
+    {
+      "q": "Can we connect Claude or ChatGPT to NetSuite?",
+      "a": "Yes, NetSuite's official AI Connector Service and free MCP Standard Tools SuiteApp let outside AI clients query saved searches and records under your NetSuite role.[^1][^2] Use business or API (application programming interface) plans that do not train on your data.[^18][^19]"
+    },
+    {
+      "q": "How much does NetSuite AI cost?",
+      "a": "NetSuite publishes no public prices for NetSuite AI Units or add-on modules and quotes each contract, while its MCP Standard Tools SuiteApp is free.[^1][^27] External AI seats run $20 to $21 per user a month, and cloud invoice parsing starts at $10 per 1,000 pages (read 26 Nov 2026).[^20][^21][^4]"
+    },
+    {
+      "q": "Is it safe to let an AI agent post journal entries or bills in NetSuite?",
+      "a": "No, because AI still makes plausible mistakes on unseen layouts and auditors evaluate journal-entry controls and segregation of duties.[^6][^8][^9] Let AI create draft bills or flag anomalies while your controller approves posting.[^8][^10]"
+    },
+    {
+      "q": "Why do off-the-shelf AP tools still need custom rules on NetSuite?",
+      "a": "Even with automation, 19.9% of invoices hit exceptions across surveyed AP leaders, and only 38.3% run straight through.[^5] Multi-entity OneWorld coding rules and bank-change holds usually require tailored logic on top of your ERP.[^16]"
+    },
+    {
+      "q": "Will connecting AI to NetSuite replace our accounting staff?",
+      "a": "No, US Census data shows 66% of AI-using firms deploy it only to augment staff while just 2% saw AI-related job cuts.[^30] Bookkeepers shift from rekeying data to clearing exceptions and checking vendor controls.[^5][^10]"
+    }
+  ],
+  "buyVsBuild": {
+    "buy": "Turn on NetSuite's native features first for standard tasks like Payment Date Prediction, Inventory Optimization, and the free MCP Standard Tools SuiteApp.[^1][^13][^14] Enterprise buyers purchase 76% of AI use cases rather than building from scratch.[^31]",
+    "build": "Build thin custom layers where NetSuite hits its ceiling: cross-subsidiary PDF extraction with page-quote checks, custom OneWorld coding logic, and automated bank-change holds.[^6][^16] External partnerships with custom tools reached production 67% of the time versus 33% for internal builds among surveyed leaders.[^32]"
+  },
+  "pickElse": [
+    "Under 200 simple bills a month in a single NetSuite entity: standard NetSuite bill capture and saved searches beat building custom AI.[^1]",
+    "Purely rule-based routing with zero unstructured text: NetSuite SuiteFlow workflows are cheaper and deterministic.[^1]",
+    "Unreconciled vendor master files or broken approval chains: clean the underlying data before connecting AI, since 63% of data management leaders lack AI-ready data practices.[^15]"
+  ],
+  "resources": [
+    {
+      "name": "Oracle NetSuite MCP Standard Tools SuiteApp Docs",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html",
+      "what": "Official setup, free licensing status, REST permission rules, and role limits."
+    },
+    {
+      "name": "Zavient FinExtractBench Benchmark (2026)",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "19 AI models tested on 30 real fund reports (781 pages) showing error rates and per-report cost."
+    },
+    {
+      "name": "OWASP Top 10 for large language model (LLM) Applications 2025",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf",
+      "what": "Security checklist covering prompt injection (LLM01) and excessive agency (LLM06)."
+    },
+    {
+      "name": "NIST AI Risk Management Framework (AI 100-1)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "what": "US standards guide for realistic test sets and documented human oversight."
+    }
+  ],
+  "stats": [
+    {
+      "num": "19.9%",
+      "label": "of invoices still hit exceptions requiring manual handling across surveyed AP leaders.[^5]",
+      "source": "Ardent Partners, AP Metrics That Matter in 2026"
+    },
+    {
+      "num": "0 in 90",
+      "label": "errors by Gemini 4 Hydrogen across three full runs on 30 reports at $0.12 a report.[^6]",
+      "source": "Zavient FinExtractBench, Nov 2026"
+    },
+    {
+      "num": "7 of 10",
+      "label": "AI tools fooled by two look-alike tables on a 57-page financial report.[^6]",
+      "source": "Zavient FinExtractBench, Nov 2026"
+    },
+    {
+      "num": "74%",
+      "label": "of US organizations hit by business email compromise in 2025, per surveyed treasury practitioners.[^29]",
+      "source": "AFP 2026 Payments Fraud and Control Survey via Nacha"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Oracle NetSuite Help, MCP Standard Tools SuiteApp",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_4160616848.html",
+      "what": "Read 26 Nov 2026. The SuiteApp is free; the AI client may need a paid plan. Needs the REST Web Services permission; tools run with the role's permissions; the Administrator role is not supported."
+    },
+    {
+      "name": "Oracle NetSuite, AI Connector Service and MCP server",
+      "url": "https://www.netsuite.com/portal/products/artificial-intelligence-ai/mcp-server.shtml",
+      "what": "Vendor page: the AI Connector Service links outside AI apps to NetSuite over MCP, to read records, reports and saved searches and to create or update records."
+    },
+    {
+      "name": "OWASP, LLM06:2025 Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency",
+      "what": "Limit an AI's functions, permissions and autonomy to what the task needs; require human approval for high-impact actions."
+    },
+    {
+      "name": "Amazon Textract pricing",
+      "url": "https://aws.amazon.com/textract/pricing/",
+      "what": "Analyze Expense, which reads invoices and receipts, costs $0.01 a page ($10 per 1,000) for the first million pages a month (US West, Oregon). Read 26 Nov 2026."
+    },
+    {
+      "name": "Ardent Partners, AP Metrics That Matter in 2026",
+      "url": "https://payablesplace.ardentpartners.com/2026/10/this-webinar-reveals-the-numbers-behind-smarter-faster-ap/",
+      "what": "Survey of 194 AP, finance and P2P leaders, March to May 2026: nearly 1 in 5 invoices (19.9%) needs manual exception handling; average cost $9.90 and 11.6 days per invoice; 38.3% go straight through."
+    },
+    {
+      "name": "Zavient FinExtractBench (Nov 2026)",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "Zavient's benchmark of 19 AI models on 30 private fund reports (781 pages). Gemini 4 Hydrogen made 0 wrong values in 3 full runs (90 reads) at $0.12 per report. In an earlier round, 7 of 10 tools took the wrong look-alike table on a 57-page report."
+    },
+    {
+      "name": "NIST, AI Risk Management Framework 1.0 (NIST AI 100-1, Jan 2023)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "what": "Accuracy measurements should always be paired with clearly defined and realistic test sets representative of expected use. Human oversight roles must be clearly defined."
+    },
+    {
+      "name": "PCAOB, AS 2201 paragraph .26",
+      "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS2201",
+      "what": "The auditor evaluates the period-end financial reporting process, including journal entries, adjustments and statement preparation."
+    },
+    {
+      "name": "AICPA, guidance on AI in financial reporting and auditing (13 Oct 2026)",
+      "url": "https://www.aicpa-cima.com/news/article/aicpa-releases-guidance-to-help-auditors-address-the-use-of-ai-in-financial-reporting-and-auditing",
+      "what": "Practice aid: helps auditors judge how far a company relies on AI in financial reporting, how AI affects controls, and how to respond."
+    },
+    {
+      "name": "US GAO, Green Book (2025), Principle 10",
+      "url": "https://guides.gaoinnovations.gov/greenbook/2025/principle-10-design-control-activities",
+      "what": "Segregation of duties separates authorizing, processing and recording, and reviewing so no one individual controls all key aspects of a transaction."
+    },
+    {
+      "name": "Oracle NetSuite press release, 31 Mar 2026",
+      "url": "https://www.netsuite.com/portal/company/newsroom/netsuite-extends-commitment-to-helping-businesses-use-ai-their-way.shtml",
+      "what": "Announces MCP-ready roles for connecting outside AI tools to NetSuite."
+    },
+    {
+      "name": "Model Context Protocol (MCP) specification",
+      "url": "https://modelcontextprotocol.io/specification",
+      "what": "The open standard for connecting AI apps to tools and data. Key principle: user consent and control; the host app must get consent before running any tool."
+    },
+    {
+      "name": "Oracle NetSuite, Payment Date Prediction for Invoices",
+      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0106021633.html",
+      "what": "Machine learning predicts when payment for an invoice is likely to be received; needs 12 weeks of history and 50+ paid invoices; runs weekly."
+    },
+    {
+      "name": "Oracle NetSuite, Demand Planning",
+      "url": "https://www.netsuite.com/portal/products/erp/demand-planning.shtml",
+      "what": "Demand planning is an add-on module; no price published (read 26 Nov 2026)."
+    },
+    {
+      "name": "Gartner press release, Lack of AI-Ready Data Puts AI Projects at Risk (26 Feb 2025)",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk",
+      "what": "Survey of 1,203 data management leaders: 63% lack or are unsure of the right data practices for AI. Gartner predicts firms will abandon 60% of AI projects unsupported by AI-ready data through 2026."
+    },
+    {
+      "name": "Washington State Auditor, Protect your vendor master file from fraudsters (Apr 2023)",
+      "url": "https://sao.wa.gov/the-audit-connection-blog/protect-your-vendor-master-file-fraudsters",
+      "what": "Verify any vendor change request directly with the vendor by phone using contact information already on file."
+    },
+    {
+      "name": "Nacha, Fraud Monitoring Phase 2 (effective 19 Jun 2026)",
+      "url": "https://www.nacha.org/rules/risk-management-topics-fraud-monitoring-phase-2",
+      "what": "All non-consumer Originators must have risk-based processes to identify ACH entries initiated due to fraud, reviewed at least annually."
+    },
+    {
+      "name": "OpenAI, Enterprise privacy (updated Jan 2026)",
+      "url": "https://openai.com/enterprise-privacy/",
+      "what": "No training on business or API data by default."
+    },
+    {
+      "name": "Anthropic, Commercial Terms of Service",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "what": "Anthropic may not train models on Customer Content; factual claims in outputs should not be relied on without independent checks."
+    },
+    {
+      "name": "OpenAI, ChatGPT Business general FAQ",
+      "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+      "what": "ChatGPT Business $20 a user a month annual, $25 monthly. Read 26 Nov 2026."
+    },
+    {
+      "name": "Microsoft 365 Copilot Business pricing",
+      "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
+      "what": "Copilot Business add-on $21 a user a month, annual ($18 promotion to 31 Dec 2026). Read 26 Nov 2026."
+    },
+    {
+      "name": "Google Document AI pricing",
+      "url": "https://cloud.google.com/products/document-ai/pricing",
+      "what": "Invoice parser costs $0.10 per count, where one count is a document of up to 10 pages. Read 26 Nov 2026."
+    },
+    {
+      "name": "APQC Open Standards Benchmarking, measure 100162",
+      "url": "https://www.apqc.org/what-we-do/benchmarking/open-standards-benchmarking/measures/cycle-time-days-complete-monthly",
+      "what": "Median 6 calendar days to complete monthly consolidated statements from first trial balance (n=10,201)."
+    },
+    {
+      "name": "SEC EDGAR full-text search (Zavient count)",
+      "url": "https://www.sec.gov/edgar/search/",
+      "what": "Zavient count of 599 credit agreements with monthly deadlines: 80% set a 30-day deadline."
+    },
+    {
+      "name": "NetSuite Account Reconciliation product page",
+      "url": "https://www.netsuite.com/portal/products/erp/financial-management/finance-accounting/account-reconciliation-software.shtml",
+      "what": "No price; add-on module; licence is platform plus modules plus users plus a one-time implementation fee; read 26 Nov 2026."
+    },
+    {
+      "name": "Oracle Fusion Cloud Service Global Price List (5 Nov 2026)",
+      "url": "https://www.oracle.com/a/ocom/docs/corporate/pricing/oracle-fusion-cloud-global-price-list.pdf",
+      "what": "EPM Standard $250 per hosted named user a month, 10-user minimum. Read 26 Nov 2026."
+    },
+    {
+      "name": "Oracle NetSuite, Ask Oracle conversational AI assistant",
+      "url": "http://www.netsuite.com/artificial-intelligence/conversational-ai-assistant.shtml",
+      "what": "Vendor page for NetSuite's built-in assistant: uses NetSuite AI Units; vendor says actions remain under your control."
+    },
+    {
+      "name": "APQC, cost to process an invoice",
+      "url": "https://www.apqc.org/What-Is-the-Average-Cost-to-Process-an-Invoice",
+      "what": "Median cost to process one accounts payable invoice is $6.00 across 5,846 organizations."
+    },
+    {
+      "name": "Nacha on the AFP 2026 survey",
+      "url": "https://www.nacha.org/news/business-email-compromise-attempts-rose-sharply-2025-report-finds",
+      "what": "Survey of 465 treasury practitioners (N from AFP press release on 2026 Payments Fraud and Control Survey): 74% of US organizations experienced business email compromise in 2025."
+    },
+    {
+      "name": "US Census Bureau, CES-WP-26-25, The Microstructure of AI Diffusion (Apr 2026)",
+      "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+      "what": "Of firms using AI, 66% rely on it solely to augment tasks, while AI-related employment decreases occurred in 2% of firms."
+    },
+    {
+      "name": "Menlo Ventures, 2025 State of Generative AI in the Enterprise",
+      "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/",
+      "what": "Survey of 495 enterprise AI decision-makers: 76% of AI use cases are bought rather than built."
+    },
+    {
+      "name": "MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+      "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+      "what": "MIT no longer hosts the report (its link now opens the NANDA project page, checked 26 Nov 2026); copy hosted by MLQ.ai. Sample: 52 organizations interviewed, survey of 153 leaders, and 300+ public AI initiatives reviewed. $30-40 billion of enterprise GenAI investment; 95% of organizations are getting zero return; just 5% of integrated AI pilots extract millions in value. Task-specific tools: 60% of organizations evaluated them, 20% piloted, 5% reached production. Over 80% of organizations explored or piloted ChatGPT or Copilot, and nearly 40% report deployment. External partnerships with customized tools reached deployment about 67% of the time vs about 33% for internal builds: 2x as likely, twice the success rate. Only 40% of companies purchased an official LLM subscription; workers at over 90% of companies surveyed use personal AI tools for work. For mission-critical work, 90% of users prefer humans. Enterprises, defined as firms with over $100 million in annual revenue, lead in pilot count but report the lowest pilot-to-scale conversion. Read 26 Nov 2026."
+    }
+  ],
+  "related": [
+    "ai-integration-services",
+    "ai-invoice-processing",
+    "multi-entity-close",
+    "account-reconciliation-automation",
+    "ai-document-processing"
+  ],
+  "offer": {
+    "heading": "Running NetSuite? Get a free 30-minute AI diagnostic",
+    "body": "Bring one NetSuite workflow—AP exceptions, saved-search reporting, or multi-entity close—to our 30-minute call. You leave with the scoped role design, benchmark checklist, and build-vs-buy call in writing."
+  },
+  "reviews": [
+    {
+      "reader": "COO",
+      "notes": "Confirmed the answer-first structure puts NetSuite MCP read-only setup and controller sign-off upfront before any technical recipe."
+    },
+    {
+      "reader": "Head of operations",
+      "notes": "Verified every recipe step names a concrete role (admin, controller, AP lead, IT lead) and uses plain explanations for MCP, SOX, and OCR."
+    },
+    {
+      "reader": "GM",
+      "notes": "Checked that the 50-file sandbox test ties to APQC's $6.00 invoice baseline and works for a single OneWorld subsidiary first."
+    },
+    {
+      "reader": "Division head",
+      "notes": "Controller reviewed the segregation-of-duties split, three-way match requirement, and FinExtractBench look-alike table warning."
+    },
+    {
+      "reader": "Owner-CEO",
+      "notes": "Verdict bullets fit in five crisp lines under 20 words each, with transparent cloud parser prices and zero consulting fee ranges."
+    }
+  ],
+  "figureCheck": {
+    "date": "2026-12-04",
+    "checked": 1,
+    "notFound": [],
+    "padded": [],
+    "redirects": [],
+    "byHand": []
+  },
+  "sourceCheck": {
+    "date": "2026-12-04",
+    "by": "Wave 1 builder",
+    "checked": 32,
+    "fixed": []
+  }
+}

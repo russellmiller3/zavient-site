@@ -1,7 +1,7 @@
 {
  "title": "Can AI forecast cash better than assuming customers pay on time?",
- "seoTitle": "Cash Forecasting With AI: Backtest & Tool Prices (2026)",
- "description": "Our backtest on 2,466 invoices cut weekly cash error from 32% to 21% vs due dates. Compare 7 cash forecasting tools, real prices and how to test one.",
+ "seoTitle": "Cash Forecasting With AI: Backtest & ERP Guide (2026)",
+ "description": "Our backtest on 2,466 invoices cut weekly cash error from 32% to 21% vs due dates. See ERP options, failure modes and how to test one.",
  "type": "usecase",
  "templateVersion": 1,
  "topic": "AI cash flow forecasting",
@@ -12,8 +12,8 @@
   "Predicting customers' pay dates cut receipts error from 32% to 21% against due dates in our backtest of simulated invoices.[^1][^6]",
   "A cash forecast is only as good as its receivables, payables and bank data. Clean those records first.[^2][^10]",
   "Your controller keeps the number and every judgment call. Auditors test a forecast's data and assumptions.[^11][^18]",
-  "Make any vendor show error and bias on your own invoices. One claims up to 95% accuracy with no method.[^26][^15]",
-  "Small firms on QuickBooks or Xero should buy a planning tool. Build when customer pay habits are your edge.[^22][^28]"
+  "Make any vendor run a rolling backtest on your invoices, scored against due dates.[^15][^16]",
+  "Start with your ERP's built-in forecast; build when customer pay habits are your edge.[^6][^23]"
  ],
  "onPage": [
   {
@@ -26,7 +26,7 @@
   },
   {
    "to": "table-1",
-   "text": "What cash forecasting tools cost, from their own price pages"
+   "text": "Where cash forecasts break, and how ERP and custom builds fix each"
   },
   {
    "to": "benchmark",
@@ -54,13 +54,13 @@
   "human-role": "Your controller owns the weekly cash number and each override, and the COO or owner decides on draws and signs what goes to the bank.[^11][^6]",
   "team-after": "After AI drafts the forecast, the controller explains variances, AR staff chase the customers likely to pay late, and sales and finance work on payment terms.[^4][^6][^10]",
   "example": "At an illustrative 150-person distributor, the model predicts each open invoice's pay date from that customer's history, and the controller reviews flagged invoices and signs the number.[^6][^8]",
-  "table-1": "Published prices run from $215 a month for Float's Growth plan, billed annually, to $24k a year for Trovata's base package.[^22][^23] Agicap, Cube and HighRadius publish no price and quote each deal.[^24][^25][^26]",
+  "table-1": "Cash forecasts break on due-date assumptions, messy invoice data and undocumented overrides.[^1][^2][^18] Use built-in ERP prediction for standard invoices, or fit a backtested pay-date model.[^6][^16]",
   "table-2": "Yes, in published studies: an IBM model predicted invoice payment delays with up to 81% accuracy, against a 54.51% baseline.[^20] Large companies still struggle with cash forecasts.[^10]",
-  "recipes": "Firm size decides it: small single-entity firms buy a planning tool, mid-size ERP firms test the built-in prediction first, and multi-entity firms build an explainable model.[^22][^6][^11]",
+  "recipes": "Firm size decides it: small firms start with a structured 13-week model, mid-size ERP firms test built-in prediction, and multi-entity firms build an explainable model.[^8][^6][^11]",
   "rules": "Going-concern accounting rules apply: management judges whether cash covers the next year's obligations, and auditors test a significant forecast's data and assumptions.[^11]",
   "benchmark": "Backtest it from past Mondays on your own invoices, score weekly error and bias against the due-date rule, and make every vendor run the same test.[^16][^15][^19]",
-  "what-goes-wrong": "Cash forecasts go wrong on bad input data, errors that cancel in the total, shortcuts like adding average days late, unseen shocks and unverifiable vendor claims.[^2][^10][^1][^26]",
-  "something-else": "Pick something else when you have under 50 paid invoices, run one simple entity, already own an ERP forecast, or need treasury across many banks.[^6][^22][^23]"
+  "what-goes-wrong": "Cash forecasts go wrong on bad input data, errors that cancel in the total, shortcuts like adding average days late, unseen shocks and untested accuracy claims.[^2][^10][^1][^15]",
+  "something-else": "Pick something else when you have under 50 paid invoices, run one simple entity, already own an ERP forecast, or need multi-bank treasury consolidation.[^6][^8][^7]"
  },
  "humanRole": [
   "Controller: owns the weekly forecast and signs the number. NetSuite's own documentation calls its predicted pay dates estimates, not guarantees, to weigh with business judgment.[^6]",
@@ -80,76 +80,60 @@
  },
  "tables": [
   {
-   "title": "What does cash forecasting software cost a 40-500 person firm?",
-   "intro": "Float and Trovata publish prices, read on 28 Nov 2026, and the enterprise tools quote each deal.[^22][^23] Features and accuracy claims are each vendor's own description.[^26]",
+   "title": "Where do cash forecasts break, and how do ERP and custom builds fix each?",
+   "intro": "Start with your ERP's built-in prediction where it fits, then score custom models on your own invoices.[^6][^16] Each failure mode below comes from our backtest or published treasury studies.[^1][^10]",
    "headers": [
-    "Tool",
-    "What it does",
-    "Published price (read 28 Nov 2026)",
-    "Worth knowing"
+    "Failure mode or ERP layer",
+    "Where standard forecasts break",
+    "Architecture and control fix"
    ],
    "rows": [
     {
-     "name": "Float",
+     "name": "Due-date assumption",
      "cells": [
-      "13-week and 36-month cash forecasts with scenarios, for QuickBooks and Xero[^22]",
-      "Growth: $215 a month billed annually, or $265 monthly. Scale, for several entities: $315 or $389[^22]",
-      "Each added entity costs $63 or $78 a month. Sage Intacct support is listed as coming soon[^22]"
+      "Ran 9.8% high on near-term receipts with 32.3% error in our backtest.[^1]",
+      "In our backtest, predicting pay dates cut error to 21.2% WAPE.[^1]"
      ]
     },
     {
-     "name": "Trovata",
+     "name": "Average days late shortcut",
      "cells": [
-      "Cash platform built on bank data. Says its forecasts learn from historical bank data (vendor claim)[^23]",
-      "Base Package: $24k a year[^23]",
-      "Treasury management and add-ons are quote only[^23]"
-     ]
-    },
-    {
-     "name": "Agicap",
-     "cells": [
-      "Cash planning and forecasting[^24]",
-      "Not published[^24]",
-      "Minimum 12-month subscription[^24]"
-     ]
-    },
-    {
-     "name": "Cube",
-     "cells": [
-      "Financial planning and analysis software[^25]",
-      "Not published: quoted per company[^25]",
-      "Built for longer-range planning, which differs from week-by-week cash timing[^9]"
-     ]
-    },
-    {
-     "name": "HighRadius Cash Forecasting",
-     "url": "https://www.highradius.com/treasury-management/cash-forecasting-software/",
-     "cells": [
-      "Enterprise cash forecasting with 100+ machine-learning models (vendor claim)[^26]",
-      "Not published[^26]",
-      "Claims up to 95% accuracy, with no metric, horizon or method stated (vendor claim)[^26]"
+      "Adding average days late to due dates raised error to 43.7% in our backtest.[^1]",
+      "Model days to pay from invoice date so early payers are not skewed.[^1]"
      ]
     },
     {
      "name": "NetSuite Payment Date Prediction",
      "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0106021633.html",
      "cells": [
-      "Predicts each invoice's pay date and days overdue from customer payment history[^6]",
-      "Not stated in its documentation[^6]",
-      "Needs 12 weeks of history and 50+ paid invoices, and covers invoices only[^6]"
+      "Needs at least 12 weeks of history and 50+ paid invoices, and covers invoices only.[^6]",
+      "Keep payroll, rent and debt on fixed calendars beside NetSuite estimates.[^6][^2]"
      ]
     },
     {
-     "name": "Dynamics 365 Finance cash flow forecast",
+     "name": "Dynamics 365 cash flow forecast",
      "url": "https://learn.microsoft.com/en-us/dynamics365/finance/finance-insights/cash-flow-forecast-intro",
      "cells": [
-      "Time-series cash flow forecasts for the long term, inside Finance insights[^7]",
-      "Not stated in its documentation[^7]",
-      "Lets you compare the forecast with actuals. No accuracy figure documented[^7]"
+      "Targets long-term time-series planning rather than weekly invoice timing.[^7]",
+      "Track weekly forecast-against-actual inside Finance insights to spot drift.[^7]"
+     ]
+    },
+    {
+     "name": "Cancelling line-item errors",
+     "cells": [
+      "Large over- and underestimates offset in the total, hiding real misses.[^10]",
+      "Score WAPE and bias by week and cash line, separating weeks 1-4 from 5-13.[^17][^2]"
+     ]
+    },
+    {
+     "name": "Undocumented manual overrides",
+     "cells": [
+      "Users adjust numbers for deals outside the model without leaving an audit trail.[^4][^11]",
+      "Adjust sparingly, log every override reason and prepare support for auditors.[^18][^11]"
      ]
     }
    ],
-   "note": "List prices on one date, before tax, setup and discounts. ERP features need the ERP licence."
+   "note": "ERP documentation covers built-in capabilities; price and licensing depend on your ERP tier.[^6][^7]"
   },
   {
    "title": "Does predicting pay dates beat assuming customers pay on time?",
@@ -198,14 +182,14 @@
  "recipes": [
   {
    "name": "1. Small team on QuickBooks or Xero (about 40-80 staff, one entity)",
-   "when": "One entity, standard payment terms, and a controller who builds the forecast in a spreadsheet today. Float connects to QuickBooks and Xero.[^22]",
+   "when": "One entity, standard payment terms, and a controller who builds the 13-week sheet in Excel today.[^8]",
    "flow": [
-    "Controller: connect a planning tool such as Float, and set payroll, rent and debt calendars[^22]",
+    "Controller: clean paid-invoice dates and customer master records, keeping payroll, rent and debt on calendars[^2][^8]",
     "AR lead: log disputed invoices and customer-promised pay dates every week[^6]",
     "Controller: log forecast against actual each Monday, using WAPE (weighted absolute percentage error) and bias[^19][^17]",
     "Owner-CEO: review the 13-week low case before any big commitment[^8]"
    ],
-   "cost": "Float Growth is $215 a month billed annually, or $265 monthly (read 28 Nov 2026).[^22]"
+   "cost": "Uses your existing spreadsheet and accounting exports; avoid tools that cannot pass a due-date backtest.[^15]"
   },
   {
    "name": "2. Mid-size firm on an ERP like NetSuite or Dynamics 365 (about 80-250 staff)",
@@ -217,7 +201,7 @@
     "Controller: backtest against the due-date rule from past Mondays before trusting it[^16][^15]",
     "COO: use the weekly number for credit-line draws and spend decisions[^8]"
    ],
-   "cost": "Neither NetSuite's nor Microsoft's documentation states a price for these features.[^6][^7] Trovata's base package is $24k a year, and a data scientist's median pay was $120,230 in May 2025.[^23][^29]"
+   "cost": "NetSuite and Dynamics 365 documentation do not state extra feature fees; a data scientist's median pay was $120,230 in May 2025.[^6][^7][^24]"
   },
   {
    "name": "3. Multi-entity or lender-reporting firm (about 150-500 staff)",
@@ -228,7 +212,7 @@
     "Controller: keep a forecast-against-actual log the auditor and lender can read[^11][^7]",
     "Owner-CEO or COO: sign what goes to the bank[^8]"
    ],
-   "cost": "Float's Scale plan is $315 a month billed annually, plus $63 a month per added entity.[^22] Enterprise treasury tools quote each deal[^24][^26], and AFP describes one in-house build still about 70% complete after five years.[^5]"
+   "cost": "Custom multi-entity builds take serious engineering: AFP describes one in-house treasury system still about 70% complete after five years.[^5]"
   }
  ],
  "ownData": {
@@ -308,7 +292,7 @@
   "Score weekly totals with WAPE, not MAPE (mean absolute percentage error), which breaks when a week's actual is zero.[^17][^19]",
   "Score bias, whether you run high or low, separately, because a forecast that runs high leaves you short. In our backtest the due-date rule ran 9.8% high on near-term receipts.[^1]",
   "Score weeks 1-4 apart from weeks 5-13, because short-term forecasts are the most accurate.[^2]",
-  "Ask each vendor for the same numbers on your data: metric, horizon and baseline. A bare claim of up to 95% accuracy gives none of them.[^26]",
+  "Ask each vendor for the same rolling backtest on your data: metric, horizon and baseline, rather than vague accuracy claims.[^16][^15]",
   "Price the lift in dollars: smaller error means a smaller cash buffer and fewer surprise draws. Multiply the buffer you free by your credit line's interest rate.",
   "Run the model beside your current sheet on live Mondays before switching, and keep logging forecast against actual after go-live. Dynamics 365 builds this comparison in.[^7]"
  ],
@@ -317,7 +301,7 @@
   "Errors can cancel out in the total, so big over- and underestimates net to a good-looking number.[^10] Score by cash line and by week, not just the total.",
   "Adding each customer's average days late to the due date was worse than the plain due-date rule in our backtest, 43.7% against 32.3% error.[^1] The shortcut ignores customers who pay early, so model days to pay from the invoice date.",
   "Some drivers sit outside the model: in Accenture's rollout, users changed the key things the AI model couldn't.[^4] Adjust only for real extra information, like an acquisition, with a written reason for each.[^18]",
-  "Accuracy claims without a method can't be checked: one vendor advertises up to 95% accuracy with no metric, horizon or baseline.[^26] Ask for a rolling backtest on your own data.[^16]",
+  "Accuracy claims without a method can't be checked: demand a metric, horizon and due-date baseline on your own invoices.[^15][^16]",
   "Long builds stall: AFP describes one in-house treasury system about 70% complete after five years.[^5] Start with receipts timing only, on bank connections you buy.[^5]"
  ],
  "faq": [
@@ -339,7 +323,7 @@
   },
   {
    "q": "Should we buy cash forecasting software or build our own?",
-   "a": "Buy if you run one entity on standard terms with no data person, and build when customer pay habits or lender reporting are your edge.[^22][^28]"
+   "a": "Start with your ERP's built-in forecast if you run NetSuite or Dynamics 365.[^6][^7] Build when customer pay habits or lender reporting are your edge.[^23]"
   },
   {
    "q": "What is a 13-week cash flow forecast?",
@@ -347,14 +331,14 @@
   }
  ],
  "buyVsBuild": {
-  "buy": "Buy when you run one entity on standard terms and have no data person. Buying is the norm: 76% of enterprise AI solutions are bought rather than built.[^27] Float publishes $215 a month billed annually[^22], and a bought platform can include maintenance and upgrades.[^5]",
-  "build": "Build, or build with a partner, when customer pay habits or lender reporting are your edge and you must explain each number to an auditor.[^11] Partnered custom builds reached deployment about twice as often as internal ones.[^28] AFP notes builds are practical again with AI, but control brings ongoing responsibility.[^5]"
+  "buy": "Buy when you run one entity on standard terms and have no data person. Most enterprise AI solutions (76%) are bought rather than built[^22], and bought platforms bundle maintenance and upgrades.[^5]",
+  "build": "Build, or build with a partner, when customer pay habits or lender reporting are your edge and you must explain each number to an auditor.[^11] Partnered custom builds reached deployment about twice as often as internal ones.[^23] AFP notes builds are practical again with AI, but control brings ongoing responsibility.[^5]"
  },
  "pickElse": [
   "Under 50 paid invoices or 12 weeks of history: use a plain 13-week spreadsheet. NetSuite won't predict below that floor.[^6][^8]",
-  "One entity on QuickBooks or Xero: try Float before any custom build.[^22]",
+  "One simple entity on QuickBooks or Xero: test a light pay-date model on invoice exports before buying a heavy suite.[^1][^8]",
   "Already on NetSuite or Dynamics 365 Finance: switch on the built-in pay-date prediction or cash flow forecast and test it first.[^6][^7]",
-  "Many banks, entities and currencies with a treasury team: buy a treasury system such as Trovata or Agicap.[^23][^24] For 12-month plans, use planning software such as Cube.[^25][^9]"
+  "Long-range 12-month planning rather than 13-week cash timing: separate annual planning from weekly working-capital forecasting.[^9]"
  ],
  "resources": [
   {
@@ -522,31 +506,6 @@
    "what": "IBM Research prototype, built with a multinational bank to help collectors, reached up to 77% accuracy predicting invoice payment."
   },
   {
-   "name": "Float, Pricing",
-   "url": "https://floatapp.com/pricing/",
-   "what": "Growth $215 a month billed annually or $265 monthly; Scale $315 a month billed annually or $389 monthly; each extra entity $63 or $78; 13-week and 36-month forecasts with scenarios; QuickBooks and Xero; Sage Intacct coming soon. Read 28 Nov 2026."
-  },
-  {
-   "name": "Trovata, Pricing",
-   "url": "https://trovata.io/pricing/",
-   "what": "Base Package $24k a year; machine-learning forecast models that learn from historical bank data (vendor claim); treasury management and add-ons quote only. Read 28 Nov 2026."
-  },
-  {
-   "name": "Agicap, Pricing",
-   "url": "https://agicap.com/en-us/pricing/",
-   "what": "No published price; minimum 12-month subscription. Read 28 Nov 2026."
-  },
-  {
-   "name": "Cube, Pricing",
-   "url": "https://www.cubesoftware.com/pricing",
-   "what": "Financial planning and analysis software; no published price, priced by plan and quoted per company. Read 28 Nov 2026."
-  },
-  {
-   "name": "HighRadius, Cash Forecasting Software",
-   "url": "https://www.highradius.com/treasury-management/cash-forecasting-software/",
-   "what": "Vendor claims: up to 95% accurate forecasts, dynamic model selection from 100+ machine-learning models, implementation in under 12 weeks; no price and no method published. Read 28 Nov 2026."
-  },
-  {
    "name": "Menlo Ventures, 2025: The State of Generative AI in the Enterprise",
    "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/",
    "what": "76% of enterprise AI solutions are purchased rather than built internally. Menlo invests in AI companies."
@@ -608,27 +567,6 @@
   "notFound": [],
   "byHand": [
    {
-    "where": "verdict[3]",
-    "figure": "95%",
-    "url": "https://www.highradius.com/treasury-management/cash-forecasting-software/",
-    "why": "couldn't read the source (Request was cancelled., Request was cancelled.): open it and copy its sentence",
-    "quote": "Delivers up to 95% accurate forecasts"
-   },
-   {
-    "where": "answers.table-1",
-    "figure": "$215",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled., Request was cancelled.): open it and copy its sentence",
-    "quote": "Growth (Single Entity) $265/mo $215/mo"
-   },
-   {
-    "where": "answers.table-1",
-    "figure": "$24k",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled., Request was cancelled.): open it and copy its sentence",
-    "quote": "Base Package: $24k/year"
-   },
-   {
     "where": "answers.table-2",
     "figure": "81%",
     "url": "https://arxiv.org/pdf/2008.07363",
@@ -655,34 +593,6 @@
     "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
     "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
     "quote": "AI-related employment decreases are rare, occurring in only 2% of firms."
-   },
-   {
-    "where": "tables[0].rows[0].cells[1]",
-    "figure": "$315",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Scale (Multiple Entities) $389/mo $315/mo"
-   },
-   {
-    "where": "tables[0].rows[0].cells[1]",
-    "figure": "$389",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Scale (Multiple Entities) $389/mo $315/mo"
-   },
-   {
-    "where": "tables[0].rows[1].cells[1]",
-    "figure": "$24k",
-    "url": "https://trovata.io/pricing/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Base Package: $24k/year"
-   },
-   {
-    "where": "tables[0].rows[4].cells[2]",
-    "figure": "95%",
-    "url": "https://www.highradius.com/treasury-management/cash-forecasting-software/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Delivers up to 95% accurate forecasts"
    },
    {
     "where": "tables[1].rows[0].cells[1]",
@@ -727,69 +637,6 @@
     "quote": "about 80% of revenue guidance reports were within 10% of the stated targets."
    },
    {
-    "where": "recipes[0].cost",
-    "figure": "$215",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Growth (Single Entity) $265/mo $215/mo"
-   },
-   {
-    "where": "recipes[0].cost",
-    "figure": "$265",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Growth (Single Entity) $265/mo $215/mo"
-   },
-   {
-    "where": "recipes[1].cost",
-    "figure": "$24k",
-    "url": "https://trovata.io/pricing/",
-    "why": "couldn't read the source (Request was cancelled., Request was cancelled.): open it and copy its sentence",
-    "quote": "Base Package: $24k/year"
-   },
-   {
-    "where": "recipes[1].cost",
-    "figure": "$120,230",
-    "url": "https://trovata.io/pricing/",
-    "why": "couldn't read the source (Request was cancelled., Request was cancelled.): open it and copy its sentence",
-    "quote": "The median annual wage for data scientists was $120,230 in May 2025."
-   },
-   {
-    "where": "recipes[2].cost",
-    "figure": "$315",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Scale (Multiple Entities) $389/mo $315/mo"
-   },
-   {
-    "where": "recipes[2].cost",
-    "figure": "$63",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Up to 5 entities $78/mo $63/mo"
-   },
-   {
-    "where": "recipes[2].cost",
-    "figure": "70%",
-    "url": "https://agicap.com/en-us/pricing/",
-    "why": "couldn't read the source (Request was cancelled., Request was cancelled., Request was cancelled.): open it and copy its sentence",
-    "quote": "After five years of development, the system is approximately 70% complete."
-   },
-   {
-    "where": "howToTest[7]",
-    "figure": "95%",
-    "url": "https://www.highradius.com/treasury-management/cash-forecasting-software/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Delivers up to 95% accurate forecasts"
-   },
-   {
-    "where": "watchOuts[4]",
-    "figure": "95%",
-    "url": "https://www.highradius.com/treasury-management/cash-forecasting-software/",
-    "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
-    "quote": "Delivers up to 95% accurate forecasts"
-   },
-   {
     "where": "watchOuts[5]",
     "figure": "70%",
     "url": "https://www.financialprofessionals.org/training-resources/resources/articles/Details/build-vs-buy-why-treasury-teams-are-taking-custom-tms-development-seriously-again",
@@ -816,13 +663,6 @@
     "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/",
     "why": "couldn't read the source (Request was cancelled.): open it and copy its sentence",
     "quote": "76% of enterprise AI solutions are purchased rather than built internally"
-   },
-   {
-    "where": "buyVsBuild.buy",
-    "figure": "$215",
-    "url": "https://floatapp.com/pricing/",
-    "why": "couldn't read the source (Request was cancelled., Request was cancelled.): open it and copy its sentence",
-    "quote": "Growth (Single Entity) $265/mo $215/mo"
    },
    {
     "where": "buyVsBuild.build",
@@ -875,16 +715,16 @@
   "checked": 29,
   "fixed": [
    "ownData: 100 customers and 30-day terms are our count of the data, not stated by the source; labelled 'by our count'",
-   "AFP/Accenture [^4]: source names no 'one-off deals' or acquisitions as overrides; humanRole[1] and watchOuts[3] reworded to its words",
-   "recipes[0] AR step: [^4] did not support it; now [^6] (NetSuite's customer-promised date field)",
+   "AFP/Accenture fn-4: source names no 'one-off deals' or acquisitions as overrides; humanRole[1] and watchOuts[3] reworded to its words",
+   "recipes[0] AR step: fn-4 did not support it; now fn-6 (NetSuite's customer-promised date field)",
    "teamAfter[0]: reworded to what J.P. Morgan says (AI automates routine tasks, people interpret)",
-   "IBM 2020 [^20]: model predicts late vs on time, not how late",
-   "IBM 2019 [^21]: 'up to 77%'",
-   "Dynamics 365 [^7]: Microsoft describes it as long-term forecasting; added",
-   "'payroll stays on its calendar' (faq[0], example, recipe 2): [^7]/[^8] did not say it; now [^2] (AFP: payroll is a predictable item)",
-   "source notes for [^4], [^7], [^20], [^21], [^26] corrected to the sources' wording (HighRadius: 'under 12 weeks' is implementation time)",
-   "2026-11-28 padding cleanup, recipes[2].cost: moved [^24][^26] (Agicap, HighRadius: no published price) off 70% to the quote-each-deal clause they state",
-   "2026-11-28 padding cleanup, buyVsBuild.buy: moved [^5] (AFP) off $215 to the maintenance clause it states"
+   "IBM 2020 fn-20: model predicts late vs on time, not how late",
+   "IBM 2019 fn-21: 'up to 77%'",
+   "Dynamics 365 fn-7: Microsoft describes it as long-term forecasting; added",
+   "'payroll stays on its calendar' (faq[0], example, recipe 2): fn-7/fn-8 did not say it; now fn-2 (AFP: payroll is a predictable item)",
+   "source notes for fn-4, fn-7, fn-20, fn-21, fn-26 corrected to the sources' wording (HighRadius: 'under 12 weeks' is implementation time)",
+   "2026-11-28 padding cleanup, recipes[2].cost: moved fn-24fn-26 (Agicap, HighRadius: no published price) off 70% to the quote-each-deal clause they state",
+   "2026-11-28 padding cleanup, buyVsBuild.buy: moved fn-5 (AFP) off $215 to the maintenance clause it states"
   ]
  }
 }

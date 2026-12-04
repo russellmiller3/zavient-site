@@ -281,6 +281,24 @@ export const TYPES = {
     headings: { benchmark: 'What are the steps?' },
     offer: 'Want a second pair of eyes on your answer? Book the free 30-minute diagnostic.',
   },
+  stack: {
+    eyebrow: 'Your stack',
+    label: 'Stack guide',
+    relatedMax: 8,
+    path: 'stack/{slug}',
+    titleShape: 'How do you wire AI into {system} safely?',
+    example: 'How do you wire AI into NetSuite safely?',
+    order: ['what-it-is', 'human-role', 'example', 'recipes', 'own-data', 'benchmark', 'what-goes-wrong', 'faq', 'buy-or-build', 'something-else', 'resources', 'key-numbers', 'sources', 'related'],
+    required: ['ownData', 'example', 'recipes', 'howToTest', 'watchOuts', 'buyVsBuild', 'pickElse'],
+    division: 'the finance, ops or IT lead who owns this system of record',
+    skipDemand: true,
+    headings: {
+      'what-it-is': 'Where does AI actually pay on {topic}?',
+      recipes: 'Three ways to connect AI to {topic}',
+      benchmark: 'How do you test AI on {topic} before rollout?',
+    },
+    offer: 'Running {job}? Bring one workflow to the free 30-minute diagnostic.',
+  },
 };
 
 // One-off pages in the architecture doc that need no template: they are built once, by hand.

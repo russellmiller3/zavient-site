@@ -1,7 +1,7 @@
 {
  "title": "AI for wealth management: what are RIAs actually using it for?",
- "seoTitle": "AI for Wealth Management: RIA Notetaker Costs & SEC Rules",
- "description": "80% of compliance staff report formal AI adoption and notetakers reach 42.9% share. Compare 7 RIA AI notetakers, what they retain and SEC rules.",
+ "seoTitle": "AI for Wealth Management: Retention, Controls & SEC Rules",
+ "description": "80% of compliance staff report formal AI adoption and notetakers reach 42.9% share. Compare RIA notetaker retention, training terms and SEC rules.",
  "type": "industry",
  "templateVersion": 1,
  "topic": "AI for wealth management",
@@ -26,7 +26,7 @@
   },
   {
    "to": "own-data",
-   "text": "Our check of what advisor AI notetakers cost and what they keep"
+   "text": "What advisor AI notetakers retain against the SEC five-year record rule"
   },
   {
    "to": "table-1",
@@ -55,9 +55,10 @@
  "answers": {
   "human-role": "Your advisors keep every recommendation and approve anything a client sees. The chief compliance officer owns retention and vendor review, and operations calls clients back before moving money.[^7][^12][^5][^17]",
   "ranked": "AI pays first in meeting prep, notes and follow-up, where Kitces found over 11 hours a week of prep and follow-through. Forms and client emails come next.[^19][^20][^10]",
-  "rules": "Your existing rules apply, since the SEC has no AI-specific rule: Advisers Act duties, the Marketing Rule, books and records Rule 204-2 and Regulation S-P.[^3][^4][^5][^15] FINRA rules also cover dual registrants, and CFP Board standards cover CFP professionals.[^49][^7]",
-  "what-goes-wrong": "AI goes wrong through false claims, missing notes, deepfake requests to move money or change an address, shadow AI, wrong plan numbers and agents with too much reach.[^44][^31][^9][^1][^13][^56]",
-  "something-else": "Pick something else when your CRM or custodian already sells the AI job, when staff only need internal drafting, or when advisors need support staff more than software.[^35][^25][^39][^58]"
+  "rules": "Your existing rules apply, since the SEC has no AI-specific rule: Advisers Act duties, the Marketing Rule, books and records Rule 204-2 and Regulation S-P.[^3][^4][^5][^15] FINRA rules also cover dual registrants, and CFP Board standards cover CFP professionals.[^44][^7]",
+  "what-goes-wrong": "AI goes wrong through false claims, missing notes, deepfake requests to move money or change an address, shadow AI, wrong plan numbers and agents with too much reach.[^39][^28][^9][^1][^13][^51]",
+  "something-else": "Pick something else when your CRM or custodian already covers the job, staff only need Copilot, or advisors need support staff more than software.[^31][^32][^34][^53]",
+  "own-data": "Advisor notetakers vary from FinMate's 6-month transcript limit to configurable exports on Jump and Hazel.[^28][^30][^32] Because SEC Rule 204-2 requires five-year retention, firms must export required notes to an archive.[^5][^6]"
  },
  "summary": "AI for wealth management drafts and summarizes advisor work: meeting notes, follow-up emails and review prep.[^2][^10] What changes is time: over half of advisers using AI save 4 or more hours a week.[^10] Advisors still own the advice, and AI notes can be required records.[^7][^5]",
  "humanRole": [
@@ -85,103 +86,80 @@
   },
   {
    "name": "Tax return and plan document review",
-   "why": "A new financial plan takes about 18 hours, per the Kitces Report.[^24] Tools now read returns into checklists; Hazel lists a tax agent at $160 a month (vendor price).[^25]",
+   "why": "A new financial plan takes about 18 hours, per the Kitces Report.[^24] Document readers extract tax return lines into checklists while planners verify every figure.[^13][^14]",
    "payoff": "Planner hours per new plan, and errors the planner catches."
   },
   {
    "name": "Compliance surveillance and archive review",
-   "why": "In the IAA survey, 60% of CCOs hold more than one role, and 72% of firms stepped up testing of AI use.[^16][^26] The SEC lists compliance monitoring and surveillance among the AI uses it is studying.[^3]",
+   "why": "In the IAA survey, 60% of CCOs hold more than one role, and 72% of firms stepped up testing of AI use.[^16][^25] The SEC lists compliance monitoring and surveillance among the AI uses it is studying.[^3]",
    "payoff": "Share of captured messages reviewed each month, and hours per review."
   },
   {
    "name": "Fraud checks on money movement",
-   "why": "The SEC's 2027 exam priorities ask how firms prepare for AI phishing and deepfake voice and video.[^9][^3] Global regulators (IOSCO) and state regulators (NASAA) both warned about AI-enabled scams in 2026.[^27][^28]",
+   "why": "The SEC's 2027 exam priorities ask how firms prepare for AI phishing and deepfake voice and video.[^9][^3] Global regulators (IOSCO) and state regulators (NASAA) both warned about AI-enabled scams in 2026.[^26][^27]",
    "payoff": "Share of wire and address-change requests verified by callback."
   }
  ],
  "ownData": {
-  "title": "What do advisor AI notetakers cost, and what do they keep?",
-  "intro": "List prices run $39 to $184 per advisor a month.[^29][^30] We read each vendor's public pricing, security and FAQ pages on 26 Nov 2026; every cell is the vendor's own statement. For a 40-advisor firm, that is about $19,000 to $88,000 a year before add-ons (our arithmetic on list prices).",
+  "title": "What do advisor AI notetakers retain, and how do they fit SEC Rule 204-2?",
+  "intro": "We read each vendor's public security and compliance pages on 26 Nov 2026.[^31][^34] Each row compares audio storage, retention, training terms, and audits against the SEC five-year record rule.[^5][^6]",
   "headers": [
    "Tool",
-   "List price per advisor a month",
    "Keeps audio?",
    "Retention setting",
-   "Archive named",
    "Says no training on your data?",
    "SOC 2 security audit (System and Organization Controls)"
   ],
   "rows": [
    [
-    "Zocks",
-    "$67, $117 or $184 billed annually; $25 admin seat[^30]",
-    "No; vendor says no meeting recordings[^30]",
-    "Customizable[^30]",
-    "Proofpoint, Global Relay; FAQ also names Smarsh[^30]",
-    "Not stated on the pricing page",
+    "Jump",
+    "Optional; the firm chooses[^29][^30]",
+    "Configurable, from purge to years[^30]",
+    "Yes; zero-retention terms with model providers[^11]",
     "Type II[^30]"
    ],
    [
-    "Jump",
-    "$100 (Meet); add-ons $50 each[^32]",
-    "Optional; the firm chooses[^33][^34]",
-    "Configurable, from purge to years[^34]",
-    "Global Relay, Smarsh, Proofpoint[^32]",
-    "Yes; zero-retention terms with model providers[^11]",
-    "Type II[^34]"
-   ],
-   [
     "Wealthbox AI Notetaker",
-    "$49 add-on, on top of a $65, $85 or $119 CRM plan[^35]",
-    "Records and transcribes[^36]",
-    "Not stated on the notetaker page",
-    "Pricing page lists compliant note archiving; connector not named[^35]",
-    "Not stated",
-    "Type II, per pricing page[^35]"
+    "Records and transcribes[^31]",
+    "Not stated on the product page",
+    "Not stated on the product page",
+    "Covered on CRM security page"
    ],
    [
     "FinMate AI",
-    "$39 billed annually; Enterprise on request[^29]",
-    "Yes, kept 1 month[^31]",
-    "Transcripts and notes kept 6 months[^31]",
-    "Not stated",
-    "Yes[^31]",
-    "Type 2, plus ISO 27001[^31]"
+    "Yes, kept 1 month[^28]",
+    "Transcripts and notes kept 6 months[^28]",
+    "Yes[^28]",
+    "Type 2, plus ISO 27001[^28]"
    ],
    [
     "Hazel (Altruist)",
-    "$60 platform; tax agent $160, planning agent $300[^25]",
-    "The firm chooses[^37]",
-    "The firm chooses[^37]",
-    "Not stated",
-    "Yes; zero retention with AI providers[^37]",
-    "Type II; penetration test Aug 2026[^37]"
+    "The firm chooses[^32]",
+    "The firm chooses[^32]",
+    "Yes; zero retention with AI providers[^32]",
+    "Type II; penetration test Aug 2026[^32]"
    ],
    [
     "Zeplyn",
-    "Not published",
-    "No[^38]",
-    "Custom, with an off-the-record mode[^38]",
-    "Not stated",
-    "Yes[^38]",
-    "Type II[^38]"
+    "No[^33]",
+    "Custom, with an off-the-record mode[^33]",
+    "Yes[^33]",
+    "Type II[^33]"
    ],
    [
-    "Microsoft 365 Copilot (general tool, for contrast)",
-    "$21 a user add-on[^39]",
+    "Microsoft 365 Copilot (for contrast)",
     "Set by your Teams settings",
     "Set in Microsoft Purview",
-    "Through Purview or third-party capture",
-    "Yes; Microsoft says business data is not used to train its models[^39]",
+    "Yes; Microsoft says business data is not used to train its models[^34]",
     "Covered by Microsoft's compliance reports"
    ]
   ],
-  "note": "Zavient check of vendor pages on 26 Nov 2026, list prices only; discounts, annual terms and add-ons differ. A cell marked not stated means we did not find it on public pages, not that it is missing. These are vendor claims we did not test, and vendors change pages often."
+  "note": "Zavient check of vendor security and compliance pages on 26 Nov 2026. A cell marked not stated means we did not find it on the checked page, not that it is missing. Under Rule 204-2, required records must be exported to a five-year archive.[^5][^6]"
  },
  "tables": [
   {
    "title": "How many advisers use AI, and who was asked?",
-   "intro": "Between half and nine in ten advisers use AI: 52% of 2,906 software-survey respondents, 63% of 533 Schwab advisors and 85% of 400 AssetMark advisors.[^2][^1][^10] Each survey asked a different group, so compare like with like: compliance staff, for example, report 80% formal adoption.[^26]",
+   "intro": "Between half and nine in ten advisers use AI: 52% of 2,906 software-survey respondents, 63% of 533 Schwab advisors and 85% of 400 AssetMark advisors.[^2][^1][^10] Each survey asked a different group, so compare like with like: compliance staff, for example, report 80% formal adoption.[^25]",
    "headers": [
     "Survey",
     "Who answered",
@@ -192,8 +170,8 @@
      "name": "IAA, ACA and YCC compliance testing survey, 2026",
      "url": "https://www.investmentadviser.org/wp-content/uploads/2026/07/2026-Investment-Management-Compliance-Testing-Survey-Results.pdf",
      "cells": [
-      "Compliance staff at 411 adviser firms[^26]",
-      "80% of firms formally adopted AI tools; 86% have an AI use policy and 59% an AI committee[^26][^16]"
+      "Compliance staff at 411 adviser firms[^25]",
+      "80% of firms formally adopted AI tools; 86% have an AI use policy and 59% an AI committee[^25][^16]"
      ]
     },
     {
@@ -241,7 +219,7 @@
   },
   {
    "title": "Where does an advisor's time go today?",
-   "intro": "Most advisor time goes outside client meetings: senior advisors spend only 16-17% of their time in them, and about 43% on work others could do.[^24][^40] These Kitces studies are the time base that AI tools work against.",
+   "intro": "Most advisor time goes outside client meetings: senior advisors spend only 16-17% of their time in them, and about 43% on work others could do.[^24][^35] These Kitces studies are the time base that AI tools work against.",
    "headers": [
     "Measure",
     "Finding",
@@ -258,7 +236,7 @@
     {
      "name": "Time on tasks that could be delegated",
      "cells": [
-      "About 43%[^40]",
+      "About 43%[^35]",
       "Kitces Report, 2020"
      ]
     },
@@ -285,19 +263,19 @@
    "name": "Existing Advisers Act duties (no AI-specific SEC rule)",
    "url": "https://www.sec.gov/newsroom/press-releases/2026-109-sec-announces-fiscal-year-2027-examination-priorities",
    "status": "In force; no AI rule as of 26 Nov 2026",
-   "what": "Your existing rules apply to AI; the SEC calls them technology-neutral obligations.[^3] It withdrew its 2023 predictive data analytics proposal on 12 Jun 2025.[^41][^42] A congressional report notes the SEC has issued no AI-specific rules.[^4]"
+   "what": "Your existing rules apply to AI; the SEC calls them technology-neutral obligations.[^3] It withdrew its 2023 predictive data analytics proposal on 12 Jun 2025.[^36][^37] A congressional report notes the SEC has issued no AI-specific rules.[^4]"
   },
   {
    "name": "SEC Fiscal Year 2027 Examination Priorities",
    "url": "https://www.sec.gov/files/2027-exam-priorities.pdf",
    "status": "Published 23 Oct 2026",
-   "what": "Examiners will study AI use in research, drafting, client communications, portfolio management and surveillance.[^3] They will check readiness for AI phishing and deepfake voice and video.[^9] Law firms report requests for AI policies, training, disclosures and data security.[^43]"
+   "what": "Examiners will study AI use in research, drafting, client communications, portfolio management and surveillance.[^3] They will check readiness for AI phishing and deepfake voice and video.[^9] Law firms report requests for AI policies, training, disclosures and data security.[^38]"
   },
   {
    "name": "Marketing Rule 206(4)-1, and Form ADV disclosures",
    "url": "https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/marketing-compliance-frequently-asked-questions",
    "status": "In force",
-   "what": "AI claims in your advertising must be true and backed by evidence; the SEC settled with three advisers over false AI claims in 2024.[^44][^45] Delphia's false claims also appeared in its Form ADV brochure, so check that too.[^46]"
+   "what": "AI claims in your advertising must be true and backed by evidence; the SEC settled with three advisers over false AI claims in 2024.[^39][^40] Delphia's false claims also appeared in its Form ADV brochure, so check that too.[^41]"
   },
   {
    "name": "Books and records Rule 204-2",
@@ -309,39 +287,39 @@
    "name": "Regulation S-P amendments",
    "url": "https://www.federalregister.gov/documents/2024/06/03/2024-11116/regulation-s-p-privacy-of-consumer-financial-information-and-safeguarding-customer-information",
    "status": "Larger firms from 3 Dec 2025; smaller from 3 Jun 2026",
-   "what": "You need an incident response program and oversight of service providers that handle customer data, AI vendors included.[^15][^47] Providers must tell you of a breach within 72 hours; affected customers get notice within 30 days.[^48]"
+   "what": "You need an incident response program and oversight of service providers that handle customer data, AI vendors included.[^15][^42] Providers must tell you of a breach within 72 hours; affected customers get notice within 30 days.[^43]"
   },
   {
    "name": "FINRA rules (dual registrants)",
    "url": "https://www.finra.org/rules-guidance/guidance/reports/2026-finra-annual-regulatory-oversight-report/gen-ai",
    "status": "In force; 2026 oversight report",
-   "what": "The Financial Industry Regulatory Authority (FINRA) says its rules are technology-neutral and apply to generative AI.[^49] Its 2026 report describes human review, logs of prompts and outputs, and model version tracking.[^50]"
+   "what": "The Financial Industry Regulatory Authority (FINRA) says its rules are technology-neutral and apply to generative AI.[^44] Its 2026 report describes human review, logs of prompts and outputs, and model version tracking.[^45]"
   },
   {
    "name": "CFP Board Standards and Generative AI Ethics Guide",
    "url": "https://www.cfp.net/ethics/compliance-resources/2025/02/generative-ai-ethics-guide",
    "status": "In force; guide issued Feb 2025",
-   "what": "AI cannot replace a Certified Financial Planner (CFP) professional's care, skill, prudence and diligence, says the guide.[^7] Duties of care and confidentiality apply to each AI tool you use.[^51]"
+   "what": "AI cannot replace a Certified Financial Planner (CFP) professional's care, skill, prudence and diligence, says the guide.[^7] Duties of care and confidentiality apply to each AI tool you use.[^46]"
   },
   {
    "name": "NASAA and state regulators",
    "url": "https://www.nasaa.org/wp-content/uploads/2026/10/IA-Section-2026-Report-FINAL.pdf",
    "status": "Guidance in draft (Oct 2026)",
-   "what": "NASAA's adviser section is drafting guidance on AI disclosure, information safeguards, bias and conflicts.[^52] Its 2025 compliance note calls for strict human oversight of AI.[^53] State-registered advisers should watch for it."
+   "what": "NASAA's adviser section is drafting guidance on AI disclosure, information safeguards, bias and conflicts.[^47] Its 2025 compliance note calls for strict human oversight of AI.[^48] State-registered advisers should watch for it."
   }
  ],
  "watchOuts": [
-  "AI goes wrong at RIAs in claims, records, fraud, unapproved tools and math, and false claims drew fines first.[^44][^45] The SEC fined Delphia $225,000 and Global Predictions $175,000; say only what your tools really do.[^46][^54]",
-  "Notes that never reach your archive: FinMate's page says it keeps transcripts 6 months, and required records are kept 5 years.[^31][^5] Check each tool's retention against Rule 204-2, and set exports to your archive before go-live.[^6]",
-  "Deepfake requests to move money or change an address, a named SEC exam focus.[^9][^27] Call the client back on a number already on file before acting, as the SEC warns of impersonators.[^17][^18]",
-  "Shadow AI: 82% of advisors who use AI experiment on their own, per Schwab.[^1] NASAA warns about client data in public tools; an acceptable use policy and an AI inventory are the fix.[^53][^16]",
-  "Wrong numbers in plans: in one benchmark, accuracy fell from over 90% on basic tasks to about 40% on complex ones.[^13] Leading models scored about 70% on personal finance questions, so a planner checks every figure.[^55]",
-  "Agents with too much reach: FINRA names autonomy, scope and auditability as agent risks.[^56][^50] Limit what an agent can touch, and log its prompts and outputs.[^50]"
+  "AI goes wrong at RIAs in claims, records, fraud, unapproved tools and math, and false claims drew fines first.[^39][^40] The SEC fined Delphia $225,000 and Global Predictions $175,000; say only what your tools really do.[^41][^49]",
+  "Notes that never reach your archive: FinMate's page says it keeps transcripts 6 months, and required records are kept 5 years.[^28][^5] Check each tool's retention against Rule 204-2, and set exports to your archive before go-live.[^6]",
+  "Deepfake requests to move money or change an address, a named SEC exam focus.[^9][^26] Call the client back on a number already on file before acting, as the SEC warns of impersonators.[^17][^18]",
+  "Shadow AI: 82% of advisors who use AI experiment on their own, per Schwab.[^1] NASAA warns about client data in public tools; an acceptable use policy and an AI inventory are the fix.[^48][^16]",
+  "Wrong numbers in plans: in one benchmark, accuracy fell from over 90% on basic tasks to about 40% on complex ones.[^13] Leading models scored about 70% on personal finance questions, so a planner checks every figure.[^50]",
+  "Agents with too much reach: FINRA names autonomy, scope and auditability as agent risks.[^51][^45] Limit what an agent can touch, and log its prompts and outputs.[^45]"
  ],
  "faq": [
   {
    "q": "Can advisors use ChatGPT with client data?",
-   "a": "Not on personal accounts; use a business plan whose terms bar training on your data and that your vendor review covers.[^15][^53]"
+   "a": "Not on personal accounts; use a business plan whose terms bar training on your data and that your vendor review covers.[^15][^48]"
   },
   {
    "q": "Do AI meeting notes have to be archived?",
@@ -349,11 +327,11 @@
   },
   {
    "q": "Do we have to record client meetings to use an AI notetaker?",
-   "a": "Not in one vendor's reading: Jump says neither Rule 204-2 nor FINRA Rule 4511(b) requires a recording.[^33]"
+   "a": "Not in one vendor's reading: Jump says neither Rule 204-2 nor FINRA Rule 4511(b) requires a recording.[^29]"
   },
   {
    "q": "Will AI replace financial advisors?",
-   "a": "No sign of it yet: 73% of RIAs in a Cerulli study plan to add junior advisors as AI expands capacity.[^8] McKinsey projects a shortfall of about 100,000 advisors by 2034.[^57]"
+   "a": "No sign of it yet: 73% of RIAs in a Cerulli study plan to add junior advisors as AI expands capacity.[^8] McKinsey projects a shortfall of about 100,000 advisors by 2034.[^52]"
   },
   {
    "q": "Where should an RIA start with AI?",
@@ -361,18 +339,18 @@
   },
   {
    "q": "How much time does AI save financial advisors?",
-   "a": "Over half of AI adopters in AssetMark's survey of 400 advisors save 4 or more hours a week.[^10] McKinsey estimates generative AI could save 6-12% of advisor time.[^57]"
+   "a": "Over half of AI adopters in AssetMark's survey of 400 advisors save 4 or more hours a week.[^10] McKinsey estimates generative AI could save 6-12% of advisor time.[^52]"
   }
  ],
  "buyVsBuild": {
-  "buy": "Buy first: tools for notes, CRM entry and drafting already list $39 to $184 per advisor a month.[^29][^30] Jump and Zocks name archive connections to Global Relay, Smarsh or Proofpoint.[^30][^32] Zavient's view: check the AI already in your CRM or custodian first.[^35][^25]",
+  "buy": "Buy first: switch on AI inside your CRM or custodian before adding standalone tools, and route notes straight to your five-year archive.[^31][^32][^5] Jump and FinMate publish SOC 2 Type II security audits and no-training terms.[^30][^28]",
   "build": "Zavient's view: build only where your data and workflow are the edge, such as onboarding across CRM, custodian and planning tools. Few firms have the data base for it: T3 found 3.27% of advisors' firms use a data warehouse.[^2] Governance is the build every firm needs, and 86% of surveyed firms already have an AI policy.[^16]"
  },
  "pickElse": [
-  "Pick something else when your CRM already sells the job: Wealthbox's AI Notetaker is a $49 add-on that keeps notes in the CRM (vendor claim).[^35][^36]",
-  "Your custodian already has AI: Hazel runs on Altruist, from $60 a month (vendor price).[^25]",
-  "Staff only need internal drafting and summaries: Microsoft 365 Copilot is a $21 a user add-on (standard price, read 26 Nov 2026).[^39]",
-  "Advisors are buried in admin and have no support staff: Kitces found support staff cut admin time more than technology did.[^58]"
+  "Pick something else when your CRM already sells the job: Wealthbox's AI Notetaker keeps meeting notes inside the CRM (vendor claim).[^31]",
+  "Your custodian already has AI: Hazel runs on Altruist with firm-controlled recording and zero provider retention.[^32]",
+  "Staff only need internal drafting and summaries: Microsoft 365 Copilot is a $21 a user add-on (standard price, read 26 Nov 2026).[^34]",
+  "Advisors are buried in admin and have no support staff: Kitces found support staff cut admin time more than technology did.[^53]"
  ],
  "resources": [
   {
@@ -404,7 +382,7 @@
  "stats": [
   {
    "num": "80%",
-   "label": "of surveyed compliance staff say their firm formally adopted AI tools.[^26]",
+   "label": "of surveyed compliance staff say their firm formally adopted AI tools.[^25]",
    "source": "IAA, ACA and YCC 2026 survey, compliance staff at 411 firms"
   },
   {
@@ -418,9 +396,9 @@
    "source": "Kitces Report, 2024"
   },
   {
-   "num": "$39 to $184",
-   "label": "per advisor a month: list prices of five advisor notetakers with public prices.[^29][^30]",
-   "source": "Zavient check of vendor pages, 26 Nov 2026"
+   "num": "86%",
+   "label": "of investment adviser firms surveyed keep an inventory of approved AI tools.[^16]",
+   "source": "IAA, ACA and YCC 2026 survey, 411 firms"
   },
   {
    "num": "5 years",
@@ -429,7 +407,7 @@
   },
   {
    "num": "72 hours",
-   "label": "is the window for a service provider to report a breach under amended Reg S-P.[^48]",
+   "label": "is the window for a service provider to report a breach under amended Reg S-P.[^43]",
    "source": "SEC Reg S-P small entity compliance guide"
   }
  ],
@@ -555,11 +533,6 @@
    "what": "Senior advisors spend 16-17% of their time in client meetings, against a 30-35% target; a new plan takes about 18 hours."
   },
   {
-   "name": "Hazel (Altruist), pricing (vendor; prices read 26 Nov 2026)",
-   "url": "https://hazel.ai/pricing",
-   "what": "Vendor: $60 platform; tax agent $160 and planning agent $300 a month. read 26 Nov 2026."
-  },
-  {
    "name": "Investment Adviser Association, press release on the 2026 Investment Management Compliance Testing survey",
    "url": "https://www.investmentadviser.org/iaatoday/press-release/survey-ai-dominates-compliance-priorities-at-historic-margin-as-firms-move-from-awareness-to-action",
    "what": "IAA, ACA and YCC survey of 411 investment adviser firms' compliance professionals (late Apr to May 2026): AI is the top compliance topic (85%); 80% of firms have formally adopted AI tools; 72% of firms increased AI compliance testing. Read 26 Nov 2026."
@@ -575,24 +548,9 @@
    "what": "State regulators warn investors about AI-enabled scams."
   },
   {
-   "name": "FinMate AI, pricing (vendor; prices read 26 Nov 2026)",
-   "url": "https://finmate.ai/pricing",
-   "what": "Vendor: $39 an advisor a month billed annually; Enterprise priced on request. read 26 Nov 2026."
-  },
-  {
-   "name": "Zocks, pricing and FAQ (vendor; prices read 26 Nov 2026)",
-   "url": "https://zocks.io/pricing",
-   "what": "Vendor: $67, $117 or $184 a user a month billed annually ($80, $140, $220 monthly); $25 admin seat; no meeting recordings; customizable retention; Proofpoint, Global Relay and Smarsh named; SOC 2 Type II. read 26 Nov 2026."
-  },
-  {
    "name": "FinMate AI, security page (vendor)",
    "url": "https://finmate.ai/security",
    "what": "Vendor: transcripts and notes kept 6 months; audio and video 1 month; no training on client data; SOC 2 Type 2 and ISO 27001."
-  },
-  {
-   "name": "Jump, pricing (vendor; prices read 26 Nov 2026)",
-   "url": "https://jump.ai/pricing",
-   "what": "Vendor: Meet at $100 an advisor a month; add-ons $50 each; archive connections to Global Relay, Smarsh and Proofpoint. read 26 Nov 2026."
   },
   {
    "name": "Jump, compliance page (vendor)",
@@ -603,11 +561,6 @@
    "name": "Jump, security page (vendor)",
    "url": "https://jump.ai/security",
    "what": "Vendor: configurable retention from purge to years; optional audio; SOC 2 Type II."
-  },
-  {
-   "name": "Wealthbox, pricing (vendor; prices read 26 Nov 2026)",
-   "url": "https://wealthbox.com/pricing",
-   "what": "Vendor: CRM plans $65, $85 or $119 a user a month; AI Notetaker add-on $49; lists compliant note archiving and SOC 2 Type II. read 26 Nov 2026."
   },
   {
    "name": "Wealthbox, AI Notetaker product page (vendor)",
@@ -770,7 +723,7 @@
   "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
   "checked": 1,
   "fixed": [
-   "2026-11-28 padding cleanup, ranked[1].why: [^21] (Jump) states 25-45%, not 20-40%: gave it its own range",
+   "2026-11-28 padding cleanup, ranked[1].why: fn-21 (Jump) states 25-45%, not 20-40%: gave it its own range",
    "Independent check 28 Nov: ranked[1].why: Jump's 25-45% is for manual submissions, not paper forms alone: \"manual\" covers both"
   ]
  }

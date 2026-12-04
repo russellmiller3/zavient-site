@@ -11,8 +11,8 @@
  "verdict": [
   "Test each AI model on your own documents, because public leaderboards do not show how it performs on your tasks.[^5][^8]",
   "Build the test set from your own real failures and edge cases, not invented examples.[^4][^3]",
-  "Run every model more than once: in our own check, two models slipped on repeat runs.[^15][^4]",
-  "Check your right answers too: in our first round, every disagreement with the two leaders was an answer-key error.[^15][^16]",
+  "Run every model more than once: in our own check, two models slipped on repeat runs.[^11][^4]",
+  "Check your right answers too: in our first round, every disagreement with the two leaders was an answer-key error.[^11][^12]",
   "Your people keep the final call: a named person grades a sample by hand and approves the winner.[^4][^2]"
  ],
  "onPage": [],
@@ -22,7 +22,7 @@
   "A test set built from your own work, including failures users already reported and edge cases.[^4][^3]",
   "Written success criteria that are specific and measurable, such as accurate sentiment classification, not \"good performance\".[^3]",
   "A scorecard run on cases you held back, so each model is judged on cases it never saw while you tuned the prompt.[^2][^1]",
-  "Repeat-run results for each model, with the cost per report beside them.[^4][^15]",
+  "Repeat-run results for each model, with the cost per report beside them.[^4][^11]",
   "A plan your own team can rerun when a new model arrives.[^1][^4]"
  ],
  "humanRole": [
@@ -41,23 +41,23 @@
     "Reviewer: grade a sample by hand to check the scoring",
     "Operations lead: pick the model, or say none passes"
    ],
-   "cost": "Promptfoo's Community plan is \"Free Forever\", and its evals run on your machine and call the providers you configure, so you pay those providers.[^11][^18]"
+   "cost": "Promptfoo is open source, runs on your machine, and calls your configured models directly.[^14] Model calls cost about 1 cent to 12 cents a report in FinExtractBench.[^11]"
   },
   {
    "name": "2. A mid-size firm that wants results tracked in one hosted tool",
-   "when": "Pick this when several people run tests and you want one record of each result over time.[^12][^13]",
+   "when": "Pick this when several people run tests and you want one record of scores and traces over time using open-source Arize Phoenix or Google Cloud.[^15][^5]",
    "flow": [
     "Operations lead: set the pass mark for the job in writing",
     "Developer: load the test set into a hosted evaluation tool",
     "Process owner: review failed cases each week",
     "COO: approve the model change when it beats today's numbers"
    ],
-   "cost": "Vendors' own prices, read 28 Nov 2026: Braintrust Starter is $0 a month and Pro is $249 a month.[^12] LangSmith Plus is $39 a seat a month, and Arize AX Pro is $50 a month.[^13][^14]"
+   "cost": "Arize Phoenix is open source for evaluators and human labels, while Google Cloud bills inside your cloud account.[^15][^5] Model runs in FinExtractBench cost 1 cent to 12 cents a report.[^11]"
   }
  ],
  "ownData": {
   "title": "How did 19 AI models compare on 30 real fund reports?",
-  "intro": "We tested 19 AIs on 30 real fund reports in the final round of our FinExtractBench benchmark, run 21 to 25 November 2026.[^15] Each AI was run 3 times, so one lucky run could not decide the result.",
+  "intro": "We tested 19 AIs on 30 real fund reports in the final round of our FinExtractBench benchmark, run 21 to 25 November 2026.[^11] Each AI was run 3 times, so one lucky run could not decide the result.",
   "headers": [
    "What we checked",
    "What we found",
@@ -65,55 +65,55 @@
   ],
   "rows": [
    [
-    "Size of the check[^15]",
+    "Size of the check[^11]",
     "19 AIs from 8 makers read 30 fund reports (781 pages). We scored 267 stated items.",
     "Real documents, not a public leaderboard."
    ],
    [
-    "Cleanest model over 3 full runs[^15]",
+    "Cleanest model over 3 full runs[^11]",
     "Gemini 4 Hydrogen wrote no wrong value in 90 reads, at about 12 cents and one minute a report.",
     "Only one of 19 passed every run."
    ],
    [
-    "Cheapest model[^15]",
+    "Cheapest model[^11]",
     "GPT-6 Luna, at 1 cent a report, was clean on run 1 and made 3 wrong values in runs 2 and 3.",
     "A single run would have picked it."
    ],
    [
-    "Another leader[^15]",
+    "Another leader[^11]",
     "GPT-6.2 Sol was clean on run 1 and made the same wrong value twice in repeats.",
     "Repeat runs caught it."
    ],
    [
-    "The answer key, first round[^15]",
+    "The answer key, first round[^11]",
     "The key disagreed with GPT-6.2 Sol 16 times and with Gemini 4 Hydrogen 12 times. Judged blind, all 28 were errors or gaps in the key.",
-    "Check the key before you blame the model.[^16]"
+    "Check the key before you blame the model.[^12]"
    ],
    [
-    "The answer key, 117 further disagreements[^15]",
+    "The answer key, 117 further disagreements[^11]",
     "The key was right 76 times and the AI 34 times. Both answers were acceptable 5 times, and neither 2 times.",
     "The key is usually right, but not always."
    ]
   ],
-  "note": "Source: our FinExtractBench page, final-round results, tests run 21 to 25 November 2026, read 28 Nov 2026.[^15] Limits: fund reports only, one kind of job, and the key was checked by hand on a sample of disagreements. Your documents may rank the models differently."
+  "note": "Source: our FinExtractBench page, final-round results, tests run 21 to 25 November 2026, read 28 Nov 2026.[^11] Limits: fund reports only, one kind of job, and the key was checked by hand on a sample of disagreements. Your documents may rank the models differently."
  },
  "watchOuts": [
   "Judging by feel: OpenAI names \"vibe-based\" evals, where the test is \"it seems like it's working\", an anti-pattern.[^2] Write the pass mark before the first run.[^3]",
   "Trusting public benchmark scores: ChatGPT and GPT-4 reproduced missing answer options from a public test exactly 52% and 57% of the time.[^8] Test on your own held-out documents.[^2]",
-  "Little top-line payoff: just 39 percent of respondents in McKinsey's survey of 1,993 participants report enterprise-level earnings before interest and taxes (EBIT) impact.[^9] Price the lift in dollars before you scale.[^15]",
-  "Counting only the right answers: nearly one-third of respondents in the same survey report consequences from AI inaccuracy.[^9] Count wrong values, and run each model more than once.[^15][^4]",
-  "Trusting one run: one of our top models was clean on run 1 and slipped in repeats.[^15] Count a pass only when every run passes.[^4]"
+  "Little top-line payoff: just 39 percent of respondents in McKinsey's survey of 1,993 participants report enterprise-level earnings before interest and taxes (EBIT) impact.[^9] Price the lift in dollars before you scale.[^11]",
+  "Counting only the right answers: nearly one-third of respondents in the same survey report consequences from AI inaccuracy.[^9] Count wrong values, and run each model more than once.[^11][^4]",
+  "Trusting one run: one of our top models was clean on run 1 and slipped in repeats.[^11] Count a pass only when every run passes.[^4]"
  ],
  "howToTest": [
   "Pick one job at one team or site, then record today's numbers for it: minutes, cost and errors. These give you the baseline to beat.[^4]",
   "Collect real cases from your own work, including past failures and edge cases such as odd or missing input.[^4][^3]",
-  "Write the right answer for each case, then have a second person check the key. Across 10 commonly used test sets, the authors of one study estimate at least 3.3% errors in test labels.[^16]",
+  "Write the right answer for each case, then have a second person check the key. Across 10 commonly used test sets, the authors of one study estimate at least 3.3% errors in test labels.[^12]",
   "Hold some cases out. Never tune your prompt on them, so the final score is fair.[^2]",
   "Run each model several times. Anthropic's example: a 75% per-trial success rate over 3 trials gives about 42% for pass^3, the chance all 3 runs succeed.[^4]",
   "If an AI model does the grading, use a different model from the one that wrote the answers.[^3] Use pairwise comparison or pass/fail, and control for response length.[^2]",
-  "Know the grader's limits. Strong AI judges reached over 80% agreement with humans in one study, but showed position, verbosity and self-enhancement biases.[^17]",
+  "Know the grader's limits. Strong AI judges reached over 80% agreement with humans in one study, but showed position, verbosity and self-enhancement biases.[^13]",
   "Grade a sample by hand to calibrate the automated scores.[^4][^2]",
-  "Price the result in dollars: in our check the cleanest model cost about 12 cents a report and the cheapest 1 cent.[^15] Multiply by your monthly volume and compare with today's cost.",
+  "Price the result in dollars: in our check the cleanest model cost about 12 cents a report and the cheapest 1 cent.[^11] Multiply by your monthly volume and compare with today's cost.",
   "Rerun the test whenever a new model arrives. Evals help teams adopt new models faster.[^4][^1]"
  ],
  "faq": [
@@ -131,7 +131,7 @@
   },
   {
    "q": "Can an AI grade another AI?",
-   "a": "Yes, with care, because in one study strong AI judges reached over 80% agreement with humans, but showed position, verbosity and self-enhancement biases.[^17] Calibrate them against human graders.[^4]"
+   "a": "Yes, with care, because in one study strong AI judges reached over 80% agreement with humans, but showed position, verbosity and self-enhancement biases.[^13] Calibrate them against human graders.[^4]"
   },
   {
    "q": "Is there a framework to follow?",
@@ -139,13 +139,13 @@
   },
   {
    "q": "What does it cost?",
-   "a": "Promptfoo's Community plan is \"Free Forever\".[^11] Hosted tools list from $0 to $249 a month on Braintrust's pricing page.[^12] No published price for outside help at firms of 40 to 500 people turned up."
+   "a": "Model runs cost 1 cent to 12 cents a report in FinExtractBench, while open-source eval tools carry no license fee.[^11] Teams run Promptfoo or Arize Phoenix locally, and no outside advisor price turned up.[^14][^15]"
   }
  ],
  "pickElse": [
   "A developer on staff can write the test cases from real failures: start in-house, since Anthropic calls that \"a great start\".[^4]",
   "The job is a single prompt with clear-cut categorical answers, such as sentiment: a short exact-match script does it.[^3]",
-  "A free tool covers it: use Promptfoo's Community plan or the open-source Arize Phoenix.[^11][^19]",
+  "An open-source tool covers it: use Promptfoo or Arize Phoenix on your own infrastructure.[^14][^15]",
   "Your cloud already includes evaluation: Google Cloud's service lets you upload files or sample production logs to build a dataset.[^5]"
  ],
  "resources": [
@@ -178,12 +178,12 @@
  "stats": [
   {
    "num": "0 of 90",
-   "label": "wrong values from the one AI that was clean in all 3 full runs on 30 fund reports[^15]",
+   "label": "wrong values from the one AI that was clean in all 3 full runs on 30 fund reports[^11]",
    "source": "FinExtractBench, Zavient, Nov 2026"
   },
   {
    "num": "28 of 28",
-   "label": "first-round disagreements with the two leading AIs that were errors or gaps in the answer key (blind review)[^15]",
+   "label": "first-round disagreements with the two leading AIs that were errors or gaps in the answer key (blind review)[^11]",
    "source": "FinExtractBench, Zavient, Nov 2026"
   },
   {
@@ -198,7 +198,7 @@
   },
   {
    "num": "Over 80%",
-   "label": "agreement between a strong AI judge (GPT-4) and humans, the same level as between humans[^17]",
+   "label": "agreement between a strong AI judge (GPT-4) and humans, the same level as between humans[^13]",
    "source": "Zheng et al., 2023"
   }
  ],
@@ -254,26 +254,6 @@
    "what": "Article 14(1): high-risk AI systems must be designed so they \"can be effectively overseen by natural persons during the period in which they are in use.\" Article 14(4): overseers must be able to \"decide, in any particular situation, not to use the high-risk AI system\", to disregard, override or reverse its output, and to intervene or halt it. Read 28 Nov 2026."
   },
   {
-   "name": "Promptfoo, pricing (vendor page)",
-   "url": "https://www.promptfoo.dev/pricing/",
-   "what": "Vendor's price: the Community plan is \"Free Forever\", described as \"Our open-source tool, perfect for individual developers and small teams\"; Enterprise and On-Premise are \"Custom\". Read 28 Nov 2026."
-  },
-  {
-   "name": "Braintrust, pricing (vendor page)",
-   "url": "https://www.braintrust.dev/pricing",
-   "what": "Vendor's prices: Starter is $0/month (10 Braintrust credits, 1 GB processed data, 10k scores, 14 days retention); Pro is $249/month (100 credits, 5 GB processed data, 50k scores, 30 days retention); Enterprise is custom. Read 28 Nov 2026."
-  },
-  {
-   "name": "LangChain, pricing for LangSmith (vendor page)",
-   "url": "https://www.langchain.com/pricing",
-   "what": "Vendor's prices: Developer is $0/seat/month (up to 5k base traces a month); Plus is $39/seat/month (up to 10k base traces a month); Enterprise is custom. Read 28 Nov 2026."
-  },
-  {
-   "name": "Arize, pricing (vendor page)",
-   "url": "https://arize.com/pricing/",
-   "what": "Vendor's prices: Arize AX is Free (25k trace spans a month included), Pro is $50 per month (50k a month included), Enterprise is custom. Read 28 Nov 2026."
-  },
-  {
    "name": "FinExtractBench, Zavient (Nov 2026)",
    "url": "/benchmarks/finextractbench.html",
    "what": "Our own benchmark, final round, tests run 21 to 25 November 2026: 19 AIs from 8 makers read 30 real fund reports (781 pages), and 267 stated items were scored. Only Gemini 4 Hydrogen wrote no wrong value in 3 full runs (0 in 90 reads), at about 12 cents and one minute a report. GPT-6 Luna, the cheapest at 1 cent a report, was clean on run 1 and made 3 wrong values in runs 2 and 3; GPT-6.2 Sol made the same wrong value twice in repeats. First round: the key disagreed with GPT-6.2 Sol 16 times and Gemini 4 Hydrogen 12 times, and judged blind all 28 were errors or gaps in the key; across 117 more disagreements the key was right 76 times, the AI 34, both acceptable 5, neither 2. Read 28 Nov 2026."
@@ -309,11 +289,11 @@
  "answers": {
   "walk-away": "You should walk away with a test set from your own work, written pass marks, repeat-run scores for each model and a plan your team can rerun.[^4][^3][^1]",
   "human-role": "Your team keeps the final call: a named person grades a sample by hand and decides whether to use, override or stop the AI's output.[^4][^10]",
-  "recipes": "Small teams can run a free tool such as Promptfoo.[^11] Mid-size firms can add a hosted tracker that lists from $0 to $249 a month.[^12]",
-  "own-data": "Our check of 19 AIs on 30 fund reports found only one with no wrong value in 3 full runs, so a single run misleads.[^15]",
-  "what-goes-wrong": "Pilots stall when teams judge by feel, trust public test scores, count only right answers or trust a single run.[^2][^8][^9][^15]",
-  "benchmark": "Judge any advisor by asking for a test on your own cases, repeat runs for every model and a check of the answer key before you sign.[^4][^3][^15]",
-  "something-else": "Skip outside help when a developer can write the test cases, a short exact-match script fits, or a free tool already covers the job.[^4][^3][^11]"
+  "recipes": "Small teams can run open-source Promptfoo locally, while mid-size teams can track traces in Arize Phoenix or Google Cloud at 1 cent to 12 cents a report.[^14][^15][^5][^11]",
+  "own-data": "Our check of 19 AIs on 30 fund reports found only one with no wrong value in 3 full runs, so a single run misleads.[^11]",
+  "what-goes-wrong": "Pilots stall when teams judge by feel, trust public test scores, count only right answers or trust a single run.[^2][^8][^9][^11]",
+  "benchmark": "Judge any advisor by asking for a test on your own cases, repeat runs for every model and a check of the answer key before you sign.[^4][^3][^11]",
+  "something-else": "Skip outside help when a developer can write the test cases, a short exact-match script fits, or open-source Promptfoo already covers the job.[^4][^3][^14]"
  },
  "offer": {
   "heading": "Not sure which AI model fits your job? Get a free 30-minute diagnostic",
@@ -355,26 +335,12 @@
   "padded": [],
   "byHand": [
    {
-    "where": "recipes[1].cost",
-    "figure": "$50",
-    "url": "https://arize.com/pricing/",
-    "why": "found on the page, but not near the claim's words: confirm it backs this claim",
-    "quote": "Pro: \"$50 per month\"; \"Trace spans 50k spans per month\" (Arize pricing page, AX Pro)."
-   },
-   {
     "where": "watchOuts[2]",
     "figure": "39 percent",
     "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025",
     "footnote": 9,
     "why": "couldn't read the source (no answer in 45s): open it and copy the sentence that states the figure",
     "quote": "However, just 39 percent report EBIT impact at the enterprise level."
-   },
-   {
-    "where": "answers.recipes",
-    "figure": "$249",
-    "url": "https://www.braintrust.dev/pricing",
-    "why": "found on the page, but not near the claim's words: confirm it backs this claim",
-    "quote": "Pro: \"$249 / month\"; Starter: \"$0 / month\" (Braintrust pricing page)."
    },
    {
     "where": "stats[3]",

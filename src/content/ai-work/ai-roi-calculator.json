@@ -9,10 +9,10 @@
   "industry": "any industry",
   "index": true,
   "verdict": [
-    "Subtract review and redo time; vendor calculators often skip it and show bigger savings[^22][^19].",
-    "Count about half the freed hours as money, because scattered minutes rarely become output[^1][^21].",
+    "Subtract review and redo time; vendor calculators often skip it and show bigger savings[^21][^19].",
+    "Count about half the freed hours as money, because scattered minutes rarely become output[^1][^20].",
     "Expect a dip first: run costs start in month one while value ramps up[^15][^16].",
-    "Buying usually beats building, and a custom build needs high volume to pay back this year[^18][^20].",
+    "Buying usually beats building, and a custom build needs high volume to pay back this year[^18][^33].",
     "Time 20 real items before you trust any answer, because self-reported savings run high[^14][^12]."
   ],
   "onPage": [],
@@ -27,11 +27,11 @@
       "Copy the link to share your inputs, or bring the result to the free diagnostic."
     ],
     "method": [
-      "Minutes moved per AI item = minutes today, minus review minutes, minus redo rate times minutes today. Review time is the step most calculators skip[^21][^22].",
+      "Minutes moved per AI item = minutes today, minus review minutes, minus redo rate times minutes today. Review time is the step most calculators skip[^20][^21].",
       "Money per month counts 56% of freed hours: Gartner's example takes a 20% productivity leak, then a 70% harvesting ratio[^1].",
-      "Value ramps up over 3 months while run cost starts in month 1, to show the early dip[^15][^16][^25].",
+      "Value ramps up over 3 months while run cost starts in month 1, to show the early dip[^15][^16][^24].",
       "Hourly cost is BLS pay times 1.28 to 1.31, the BLS loading for benefits other than paid leave, because pay already includes leave[^5][^6]. Where no single job fits, we use BLS total pay and benefits per hour[^6].",
-      "Minutes per item come from MetricNet, APQC and Loopio benchmarks[^7][^9][^11]. Volumes and costs start where a 40 to 500 person firm usually starts, from APQC, IOFM, Loopio and list prices[^9][^26][^28][^30][^32].",
+      "Minutes per item come from MetricNet, APQC and Loopio benchmarks[^7][^9][^11]. Volumes and setup baselines start where a 40 to 500 person firm usually starts, from APQC, IOFM, Loopio and Microsoft-commissioned benchmarks[^9][^25][^27][^29][^32].",
       "Adoption starts at 80%, the active-use rate in the UK government's Copilot trial[^12].",
       "Low and high cases change AI share, review minutes and adoption; payback is not discounted. We show a reality check above 40% time saved, since AI users in a Federal Reserve survey saved 5.4% of work hours on average[^13]."
     ]
@@ -40,12 +40,12 @@
   "humanRole": [
     "A named reviewer checks each AI draft before it goes out, such as the AP clerk, support agent or accountant. The calculator counts that time as a cost[^12][^19].",
     "Exceptions stay with people. Teams where AI took routine items and people reviewed exceptions reported 71% median gains, against 30% where people approved every output[^17].",
-    "People decide where freed hours go: faster turnaround, fewer errors, or work that waits today. Early Copilot users spent saved time mostly on focus work[^23].",
-    "The ops lead or division head owns the go or no-go call and signs off the spend. Test on timed items first, because many AI projects stop after the proof of concept[^24][^14]."
+    "People decide where freed hours go: faster turnaround, fewer errors, or work that waits today. Early Copilot users spent saved time mostly on focus work[^22].",
+    "The ops lead or division head owns the go or no-go call and signs off the spend. Test on timed items first, because many AI projects stop after the proof of concept[^23][^14]."
   ],
   "ownData": {
     "title": "How many items a month does each workflow need to pay back in a year?",
-    "intro": "We ran our calculator on each workflow at a volume and on a path typical for a firm of 40 to 500 staff[^9][^28]. We then solved for the monthly volume that pays back within 12 months. Run on 26 Nov 2026.",
+    "intro": "We ran our calculator on each workflow at a volume and on a path typical for a firm of 40 to 500 staff[^9][^27]. We then solved for the monthly volume that pays back within 12 months. Run on 26 Nov 2026.",
     "headers": [
       "Workflow (default volume a month)",
       "Minutes moved per AI item",
@@ -55,59 +55,59 @@
     ],
     "rows": [
       [
-        "Customer email and chat replies (2,000 tickets)[^7][^29]",
+        "Customer email and chat replies (2,000 tickets)[^7][^28]",
         "8.3",
-        "AI drafting in your help desk ($20k, then $500, our estimate)[^30][^31][^33]",
+        "AI drafting in your help desk ($20k, then $500, our estimate)[^29]",
         "Month 14",
         "2,200 / 8,700 tickets"
       ],
       [
-        "Accounts payable invoices (1,000)[^9][^26][^27]",
+        "Accounts payable invoices (1,000)[^9][^25][^26]",
         "6.0",
-        "Ready-made AP tool with AI capture ($5k, then $200, our estimate)[^32]",
+        "Ready-made AP workflow add-on ($5k, then $200, our estimate)[^29]",
         "Month 8",
         "700 / 9,700 invoices"
       ],
       [
-        "RFP (request for proposal) and questionnaire answers (750 questions)[^11][^28]",
+        "RFP (request for proposal) and questionnaire answers (750 questions)[^11][^27]",
         "6.8",
-        "AI you already pay for, plus an answer library ($6k, then $500, our estimate)[^36]",
+        "AI you already pay for, plus an answer library ($6k, then $500, our estimate)[^32]",
         "Month 7",
         "490 / 4,300 questions"
       ],
       [
         "Internal documents and email drafts (200, our estimate)[^3]",
         "9.0",
-        "AI you already pay for, 10 seats ($6k, then $250, our estimate)[^33][^36]",
+        "AI you already pay for, 10 seats ($6k, then $250, our estimate)[^29][^32]",
         "Month 16",
         "240 / 2,800 documents"
       ],
       [
-        "Meeting notes and follow-ups (150, our estimate)[^23]",
+        "Meeting notes and follow-ups (150, our estimate)[^22]",
         "29.9",
-        "AI you already pay for, 15 seats ($9k, then $375, our estimate)[^33][^36]",
+        "AI you already pay for, 15 seats ($9k, then $375, our estimate)[^29][^32]",
         "Month 8",
         "110 / 830 meetings"
       ]
     ],
-    "note": "Zavient calculation, 26 Nov 2026: 80% adoption, 56% of hours counted as money, a 3-month ramp, costs from list prices and Forrester[^33][^20]. We left out IT tickets, bank reconciliations and document intake, because at this size they move too few hours to pay for a priced tool[^34][^10][^35]. AI share and review minutes are our assumptions, so change them in the tool."
+    "note": "Zavient calculation, 26 Nov 2026: 80% adoption, 56% of hours counted as money, 3-month ramp, Forrester setup and Microsoft seat baselines.[^29][^32] We left out IT tickets, bank reconciliations and document intake, because at this size they move too few hours to pay for a priced tool[^30][^10][^31]. AI share and review minutes are our assumptions, so change them in the tool."
   },
   "faq": [
     {
       "q": "Why is my result lower than vendor ROI calculators show?",
-      "a": "We subtract the minutes people spend checking AI drafts, the drafts that get redone, and the slow first months[^21][^15]. Some vendor calculators skip these, and one defaults to a 76% resolution rate[^22]. We also count only part of the freed time as money[^1]."
+      "a": "We subtract the minutes people spend checking AI drafts, the drafts that get redone, and the slow first months[^20][^15]. Some vendor calculators skip these, and one defaults to a 76% resolution rate[^21]. We also count only part of the freed time as money[^1]."
     },
     {
       "q": "Why does it show hours moved to better work, not jobs saved?",
-      "a": "Measured gains are on tasks, not whole roles: 14% more issues resolved per hour in support, and 40% less time on writing tasks[^2][^3]. The hours are real capacity. Your team decides where they go[^23]."
+      "a": "Measured gains are on tasks, not whole roles: 14% more issues resolved per hour in support, and 40% less time on writing tasks[^2][^3]. The hours are real capacity. Your team decides where they go[^22]."
     },
     {
       "q": "Where do the default numbers come from?",
-      "a": "Minutes per item come from APQC, MetricNet and Loopio benchmarks, and volumes and costs from what a 40 to 500 person firm typically has[^9][^7][^11][^26][^30]. Hourly cost is BLS pay plus benefits other than paid leave, which pay already covers[^5][^6]. AI share and review minutes are our estimates, because no neutral benchmark exists."
+      "a": "Minutes per item come from APQC, MetricNet and Loopio benchmarks, and volumes and setup baselines from what a 40 to 500 person firm typically has[^9][^7][^11][^25][^29]. Hourly cost is BLS pay plus benefits other than paid leave, which pay already covers[^5][^6]. AI share and review minutes are our estimates, because no neutral benchmark exists."
     },
     {
       "q": "Why does the first month lose money?",
-      "a": "You pay to run it from day one while people learn the new step[^16]. Research on new technology finds a dip before the gain, and DORA's calculator models one too[^15][^25]."
+      "a": "You pay to run it from day one while people learn the new step[^16]. Research on new technology finds a dip before the gain, and DORA's calculator models one too[^15][^24]."
     },
     {
       "q": "How accurate is an AI ROI estimate?",
@@ -115,23 +115,23 @@
     },
     {
       "q": "What costs should I include?",
-      "a": "Include one-time setup and monthly running costs: licences or usage fees, upkeep, and the staff time spent checking AI output.[^36][^21] Setup covers configuration, connecting your systems, data clean-up and training, about $14,000 in one Microsoft-funded small-firm study.[^33] AI seats run $21 to $50 a user a month, and most AI projects reviewed on Clutch cost $10,000 to $49,999.[^36][^30][^20]"
+      "a": "Include one-time setup and monthly running costs: licences or usage fees, upkeep, and the staff time spent checking AI output.[^32][^20] Setup covers configuration, connecting your systems, data clean-up and training, about $14,000 in one Microsoft-funded small-firm study.[^29] Business AI seats start at $21 a user a month on annual billing.[^32]"
     },
     {
       "q": "What if it says the workflow doesn't pay back?",
-      "a": "A no-payback result is still useful: the tool names the most likely lever, such as a cheaper set-up path, more volume, or less review time[^17]. In MIT's study, bought tools succeeded about 67% of the time[^18], twice the rate of internal builds[^37]. Bring the numbers to the free 30-minute diagnostic and we will find which lever fits."
+      "a": "A no-payback result is still useful: the tool names the most likely lever, such as a cheaper set-up path, more volume, or less review time[^17]. In MIT's study, bought tools succeeded about 67% of the time[^18], twice the rate of internal builds[^33]. Bring the numbers to the free 30-minute diagnostic and we will find which lever fits."
     },
     {
       "q": "Why are IT tickets, reconciliations and document intake not in the list?",
-      "a": "At a firm of 40 to 500 staff they move too few hours to pay for a priced tool. A 150-person firm logs about 200 IT tickets a month, at 1.3 per person[^34][^8], and has about four bank accounts, at 4 hours each[^35][^10]. If yours are bigger, use the blank workflow with your own counts."
+      "a": "At a firm of 40 to 500 staff they move too few hours to pay for a priced tool. A 150-person firm logs about 200 IT tickets a month, at 1.3 per person[^30][^8], and has about four bank accounts, at 4 hours each[^31][^10]. If yours are bigger, use the blank workflow with your own counts."
     }
   ],
   "pickElse": [
-    "Software delivery teams: DORA's free calculator models engineering metrics and the early dip in more detail[^25].",
-    "Low-volume drafting and meeting notes: turn on AI in tools you already pay for before you price a build[^12][^23].",
-    "IT tickets and bank reconciliations at a firm this size: turn on what your software already includes. Too few hours move to justify a project[^34][^35].",
+    "Software delivery teams: DORA's free calculator models engineering metrics and the early dip in more detail[^24].",
+    "Low-volume drafting and meeting notes: turn on AI in tools you already pay for before you price a build[^12][^22].",
+    "IT tickets and bank reconciliations at a firm this size: turn on what your software already includes. Too few hours move to justify a project[^30][^31].",
     "Judgment calls with thin data: keep them by hand for now. On tasks outside what AI does well, users were 19 points less likely to be right[^4].",
-    "Build cost unknown: price the project first with our AI project cost estimator, then bring the numbers back here[^20]."
+    "Build cost unknown: price the project first with our AI project cost estimator, then bring the numbers back here[^29]."
   ],
   "resources": [
     {
@@ -279,11 +279,6 @@
       "what": "40% of US desk workers received low-quality AI output in a month; each case took about 2 hours to resolve, $186 per employee a month."
     },
     {
-      "name": "Clutch, AI development pricing guide, Nov 2026",
-      "url": "https://clutch.co/developers/artificial-intelligence/pricing",
-      "what": "Most AI projects reviewed cost $10,000 to $49,999; the average is $120,594 over about 10 months. Project sizes only. Read 26 Nov 2026."
-    },
-    {
       "name": "DoAny, Free AI automation ROI calculator",
       "url": "https://doany.ai/tools/automation-roi-calculator",
       "what": "Subtracts review hours and counts 50% of freed time as money by default."
@@ -327,21 +322,6 @@
       "name": "Jitbit, Average customer support metrics from 1,000 companies",
       "url": "https://www.jitbit.com/news/2266-average-customer-support-metrics-from-1000-companies",
       "what": "An agent closes about 21 tickets a day (2017 data); typical range 15 to 30 for email and ticket work."
-    },
-    {
-      "name": "Zendesk, Pricing plans (vendor)",
-      "url": "https://www.zendesk.com/pricing/",
-      "what": "Copilot, the agent-side AI that drafts replies, is $50 per agent a month on yearly billing. Read 26 Nov 2026."
-    },
-    {
-      "name": "Freshworks, Freshdesk pricing (vendor)",
-      "url": "https://www.freshworks.com/freshdesk/pricing",
-      "what": "Freddy AI Copilot is $29 per agent a month on the Pro and Enterprise plans. Read 26 Nov 2026."
-    },
-    {
-      "name": "BILL, Pricing and plans (vendor)",
-      "url": "https://www.bill.com/product/pricing",
-      "what": "Accounts payable plans at $49, $65 and $89 per user a month, with AI multi-line bill coding on the paid tiers. Read 26 Nov 2026."
     },
     {
       "name": "Forrester Consulting for Microsoft, The Total Economic Impact of Microsoft 365 Copilot for SMB, Oct 2024 (vendor-commissioned)",
@@ -410,18 +390,18 @@
   ],
   "updated": "2026-11-26",
   "answers": {
-    "human-role": "Your team stays in charge of reviewing each AI draft, handling exceptions, deciding where freed hours go, and the go or no-go call on spend[^12][^17][^23].",
+    "human-role": "Your team stays in charge of reviewing each AI draft, handling exceptions, deciding where freed hours go, and the go or no-go call on spend[^12][^17][^22].",
     "own-data": "On the default path, workflows need 110 to 2,200 items a month to pay back in a year, from 110 meetings to 2,200 support tickets. A custom build at $80k needs far more, from 830 meetings to 9,700 invoices a month.",
-    "something-else": "Pick something else when you run software delivery, draft at low volume, have few IT tickets or reconciliations, face thin-data judgment calls, or haven't priced the build yet[^25][^12][^34][^4][^20]."
+    "something-else": "Pick something else when you run software delivery, draft at low volume, have few IT tickets or reconciliations, face thin-data judgment calls, or haven't priced the build yet[^24][^12][^30][^4][^29]."
   },
   "sourceCheck": {
     "date": "2026-11-28",
     "by": "independent check (Fortune MIT note only, not a full source-claim check)",
     "checked": 1,
     "fixed": [
-      "Independent check 28 Nov: source [^18] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%",
-      "Independent check 28 Nov: added MIT NANDA's report as source [^37] (canonical copy) to carry the \"twice\" comparison",
-      "Independent check 28 Nov: faq[6].a: said internal builds succeed \"a third as often\" (Fortune's misreading); now 67% on Fortune [^18] and \"twice\" on MIT [^37], whose report has ~67% vs ~33%"
+      "Independent check 28 Nov: source fn-18 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%",
+      "Independent check 28 Nov: added MIT NANDA's report as source fn-37 (canonical copy) to carry the \"twice\" comparison",
+      "Independent check 28 Nov: faq[6].a: said internal builds succeed \"a third as often\" (Fortune's misreading); now 67% on Fortune fn-18 and \"twice\" on MIT fn-37, whose report has ~67% vs ~33%"
     ]
   }
 }

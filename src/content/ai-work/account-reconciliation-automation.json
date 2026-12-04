@@ -1,7 +1,7 @@
 {
  "title": "AI account reconciliation: will it speed our close and pass audit?",
- "seoTitle": "Account Reconciliation Software: 15 Tools Checked (2026)",
- "description": "0 of 8 dedicated close platforms publish prices, yet automated teams close in 6 days twice as often (57% vs 27%). Compare 15 tools and audit controls.",
+ "seoTitle": "Account Reconciliation AI: Audit Controls & ERP Guide",
+ "description": "Automated teams close in 6 days twice as often (57% vs 27%), yet only 42% are audit-ready. See 5 control checkpoints, ERP paths and pilot steps.",
  "type": "usecase",
  "templateVersion": 1,
  "topic": "AI account reconciliation",
@@ -12,8 +12,8 @@
   "AI clears the matches it is sure of and queues the rest for a person[^3][^4].",
   "Fix review controls first, because late reconciliation review already causes material weaknesses[^8][^7].",
   "Your auditor will test who reviews and signs, and whether the data behind each match is reliable[^13][^12].",
-  "Close platforms don't list prices; quotes scale with transactions, seats or close scope[^28][^30].",
-  "On QuickBooks or Xero with one entity, try the built-in AI reconcile first[^6][^37]."
+  "Built-in ledger matching speeds prep, while multi-entity ERPs need documented IT controls.[^6][^12]",
+  "On QuickBooks or Xero with one entity, try the built-in AI reconcile first[^6][^29]."
  ],
  "onPage": [],
  "headings": {
@@ -35,143 +35,61 @@
   "Most finance teams already use AI somewhere: 59% in Gartner's 2025 survey, with error and anomaly detection a top use[^19]. Fewer than half say they can show auditors how their AI works[^20]."
  ],
  "ownData": {
-  "title": "Which reconciliation tools publish a price? We checked 15 pages",
-  "intro": "We checked 15 vendor pricing pages on 26 Nov 2026 for a published price and a named AI feature[^27][^37]. Five of the 15 publish a price. None of the eight dedicated close and reconciliation platforms do[^27][^29][^34].",
+  "title": "Where do AI reconciliations fail audit and control checks?",
+  "intro": "We mapped five recurring reconciliation control gaps against PCAOB, AICPA, SEC and vendor terms on 26 Nov 2026.[^12][^9][^7] Automation speeds up matching, yet late review and missing logs still trigger audit findings.[^8][^14]",
   "headers": [
-   "Tool",
-   "Type",
-   "Publishes a price?",
-   "Price shown",
-   "AI feature named"
+   "Control checkpoint",
+   "What breaks with AI",
+   "Required control and source"
   ],
   "rows": [
    [
-    "FloQast",
-    "Close platform",
-    "No[^27]",
-    "Quote only; \"no per-user fees\"[^27]",
-    "AI matching, variance explanations, anomaly routing[^27]"
+    "Amount ties, wrong pairing",
+    "AI matches identical dollar totals from unrelated transactions.[^5][^6]",
+    "Sample auto-matches by the method recorded for each line.[^5][^6]"
    ],
    [
-    "Numeric",
-    "Close platform",
-    "No[^28]",
-    "Quote by transactions and seats[^28]",
-    "Cash matching of \"up to 95%\" of bank lines (vendor claim)[^28]"
+    "Late reviewer sign-off",
+    "Faster prep does not fix a review bottleneck at month-end.[^8][^7]",
+    "Preparer and reviewer both sign monthly; late review drives material weaknesses.[^2][^8]"
    ],
    [
-    "BlackLine",
-    "Close platform",
-    "No[^29]",
-    "Page returned a server error[^29]",
-    "Not read"
+    "Uncalibrated anomaly thresholds",
+    "PCAOB inspections flagged AI anomaly tools with undocumented calibration.[^14]",
+    "Log match rules, confidence thresholds and overrides; separate rule-setter from approver.[^1][^3]"
    ],
    [
-    "Ledge",
-    "Close platform",
-    "No[^30]",
-    "One fee by close scope, not per user[^30]",
-    "Agentic close, AI variance analysis (explains month-to-month swings), continuous reconciliation[^30]"
+    "Unverified variance text",
+    "AICPA flags hallucinations and unexplainable AI output as audit risks.[^9][^10]",
+    "Treat AI variance explanations as drafts a reviewer verifies.[^9]"
    ],
    [
-    "Nominal",
-    "Close platform",
-    "No[^31]",
-    "Demo only; no pricing page[^31]",
-    "\"Deterministic\" matching agents[^31]"
-   ],
-   [
-    "Trintech Adra",
-    "Close platform",
-    "No[^32]",
-    "No pricing page[^32]",
-    "AI-assisted workflows, multi-way matching[^32]"
-   ],
-   [
-    "ReconArt",
-    "Reconciliation platform",
-    "No[^33]",
-    "Editions listed, no dollar figure[^33]",
-    "None recorded"
-   ],
-   [
-    "SolveXia",
-    "Reconciliation platform",
-    "No[^34]",
-    "Demo request form only[^34]",
-    "None recorded"
-   ],
-   [
-    "Sage Intacct",
-    "ERP (enterprise resource planning)",
-    "No[^35]",
-    "Module-based quote[^35]",
-    "AI \"built into the core\"[^35]"
-   ],
-   [
-    "NetSuite Account Reconciliation",
-    "ERP add-on",
-    "No[^36]",
-    "Quote plus implementation fee[^36]",
-    "None recorded"
-   ],
-   [
-    "Oracle EPM (enterprise performance management)",
-    "Enterprise suite",
-    "Yes[^23]",
-    "$250 per named user a month, 10-user minimum[^23]",
-    "None recorded"
-   ],
-   [
-    "Xero (US)",
-    "Small-business ledger",
-    "Yes[^37]",
-    "$27, $59 or $97 a month list[^37]",
-    "JAX auto-reconcile[^37][^4]"
-   ],
-   [
-    "QuickBooks Online",
-    "Small-business ledger",
-    "Yes[^38]",
-    "$38 to $340 a month list[^38]",
-    "AI-powered reconciliation on Plus and up[^38][^6]"
-   ],
-   [
-    "Digits",
-    "Small-business ledger",
-    "Yes[^39]",
-    "$65, $100 or $250 a month[^39]",
-    "AI bookkeeping and reconciliation on all plans[^39]"
-   ],
-   [
-    "Reconciler",
-    "Reconciliation-only tool",
-    "Yes[^40]",
-    "From $29 a month, billed yearly[^40]",
-    "Read-only matching with plain-English reasons[^40]"
+    "Data leaving the ledger",
+    "Uploading bank files to unvetted tools risks model training exposure.[^26]",
+    "Check vendor data terms; Intuit terms allow AI training and human processing.[^26]"
    ]
   ],
-  "note": "Method: we fetched each vendor's own pricing page, or its product page where none exists, on 26 Nov 2026. Some fetches returned cached copies, dated 13 Nov 2025 to 25 Nov 2026, as noted in the sources. List prices are not what firms pay, and ERP add-ons bundle other modules."
+  "note": "Zavient control mapping, 26 Nov 2026, from PCAOB AS 1105/2301, AICPA practice aid, SEC enforcement and Intuit privacy terms.[^12][^9][^7][^26]"
  },
  "example": {
-  "input": "Illustrative. A month's bank statement as CSV or PDF, the ledger's cash detail, a card processor's payout report, open customer invoices and remittance emails[^1][^3]. One bulk transfer may pay several invoices at once, a one-to-many match[^32].",
+  "input": "Illustrative. A month's bank statement as CSV or PDF, the ledger's cash detail, a card processor's payout report, open customer invoices and remittance emails[^1][^3]. One bulk transfer may pay several invoices at once, a one-to-many match[^27].",
   "output": "Matched pairs, each showing how it was matched and how confident the tool is[^3][^5]. An exception list with a suggested reason for each, such as a timing difference or a possible duplicate[^6]. A drafted explanation for each exception, which the reviewer checks before sign-off[^9]."
  },
  "recipes": [
   {
    "name": "1. Small team on QuickBooks or Xero, one entity",
-   "when": "Pick this for one entity and modest bank volume. The ledger's own AI reconcile is in your plan or a small add-on[^37][^38].",
+   "when": "Pick this for one entity and modest bank volume. The ledger's own AI reconcile is in your plan or a small add-on[^29][^30].",
    "flow": [
     "Staff accountant: turn on the built-in AI reconcile for each bank account",
     "Staff accountant: review the auto-reconciled list, which shows whether a rule, match, memory or prediction made each one",
     "Staff accountant: clear the suggestions the tool was unsure about",
     "Controller: sample auto-matched lines, then review and sign the reconciliation"
    ],
-   "cost": "Xero Growing is $59 a month and QuickBooks Plus is $140 a month at list, read 26 Nov 2026[^37][^38]. Xero sells auto-reconcile as a $5 monthly add-on on its Early plan[^37]."
+   "cost": "Xero Growing is $59 a month and QuickBooks Plus is $140 a month at list, read 26 Nov 2026[^29][^30]. Xero sells auto-reconcile as a $5 monthly add-on on its Early plan[^29]."
   },
   {
    "name": "2. Mid-size firm on NetSuite or Sage Intacct, several entities",
-   "when": "Pick this for several entities, many accounts and an audit that tests your controls. Close platforms add matching, task lists and audit trails[^27][^30].",
+   "when": "Pick this for several entities, many accounts and an audit that tests your controls. Enterprise resource planning (ERP) reconciliation modules add matching, task lists and audit trails.[^3][^28]",
    "flow": [
     "Controller: choose the accounts in scope and write match rules and tolerances (how far two amounts may differ and still match)",
     "IT: connect the ERP and bank feeds, and own user access and change control",
@@ -180,7 +98,7 @@
     "Controller: certify each reconciliation",
     "Auditor: review the match logs and IT controls"
    ],
-   "cost": "Close platforms are quote-only[^27][^28]. Quotes scale with transactions and seats, close scope, or modules and users plus a one-time implementation fee[^28][^30][^36]."
+   "cost": "ERP reconciliation add-ons bundle modules and users plus an implementation fee.[^28] Oracle EPM lists $250 per named user a month with a 10-user minimum, read 26 Nov 2026.[^23]"
   },
   {
    "name": "3. Light build on tools you already own",
@@ -303,21 +221,21 @@
   },
   {
    "q": "How much does account reconciliation software cost?",
-   "a": "Small-business ledgers with AI reconcile list at $27 to $340 a month[^37][^38]. Dedicated close platforms quote on request, scaled by transactions, seats or close scope[^28][^30]. Oracle's EPM suite lists $250 per named user a month, with a 10-user minimum[^23]."
+   "a": "Small-business ledgers with AI reconcile list at $27 to $340 a month, read 26 Nov 2026.[^29][^30] Oracle's enterprise performance management (EPM) suite lists $250 per named user a month with a 10-user minimum, while ERP add-ons bundle modules and implementation.[^23][^28]"
   },
   {
    "q": "Can AI handle one payment that covers many invoices?",
-   "a": "Yes, some tools can: Trintech says its Adra matcher handles one-to-many and many-to-one matches[^32]. Workday's AI suggests matches for lines its rules left, with a confidence level a person reviews[^3]. Test your own hard cases in the pilot before you buy."
+   "a": "Yes, some tools can: Trintech says its Adra matcher handles one-to-many and many-to-one matches[^27]. Workday's AI suggests matches for lines its rules left, with a confidence level a person reviews[^3]. Test your own hard cases in the pilot before you buy."
   }
  ],
  "buyVsBuild": {
-  "buy": "Buy when your process is standard and you have no systems team. US enterprise decision-makers say 76% of their AI use cases are now bought, up from 53% in 2024[^21]. MIT research found bought tools succeed about 67% of the time[^22], twice the internal-build rate[^41].",
+  "buy": "Buy when your process is standard and you have no systems team. US enterprise decision-makers say 76% of their AI use cases are now bought, up from 53% in 2024[^21]. MIT research found bought tools succeed about 67% of the time[^22], twice the internal-build rate[^31].",
   "build": "Build a light layer when matching rules are unusual, such as processor formats or one payment for many invoices, and volume is low. Keep matching in fixed, testable rules and let AI draft explanations only, since AICPA flags unexplainable output as a risk[^9]."
  },
  "pickElse": [
   "Low volume and few accounts: use your ledger's own reconcile screen and bank rules in QuickBooks or Xero[^6][^4].",
   "The real problem is upstream data: Gartner and KPMG both find data quality is the top barrier to AI in finance[^19][^20]. Fix integration and process first.",
-  "You need consolidation or a new ERP, not matching: look at a suite such as Oracle EPM or your ERP's own reconciliation module[^23][^36].",
+  "You need consolidation or a new ERP, not matching: look at a suite such as Oracle EPM or your ERP's own reconciliation module[^23][^28].",
   "Messy multi-system matching with fixed rules: a Python or Power Query script gives the same answer every run, which is easier to test and audit[^12]."
  ],
  "resources": [
@@ -359,9 +277,9 @@
    "source": "Ventana Research, 2018"
   },
   {
-   "num": "0 of 8",
-   "label": "dedicated close and reconciliation platforms we checked that publish a price[^27][^29][^34]",
-   "source": "Zavient price check, 26 Nov 2026"
+   "num": "34%",
+   "label": "of AI-using finance teams apply AI to error and anomaly detection[^19]",
+   "source": "Gartner, n=183, Nov 2025"
   },
   {
    "num": "76%",
@@ -511,49 +429,9 @@
    "what": "Intuit may use personal information to train its AI and machine learning models, and may process information from AI chatbots and assistants by automated and manual (human) methods; read 26 Nov 2026."
   },
   {
-   "name": "FloQast pricing page",
-   "url": "https://www.floqast.com/pricing",
-   "what": "No price; quote only, no per-user fees; names AI matching, variance explanations and anomaly routing; cached copy 24 Nov 2026, read 26 Nov 2026."
-  },
-  {
-   "name": "Numeric pricing page",
-   "url": "https://www.numeric.io/pricing",
-   "what": "No price; quote by transactions and seats; vendor claims cash matching of up to 95% of bank transactions; cached 23 Nov 2026, read 26 Nov 2026."
-  },
-  {
-   "name": "BlackLine pricing page",
-   "url": "https://www.blackline.com/pricing",
-   "what": "No price shown; page returned a server error when read 26 Nov 2026."
-  },
-  {
-   "name": "Ledge pricing page",
-   "url": "https://www.ledge.co/pricing",
-   "what": "No price; one fee by close scope, not per user; names agentic close, AI flux and continuous reconciliation; read 26 Nov 2026."
-  },
-  {
-   "name": "Nominal home page",
-   "url": "https://www.nominal.so/",
-   "what": "No price; pricing page returned 404; demo only; describes deterministic matching agents; read 26 Nov 2026."
-  },
-  {
    "name": "Trintech Adra product page",
    "url": "https://www.trintech.com/adra/",
    "what": "No price; pricing page returned 404; names AI-assisted workflows and multi-way matching; read 26 Nov 2026."
-  },
-  {
-   "name": "ReconArt pricing page",
-   "url": "https://www.reconart.com/pricing",
-   "what": "Editions listed, no dollar figure; live fetch failed, cached copy dated 13 Nov 2025; read 26 Nov 2026."
-  },
-  {
-   "name": "SolveXia pricing page",
-   "url": "https://www.solvexia.com/pricing",
-   "what": "No price; the page is a demo request form; read 26 Nov 2026."
-  },
-  {
-   "name": "Sage Intacct pricing page",
-   "url": "https://www.sage.com/en-us/sage-business-cloud/intacct/pricing/",
-   "what": "No price; module-based quote; says AI is built into the core; cached 13 Nov 2026, read 26 Nov 2026."
   },
   {
    "name": "NetSuite Account Reconciliation product page",
@@ -569,16 +447,6 @@
    "name": "QuickBooks Online pricing",
    "url": "https://quickbooks.intuit.com/pricing/",
    "what": "Simple Start $38, Essentials $85, Plus $140, Advanced $340 a month list; AI-powered reconciliation on Plus and up; cached 23 Nov 2026, read 26 Nov 2026."
-  },
-  {
-   "name": "Digits pricing page",
-   "url": "https://www.digits.com/pricing",
-   "what": "Essentials $65, Core $100, Pro $250 a month; AI bookkeeping and reconciliation on all plans; read 26 Nov 2026."
-  },
-  {
-   "name": "Reconciler pricing page",
-   "url": "https://reconciler.co/pricing",
-   "what": "Starter $29 a month billed yearly ($59 monthly); read-only matching with plain-English explanations; cached 24 Nov 2026, read 26 Nov 2026."
   },
   {
    "name": "MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
@@ -627,7 +495,7 @@
   "human-role": "A staff accountant prepares each reconciliation, a different person reviews it, both sign every month, and the controller approves them on time[^2][^1][^7].",
   "team-after": "After AI matching, your preparers work the exceptions and check every AI suggestion and drafted explanation before the reviewer sees it[^4][^3][^9].",
   "example": "In practice, AI takes the bank statement and ledger detail and returns matched pairs with confidence levels, an exception list with suggested reasons, and drafted explanations a reviewer checks[^3][^5][^6][^9].",
-  "recipes": "A small team on QuickBooks or Xero should turn on the ledger's built-in AI reconcile. A mid-size firm with several entities should buy a close platform[^37][^38][^27][^30]. Build a light layer on tools you already own only when matching rules are unusual and volume is low[^12][^9].",
+  "recipes": "A small team on QuickBooks or Xero should turn on built-in AI reconcile.[^29][^30] A mid-size firm on NetSuite or Workday needs IT controls and a parallel close pilot; build light only when matching rules are unusual.[^28][^3][^12]",
   "rules": "Your auditor will expect each reconciliation reviewed on time, proof that your electronic data is reliable, with IT controls behind it, and AI output a person has checked[^7][^8][^12][^9].",
   "benchmark": "Run the tool in parallel with your signed-off manual reconciliations for two or three closes on one entity, then sample its matches and count false matches and missed exceptions[^5][^6].",
   "what-goes-wrong": "AI account reconciliation goes wrong when amounts tie but transactions don't, when people over-trust suggestions or made-up explanations, and when no audit trail backs the matches[^5][^6][^4][^9][^14].",
@@ -639,10 +507,10 @@
   "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
   "checked": 1,
   "fixed": [
-   "2026-11-28 padding cleanup, tables[0].intro: dropped [^19] (Gartner finance AI survey) from 57%/27%: its note doesn't state either",
-   "Independent check 28 Nov: source [^22] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%",
-   "Independent check 28 Nov: added MIT NANDA's report as source [^41] (canonical copy) to carry the \"twice\" comparison",
-   "Independent check 28 Nov: buyVsBuild.buy: said internal builds succeed \"a third as often\" (Fortune's misreading); now 67% on Fortune [^22] and \"twice\" on MIT [^41], whose report has ~67% vs ~33%"
+   "2026-11-28 padding cleanup, tables[0].intro: dropped fn-19 (Gartner finance AI survey) from 57%/27%: its note doesn't state either",
+   "Independent check 28 Nov: source fn-22 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%",
+   "Independent check 28 Nov: added MIT NANDA's report as source fn-41 (canonical copy) to carry the \"twice\" comparison",
+   "Independent check 28 Nov: buyVsBuild.buy: said internal builds succeed \"a third as often\" (Fortune's misreading); now 67% on Fortune fn-22 and \"twice\" on MIT fn-41, whose report has ~67% vs ~33%"
   ]
  }
 }

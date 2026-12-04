@@ -1,7 +1,7 @@
 {
   "title": "AI collections: can it help collectors recover more within the rules?",
-  "seoTitle": "AI Collections for Lenders: Recovery Studies & 10 Tools",
-  "description": "Bank card delinquencies hit 6.49% in Q2 2026, yet AI callers collected 9% less than people in the first 30 days. Compare 10 tools, contact rules & costs.",
+  "seoTitle": "AI Collections for Lenders: Rules, Studies & Controls",
+  "description": "Bank card delinquencies hit 6.49% in Q2 2026, yet AI callers collected 9% less than people in the first 30 days. See contact rules, controls and studies.",
   "type": "usecase",
   "templateVersion": 1,
   "topic": "AI for collections",
@@ -26,7 +26,7 @@
     },
     {
       "to": "table-1",
-      "text": "Ten AI collections tools, what each does and what it costs"
+      "text": "Five compliance controls for automated loan collections"
     },
     {
       "to": "recipes",
@@ -56,11 +56,11 @@
     "human-role": "Your collections manager confirms every bankruptcy or military-service match, a senior collector decides hardship plans and disputes, and compliance approves every template.[^14][^13][^16][^17]",
     "team-after": "Collectors spend their day on hardship cases, high balances, escalations and borrowers AI could not reach, instead of dialling cold.[^1][^2]",
     "example": "On a 34-day-late auto loan, AI ranks it as likely to cure, schedules a 6:30pm text with a payment link, and holds the draft for a collector's approval.[^24][^11]",
-    "recipes": "Most firms should turn on the AI in the collections system they already run. Add usage-priced reminders for many small early accounts, and build only with a data team.[^27][^8][^42]",
-    "rules": "A lender collecting its own loans faces unfair-practice law (UDAAP), the TCPA for calls and texts, and state collection laws. Regulation F mainly binds outside collectors.[^5][^48][^4] Bankruptcy, military, fair-lending and credit-dispute rules apply either way.[^14][^15]",
-    "benchmark": "Pilot one product against today's strategy for 90 days, write the hand-off rule before launch, and count every call, text and email against one house cap.[^10][^42][^1][^11][^17]",
-    "what-goes-wrong": "AI voices without consent go wrong because the FCC treats them as artificial voices.[^48][^56][^67] AI-only calling also collects less,[^1] and stacked contacts and threatening drafts bring penalties.[^60][^53]",
-    "something-else": "Pick something else for early, low-balance accounts that autopay and plain text or email reminders will cover, for charged-off debt past your recovery stage, or if you already run AKUVO.[^8][^9][^4][^47][^27]"
+    "recipes": "Most firms should turn on the AI in the collections system they already run. Add usage-priced reminders for many small early accounts, and build only with a data team.[^26][^8][^40]",
+    "rules": "A lender collecting its own loans faces unfair-practice law (UDAAP), the TCPA for calls and texts, and state collection laws. Regulation F mainly binds outside collectors.[^5][^46][^4] Bankruptcy, military, fair-lending and credit-dispute rules apply either way.[^14][^15]",
+    "benchmark": "Pilot one product against today's strategy for 90 days, write the hand-off rule before launch, and count every call, text and email against one house cap.[^10][^40][^1][^11][^17]",
+    "what-goes-wrong": "AI voices without consent go wrong because the FCC treats them as artificial voices.[^46][^54][^65] AI-only calling also collects less,[^1] and stacked contacts and threatening drafts bring penalties.[^58][^51]",
+    "something-else": "Pick something else for early, low-balance accounts that autopay and plain text or email reminders will cover, for charged-off debt past your recovery stage, or if you already run AKUVO.[^8][^9][^4][^45][^26]"
   },
   "humanRole": [
     "Your people keep every decision that changes what a borrower owes or whether contact must stop. AI only ranks, times and drafts.[^12][^13]",
@@ -80,107 +80,54 @@
   },
   "tables": [
     {
-      "title": "Which AI collections tools are there, and what do they cost?",
-      "intro": "Ten tools range from collections platforms to voice bots, and four publish a price[^26]: $0.0083 a text to $4,999 a month, or 1.5% recovered.[^6][^7][^35] Prices were read on 26 November 2026, and results marked as vendor claims are the seller's own.",
+      "title": "Where does first-party AI collections break under US lending rules?",
+      "intro": "First-party lenders face unfair-practice, consent and state contact limits even when Regulation F applies only to outside agencies.[^4][^5] Every automated channel needs five controls built into your core system.[^11][^17]",
       "headers": [
-        "Product",
-        "What it does",
-        "Price",
-        "Worth knowing"
+        "Control area",
+        "What breaks in automated outreach",
+        "Required guardrail"
       ],
       "rows": [
         {
-          "name": "AKUVO",
-          "url": "https://www.akuvo.com/",
+          "name": "AI voice consent",
           "cells": [
-            "Collections platform for credit unions and banks, with a collector copilot[^27]",
-            "Not published; three packages[^28]",
-            "Publix Employees FCU cut 60-day delinquency by $363K (15%) in a month (vendor claim)[^27]"
+            "The FCC treats AI voices as artificial voices under the TCPA, at $500 a violation.[^46][^54]",
+            "Check prior express consent and the reassigned-numbers database before calling.[^46][^65]"
           ]
         },
         {
-          "name": "Temenos Collections",
-          "url": "https://www.temenos.com/specialized/credit-unions-and-community/collections",
+          "name": "Cross-channel contact caps",
           "cells": [
-            "Collections prioritization, outreach and recovery workflows inside Temenos[^29]",
-            "Not published[^29]",
-            "Sound Credit Union picked it on 15 Oct 2026. A Texans Credit Union executive says its Temenos loan and collections platform raised productivity 17% (vendor claim)[^30][^29]"
+            "Calls, texts and emails stack across channels; Massachusetts caps creditors at 2 per week.[^58][^11]",
+            "Run one unified contact counter across every channel, set to your strictest state.[^58][^11]"
           ]
         },
         {
-          "name": "C&R Software Debt Manager",
-          "url": "https://www.crsoftware.com/products/debt-manager",
+          "name": "Opt-outs and stop requests",
           "cells": [
-            "Collections system of record with a Zelas AI add-on[^31]",
-            "Not published[^31]",
-            "Over $8 trillion in active accounts in 60+ countries (vendor claim)[^31]"
+            "Borrowers use informal wording; CFPB found over 100 calls after stop requests.[^17][^63]",
+            "Honour revocations within 10 business days and test 20+ stop phrases monthly.[^56][^17]"
           ]
         },
         {
-          "name": "FinanceOps",
-          "url": "https://financeops.ai/collections",
+          "name": "Hardship and disputes",
           "cells": [
-            "AI collections in Autopilot or Copilot mode[^6]",
-            "1.5% of amount recovered plus $1 a payment[^6]",
-            "Routes disputes, hardship and vulnerable borrowers to a person. LAFCU: $2.7M collected in 14 weeks (vendor claims)[^6]"
+            "Loan modifications count as new credit under ECOA; disputes need investigation.[^13][^16]",
+            "Route every bankruptcy, military, hardship and dispute case straight to a person.[^14][^15]"
           ]
         },
         {
-          "name": "Clutch",
-          "url": "https://withclutch.com/",
+          "name": "Early-stage voice hand-off",
           "cells": [
-            "AI collections assistant for credit unions[^32]",
-            "Not published[^32]",
-            "Escalates bankruptcy and cease-and-desist. Georgia United: 4% of conversations escalated (vendor webinar)[^2]"
-          ]
-        },
-        {
-          "name": "Skit.ai",
-          "url": "https://skit.ai/",
-          "cells": [
-            "Voice AI for collections calls[^33]",
-            "Performance-based; no figure published[^33]",
-            "Says disputes and hardship always go to a human. Its own case study reports \"zero human collectors at early stage\" (both vendor claims)[^33]"
-          ]
-        },
-        {
-          "name": "Synthflow Vector",
-          "url": "https://vector.synthflow.ai/",
-          "cells": [
-            "Voice AI agents for lenders[^34]",
-            "\"Priced on outcomes\"; no figure published[^34]",
-            "Right-party contact per dial 4.9% against 3.5% for a lender's top collectors on the same accounts (vendor claim)[^34]"
-          ]
-        },
-        {
-          "name": "Floatbot",
-          "cells": [
-            "Voice and chat bots[^7]",
-            "$99, $1,999 or $4,999 a month for 500, 10,000 or 25,000 voice minutes[^7]",
-            "Lists \"fall-back on live agent\" as a feature[^7]"
-          ]
-        },
-        {
-          "name": "Retell AI (building block)",
-          "cells": [
-            "Voice-agent platform; your team designs the call flow[^26]",
-            "$0.07 to $0.31 a minute; $0.11 default estimate[^26]",
-            "Pay per minute, so a small pilot costs little[^26]"
-          ]
-        },
-        {
-          "name": "Twilio (building block)",
-          "cells": [
-            "Text-message service your system calls[^35]",
-            "$0.0083 per US text segment plus carrier fees[^35]",
-            "Carrier fees come on top of the list price[^35]"
+            "AI-only callers collected 9% less than people in the first 30 days.[^1]",
+            "Hand accounts not cured by day 6 to a collector, cutting the gap to 0.8 points.[^1]"
           ]
         }
       ]
     },
     {
       "title": "How much is past due at lenders your size?",
-      "intro": "0.96% of credit union loans and 2.78% of consumer loans at smaller banks were past due in mid-2026.[^36][^37] Smaller banks means banks outside the 100 largest, the closest public cut to community banks.[^37]",
+      "intro": "0.96% of credit union loans and 2.78% of consumer loans at smaller banks were past due in mid-2026.[^34][^35] Smaller banks means banks outside the 100 largest, the closest public cut to community banks.[^35]",
       "headers": [
         "Measure",
         "Figure",
@@ -190,58 +137,58 @@
         {
           "name": "Credit union loans past due, Q2 2026",
           "cells": [
-            "0.96%[^36], up 0.06 points in a year[^38]",
+            "0.96%[^34], up 0.06 points in a year[^36]",
             "NCUA (National Credit Union Administration)"
           ]
         },
         {
           "name": "Credit union card loans past due, Q2 2026",
           "cells": [
-            "1.91%[^36]",
+            "1.91%[^34]",
             "NCUA"
           ]
         },
         {
           "name": "Credit union net charge-offs, Q2 2026",
           "cells": [
-            "0.78% of loans[^36]",
+            "0.78% of loans[^34]",
             "NCUA"
           ]
         },
         {
           "name": "Consumer loans past due, banks outside the 100 largest, Q2 2026",
           "cells": [
-            "2.78%[^37]",
+            "2.78%[^35]",
             "Federal Reserve Board"
           ]
         },
         {
           "name": "Card loans past due, banks outside the 100 largest, Q2 2026",
           "cells": [
-            "6.49%[^37]",
+            "6.49%[^35]",
             "Federal Reserve Board"
           ]
         },
         {
           "name": "Consumer charge-offs, banks outside the 100 largest, Q2 2026",
           "cells": [
-            "2.80%; cards 7.80%[^39]",
+            "2.80%; cards 7.80%[^37]",
             "Federal Reserve Board"
           ]
         },
         {
           "name": "All US household debt in some stage of delinquency, Q3 2026",
           "cells": [
-            "5.0%, up 0.3 points[^40]",
+            "5.0%, up 0.3 points[^38]",
             "New York Fed"
           ]
         }
       ],
-      "note": "The New York Fed's full report also shows 4.9% of consumers with a third-party collection account.[^41]"
+      "note": "The New York Fed's full report also shows 4.9% of consumers with a third-party collection account.[^39]"
     },
     {
       "title": "Does AI collect more than people, on the evidence?",
-      "intro": "Not on its own: the largest study found AI callers collected less than people, while reminders and smarter ranking helped.[^1][^8] Treat vendor results in the tools table as upper bounds.[^25]",
+      "intro": "Not on its own: the largest study found AI callers collected less than people, while reminders and smarter ranking helped.[^1][^8] Vendor case claims often lack independent controls.[^25]",
       "headers": [
         "Study",
         "Result",
@@ -279,7 +226,7 @@
         {
           "name": "AI-ranked field collection visits (Expert Systems with Applications, 2024)",
           "cells": [
-            "20.34% more collected with 16.30% fewer visits[^42]",
+            "20.34% more collected with 16.30% fewer visits[^40]",
             "Published study"
           ]
         },
@@ -296,7 +243,7 @@
   "recipes": [
     {
       "name": "1. Fits most firms (1-4 collectors): turn on the AI in the collections system you run",
-      "when": "For a credit union or bank already on AKUVO, Temenos, C&R Software or a core collections module.[^27][^29] You get ranking and drafting without a new system to vet.[^43]",
+      "when": "For a credit union or bank already on AKUVO, Temenos, C&R Software or a core collections module.[^26][^28] You get ranking and drafting without a new system to vet.[^41]",
       "flow": [
         "Collections manager: list today's queues, cure rates and roll rates",
         "IT lead: switch on the vendor's AI module for one test queue",
@@ -304,7 +251,7 @@
         "Collector: work the AI-ranked queue and flag bad picks",
         "Collections manager: compare cures with the old queue after 60 days"
       ],
-      "cost": "Not published by AKUVO, Temenos or C&R Software, so ask for a quote on your account volume.[^28][^29][^31] Budget time for the vendor review bank regulators expect.[^43]"
+      "cost": "Not published by AKUVO, Temenos or C&R Software, so ask for a quote on your account volume.[^27][^28][^30] Budget time for the vendor review bank regulators expect.[^41]"
     },
     {
       "name": "2. Many small early-stage accounts (5-15 collectors): add usage-priced reminders and AI voice",
@@ -316,11 +263,11 @@
         "Collector: take every hand-off and every account still late by day 6 to 10",
         "Quality reviewer: check a sample of AI calls and texts each week"
       ],
-      "cost": "Illustrative: 340 accounts × 3 calls × 3 minutes × $0.11 a minute is about $340 a month in voice.[^26] Texts cost $0.0083 a segment plus carrier fees, or pay on results at 1.5% of recovered plus $1 a payment.[^35][^6]"
+      "cost": "Budget per-contact messaging and voice usage, or outcome pricing at 1.5% of recovered plus $1 a payment.[^6] Test on one early-stage product first.[^1]"
     },
     {
       "name": "3. Data team and 3+ years of history: build your own ranking and drafting",
-      "when": "For lenders whose own payment history is the edge and who already have an analyst. Published studies show this ranking works when tested against the current strategy.[^42][^44]",
+      "when": "For lenders whose own payment history is the edge and who already have an analyst. Published studies show this ranking works when tested against the current strategy.[^40][^42]",
       "flow": [
         "Analyst: build a model of who will pay and the best time to reach them",
         "Model risk reviewer: validate it under your model risk policy",
@@ -328,7 +275,7 @@
         "Collector: approve each AI-drafted message before it goes out",
         "Vendor manager: review any voice or language-model supplier as a third party"
       ],
-      "cost": "Your analysts' time plus usage costs like recipe 2.[^26][^35] No source we found prices an in-house build."
+      "cost": "Your analysts' time plus messaging and voice delivery costs. No source we found prices an in-house build."
     }
   ],
   "ownData": {
@@ -348,96 +295,96 @@
       [
         "Names any collection or calling law",
         "3 of 11",
-        "Salient, Skit.ai, Synthflow[^45][^33][^34]"
+        "Salient, Skit.ai, Synthflow[^43][^32][^33]"
       ],
       [
         "Names Regulation F itself",
         "2 of 11",
-        "Skit.ai, Synthflow[^33][^34]"
+        "Skit.ai, Synthflow[^32][^33]"
       ],
       [
         "Says Regulation F covers outside collectors, not a lender's own loans",
         "0 of 11",
-        "None. Synthflow lists Regulation F with no note on who it covers[^34][^4]"
+        "None. Synthflow lists Regulation F with no note on who it covers[^33][^4]"
       ],
       [
         "Names a hand-off to a person for hardship or disputes",
         "4 of 11",
-        "FinanceOps, Skit.ai, Synthflow, Clutch (webinar)[^6][^33][^34][^2]. Salient says no human review is required on every call[^45]"
+        "FinanceOps, Skit.ai, Synthflow, Clutch (webinar)[^6][^32][^33][^2]. Salient says no human review is required on every call[^43]"
       ],
       [
         "Names a US bank or credit union customer",
         "5 of 11",
-        "AKUVO, Temenos, FinanceOps, Clutch, Skit.ai[^27][^30][^6][^32][^33]"
+        "AKUVO, Temenos, FinanceOps, Clutch, Skit.ai[^26][^29][^6][^31][^32]"
       ],
       [
         "Backs its results with independent evidence",
         "0 of 11",
-        "None; every number is the vendor's own[^27][^29][^46][^33][^34]"
+        "None; every number is the vendor's own[^26][^28][^44][^32][^33]"
       ]
     ],
-    "note": "Zavient check of homepage, product and pricing pages, 26 Nov 2026; a check passed only if a page said it in words. The rest were C&R Software, Prodigal and TrueAccord; all 11 came from search results and credit-union vendor lists, not at random.[^31][^46][^47] A vendor may cover a rule on a page we did not read."
+    "note": "Zavient check of homepage, product and pricing pages, 26 Nov 2026; a check passed only if a page said it in words. The rest were C&R Software, Prodigal and TrueAccord; all 11 came from search results and credit-union vendor lists, not at random.[^30][^44][^45] A vendor may cover a rule on a page we did not read."
   },
   "rules": [
     {
       "name": "In short, for a lender collecting its own loans",
       "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/2/",
       "status": "Summary; not legal advice",
-      "what": "Unfair-practice law (UDAAP), the Telephone Consumer Protection Act (TCPA) and state collection laws apply to you.[^5][^48] Regulation F and the Fair Debt Collection Practices Act (FDCPA) mainly bind third-party collectors.[^4] Bankruptcy, military, fair-lending and credit-dispute rules apply either way.[^14][^15]"
+      "what": "Unfair-practice law (UDAAP), the Telephone Consumer Protection Act (TCPA) and state collection laws apply to you.[^5][^46] Regulation F and the Fair Debt Collection Practices Act (FDCPA) mainly bind third-party collectors.[^4] Bankruptcy, military, fair-lending and credit-dispute rules apply either way.[^14][^15]"
     },
     {
       "name": "Regulation F, 12 CFR 1006.2: who is a debt collector",
       "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/2/",
       "status": "In force since 30 Nov 2021",
-      "what": "A creditor's own staff collecting in the creditor's name are not debt collectors.[^4] The CFPB declined to extend the rule to first-party collectors in 2020.[^49][^50] Collect under another name and you may be covered.[^4]"
+      "what": "A creditor's own staff collecting in the creditor's name are not debt collectors.[^4] The CFPB declined to extend the rule to first-party collectors in 2020.[^47][^48] Collect under another name and you may be covered.[^4]"
     },
     {
       "name": "Regulation F, 12 CFR 1006.14(b): 7 calls in 7 days",
       "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1006/subpart-B/section-1006.14",
       "status": "In force for third-party collectors",
-      "what": "At no more than 7 calls in 7 days per debt, and none within 7 days of a conversation, a collector is presumed compliant.[^11][^51] Calls plus texts and emails can still add up to harassment. Many lenders copy this cap as a house rule.[^50]"
+      "what": "At no more than 7 calls in 7 days per debt, and none within 7 days of a conversation, a collector is presumed compliant.[^11][^49] Calls plus texts and emails can still add up to harassment. Many lenders copy this cap as a house rule.[^48]"
     },
     {
       "name": "Regulation F, 12 CFR 1006.6: times and opt-outs",
       "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1006/subpart-B/section-1006.6",
       "status": "In force for third-party collectors",
-      "what": "8am to 9pm local time is presumed convenient, and a text counts when sent.[^24][^52] Each text or email must offer a simple way to opt out.[^24]"
+      "what": "8am to 9pm local time is presumed convenient, and a text counts when sent.[^24][^50] Each text or email must offer a simple way to opt out.[^24]"
     },
     {
       "name": "UDAAP: CFPB Bulletin 2013-07",
       "url": "https://files.consumerfinance.gov/f/201307_cfpb_bulletin_unfair-deceptive-abusive-practices.pdf",
       "status": "In force",
-      "what": "A creditor collecting its own debts can still commit unfair, deceptive or abusive acts.[^5] Navy Federal's false threats cost about $23M in refunds and a $5.5M penalty.[^18][^53]"
+      "what": "A creditor collecting its own debts can still commit unfair, deceptive or abusive acts.[^5] Navy Federal's false threats cost about $23M in refunds and a $5.5M penalty.[^18][^51]"
     },
     {
       "name": "TCPA: FCC ruling 24-17 on AI voices",
       "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
       "status": "In force since Feb 2024",
-      "what": "An AI-generated voice is an artificial voice under the TCPA.[^48][^54] Calls using one to a cell phone need the borrower's prior express consent.[^48][^55]"
+      "what": "An AI-generated voice is an artificial voice under the TCPA.[^46][^52] Calls using one to a cell phone need the borrower's prior express consent.[^46][^53]"
     },
     {
       "name": "TCPA: 47 USC 227 and 47 CFR 64.1200",
       "url": "https://www.ecfr.gov/current/title-47/section-64.1200",
       "status": "In force",
-      "what": "Borrowers can sue for $500 a violation, up to three times that if willful.[^56] Non-marketing artificial-voice calls to a home line are capped at 3 in 30 days.[^57]"
+      "what": "Borrowers can sue for $500 a violation, up to three times that if willful.[^54] Non-marketing artificial-voice calls to a home line are capped at 3 in 30 days.[^55]"
     },
     {
       "name": "TCPA: FCC 26-67 on revoking consent",
       "url": "https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls",
       "status": "In force from 25 Nov 2026; more changes proposed",
-      "what": "You may set one way to revoke, revocation can cover a category of calls, and you must honour it within 10 business days.[^58] A further proposal would shorten that window and allow \"revoke all\".[^59]"
+      "what": "You may set one way to revoke, revocation can cover a category of calls, and you must honour it within 10 business days.[^56] A further proposal would shorten that window and allow \"revoke all\".[^57]"
     },
     {
       "name": "Massachusetts, 940 CMR 7.04(1)(f)",
       "url": "https://www.law.cornell.edu/regulations/massachusetts/940-CMR-7-04",
       "status": "In force; covers creditors",
-      "what": "No more than 2 calls, texts or recorded messages in 7 days per debt to a borrower's home or cell phone.[^60] It applies to original creditors, not only agencies.[^61]"
+      "what": "No more than 2 calls, texts or recorded messages in 7 days per debt to a borrower's home or cell phone.[^58] It applies to original creditors, not only agencies.[^59]"
     },
     {
       "name": "California Rosenthal Act",
       "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=1.&chapter&division=3.&lawCode=CIV&part=4.&title=1.6C.",
       "status": "In force; covers creditors",
-      "what": "It brings FDCPA-style conduct rules to creditors collecting their own consumer debts.[^62]"
+      "what": "It brings FDCPA-style conduct rules to creditors collecting their own consumer debts.[^60]"
     },
     {
       "name": "Bankruptcy automatic stay, 11 USC 362",
@@ -449,7 +396,7 @@
       "name": "SCRA interest cap, 50 USC 3937",
       "url": "https://uscode.house.gov/us/usc/119-142/t50/s3937",
       "status": "In force",
-      "what": "Debt taken on before service is capped at 6% interest during service, once the borrower sends notice and orders.[^15][^63]"
+      "what": "Debt taken on before service is capped at 6% interest during service, once the borrower sends notice and orders.[^15][^61]"
     },
     {
       "name": "Equal Credit Opportunity Act (ECOA): loan modifications",
@@ -467,32 +414,32 @@
       "name": "New York City automated customer service rules",
       "url": "https://www.consumerfinancemonitor.com/2026/10/26/new-york-city-proposes-sweeping-rules-for-automated-customer-service-systems-including-mandatory-ai-disclosure-and-access-to-human-representatives/",
       "status": "Proposed 20 Oct 2026; not final",
-      "what": "If adopted, they would require AI disclosure at the start and a one-step transfer to a person.[^64] Penalties would run up to $3,500.[^64]"
+      "what": "If adopted, they would require AI disclosure at the start and a one-step transfer to a person.[^62] Penalties would run up to $3,500.[^62]"
     }
   ],
   "howToTest": [
-    "Test it side by side: AI on a random share of accounts, today's strategy on the rest, compared after 90 days.[^10][^42]",
-    "Pull your last 90 days of numbers from your system, so there is no wait. Track roll rate (share moving from 30 to 60 days late), cures, promises kept, complaints and opt-outs.[^36][^37]",
+    "Test it side by side: AI on a random share of accounts, today's strategy on the rest, compared after 90 days.[^10][^40]",
+    "Pull your last 90 days of numbers from your system, so there is no wait. Track roll rate (share moving from 30 to 60 days late), cures, promises kept, complaints and opt-outs.[^34][^35]",
     "Pilot one product, such as auto loans, in its first 30 days late. AI's shortfall in the 22-million-case study peaked about a month in.[^1]",
     "Write the hand-off rule before launch: any account not cured by day 6 to 10 goes to a collector.[^1]",
     "Count every call, text and email against one house cap. Regulators judge total contact, not one channel.[^11][^17]",
-    "Script 20 or more ways people say stop, bankruptcy, deployed or not my debt. Check each one stops contact or reaches a person.[^17][^65]",
-    "Sample AI calls and drafted messages weekly for false or threatening statements.[^18][^53]",
-    "Price the lift: extra cures × average balance × your charge-off rate, minus usage cost. The credit union average charge-off rate is 0.78%.[^36]",
-    "Treat rising complaints or opt-outs as a stop signal, even if recoveries rise.[^66][^17]"
+    "Script 20 or more ways people say stop, bankruptcy, deployed or not my debt. Check each one stops contact or reaches a person.[^17][^63]",
+    "Sample AI calls and drafted messages weekly for false or threatening statements.[^18][^51]",
+    "Price the lift: extra cures × average balance × your charge-off rate, minus usage cost. The credit union average charge-off rate is 0.78%.[^34]",
+    "Treat rising complaints or opt-outs as a stop signal, even if recoveries rise.[^64][^17]"
   ],
   "watchOuts": [
     "It goes wrong where AI deals with borrowers alone: AI-only calls, missing consent, stacked contacts, threatening drafts and missed refusals.[^1][^17]",
     "AI-only calling collects less: 9% less at 30 days and 21% fewer promises to pay. Hand off to people early.[^1][^3]",
-    "AI voices without consent: the Federal Communications Commission (FCC) treats them as artificial voices, at $500 a call, tripled if willful. Check consent per number and the reassigned-numbers database first.[^48][^56][^67]",
-    "Contacts stacking across channels: Massachusetts allows creditors 2 calls or texts a week per debt. Run one counter across calls, texts and emails, set to your strictest state.[^60][^11]",
-    "Drafts that threaten: Navy Federal's letters implied legal action and cost about $23M in refunds plus a $5.5M penalty. Have compliance approve every template.[^18][^53]",
-    "Bots that trap people or miss a refusal: the CFPB warns chatbots that block human help can break the law. Test a one-step route to a person monthly.[^12][^65]"
+    "AI voices without consent: the Federal Communications Commission (FCC) treats them as artificial voices, at $500 a call, tripled if willful. Check consent per number and the reassigned-numbers database first.[^46][^54][^65]",
+    "Contacts stacking across channels: Massachusetts allows creditors 2 calls or texts a week per debt. Run one counter across calls, texts and emails, set to your strictest state.[^58][^11]",
+    "Drafts that threaten: Navy Federal's letters implied legal action and cost about $23M in refunds plus a $5.5M penalty. Have compliance approve every template.[^18][^51]",
+    "Bots that trap people or miss a refusal: the CFPB warns chatbots that block human help can break the law. Test a one-step route to a person monthly.[^12][^63]"
   ],
   "faq": [
     {
       "q": "Does Regulation F apply when a bank or credit union collects its own loans?",
-      "a": "Generally no: it excludes a creditor's own staff collecting in the creditor's name.[^4][^49] Unfair-practice law, the TCPA and state laws still apply, and many lenders copy Regulation F's limits anyway.[^5][^50]"
+      "a": "Generally no: it excludes a creditor's own staff collecting in the creditor's name.[^4][^47] Unfair-practice law, the TCPA and state laws still apply, and many lenders copy Regulation F's limits anyway.[^5][^48]"
     },
     {
       "q": "Can AI replace human debt collectors?",
@@ -504,11 +451,11 @@
     },
     {
       "q": "Do we need consent to use an AI voice?",
-      "a": "Yes, for calls to cell phones. The FCC treats AI voices as artificial voices under the TCPA.[^48][^55] Some credit unions add consent language to the membership agreement (vendor webinar).[^2]"
+      "a": "Yes, for calls to cell phones. The FCC treats AI voices as artificial voices under the TCPA.[^46][^53] Some credit unions add consent language to the membership agreement (vendor webinar).[^2]"
     },
     {
       "q": "How are AI collections tools priced?",
-      "a": "AI collections tools charge by monthly voice minutes ($99 to $4,999)[^7], by a share of what they recover (1.5%)[^6], or per call minute or text.[^26][^35] Voice building blocks run $0.07 to $0.31 a minute, and texts about $0.0083 each.[^26][^35] Nine of the 11 vendors we checked publish no price.[^6][^7]"
+      "a": "Published models charge by monthly voice minutes ($99 to $4,999)[^7] or a share of recovered balances (1.5% plus $1 a payment)[^6]. Nine of the 11 vendors we checked publish no price.[^6][^7]"
     },
     {
       "q": "Who handles hardship and disputes when AI is in the loop?",
@@ -516,13 +463,13 @@
     }
   ],
   "buyVsBuild": {
-    "buy": "Usually buy first, when your collections system offers an AI module, you have no data team and your strategy is standard.[^27][^29] Most enterprise AI spend now goes to bought apps.[^68] A bought tool still needs a third-party risk review.[^43]",
-    "build": "Build the ranking and rules layer when your payment history is the edge or you collect across states with different caps.[^60][^62] Bought tools from specialist vendors succeed more often than internal builds, so build only with a named owner.[^69]"
+    "buy": "Usually buy first, when your collections system offers an AI module, you have no data team and your strategy is standard.[^26][^28] Most enterprise AI spend now goes to bought apps.[^66] A bought tool still needs a third-party risk review.[^41]",
+    "build": "Build the ranking and rules layer when your payment history is the edge or you collect across states with different caps.[^58][^60] Bought tools from specialist vendors succeed more often than internal builds, so build only with a named owner.[^67]"
   },
   "pickElse": [
-    "Pick something else when your system already has AI built in, the debt belongs with an agency, or a plain reminder will do.[^27][^8]",
-    "Already on AKUVO, Temenos or C&R Software: try that platform's own AI module before adding a new vendor.[^27][^29][^31]",
-    "Charged-off debt past your own recovery stage: a licensed collection agency such as TrueAccord, which must follow Regulation F.[^4][^47]",
+    "Pick something else when your system already has AI built in, the debt belongs with an agency, or a plain reminder will do.[^26][^8]",
+    "Already on AKUVO, Temenos or C&R Software: try that platform's own AI module before adding a new vendor.[^26][^28][^30]",
+    "Charged-off debt past your own recovery stage: a licensed collection agency such as TrueAccord, which must follow Regulation F.[^4][^45]",
     "Early, low-balance accounts: autopay enrolment and plain text or email reminders, which cut late payment without AI.[^8][^9]"
   ],
   "resources": [
@@ -555,12 +502,12 @@
   "stats": [
     {
       "num": "0.96%",
-      "label": "Credit union loans past due, Q2 2026.[^36]",
+      "label": "Credit union loans past due, Q2 2026.[^34]",
       "source": "NCUA, Q2 2026"
     },
     {
       "num": "6.49%",
-      "label": "Card loans past due at banks outside the 100 largest, Q2 2026.[^37]",
+      "label": "Card loans past due at banks outside the 100 largest, Q2 2026.[^35]",
       "source": "Federal Reserve Board, 2026"
     },
     {
@@ -728,11 +675,6 @@
       "what": "Lists 29 first-party collections products; most say pricing is not publicly stated (read 26 Nov 2026)."
     },
     {
-      "name": "Retell AI, pricing",
-      "url": "https://www.retellai.com/pricing",
-      "what": "Voice agents $0.07 to $0.31 a minute; $0.11 a minute default estimate (read 26 Nov 2026)."
-    },
-    {
       "name": "AKUVO, homepage",
       "url": "https://www.akuvo.com/",
       "what": "Collections platform for credit unions and banks; Collector Assistant; named customers; Publix Employees FCU says it cut delinquency by $363K in one month, a 15% drop in 60-day past-due amounts (vendor claims; read 26 Nov 2026)."
@@ -771,11 +713,6 @@
       "name": "Synthflow Vector, voice AI for lenders",
       "url": "https://vector.synthflow.ai/",
       "what": "Names FDCPA, Reg F, TCPA, UDAAP and state rules with no creditor-scope note; escalates hardship; \"priced on outcomes\"; right-party contacts per dial 4.9% for Vector against 3.5% for a Tier-1 US lender's top collectors on the same accounts, 0 to 60 days past due (vendor claims; read 26 Nov 2026)."
-    },
-    {
-      "name": "Twilio, US SMS pricing",
-      "url": "https://www.twilio.com/en-us/sms/pricing/us",
-      "what": "$0.0083 per US SMS segment plus carrier fees (read 26 Nov 2026)."
     },
     {
       "name": "NCUA, Quarterly Credit Union Data Summary, Q2 2026",
@@ -976,12 +913,12 @@
     "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
     "checked": 5,
     "fixed": [
-      "2026-11-28 padding cleanup, tables[0].intro: moved [^26] (Retell, $0.07-$0.31 a minute) off the $0.0083/$4,999/1.5% figures to the four-publish-a-price clause",
-      "2026-11-28 padding cleanup, tables[1].rows[0].cells[0]: moved [^38] (NCUA release) off 0.96% to the up-6-basis-points clause it states",
-      "2026-11-28 padding cleanup, tables[1].rows[6].cells[0]: dropped [^41] (NY Fed full report) from 5.0%: its note doesn't state it; cited instead in the table note for the 4.9% collection-account figure it states",
-      "2026-11-28 padding cleanup, howToTest[7]: dropped [^26] (Retell pricing) from 0.78%: its note doesn't state it",
-      "2026-11-28 padding cleanup, faq[4].a: moved [^7], [^6], [^26][^35] each to the pricing clause it states",
-      "Independent check 28 Nov: source [^69] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio"
+      "2026-11-28 padding cleanup, tables[0].intro: moved fn-26 (Retell, $0.07-$0.31 a minute) off the $0.0083/$4,999/1.5% figures to the four-publish-a-price clause",
+      "2026-11-28 padding cleanup, tables[1].rows[0].cells[0]: moved fn-38 (NCUA release) off 0.96% to the up-6-basis-points clause it states",
+      "2026-11-28 padding cleanup, tables[1].rows[6].cells[0]: dropped fn-41 (NY Fed full report) from 5.0%: its note doesn't state it; cited instead in the table note for the 4.9% collection-account figure it states",
+      "2026-11-28 padding cleanup, howToTest[7]: dropped fn-26 (Retell pricing) from 0.78%: its note doesn't state it",
+      "2026-11-28 padding cleanup, faq[4].a: moved fn-7, fn-6, fn-26fn-35 each to the pricing clause it states",
+      "Independent check 28 Nov: source fn-69 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio"
     ]
   }
 }

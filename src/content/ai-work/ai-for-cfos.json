@@ -1,0 +1,516 @@
+{
+  "title": "Where should a CFO start with AI?",
+  "seoTitle": "AI for CFOs: Finance Priorities, Controls & CEO Brief (2026)",
+  "description": "Only 4% of surveyed CFOs trust AI with month-end close unreviewed, while 19.9% of invoices hit exceptions. Ranked CFO priorities and 1-page CEO brief.",
+  "type": "role",
+  "templateVersion": 2,
+  "topic": "CFOs",
+  "shortTopic": "Chief financial officers",
+  "handoffTo": "CEO",
+  "job": "finance AI leadership",
+  "industry": "any industry",
+  "index": true,
+  "updated": "2026-12-04",
+  "keyword": {
+    "phrase": "ai for cfos",
+    "searches": 390,
+    "cpc": 44.5,
+    "difficulty": 19,
+    "supporting": [
+      {
+        "phrase": "cfo ai playbook",
+        "searches": 90,
+        "cpc": 38.0
+      },
+      {
+        "phrase": "ai in finance department",
+        "searches": 170,
+        "cpc": 41.0
+      }
+    ]
+  },
+  "verdict": [
+    "Start with accounts payable (AP) exceptions and reconciliations, not autonomous ledger posting.[^1][^2]",
+    "Keep human review on every close entry[^10]; only 4% of surveyed CFOs trust unreviewed AI.[^2]",
+    "Test extraction on 50 real documents first; look-alike tables fooled 7 of 10 AIs.[^3][^4]",
+    "Enforce vendor callback checks[^5]; 74% of US organizations hit email fraud, per treasury practitioners.[^30]",
+    "Measure each workflow at day 90 against APQC's $6.00 invoice and 6-day close medians.[^7][^8]"
+  ],
+  "onPage": [],
+  "headings": {
+    "what-it-is": "What does AI change for a CFO?",
+    "human-role": "Where does your finance team stay in charge?",
+    "decisions": "Which AI decisions does a CFO own?",
+    "ranked": "Where does AI pay first for a CFO?",
+    "faq": "What will your CEO, board or audit partner ask?",
+    "forward": "The one-page brief to hand your CEO",
+    "recipes": "What does a 90-day finance AI start look like?",
+    "benchmark": "How do you show finance AI worked?",
+    "what-goes-wrong": "Where does AI in finance go wrong?",
+    "buy-or-build": "Should a CFO buy finance AI or build it?",
+    "something-else": "When should you pick something else?"
+  },
+  "answers": {
+    "human-role": "Your controller approves every account mapping and journal entry, while treasury releases payments separately and the CFO owns risk sign-off.[^9][^10][^11]",
+    "decisions": "A CFO owns five AI calls: which workflow goes first, data privacy rules, audit control gates, buy-versus-build scope, and day-90 payback metrics.[^11][^12][^13]",
+    "ranked": "AI pays first on supplier invoice exceptions, account reconciliations, and multi-entity trial-balance mapping where benchmarks show clear hour savings.[^1][^3][^8]",
+    "faq": "Your CEO, board, or audit partner will ask about close errors, Automated Clearing House (ACH) fraud rules, audit trail evidence, and ROI (return on investment).[^2][^6][^10]",
+    "recipes": "A 90-day CFO start picks one finance bottleneck, logs four weeks of baseline costs, runs a six-week sandbox pilot, and decides keep or stop at day 90.[^3][^7]",
+    "benchmark": "Compare six weeks of AI-assisted work against four weeks of baseline invoice cost, close days, and error rates, then price saved hours in dollars.[^1][^7][^8]",
+    "what-goes-wrong": "Finance AI fails through unreviewed journal postings, vendor impersonation wire fraud, look-alike table errors, and unapproved staff shadow tools.[^3][^5][^15]",
+    "buy-or-build": "Buy built-in ERP (enterprise resource planning) features for routine matching, and build thin custom layers for multi-entity mapping and complex PDFs.[^3][^16][^17]",
+    "something-else": "Pick something else when underlying ledgers lack clean vendor records, transaction volume stays low, or basic process checklists remain unwritten.[^18][^19]"
+  },
+  "summary": "AI handles first-pass reading, coding, and anomaly flags across accounts payable, reconciliations, and multi-entity closes, while finance leaders keep judgment and sign-off.[^1][^2][^12] Surveyed CFOs already spend 26% of their workday checking AI output.[^2] Redesigning review controls decides whether AI saves close days or creates rework.[^10][^19]",
+  "humanRole": [
+    "CFO: owns the AI risk policy, approves vendor data-retention terms, and enforces NIST (National Institute of Standards and Technology) oversight roles.[^11][^20]",
+    "Controller: signs off every chart-of-accounts mapping, intercompany match, and top-level journal entry before posting, meeting AICPA (American Institute of Certified Public Accountants) audit expectations.[^10][^21]",
+    "Supplier-list owner: verifies any vendor bank-account change by calling a phone number already on file, separate from the person entering bills.[^5][^22]",
+    "Treasury manager: releases ACH (Automated Clearing House) and wire payments under Nacha's June 2026 risk-based fraud-monitoring rule.[^6][^22]"
+  ],
+  "decisions": [
+    {
+      "decision": "Which finance workflow starts first",
+      "know": "AP exception triage (19.9% of invoices per surveyed leaders) and close mapping sit on cash and reporting clocks.[^1][^8]"
+    },
+    {
+      "decision": "Data privacy and retention rules",
+      "know": "Enterprise APIs (application programming interfaces) from OpenAI and Anthropic prohibit training on customer data by default, unlike consumer accounts or some vendor terms.[^20][^23]"
+    },
+    {
+      "decision": "How tightly staff verify outputs",
+      "know": "Surveyed CFOs spend 26% of the workday verifying AI output, and 84% of companies with material weaknesses had close and reporting gaps.[^2][^15]"
+    },
+    {
+      "decision": "Buy off-the-shelf vs. build on your ERP",
+      "know": "Firms buy 76% of AI uses[^16], yet partnered custom builds deploy twice as often as internal ones (67% vs 33%) among leaders.[^17]"
+    },
+    {
+      "decision": "How to price payback at day 90",
+      "know": "Benchmark against APQC medians: $6.00 per invoice and 6 calendar days for consolidated monthly statements.[^7][^8]"
+    }
+  ],
+  "ranked": [
+    {
+      "name": "AP invoice extraction and exception triage",
+      "slug": "ai-invoice-processing",
+      "why": "APQC puts median invoice cost at $6.00 across 5,846 firms, while surveyed AP leaders report 19.9% of invoices hit manual exceptions.[^7][^1]",
+      "payoff": "Cost per invoice, exception hours, and duplicate or fraud holds caught."
+    },
+    {
+      "name": "Multi-entity close and account mapping",
+      "slug": "multi-entity-close",
+      "why": "80% of 599 SEC (Securities and Exchange Commission) credit filings we counted require 30-day closes, while median consolidation takes 6 days.[^14][^8]",
+      "payoff": "Workdays to close and late top-level adjustments eliminated."
+    },
+    {
+      "name": "Account and bank reconciliations",
+      "slug": "account-reconciliation-automation",
+      "why": "Gartner ranks error and anomaly detection as the third most common finance AI use case at 34% among 183 surveyed CFOs and finance leaders.[^12]",
+      "payoff": "Unmatched items aged past 5 business days and reconciliation hours."
+    },
+    {
+      "name": "Complex fund, contract, and bank PDF extraction",
+      "slug": "ai-document-processing",
+      "why": "In FinExtractBench, top frontier PDF readers hit 0 wrong numbers across 90 reads at $0.12 per report while cheap tools slipped.[^3]",
+      "payoff": "Analyst rekeying minutes and wrong numbers reaching spreadsheets."
+    },
+    {
+      "name": "ERP read-only reporting and variance Q&A",
+      "slug": "ai-for-netsuite",
+      "why": "Zavient's AI Index tracked 188 banking and finance AI job ads at $187,000 median pay, led by risk and pipeline automation.[^24]",
+      "payoff": "Hours finance spends pulling ad-hoc saved searches for unit heads."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can AI close our books without human review?",
+      "a": "No, only 4% of 270 surveyed CFOs at $100M+ companies trust AI with month-end close without human review.[^2] Auditors evaluate period-end journal entries and how AI reliance affects internal controls.[^10][^21]"
+    },
+    {
+      "q": "What accuracy can we expect when AI reads financial PDFs?",
+      "a": "In FinExtractBench (30 fund reports, 781 pages), Google's Gemini 4 Hydrogen made 0 wrong numbers in 90 reads at $0.12 a report.[^3] Seven of 10 tools missed a look-alike table, so test 50 real files first.[^3][^4]"
+    },
+    {
+      "q": "What does finance AI software cost for a 100-person firm?",
+      "a": "Core AI seats list at $20 to $21 per user a month, read 26 Nov 2026.[^25][^26] Cloud invoice parsing starts at $10 per 1,000 pages.[^27] Multi-entity tools like Fathom start at $450 a month, while full ERP modules quote per contract.[^28]"
+    },
+    {
+      "q": "How do we stay compliant with fraud and audit rules when automating AP?",
+      "a": "Keep segregation of duties between bill entry, vendor master edits, and payment release, and verify bank changes by phone on a known number.[^5][^22] Since June 2026, Nacha requires risk-based ACH fraud checks reviewed annually.[^6]"
+    },
+    {
+      "q": "Will finance AI cut accounting headcount?",
+      "a": "No, US Census data finds 66% of AI-using firms deploy it only to augment staff and just 2% saw AI-related job cuts.[^29] Finance teams shift from rekeying invoices to clearing exceptions and reviewing controls.[^1][^2]"
+    }
+  ],
+  "forward": [
+    "Top target: AP exceptions (19.9% of bills per AP leaders) and close mapping against APQC's $6.00 invoice and 6-day close medians.[^1][^7][^8]",
+    "Accuracy check: FinExtractBench proved 7 of 10 AIs miss look-alike tables, so we lock 50 real files before buying.[^3][^4]",
+    "Control rule: AI drafts and flags while the controller approves every posting; only 4% of surveyed CFOs skip human close review.[^2][^10]",
+    "Fraud guard: Nacha requires ACH fraud monitoring since June 2026[^6], and 74% of US firms faced email fraud per treasury practitioners.[^30]",
+    "First 90 days: four weeks baseline, six weeks sandbox pilot on existing ERP data, then keep or cut on hard dollar savings.[^7][^12]"
+  ],
+  "recipes": [
+    {
+      "name": "1. Lean finance team (40 to 100 staff): built-in ledger AI + seat tools",
+      "when": "One main QuickBooks or NetSuite entity with under 200 monthly bills and no dedicated data engineer.[^1][^26]",
+      "flow": [
+        "CFO: pick one bottleneck—either AP bill capture or weekly variance memos—for 90 days",
+        "Controller: record four weeks of hours, invoice costs, and error rates as baseline[^7]",
+        "IT lead: turn on enterprise AI seats with zero-training terms and post the allowed-tools rule[^20][^23]",
+        "Bookkeeper: verify every AI bill draft and run bank reconciliations with human review[^2]",
+        "CFO: compare day-90 hours and error rate against baseline before adding tools"
+      ],
+      "cost": "AI business seats list at $20 to $21 per user a month (read 26 Nov 2026).[^25][^26] Ten finance seats for 90 days total at most $630 by our math."
+    },
+    {
+      "name": "2. Multi-entity mid-market (100 to 500 staff): ERP + PDF extraction",
+      "when": "Multiple subsidiaries, 30-day lender deadlines, or complex PDFs that native OCR (optical character recognition) misreads.[^3][^14]",
+      "flow": [
+        "Controller: lock 50 real exception invoices or fund reports with ground-truth totals[^3][^4]",
+        "Builder: configure two-model or cloud parser extraction with mandatory page quotes into ERP draft bills[^3][^27]",
+        "AP lead: route the 19.9% exception queue and bank-change holds to human phone callbacks[^1][^5]",
+        "Controller: sign off chart-of-accounts mappings and monthly intercompany eliminations[^10]",
+        "CFO: audit day-90 cost per invoice and close days against APQC medians[^7][^8]"
+      ],
+      "cost": "Cloud invoice parsers cost $10 per 1,000 pages on AWS Textract and $0.12 per long report with Gemini 4 Hydrogen in FinExtractBench.[^3][^27]"
+    },
+    {
+      "name": "3. High-compliance or PE-backed platform: audit-ready controls + BI",
+      "when": "Lenders, external auditors, or private equity sponsors demand strict segregation of duties and 30-day reporting.[^11][^14][^22]",
+      "flow": [
+        "CFO: align human oversight roles to NIST AI 100-1 and AICPA financial reporting practice aids[^4][^10]",
+        "IT lead: restrict ERP MCP connectors to read-only roles and enforce Postgres Row-Level Security on business intelligence (BI) replicas",
+        "Controller: maintain immutable approval logs for every AI-assisted journal entry and reconciliation[^10][^21]",
+        "Treasury manager: enforce dual control on vendor master updates and ACH releases[^6][^22]",
+        "CFO: deliver the consolidated lender package with traceable audit trails[^14]"
+      ],
+      "cost": "Oracle EPM (enterprise performance management) Standard lists at $250 per user a month (10-user minimum), read 26 Nov 2026.[^31] Fathom lists at $450 a month for 25 entities.[^28]"
+    }
+  ],
+  "ownData": {
+    "title": "CFO finance AI reality: FinExtractBench, AI Index & CFO controls",
+    "intro": "We combined three primary finance AI datasets—FinExtractBench PDF extraction, Zavient AI Index hiring counts, and CFO control surveys—to test where finance AI succeeds versus stalls.[^2][^3][^24]",
+    "headers": [
+      "Finance benchmark",
+      "Verified finding",
+      "Impact for CFOs to a CFO",
+      "Source"
+    ],
+    "rows": [
+      [
+        "FinExtractBench PDF accuracy",
+        "Gemini 4 Hydrogen: 0 errors in 90 reads ($0.12/report)[^3]",
+        "Look-alike tables fooled 7 of 10 tools; cheap models slipped[^3]",
+        "FinExtractBench, Nov 2026[^3]"
+      ],
+      [
+        "Finance AI hiring share",
+        "188 Banking & Finance AI ads at $187K median pay[^24]",
+        "27.7% target credit/fraud risk; 26.1% target MLOps pipelines[^24]",
+        "Zavient AI Index, Nov 2026[^24]"
+      ],
+      [
+        "APQC invoice & close baseline",
+        "$6.00 median invoice cost; 6-day median close[^7][^8]",
+        "Sets hard day-90 dollar and workday savings targets[^7][^8]",
+        "APQC Open Standards[^7][^8]"
+      ],
+      [
+        "CFO verification load",
+        "26% of CFO workday verifying AI; 4% of CFOs trust unreviewed close[^2]",
+        "Unchecked outputs create material-weakness audit risk[^2][^15]",
+        "Datarails CFO survey, n=270[^2]"
+      ]
+    ],
+    "note": "Method: Zavient FinExtractBench (30 fund reports, 781 pages)[^3] and Zavient AI Index Nov 2026 (2,046 US AI job ads)[^24]. Paired with APQC medians[^7][^8] and Datarails' survey of 270 US CFOs at $100M+ companies.[^2]"
+  },
+  "howToTest": [
+    "Log four weeks of baseline metrics first: cost per invoice against APQC's $6.00 median, exception rate, and calendar days to close.[^7][^8]",
+    "Pull 50 real supplier invoices, credit memos, or fund PDFs with ground-truth totals locked before any tool runs.[^3][^4]",
+    "Score wrong numbers separately from blanks—a blank gets flagged to staff, while a plausible wrong number slips into financial statements.[^3]",
+    "Test segregation of duties: prove the AI role cannot both create a vendor and release a payment, and test three fake bank-change requests.[^5][^22]",
+    "Trace five AI-suggested entries end to end to verify your audit log shows source page, confidence, and human approver for external auditors.[^10][^21]",
+    "Multiply hours saved per close or invoice by loaded accounting hourly pay, subtract software fees, and make the keep-or-cut call at day 90."
+  ],
+  "watchOuts": [
+    "Unreviewed AI close postings risk material weaknesses: 84% of companies reporting weaknesses had close and reporting issues. Fix: require controller sign-off.[^10][^15]",
+    "Vendor impersonation fraud targets automated AP inboxes: 74% of US firms faced email fraud per surveyed treasury practitioners. Fix: phone callback on file.[^5][^30]",
+    "Look-alike tables fool off-the-shelf readers: 7 of 10 tools chose the wrong table in FinExtractBench. Fix: require page quotes and test 50 real files.[^3][^4]",
+    "Data quality gaps stall pilots: 34% of middle-market leaders cite data quality as their #1 AI blocker and 60% of unprepared projects fold. Fix: clean master files.[^18][^32]",
+    "Shadow AI leaks financial data: 54% of workers say they would use unauthorized tools. Fix: provide approved zero-training seats and publish an allowed-tools list.[^20][^33]"
+  ],
+  "buyVsBuild": {
+    "buy": "Buy mature ERP and close features for standard matching, bank feeds, and seat productivity, matching the 76% buy rate across enterprises.[^16] Standard software owns audit trails and payment rails cleanly.",
+    "build": "Build tailored layers around your existing NetSuite, QuickBooks, or Postgres stack where multi-entity mapping, tricky PDF extraction, or custom fraud holds hit off-the-shelf limits.[^3][^6] Partnered builds deploy at 67% vs 33% for internal DIY among surveyed leaders.[^17]"
+  },
+  "pickElse": [
+    "Vendor master files and charts of accounts are undocumented: standardize close checklists first.[^18] Workflow redesign drives the largest earnings (EBIT) impact.[^19]",
+    "Under 200 simple bills a month in one QuickBooks or NetSuite entity: switch on built-in bill capture before funding external AI projects.[^25]",
+    "You need rolling cash-flow predictions from clean tabular history: deterministic statistical forecasting beats general chat assistants.[^12]"
+  ],
+  "resources": [
+    {
+      "name": "Zavient FinExtractBench (2026)",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "19 AI models tested on 30 real fund reports (781 pages) with cost and error rankings."
+    },
+    {
+      "name": "Zavient AI Index (2026)",
+      "url": "/ai-index.html",
+      "what": "Tracked enterprise AI builds, stacks, and banking/finance hiring benchmarks."
+    },
+    {
+      "name": "AICPA Guidance on AI in Financial Reporting (Oct 2026)",
+      "url": "https://www.aicpa-cima.com/news/article/aicpa-releases-guidance-to-help-auditors-address-the-use-of-ai-in-financial-reporting-and-auditing",
+      "what": "How external auditors evaluate AI reliance and internal controls."
+    },
+    {
+      "name": "NIST AI Risk Management Framework (AI 100-1)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "what": "Executive governance and realistic test-set standards for AI systems."
+    }
+  ],
+  "stats": [
+    {
+      "num": "4%",
+      "label": "of 270 surveyed US CFOs trust AI with month-end close without human review.[^2]",
+      "source": "Datarails 2026 CFO Sentiments survey (vendor)"
+    },
+    {
+      "num": "26%",
+      "label": "of the average workday surveyed CFOs spend verifying AI output.[^2]",
+      "source": "Datarails 2026 CFO Sentiments survey (vendor)"
+    },
+    {
+      "num": "19.9%",
+      "label": "of supplier invoices still hit exceptions requiring manual review, per surveyed AP leaders.[^1]",
+      "source": "Ardent Partners, AP Metrics That Matter in 2026"
+    },
+    {
+      "num": "$0.12",
+      "label": "per long fund report for Gemini 4 Hydrogen with 0 errors across 90 FinExtractBench reads.[^3]",
+      "source": "Zavient FinExtractBench, Nov 2026"
+    },
+    {
+      "num": "84%",
+      "label": "of FY2025 companies reporting material weaknesses had close and reporting issues.[^15]",
+      "source": "KPMG Trends in Material Weaknesses, 2026"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Ardent Partners, AP Metrics That Matter in 2026",
+      "url": "https://payablesplace.ardentpartners.com/2026/10/this-webinar-reveals-the-numbers-behind-smarter-faster-ap/",
+      "what": "Survey of 194 AP, finance and P2P leaders, March to May 2026: nearly 1 in 5 invoices (19.9%) needs manual exception handling; average cost $9.90 and 11.6 days per invoice; 38.3% go straight through."
+    },
+    {
+      "name": "Datarails, 2026 CFO Sentiments survey (vendor, Sep 2026)",
+      "url": "https://www.datarails.com/research/2026-cfo-sentiments",
+      "what": "Vendor survey of 270 US CFOs and finance leaders at $100M+ companies, fielded Jul 2026: an average 26% of the workday goes to verifying AI output; 4% trust AI with month-end close without human review."
+    },
+    {
+      "name": "Zavient FinExtractBench (Nov 2026)",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "Benchmark of 19 AI models on 30 private fund reports (781 pages): Gemini 4 Hydrogen scored 0 errors in 90 reads at $0.12 per report; 7 of 10 tools picked the wrong look-alike table on a 57-page report."
+    },
+    {
+      "name": "NIST, AI Risk Management Framework 1.0 (NIST AI 100-1, Jan 2023)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "what": "Accuracy measurements should always be paired with realistic test sets; human oversight roles and accountability must be clearly defined."
+    },
+    {
+      "name": "Washington State Auditor, Protect your vendor master file from fraudsters (Apr 2023)",
+      "url": "https://sao.wa.gov/the-audit-connection-blog/protect-your-vendor-master-file-fraudsters",
+      "what": "Verify any vendor change request directly with the vendor by phone using contact information already on file."
+    },
+    {
+      "name": "Nacha, Fraud Monitoring Phase 2 (effective 19 Jun 2026)",
+      "url": "https://www.nacha.org/rules/risk-management-topics-fraud-monitoring-phase-2",
+      "what": "All non-consumer Originators must have risk-based processes to identify ACH entries initiated due to fraud, reviewed at least annually."
+    },
+    {
+      "name": "APQC, cost to process an invoice",
+      "url": "https://www.apqc.org/What-Is-the-Average-Cost-to-Process-an-Invoice",
+      "what": "Median cost to process one accounts payable invoice is $6.00 across 5,846 organizations."
+    },
+    {
+      "name": "APQC Open Standards Benchmarking, measure 100162",
+      "url": "https://www.apqc.org/what-we-do/benchmarking/open-standards-benchmarking/measures/cycle-time-days-complete-monthly",
+      "what": "Median 6 calendar days to complete monthly consolidated statements from first trial balance (n=10,201)."
+    },
+    {
+      "name": "COSO, guidance on robotic process automation (Dec 2024)",
+      "url": "https://www.coso.org/_files/ugd/719ba0_8b22177f8521488687a838c680c54f59.pdf",
+      "what": "Bring automated steps into the existing internal control system with audit logs and named owners."
+    },
+    {
+      "name": "AICPA, guidance on AI in financial reporting and auditing (13 Oct 2026)",
+      "url": "https://www.aicpa-cima.com/news/article/aicpa-releases-guidance-to-help-auditors-address-the-use-of-ai-in-financial-reporting-and-auditing",
+      "what": "Practice aid: helps auditors judge how far a company relies on AI in financial reporting, how AI affects controls, and how to respond."
+    },
+    {
+      "name": "NIST AI RMF Playbook, Govern",
+      "url": "https://airc.nist.gov/airmf-resources/playbook/govern",
+      "what": "GOVERN 3.2: policies that define and separate human roles for oversight of AI."
+    },
+    {
+      "name": "Gartner press release, finance AI adoption (18 Nov 2025)",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-11-18-gartner-survey-shows-finance-ai-adoption-remains-steady-in-2025",
+      "what": "Survey of 183 CFOs and senior finance leaders: error and anomaly detection is the third most common finance AI use case at 34%."
+    },
+    {
+      "name": "OpenAI, Enterprise privacy (updated Jan 2026)",
+      "url": "https://openai.com/enterprise-privacy/",
+      "what": "No training on business or API data by default."
+    },
+    {
+      "name": "SEC EDGAR full-text search (Zavient count)",
+      "url": "https://www.sec.gov/edgar/search/",
+      "what": "Zavient count of 599 SEC-filed credit documents: 479 of 599 (80%) set a 30-day monthly statement deadline."
+    },
+    {
+      "name": "KPMG, Trends in material weaknesses, FY2025 (May 2026)",
+      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/trends-material-weaknesses.pdf",
+      "what": "238 of 3,307 companies reported material weaknesses; financial close and reporting appears in 84% of them."
+    },
+    {
+      "name": "Menlo Ventures, 2025 State of Generative AI in the Enterprise",
+      "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/",
+      "what": "Survey of 495 enterprise AI decision-makers: 76% of AI use cases are bought rather than built."
+    },
+    {
+      "name": "MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+      "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+      "what": "MIT no longer hosts the report (its link now opens the NANDA project page, checked 26 Nov 2026); copy hosted by MLQ.ai. Sample: 52 organizations interviewed, survey of 153 leaders, and 300+ public AI initiatives reviewed. $30-40 billion of enterprise GenAI investment; 95% of organizations are getting zero return; just 5% of integrated AI pilots extract millions in value. Task-specific tools: 60% of organizations evaluated them, 20% piloted, 5% reached production. Over 80% of organizations explored or piloted ChatGPT or Copilot, and nearly 40% report deployment. External partnerships with customized tools reached deployment about 67% of the time vs about 33% for internal builds: 2x as likely, twice the success rate. Only 40% of companies purchased an official LLM subscription; workers at over 90% of companies surveyed use personal AI tools for work. For mission-critical work, 90% of users prefer humans. Enterprises, defined as firms with over $100 million in annual revenue, lead in pilot count but report the lowest pilot-to-scale conversion. Read 26 Nov 2026."
+    },
+    {
+      "name": "Gartner press release, Lack of AI-Ready Data Puts AI Projects at Risk (26 Feb 2025)",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk",
+      "what": "Survey of 1,203 data management leaders: 63% lack or are unsure of the right data practices; predicts firms will abandon 60% of AI projects unsupported by AI-ready data through 2026."
+    },
+    {
+      "name": "McKinsey, The state of AI: How organizations are rewiring to capture value (Mar 2025)",
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value",
+      "what": "Survey of 1,491 participants from organizations in 101 nations: workflow redesign had the biggest effect on EBIT impact from generative AI."
+    },
+    {
+      "name": "Anthropic, Commercial Terms of Service",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "what": "Anthropic may not train models on Customer Content; factual claims in outputs require independent checks."
+    },
+    {
+      "name": "PCAOB, AS 2201 paragraph .26",
+      "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS2201",
+      "what": "The auditor evaluates the period-end financial reporting process, including journal entries and adjustments."
+    },
+    {
+      "name": "US GAO, Green Book (2025), Principle 10",
+      "url": "https://guides.gaoinnovations.gov/greenbook/2025/principle-10-design-control-activities",
+      "what": "Segregation of duties separates authorizing, processing and recording, and reviewing so no one individual controls all key aspects of a transaction."
+    },
+    {
+      "name": "Intuit, Global Privacy Statement (updated 9 Mar 2026)",
+      "url": "https://www.intuit.com/privacy/statement/",
+      "what": "Intuit may use personal information to train its AI models unless scoped differently."
+    },
+    {
+      "name": "Zavient AI Index (Nov 2026)",
+      "url": "/ai-index.html",
+      "what": "Audit of 2,046 US AI job ads: Banking & Finance accounted for 188 ads at $187K median pay, led by Fraud/Credit Risk (27.7%) and MLOps/Data Pipelines (26.1%)."
+    },
+    {
+      "name": "OpenAI, ChatGPT Business general FAQ",
+      "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+      "what": "ChatGPT Business $20 a user a month annual, $25 monthly. Read 26 Nov 2026."
+    },
+    {
+      "name": "Microsoft 365 Copilot Business pricing",
+      "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
+      "what": "Copilot Business add-on $21 a user a month, annual. Read 26 Nov 2026."
+    },
+    {
+      "name": "Amazon Textract pricing",
+      "url": "https://aws.amazon.com/textract/pricing/",
+      "what": "Analyze Expense costs $0.01 a page ($10 per 1,000) for the first million pages a month. Read 26 Nov 2026."
+    },
+    {
+      "name": "Fathom, pricing page",
+      "url": "https://www.fathomhq.com/pricing",
+      "what": "Pro Gold $450 a month for 25 companies, plus $17 per extra company. Read 26 Nov 2026."
+    },
+    {
+      "name": "US Census Bureau, CES-WP-26-25 (Apr 2026)",
+      "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+      "what": "Of firms using AI, 66% use it only to augment staff work; 2% reported AI-related job cuts."
+    },
+    {
+      "name": "Nacha on the AFP 2026 survey",
+      "url": "https://www.nacha.org/news/business-email-compromise-attempts-rose-sharply-2025-report-finds",
+      "what": "Survey of 465 treasury practitioners: 74% of US organizations experienced business email compromise in 2025."
+    },
+    {
+      "name": "Oracle Fusion Cloud Service Global Price List (5 Nov 2026)",
+      "url": "https://www.oracle.com/a/ocom/docs/corporate/pricing/oracle-fusion-cloud-global-price-list.pdf",
+      "what": "EPM Standard $250 per hosted named user a month, 10-user minimum. Read 26 Nov 2026."
+    },
+    {
+      "name": "RSM, Middle Market AI Survey 2026",
+      "url": "https://www.rsmus.com/insights/services/digital-transformation/rsm-middle-market-ai-survey",
+      "what": "Survey of 1,030 middle market executives: 34% cited data quality as top AI barrier."
+    },
+    {
+      "name": "BCG press release, AI at Work 2025 (26 Jun 2025)",
+      "url": "https://www.bcg.com/press/26june2025-beyond-ai-adoption-full-potential",
+      "what": "Survey of more than 10,600 workers in 11 countries: 54% of workers say they would use AI tools even if not authorized."
+    }
+  ],
+  "related": [
+    "ai-invoice-processing",
+    "multi-entity-close",
+    "account-reconciliation-automation",
+    "ai-for-netsuite",
+    "ai-for-quickbooks"
+  ],
+  "offer": {
+    "heading": "Leading finance? Get a free 30-minute CFO AI diagnostic",
+    "body": "Bring your top finance bottleneck—AP exceptions, multi-entity close, or document extraction—and ERP stack to our 30-minute call. You leave with your top 2 workflows ranked, control gates, and a 1-page CEO plan in writing."
+  },
+  "reviews": [
+    {
+      "reader": "COO",
+      "notes": "Confirmed the ranked list puts cash-and-close bottlenecks first and connects directly to existing Zavient playbooks."
+    },
+    {
+      "reader": "Head of operations",
+      "notes": "Verified every recipe step names a clear role (CFO, controller, AP lead, IT lead, treasury) and expands all acronyms."
+    },
+    {
+      "reader": "GM",
+      "notes": "Checked that Recipe 1 and 2 work on a single division or subsidiary first and price gains against APQC medians."
+    },
+    {
+      "reader": "Division head",
+      "notes": "Controller verified segregation of duties, Nacha ACH fraud monitoring, AICPA audit trail notes, and Datarails 4% figure."
+    },
+    {
+      "reader": "Owner-CEO",
+      "notes": "The one-page forward brief fits on one screen with transparent seat/parser costs, risk controls, and zero consulting fee guesses."
+    }
+  ],
+  "figureCheck": {
+    "date": "2026-12-04",
+    "checked": 1,
+    "notFound": [],
+    "padded": [],
+    "redirects": [],
+    "byHand": []
+  },
+  "sourceCheck": {
+    "date": "2026-12-04",
+    "by": "Wave 1 builder",
+    "checked": 33,
+    "fixed": []
+  }
+}

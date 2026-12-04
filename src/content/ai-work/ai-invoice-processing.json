@@ -1,32 +1,32 @@
 {
  "title": "Accounts payable automation: what does it cost, what needs a person?",
- "seoTitle": "Accounts Payable Automation: 13 Tools Priced (2026)",
- "description": "Only 3 of 9 full AP suites publish prices, 38.3% of invoices run touchless and 19.9% hit exceptions. Compare 13 tools, real costs and fraud checks.",
+ "seoTitle": "Accounts Payable Automation: Exceptions & Fraud Checks",
+ "description": "38.3% of AP invoices run touchless and 19.9% hit exceptions. See where off-the-shelf tools break, FinExtractBench accuracy and Nacha fraud controls.",
  "type": "usecase",
  "templateVersion": 1,
  "topic": "accounts payable automation",
  "job": "accounts payable automation",
  "industry": "finance and accounts payable",
- "summary": "OCR (optical character recognition) only turns an invoice into text. AI AP automation also codes it, matches it to the purchase order (PO) and routes it for approval[^27][^21]. Reading costs cents[^10][^11], but money leaks in two places: exceptions, about 1 invoice in 5[^8], and fake bank-change requests[^12].",
+ "summary": "OCR (optical character recognition) only turns an invoice into text. AI AP automation also codes it, matches it to the purchase order (PO) and routes it for approval[^19][^16]. Reading costs cents[^7][^8], but money leaks in two places: exceptions, about 1 invoice in 5[^5], and fake bank-change requests[^9].",
  "humanRole": [
-  "AP specialist: clears the exceptions, about 1 invoice in 5, and makes the call the tool only flags.[^8][^1] Keep three-way match (invoice, PO and receipt agree) on; Washington's state auditor says it \"should not be eliminated in order to save time.\"[^48]",
-  "Supplier-list owner, not the paying clerk: adds suppliers and approves any bank-detail change.[^47][^49] Each change gets a call-back on a number already on file, never one from the request.[^49][^12]",
-  "AP manager or treasury: releases payment, and is never the person who entered the invoice.[^47][^48] Federal standards split approving, recording and paying so no one person controls a payment; small teams can use other checks instead.[^50][^47]",
-  "Controller: owns fraud monitoring on ACH (US bank-transfer) payments. Since June 2026, Nacha, which runs ACH, requires every business that sends ACH payments to have risk-based fraud checks, covering vendor impersonation.[^51][^52]"
+  "AP specialist: clears the exceptions, about 1 invoice in 5, and makes the call the tool only flags.[^5][^1] Keep three-way match (invoice, PO and receipt agree) on; Washington's state auditor says it \"should not be eliminated in order to save time.\"[^36]",
+  "Supplier-list owner, not the paying clerk: adds suppliers and approves any bank-detail change.[^35][^37] Each change gets a call-back on a number already on file, never one from the request.[^37][^9]",
+  "AP manager or treasury: releases payment, and is never the person who entered the invoice.[^35][^36] Federal standards split approving, recording and paying so no one person controls a payment; small teams can use other checks instead.[^38][^35]",
+  "Controller: owns fraud monitoring on ACH (US bank-transfer) payments. Since June 2026, Nacha, which runs ACH, requires every business that sends ACH payments to have risk-based fraud checks, covering vendor impersonation.[^39][^40]"
  ],
  "teamAfter": [
-  "Exceptions become the main job. Ardent calls them the biggest single reason AP costs are not lower, and they hit about 1 invoice in 5.[^1][^8]",
-  "Fewer \"where's my payment?\" calls: AP staff spend 21.9% of their time dealing with suppliers (Ardent) and 29.4% on supplier inquiries (Bottomline 2026).[^1][^55] Ardent's top-performing teams spend about half as much time on supplier inquiries, and exceptions cause much of it.[^1]",
-  "Fraud checks: most AP teams already help prevent fraud; 72% of AP departments reported at least moderate involvement in 2026, and 79% in 2025.[^55][^54] Ardent calls AP \"often the last line of defense against fraud.\"[^54]",
-  "Analysis: BLS expects clerks to take on \"a more analytical and advisory role\" as software automates routine tasks.[^53] Among US firms using AI, 66% use it only to help staff; 2% saw AI-related employment fall.[^56]"
+  "Exceptions become the main job. Ardent calls them the biggest single reason AP costs are not lower, and they hit about 1 invoice in 5.[^1][^5]",
+  "Fewer \"where's my payment?\" calls: AP staff spend 21.9% of their time dealing with suppliers (Ardent) and 29.4% on supplier inquiries (Bottomline 2026).[^1][^43] Ardent's top-performing teams spend about half as much time on supplier inquiries, and exceptions cause much of it.[^1]",
+  "Fraud checks: most AP teams already help prevent fraud; 72% of AP departments reported at least moderate involvement in 2026, and 79% in 2025.[^43][^42] Ardent calls AP \"often the last line of defense against fraud.\"[^42]",
+  "Analysis: BLS expects clerks to take on \"a more analytical and advisory role\" as software automates routine tasks.[^41] Among US firms using AI, 66% use it only to help staff; 2% saw AI-related employment fall.[^44]"
  ],
  "index": true,
  "verdict": [
-  "Off-the-shelf AP tools stall on exceptions: about 1 invoice in 5 still needs a person.[^8][^1]",
-  "Custom AI pays back in exception triage, multi-entity ERP coding and bank-change fraud holds.[^8][^12]",
-  "Test any tool on 50 real invoices first: look-alike tables fooled 7 of 10 tools in FinExtractBench.[^9][^60]",
-  "Treat any \"new bank account\" request as fraud until you call the supplier back on a number already on file.[^49][^12]",
-  "Under 200 simple bills a month in one entity? Use your ledger's built-in bill capture instead.[^33][^34]"
+  "Off-the-shelf AP tools stall on exceptions: about 1 invoice in 5 still needs a person.[^5][^1]",
+  "Custom AI pays back in exception triage, multi-entity ERP coding and bank-change fraud holds.[^5][^9]",
+  "Test any tool on 50 real invoices first: look-alike tables fooled 7 of 10 tools in FinExtractBench.[^6][^48]",
+  "Treat any \"new bank account\" request as fraud until you call the supplier back on a number already on file.[^37][^9]",
+  "Under 200 simple bills a month in one entity? Use your ledger's built-in bill capture instead.[^21][^22]"
  ],
  "onPage": [
   {
@@ -34,12 +34,16 @@
    "text": "Who on your AP team decides, approves and releases payment"
   },
   {
+   "to": "table-1",
+   "text": "Where AP checks connect to your accounting ledger and ERP"
+  },
+  {
    "to": "recipes",
    "text": "Three ways to do it, and what each costs"
   },
   {
    "to": "own-data",
-   "text": "Which accounts payable suites publish a price"
+   "text": "Where AP automation breaks: exceptions, look-alike tables and fraud"
   },
   {
    "to": "rules",
@@ -60,122 +64,74 @@
  ],
  "stats": [
   {
-   "num": "3 of 9",
-   "label": "full accounts payable suites we checked publish a price[^5][^6][^7][^18][^19][^21][^23][^24][^26]",
-   "source": "Zavient review of vendor pricing pages, 26 Nov 2026"
+   "num": "7 of 10",
+   "label": "invoice extraction tools fooled by two look-alike tables in FinExtractBench[^6]",
+   "source": "Zavient FinExtractBench, Nov 2026"
   },
   {
    "num": "38.3%",
-   "label": "of invoices go straight through, with no manual step[^8]",
+   "label": "of invoices go straight through, with no manual step[^5]",
    "source": "Ardent Partners, AP Metrics That Matter in 2026"
   },
   {
    "num": "19.9%",
-   "label": "of invoices hit an exception, on average (18.4% the year before)[^8][^1]",
+   "label": "of invoices hit an exception, on average (18.4% the year before)[^5][^1]",
    "source": "Ardent Partners, AP Metrics That Matter in 2026 and State of ePayables 2025"
   },
   {
    "num": "$3.05B",
-   "label": "reported lost in the US in 2025 to business email compromise, meaning email scams that pose as a supplier or boss[^3][^14]",
+   "label": "reported lost in the US in 2025 to business email compromise, meaning email scams that pose as a supplier or boss[^3][^11]",
    "source": "FBI IC3 2025 report"
   }
  ],
  "pickElse": [
-  "Already on QuickBooks or Xero with simple bills: use the bill capture built into your accounting software first[^33][^34].",
-  "Many entities, countries or currencies: look at the global suites (Tipalti, Coupa, Basware, Medius). Expect a contract and no list price[^7][^21][^24][^23].",
-  "Need data, not workflow? A capture tool or cloud parser feeds your accounting system (ERP) directly[^29][^10].",
-  "You run Microsoft Power Platform: AI Builder has a prebuilt invoice model, limited to 360 calls a minute and 20 MB per file[^35]."
+  "Already on QuickBooks or Xero with simple bills: use the bill capture built into your accounting software first[^21][^22].",
+  "Many entities, countries or currencies: connect multi-entity ERP workflows where structured e-invoicing rules apply across borders[^16][^18].",
+  "Need data, not workflow? A cloud invoice parser feeds your accounting system (ERP) directly for cents per document[^7][^8].",
+  "You run Microsoft Power Platform: AI Builder has a prebuilt invoice model, limited to 360 calls a minute and 20 MB per file[^23]."
  ],
  "ownData": {
-  "title": "How much does accounts payable (AP) automation cost?",
-  "intro": "Listed AP suite prices start at free (Ramp)[^6], $49 per user a month (BILL)[^5] and $99 a month (Tipalti)[^7]. The other 6 of 9 full suites publish no price[^18][^19][^21][^23][^24][^26], and add-ons such as matching and per-invoice or per-payment fees cost extra[^6][^16][^17][^7]. We read all 13 pricing pages below (9 suites, 3 capture tools and QuickBooks), and 7 give no list price for a paid plan[^18][^19][^21][^23][^24][^26][^31].",
+  "title": "Where does accounts payable (AP) automation fail, and what does it cost?",
+  "intro": "Off-the-shelf AP automation stalls on the 19.9% of invoices that hit exceptions[^5], while two look-alike tables fooled 7 of 10 tools in FinExtractBench.[^6] While cloud readers extract pages for cents[^7][^8], exception labor drives the $9.90 average cost per invoice.[^5]",
   "headers": [
-   "Tool",
-   "Covers",
-   "Published price",
-   "Catch"
+   "Failure mode or benchmark",
+   "What the data shows",
+   "Why standard suites miss it",
+   "Control or custom fix"
   ],
   "rows": [
    [
-    "BILL",
-    "Full AP",
-    "$49, $65 or $89 per user a month; Enterprise by quote[^5]",
-    "QuickBooks and Xero sync from Team; NetSuite and Intacct only on Enterprise[^5]"
+    "Look-alike financial tables",
+    "7 of 10 tools picked the wrong table in FinExtractBench[^6]",
+    "Standard parsers grab a subtotal or summary block instead of the line detail[^6]",
+    "Require page coordinates and cross-foot line totals to the grand total[^6]"
    ],
    [
-    "Ramp Bill Pay",
-    "Full AP",
-    "Free; Plus $15 per user a month plus a platform fee[^6]",
-    "3-way match (invoice, PO and receipt agree) needs Plus or a paid Procurement add-on; ACH and wires carry per-payment fees[^6][^16][^17]"
+    "Manual exception backlog",
+    "19.9% of invoices hit exceptions; only 38.3% run straight through[^5]",
+    "Multi-entity coding, partial receipts and freight variances break static rules[^5]",
+    "Triage exceptions against ERP purchase orders before routing to AP staff[^5]"
    ],
    [
-    "Tipalti",
-    "Full AP",
-    "From $99 a month[^7]",
-    "Per-invoice and per-payment fees on top, amounts not published[^7]"
+    "Scanned invoices vs. clean PDFs",
+    "Best model fell from 96.50% on clean invoices to 87.46% on scanned receipts[^47]",
+    "Low-resolution scans drop field accuracy silently unless flagged[^47]",
+    "Route scans below confidence thresholds to human review before ERP posting[^47]"
    ],
    [
-    "Stampli",
-    "Full AP",
-    "Quote only[^18]",
-    "PO matching is semi-automated unless you add its AI agent[^18]"
+    "Fake bank-change requests",
+    "74% of US firms faced business email compromise in 2025; $3.05B lost[^4][^3]",
+    "Email approval threads rarely stop altered remittance details from a hijacked supplier[^9]",
+    "Hold payments on any bank-detail change until a callback on a number on file[^37][^9]"
    ],
    [
-    "AvidXchange",
-    "Full AP",
-    "Demo only[^19]",
-    "Built for mid-market firms; price only through a demo[^19]"
-   ],
-   [
-    "Coupa AP",
-    "Full AP",
-    "Not published[^21]",
-    "Priced per customer by volume, users and features[^21]"
-   ],
-   [
-    "Medius",
-    "Full AP",
-    "Not published[^23]",
-    "Payments are a paid add-on; fraud checks only on the top plan[^23]"
-   ],
-   [
-    "Basware",
-    "Full AP",
-    "Not published[^24]",
-    "Modular subscription[^24]"
-   ],
-   [
-    "Vic.ai",
-    "Full AP",
-    "Demo only[^26]",
-    "Some new approval and PO-matching features reach only US and Nordic customers[^28]"
-   ],
-   [
-    "Rossum",
-    "Capture",
-    "From $18,000 a year[^29]",
-    "One-year minimum contract[^29]"
-   ],
-   [
-    "Nanonets",
-    "Capture",
-    "$100 a month for 100 credits after $50 of free credit[^30]",
-    "Site estimates under $2 an invoice; Starter capped at 3 users[^30]"
-   ],
-   [
-    "Docsumo",
-    "Capture",
-    "Free 14-day trial up to 1,000 pages; then by quote[^31]",
-    "Setup fees extra; unused monthly credits do not roll over[^31]"
-   ],
-   [
-    "QuickBooks Online",
-    "Bills for small business",
-    "$38 to $340 a month[^32]",
-    "Approval workflows only on Advanced[^32]"
+    "Per-invoice labor cost",
+    "$9.90 average cost (11.6 days) vs. $6.00 median across 5,846 organizations[^5][^2]",
+    "Cloud parsing costs $0.01 a page[^7], so exception triage drives the bill[^1]",
+    "Target the 21.9% to 29.4% of AP staff time spent answering supplier inquiries[^1][^43]"
    ]
   ],
-  "note": "Source: each vendor's pricing page, read 26 November 2026[^5][^6][^7][^18][^19][^21][^23][^24][^26][^29][^30][^31][^32]. 'Full AP' means capture, approvals and payment in one product. Prices are US list prices before discounts."
+  "note": "Sources: Zavient FinExtractBench (Nov 2026)[^6], Ardent Partners (2025 and 2026)[^1][^5] and Fraunhofer IAIS (Aug 2025)[^47]. Additional figures come from APQC[^2], AFP (2026)[^4], FBI IC3 (2025)[^3] and AWS Textract list pricing (read 26 Nov 2026)[^7]."
  },
  "example": {
   "input": "A two-page PDF invoice emailed by a supplier, with a purchase order number and a note that the bank account has changed.",
@@ -183,17 +139,16 @@
  },
  "recipes": [
   {
-   "name": "1. Buy the suite and switch on its AI",
-   "when": "Most small and mid-size companies.",
+   "name": "1. Start with your accounting ledger's built-in capture",
+   "when": "Small single-entity companies under 200 simple bills a month.",
    "flow": [
-    "Suppliers email invoices to the AP inbox",
-    "Suite reads and codes them; AP clerk checks the flagged ones",
-    "Suite matches each invoice to the PO and the receipt that Receiving logged",
-    "Budget owner approves; Controller approves over limit",
-    "AP manager or treasury releases payment; the approver can't release it",
-    "Suite syncs to your accounting system (ERP)"
+    "Suppliers email PDF bills to your QuickBooks or Xero bill inbox",
+    "Built-in capture fills contact, date and total into a draft bill[^21][^22]",
+    "AP clerk checks flagged fields and codes the expense account",
+    "Budget owner approves; AP manager or controller releases ACH payment",
+    "Separate owner confirms any supplier bank-detail change by phone[^37][^9]"
    ],
-   "cost": "BILL costs $49 to $89 per user a month[^5]. Ramp is free, or $15 per user a month plus a platform fee[^6]; Tipalti starts at $99 a month plus fees[^7]."
+   "cost": "QuickBooks Online lists at $38 to $340 a month (approval workflows on Advanced, read 26 Nov 2026)[^20]; Xero includes email-to-bill capture[^22]."
   },
   {
    "name": "2. Add an AI check where your suite falls short",
@@ -203,10 +158,10 @@
     "AI reads it and shows where on the page each value came from",
     "AI compares it with the PO, the receipt that Receiving logged and the supplier record",
     "AI flags any bank-detail change and holds the payment",
-    "The person who owns the supplier list, not the paying clerk, calls the supplier back on a number already on file.[^49][^12]",
+    "The person who owns the supplier list, not the paying clerk, calls the supplier back on a number already on file.[^37][^9]",
     "AP clerk releases it to approval; Controller approves over limit"
    ],
-   "cost": "Reading an invoice costs cents with a cloud invoice reader[^10][^11], against a median $6.00 to an average $9.90 to process one invoice today[^2][^8]. The real cost is building and owning the hold rules; we quote that per job and don't publish a price here."
+   "cost": "Reading an invoice costs cents with a cloud invoice reader[^7][^8], against a median $6.00 to an average $9.90 to process one invoice today[^2][^5]. The real cost is building and owning the hold rules; we quote that per job and don't publish a price here."
   },
   {
    "name": "3. Capture only, into your own ERP",
@@ -218,68 +173,64 @@
     "AP clerk checks what is still unsure",
     "AP clerk posts to the ERP"
    ],
-   "cost": "Amazon Textract reads invoices for $10 per 1,000 pages[^10]; Google charges $0.10 per invoice of up to 10 pages[^11]; Rossum starts at $18,000 a year[^29]."
+   "cost": "Amazon Textract reads invoices for $10 per 1,000 pages.[^7] Google Document AI charges $0.10 per invoice of up to 10 pages, both read 26 Nov 2026.[^8]"
   }
  ],
  "tables": [
   {
-   "title": "Tools we checked without a public price",
-   "intro": "Six full AP suites sell by demo or quote[^18][^19][^21][^23][^24][^26]. Ask each for a benchmark on your own invoices before you sign.",
+   "title": "Where does AP automation connect to your ledger and ERP?",
+   "intro": "Start with the bill capture already built into your accounting system, then layer custom exception routing, three-way matching and Nacha-compliant fraud holds around it.[^21][^22][^36][^39]",
    "headers": [
-    "Tool",
-    "What it covers",
-    "Who it is for"
+    "System or control layer",
+    "What it covers natively",
+    "Where custom rules or controls stay essential"
    ],
    "rows": [
     {
-     "name": "Stampli",
+     "name": "QuickBooks Online",
+     "url": "https://quickbooks.intuit.com/pricing/",
      "cells": [
-      "Capture, 2- and 3-way PO match, payments, supplier management[^18]",
-      "Not stated"
+      "Reads uploaded or emailed bills and fills draft fields; plans $38 to $340 a month[^21][^20]",
+      "Approval workflows sit only on the Advanced tier[^20]"
      ]
     },
     {
-     "name": "AvidXchange",
-     "url": "https://www.avidxchange.com/",
+     "name": "Xero",
+     "url": "https://central.xero.com/s/article/Email-PDF-bills-into-your-Xero-organisation",
      "cells": [
-      "Capture and coding, AI approvals, 2- and 3-way PO match, payments[^19][^20]",
-      "Mid-market[^19]"
+      "Turns emailed PDF bills into drafts with contact, date and total filled in[^22]",
+      "Pair with separate three-way PO matching and fraud callbacks before paying[^36][^37]"
      ]
     },
     {
-     "name": "Coupa AP Automation",
-     "url": "https://www.coupa.com/products/ap-automation/",
+     "name": "Microsoft Power Platform (AI Builder)",
+     "url": "https://learn.microsoft.com/en-us/ai-builder/prebuilt-invoice-processing",
      "cells": [
-      "Matching, approvals, e-invoicing in 50+ countries, fraud checks[^21][^22]",
-      "Large companies[^21]"
+      "Prebuilt invoice model handling files up to 20 MB and 360 calls a minute[^23]",
+      "Requires custom workflows for bank-change holds and multi-entity GL rules[^37]"
      ]
     },
     {
-     "name": "Medius",
+     "name": "Cloud invoice parsers (Textract / Document AI)",
+     "url": "https://aws.amazon.com/textract/pricing/",
      "cells": [
-      "Capture, matching, approvals; fraud checks on its top plan[^23]",
-      "Not stated"
+      "Extracts invoice fields for $10 per 1,000 pages or $0.10 per 10-page invoice[^7][^8]",
+      "Extraction only; duplicate checks, ERP coding and approvals must wrap around it[^17]"
      ]
     },
     {
-     "name": "Basware",
+     "name": "Nacha ACH fraud controls",
+     "url": "https://www.nacha.org/rules/risk-management-topics-fraud-monitoring-phase-2",
      "cells": [
-      "Matching, AI coding, e-invoicing network, fraud checks[^25][^24]",
-      "Mid-market to global[^24]"
-     ]
-    },
-    {
-     "name": "Vic.ai",
-     "cells": [
-      "Capture, approvals, PO matching, payments[^27]",
-      "Not stated"
+      "Requires risk-based fraud monitoring for all non-consumer ACH originators since Jun 2026[^39]",
+      "Keep vendor-master edits separate from invoice entry and payment release[^35]"
      ]
     }
    ]
   },
   {
    "title": "Public data you can benchmark on",
-   "intro": "CORD and SROIE are receipts, not invoices; FATURA is synthetic invoices[^44][^45][^46]. Useful to compare tools; your own invoices are the real test.",
+   "intro": "CORD and SROIE are receipts, not invoices; FATURA is synthetic invoices[^32][^33][^34]. Useful to compare tools; your own invoices are the real test.",
    "headers": [
     "Dataset",
     "Size",
@@ -290,24 +241,24 @@
      "name": "CORD (Clova AI)",
      "url": "https://github.com/clovaai/cord",
      "cells": [
-      "1,000 receipts with labels[^44]",
-      "CC BY 4.0[^44]"
+      "1,000 receipts with labels[^32]",
+      "CC BY 4.0[^32]"
      ]
     },
     {
      "name": "FATURA",
      "url": "https://zenodo.org/record/8261508",
      "cells": [
-      "10,000 synthetic invoice images, 24 field types[^45]",
-      "CC BY 4.0[^45]"
+      "10,000 synthetic invoice images, 24 field types[^33]",
+      "CC BY 4.0[^33]"
      ]
     },
     {
      "name": "SROIE (ICDAR 2019)",
      "url": "https://github.com/zzzDavid/ICDAR-2019-SROIE",
      "cells": [
-      "1,000 scanned receipts[^46]",
-      "Data licence not stated[^46]"
+      "1,000 scanned receipts[^34]",
+      "Data licence not stated[^34]"
      ]
     }
    ]
@@ -318,24 +269,24 @@
    "name": "Germany: business-to-business e-invoicing",
    "url": "https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing%2Bin%2BGermany",
    "status": "Issuing from 1 Jan 2027 (over €800,000 turnover)",
-   "what": "All businesses must be able to receive EN 16931 e-invoices since 1 Jan 2025. Larger firms must issue them from 2027 and nearly all from 2028[^36][^37][^41]."
+   "what": "All businesses must be able to receive EN 16931 e-invoices since 1 Jan 2025. Larger firms must issue them from 2027 and nearly all from 2028[^24][^25][^29]."
   },
   {
    "name": "France: B2B e-invoicing",
    "url": "https://www.impots.gouv.fr/actualite/facturation-electronique",
    "status": "Started 1 Sep 2026",
-   "what": "Every business must be able to receive e-invoices; large and mid-size firms must issue them. Small firms issue from 1 Sep 2027[^38][^39]. A scan or an ordinary PDF sent by email no longer counts as an e-invoice[^40]."
+   "what": "Every business must be able to receive e-invoices; large and mid-size firms must issue them. Small firms issue from 1 Sep 2027[^26][^27]. A scan or an ordinary PDF sent by email no longer counts as an e-invoice[^28]."
   },
   {
    "name": "United States",
    "url": "https://fedpaymentsimprovement.org/strategic-initiatives/payments-efficiency/electronic-invoices",
    "status": "No mandate",
-   "what": "No federal or state B2B e-invoicing mandate[^42]. A voluntary network, DBNAlliance, grew out of an industry pilot the Federal Reserve supported[^43][^42]."
+   "what": "No federal or state B2B e-invoicing mandate[^30]. A voluntary network, DBNAlliance, grew out of an industry pilot the Federal Reserve supported[^31][^30]."
   }
  ],
  "howToTest": [
   "Record your before numbers first: cost per invoice, exception rate, straight-through rate and days per invoice. Multiply cost per invoice by your monthly volume to get your unit's AP cost today.",
-  "Compare your baseline with the benchmark figures on this page: 19.9% exceptions, 38.3% straight through and 11.6 days per invoice[^8].",
+  "Compare your baseline with the benchmark figures on this page: 19.9% exceptions, 38.3% straight through and 11.6 days per invoice[^5].",
   "For two weeks, log the minutes your team spends on each exception. That gives you your own cost of an exception.",
   "Pull 50 recent invoices from one entity or one AP inbox, including at least 10 past exceptions. Include credit notes, multi-page invoices, foreign ones and the worst scans.",
   "Write down the right supplier, number, date, total, tax and PO for each before any tool reads them.",
@@ -345,38 +296,38 @@
   "Measure how many invoices go straight through, how many reach your team as exceptions, and the cost per invoice including add-ons. Multiply the change in cost per invoice by your monthly volume to get the saving in dollars."
  ],
  "buyVsBuild": {
-  "buy": "Buy for the workflow: inbox, approvals, payments, ERP sync and an audit trail. Suites already sell all of this[^5][^6][^7], and you do not want to own payments.",
-  "build": "Build only the checks your suite misses: exception triage, fraud holds, duplicate-invoice checks[^22], odd document types or your own coding rules. Start with one entity or one AP inbox, and keep the rest on today's process until the benchmark holds. Exceptions still hit about one invoice in five[^8], so these checks flag what your AP team should look at; the decision stays with a person."
+  "buy": "Buy workflow plumbing when your accounting software or ERP already handles standard approvals and payments.[^21][^22][^20] Built-in capture and ERP approval chains keep payment rails off your maintenance list.[^35]",
+  "build": "Build only the checks your suite misses: exception triage, fraud holds, duplicate-invoice checks[^17], odd document types or your own coding rules. Start with one entity or one AP inbox, and keep the rest on today's process until the benchmark holds. Exceptions still hit about one invoice in five[^5], so these checks flag what your AP team should look at; the decision stays with a person."
  },
  "watchOuts": [
-  "The price you see is rarely the price you pay. Matching, payments, more entities and ERP sync are often add-ons[^5][^16][^7][^23].",
-  "Payment fraud rides on invoices[^12][^13]: 74% of US organizations experienced business email compromise in 2025, the AFP found[^4][^15]. Check any change to bank details by calling the supplier on a number already on file.[^49][^12]",
-  "A tool that reads the subtotal as the total looks right at a glance. In our benchmark, 7 of 10 tools picked the wrong one of two look-alike tables[^9]."
+  "Off-the-shelf tools stall on exceptions and gated add-ons: 19.9% of invoices still need manual handling, while three-way matching often sits behind higher tiers.[^5][^13]",
+  "Payment fraud rides on invoices[^9][^10]: 74% of US organizations experienced business email compromise in 2025, the AFP found[^4][^12]. Check any change to bank details by calling the supplier on a number already on file.[^37][^9]",
+  "A tool that reads the subtotal as the total looks right at a glance. In our benchmark, 7 of 10 tools picked the wrong one of two look-alike tables[^6]."
  ],
  "faq": [
   {
    "q": "What is accounts payable automation?",
-   "a": "Software that reads supplier invoices, codes them, matches them to the purchase order and routes them for approval and payment.[^19][^27] AI does the reading and suggests the coding; your AP team still clears exceptions and approves payments.[^8][^47]"
+   "a": "Software that reads supplier invoices, codes them, matches them to the purchase order and routes them for approval and payment.[^14][^19] AI does the reading and suggests the coding; your AP team still clears exceptions and approves payments.[^5][^35]"
   },
   {
-   "q": "How much does AP automation cost?",
-   "a": "Listed AP automation prices start at free (Ramp)[^6], $49 per user a month (BILL)[^5] and $99 a month (Tipalti).[^7] Those are the only 3 of the 9 full AP suites we checked that publish a price; the rest quote after a demo.[^18][^19] Add-ons such as matching and payment fees cost extra.[^16][^17]"
+   "q": "When is custom AP automation worth building over an add-on?",
+   "a": "Build custom checks when exceptions (19.9% on average), multi-entity ERP coding or bank-change fraud holds stall standard tools.[^5][^9] Cloud parsing costs $10 per 1,000 pages on Textract or $0.10 per 10-page invoice on Google Document AI.[^7][^8] Built-in QuickBooks bill capture starts at $38 to $340 a month.[^20]"
   },
   {
    "q": "Will AI replace accounts payable?",
-   "a": "No, AI changes the accounts payable job more than it removes it. Among US firms using AI, 66% use it only to help staff, and 2% saw AI-related employment fall.[^56] BLS still projects bookkeeping and accounting clerk jobs to fall 6% by 2035, with about 144,100 openings a year.[^53]"
+   "a": "No, AI changes the accounts payable job more than it removes it. Among US firms using AI, 66% use it only to help staff, and 2% saw AI-related employment fall.[^44] BLS still projects bookkeeping and accounting clerk jobs to fall 6% by 2035, with about 144,100 openings a year.[^41]"
   },
   {
    "q": "How long does AP automation take to set up?",
-   "a": "Vendors say weeks, not months: AvidXchange says many customers are live in as little as six weeks; Ramp says 2 to 12.[^19][^57] Ramp says most of that time goes to cleaning supplier data and settling who approves what.[^57] Tipalti says technical setup takes days, but company checks and account setup can take several weeks.[^58]"
+   "a": "Vendors say weeks, not months: AvidXchange says many customers are live in as little as six weeks; Ramp says 2 to 12.[^14][^45] Ramp says most of that time goes to cleaning supplier data and settling who approves what.[^45] Tipalti says technical setup takes days, but company checks and account setup can take several weeks.[^46]"
   },
   {
    "q": "Can I trust AP automation accuracy claims?",
-   "a": "Only after a test on your own invoices.[^60] In a Fraunhofer study, the best model got 96.50% of fields right on clean invoices but 87.46% on scanned receipts.[^59] In our own test, two look-alike tables fooled 7 of 10 tools.[^9]"
+   "a": "Only after a test on your own invoices.[^48] In a Fraunhofer study, the best model got 96.50% of fields right on clean invoices but 87.46% on scanned receipts.[^47] In our own test, two look-alike tables fooled 7 of 10 tools.[^6]"
   },
   {
    "q": "How much does accounts payable automation cost per invoice in 2026?",
-   "a": "Processing one invoice costs a median of $6.00 across 5,846 organizations in APQC's benchmark, and $9.90 on average in Ardent Partners' 2026 survey.[^2][^8] Automation cuts routine data entry, but 19.9% of invoices still hit an exception that needs a person.[^8]"
+   "a": "Processing one invoice costs a median of $6.00 across 5,846 organizations in APQC's benchmark, and $9.90 on average in Ardent Partners' 2026 survey.[^2][^5] Automation cuts routine data entry, but 19.9% of invoices still hit an exception that needs a person.[^5]"
   }
  ],
  "resources": [
@@ -411,21 +362,6 @@
    "name": "AFP 2026 Payments Fraud and Control Survey",
    "url": "https://www.financialprofessionals.org/about/learn-more/press-releases/Details/over-75-percent-of-us-firms-experienced-payments-fraud-in-2025-while-ai-adoption-for-fraud-mitigation-lags",
    "what": "Survey of 465 treasury practitioners at US organizations, fielded Jan 2026. 76% of US organizations faced attempted or actual payments fraud in 2025; 74% were hit by business email compromise. Read 26 Nov 2026."
-  },
-  {
-   "name": "BILL pricing",
-   "url": "https://www.bill.com/product/pricing",
-   "what": "Essentials $49, Team $65, Corporate $89 per user a month. Read 26 Nov 2026."
-  },
-  {
-   "name": "Ramp pricing",
-   "url": "https://ramp.com/pricing",
-   "what": "Free plan at $0, and Plus at $15 per user a month plus a platform fee based on team size. Read 26 Nov 2026."
-  },
-  {
-   "name": "Tipalti pricing",
-   "url": "https://tipalti.com/pricing/",
-   "what": "Accounts payable plans starting at $99 a month, with per-invoice and per-payment transaction fees not listed. Read 26 Nov 2026."
   },
   {
    "name": "Ardent Partners, AP Metrics That Matter in 2026",
@@ -473,16 +409,6 @@
    "what": "3-way match for POs created in Ramp requires the Procurement add-on; for imported POs it requires Ramp Plus."
   },
   {
-   "name": "Ramp Help Center, bill payment fees",
-   "url": "https://support.ramp.com/bill-payment-methods-and-timelines",
-   "what": "Bill Pay fees: standard ACH $0.59, same-day ACH $10, domestic wire $15, international wire $20 per payment."
-  },
-  {
-   "name": "Stampli pricing",
-   "url": "https://stampli.com/pricing",
-   "what": "Quote only; semi-automated 2- and 3-way matching included, full automation through its Cognitive AI; payments and vendor management offered."
-  },
-  {
    "name": "AvidXchange, AP automation",
    "url": "https://www.avidxchange.com/solutions/accounts-payable-automation",
    "what": "Built for middle-market businesses; automates invoice capture, approvals and payments; integrates with 265+ accounting systems. FAQ: many customers are up and running \"in as little as six weeks.\""
@@ -503,49 +429,14 @@
    "what": "Spend Guard flags duplicate invoices, supplier legitimacy and payment details with 25+ alerts."
   },
   {
-   "name": "Medius pricing",
-   "url": "https://www.medius.com/pricing/",
-   "what": "No public price; matching and capture in both plans, fraud and risk detection in AP 360 only; payments cost extra."
-  },
-  {
-   "name": "Basware pricing",
-   "url": "https://www.basware.com/en/pricing",
-   "what": "No public price; modular subscription from midmarket to large global firms; VAT compliant in 60+ countries."
-  },
-  {
    "name": "Basware AP automation",
    "url": "https://www.basware.com/solutions/accounts-payable-automation",
    "what": "PO and non-PO matching, SmartCoding machine-learning coding for non-PO invoices, and approval routing."
   },
   {
-   "name": "Vic.ai pricing page",
-   "url": "https://vic.ai/pricing",
-   "what": "The pricing page is a demo request form with no prices."
-  },
-  {
    "name": "Vic.ai accounts payable",
    "url": "https://www.vic.ai/accounts-payable",
    "what": "Invoice capture and coding, PO matching, approvals and payments (VicPay)."
-  },
-  {
-   "name": "Vic.ai October 2026 product updates",
-   "url": "https://www.vic.ai/blog/october-2026-product-updates",
-   "what": "Several new approval and PO-matching features are available only to customers in the US and Nordics."
-  },
-  {
-   "name": "Rossum pricing",
-   "url": "https://rossum.ai/pricing/",
-   "what": "Starter starting at $18,000 a year; minimum contract one year; integrations with SAP, Coupa, Oracle and others. Read 26 Nov 2026."
-  },
-  {
-   "name": "Nanonets pricing",
-   "url": "https://nanonets.com/pricing",
-   "what": "$50 free credits, then $100 a month for 100 credits; Starter up to 3 users; site estimates under $2 per invoice end to end; ERP integrations on Growth. Read 26 Nov 2026."
-  },
-  {
-   "name": "Docsumo pricing",
-   "url": "https://www.docsumo.com/pricing",
-   "what": "14-day free trial up to 1,000 pages, then quote by volume; setup fees extra; unused monthly credits do not roll over."
   },
   {
    "name": "QuickBooks Online pricing",
@@ -744,23 +635,24 @@
  "recipesTitle": "Where do you start automating accounts payable?",
  "testTitle": "How do you benchmark an AP tool on your own invoices?",
  "answers": {
-  "example": "AI reads the emailed invoice, pulls out the supplier, lines and totals, matches them to the purchase order and receipt, codes them, and posts a draft bill to your ERP[^20][^25][^34]. Anything off, like new bank details, waits for a person to call the supplier on a number already on file[^12][^49].",
-  "human-role": "Your AP team stays in charge at four points: clearing exceptions, approving supplier bank-detail changes, releasing payments and owning fraud checks[^8][^49][^47][^51]. The tool flags; a person makes the call[^8].",
-  "team-after": "After AI takes over reading and coding, your AP team spends its time on exceptions, supplier questions, fraud checks and analysis[^27][^1][^55][^53].",
-  "recipes": "Most small and mid-size companies should start by buying an AP suite and switching on its AI[^5][^6][^7]. Add your own AI check only where exceptions or fraud still get through; use capture alone if your ERP already runs approvals and payment[^8][^10].",
-  "rules": "Germany and France now require B2B e-invoices, and the US has no mandate[^36][^38][^42]. France made large and mid-size firms issue them from 1 Sep 2026; Germany's larger firms must from 1 Jan 2027[^38][^36].",
-  "benchmark": "Run each tool on 50 of your own recent invoices, scored against answers you wrote down first, and count wrong values, missed bank-detail changes and missed duplicates[^9][^60]. Record cost per invoice and exception rate beforehand, so you can measure the saving[^8].",
-  "what-goes-wrong": "Accounts payable automation goes wrong in three places: add-ons that raise the price, fake bank-detail changes riding on invoices, and tools that read the subtotal as the total[^5][^16][^12][^9].",
-  "buy-or-build": "Buy an AP suite for the workflow, and build only the checks it misses, such as fraud holds and duplicate-invoice checks[^5][^6][^7][^22].",
-  "something-else": "An AP suite is the wrong fit when your accounting software's built-in bill capture already handles simple bills, or when you need extracted data rather than a workflow[^33][^34][^29][^10]. Many entities or currencies call for a global suite instead[^7][^21][^24][^23]."
+  "example": "AI reads the emailed invoice, pulls out the supplier, lines and totals, matches them to the purchase order and receipt, codes them, and posts a draft bill to your ERP[^15][^18][^22]. Anything off, like new bank details, waits for a person to call the supplier on a number already on file[^9][^37].",
+  "human-role": "Your AP team stays in charge at four points: clearing exceptions, approving supplier bank-detail changes, releasing payments and owning fraud checks[^5][^37][^35][^39]. The tool flags; a person makes the call[^5].",
+  "team-after": "After AI takes over reading and coding, your AP team spends its time on exceptions, supplier questions, fraud checks and analysis[^19][^1][^43][^41].",
+  "recipes": "Start with built-in QuickBooks or Xero bill capture for simple bills, add custom exception and fraud checks where suites miss them, or feed cloud parsers straight into your ERP.[^21][^22][^5][^7]",
+  "rules": "Germany and France now require B2B e-invoices, and the US has no mandate[^24][^26][^30]. France made large and mid-size firms issue them from 1 Sep 2026; Germany's larger firms must from 1 Jan 2027[^26][^24].",
+  "benchmark": "Run each tool on 50 of your own recent invoices, scored against answers you wrote down first, and count wrong values, missed bank-detail changes and missed duplicates[^6][^48]. Record cost per invoice and exception rate beforehand, so you can measure the saving[^5].",
+  "what-goes-wrong": "Accounts payable automation goes wrong in three places: gated matching add-ons, fake bank-detail changes riding on invoices, and tools that read the subtotal as the total.[^13][^9][^6]",
+  "buy-or-build": "Use your ledger or ERP for standard approvals and payment rails, and build only the checks it misses, such as fraud holds and duplicate-invoice checks.[^21][^22][^17]",
+  "something-else": "An AP suite is the wrong fit when your accounting software's built-in bill capture already handles simple bills, or when you need extracted data rather than a workflow.[^21][^22][^7] Multi-country operations need structured e-invoicing workflows instead.[^16][^18]",
+  "table-1": "QuickBooks and Xero already draft emailed bills, cloud parsers extract fields for cents, and custom controls handle matching and Nacha ACH fraud checks.[^21][^22][^7][^39]"
  },
  "sourceCheck": {
   "date": "2026-11-28",
   "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
   "checked": 2,
   "fixed": [
-   "2026-11-28 padding cleanup, ownData.intro: moved [^6] (Ramp), [^5] (BILL) and [^7] (Tipalti) each to its own price",
-   "2026-11-28 padding cleanup, faq[1].a: moved [^6] (Ramp), [^5] (BILL) and [^7] (Tipalti) each to its own price"
+   "2026-11-28 padding cleanup, ownData.intro: moved fn-6 (Ramp), fn-5 (BILL) and fn-7 (Tipalti) each to its own price",
+   "2026-11-28 padding cleanup, faq[1].a: moved fn-6 (Ramp), fn-5 (BILL) and fn-7 (Tipalti) each to its own price"
   ]
  }
 }

@@ -39,11 +39,12 @@ const tagFor = (type) => ({
   consulting: 'Consulting',
   compare: 'Comparison',
   role: 'Role guide',
+  stack: 'Your stack',
   regulation: 'Rules',
   guide: 'Guide',
 }[type] || 'Guide');
 
-const catFor = (type) => (type === 'crossing' ? 'usecase' : (['tool', 'industry', 'usecase', 'consulting', 'compare', 'role'].includes(type) ? type : 'usecase'));
+const catFor = (type) => (type === 'crossing' ? 'usecase' : (['tool', 'industry', 'usecase', 'consulting', 'compare', 'role', 'stack'].includes(type) ? type : 'usecase'));
 
 const every = await getCollection('aiwork');
 // List only pages that are live (indexed); drafts and held pages stay off the hub.
@@ -51,7 +52,7 @@ const all = every.filter((p) => indexed(p, every));
 const keys = Object.keys(guideOrder);
 const pages = [...all.filter((p) => keys.includes(p.id)).sort((a, b) => keys.indexOf(a.id) - keys.indexOf(b.id)), ...all.filter((p) => !keys.includes(p.id))];
 
-const counts = { all: pages.length, tool: 0, industry: 0, usecase: 0, consulting: 0, compare: 0, role: 0 };
+const counts = { all: pages.length, tool: 0, industry: 0, usecase: 0, consulting: 0, compare: 0, role: 0, stack: 0 };
 for (const p of pages) counts[catFor(p.data.type)] = (counts[catFor(p.data.type)] || 0) + 1;
 
 const filters = [
@@ -59,6 +60,7 @@ const filters = [
   { id: 'usecase', label: `Tasks (${counts.usecase})` },
   { id: 'role', label: `By role (${counts.role})` },
   { id: 'industry', label: `Industries (${counts.industry})` },
+  { id: 'stack', label: `Your stack (${counts.stack})` },
   { id: 'compare', label: `Compare (${counts.compare})` },
   { id: 'tool', label: `Free tools (${counts.tool})` },
   { id: 'consulting', label: `Work with us (${counts.consulting})` },
@@ -145,7 +147,7 @@ const filters = [
       };
       pills.forEach((p) => p.addEventListener('click', () => setFilter(p.dataset.filter)));
       search.addEventListener('input', apply);
-      const hashMap = { '#tools': 'tool', '#industries': 'industry', '#workflows': 'usecase', '#tasks': 'usecase', '#roles': 'role', '#consulting': 'consulting', '#comparisons': 'compare' };
+      const hashMap = { '#tools': 'tool', '#industries': 'industry', '#workflows': 'usecase', '#tasks': 'usecase', '#roles': 'role', '#stack': 'stack', '#consulting': 'consulting', '#comparisons': 'compare' };
       const applyHash = () => { if (hashMap[location.hash]) setFilter(hashMap[location.hash]); };
       addEventListener('hashchange', applyHash);
       applyHash();

@@ -26,7 +26,7 @@
     },
     {
       "to": "table-1",
-      "text": "What forecasting and freight AI tools cost"
+      "text": "Where supply chain AI rollouts fail, and what fixes each"
     },
     {
       "to": "rules",
@@ -52,7 +52,7 @@
   "summary": "AI in supply chain and logistics drafts routine work: forecasts, order entry, check calls, freight-bill matching and route plans.[^6][^31] McKinsey reports distributors cutting inventory 20-30% and logistics costs 5-20%: consultancy ranges, not promises.[^31] Success hinges on clean master data (core product and supplier records) and a named owner per decision.[^4][^30]",
   "humanRole": [
     "Demand planners sign off the plan. AI drafts the baseline; planners flag promotions, new customers and lost accounts, where people add the most.[^12][^14]",
-    "Buyers award the business, and trade body ASCM keeps sourcing under human oversight while AI drafts orders and spend reports.[^11] A person verifies any change to a supplier's bank details by calling a number on file, as the FBI advises.[^44]",
+    "Buyers award the business, and trade body ASCM keeps sourcing under human oversight while AI drafts orders and spend reports.[^11] A person verifies any change to a supplier's bank details by calling a number on file, as the FBI advises.[^40]",
     "Dispatchers and carrier reps keep final routes, carrier vetting and rate calls. Fake-carrier pickups are about a quarter of cargo thefts, so a person verifies every carrier.[^26][^25]",
     "Warehouse managers set quotas and own safety. Several states treat an algorithm-set pick rate as a quota that must be disclosed in writing.[^15][^16]"
   ],
@@ -60,7 +60,7 @@
     {
       "name": "Keying emailed and PDF orders into your ERP (enterprise resource planning system)",
       "slug": "ai-document-processing",
-      "why": "Benchmarking body APQC puts the median cost to process one purchase order at $55, across 4,620 firms.[^5] APQC also finds ordering is the costliest procurement process and takes the most staff time.[^45]",
+      "why": "Benchmarking body APQC puts the median cost to process one purchase order at $55, across 4,620 firms.[^5] APQC also finds ordering is the costliest procurement process and takes the most staff time.[^41]",
       "payoff": "Minutes per order, keying errors and orders handled per rep."
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "name": "Route and load planning (if you run your own fleet)",
-      "why": "UPS's ORION routing saves about 100 million miles a year, but it's a custom build at UPS scale.[^41] Every route must fit federal hours-of-service limits.[^20]",
+      "why": "UPS's ORION routing saves about 100 million miles a year, but it's a custom build at UPS scale.[^37] Every route must fit federal hours-of-service limits.[^20]",
       "payoff": "Miles per stop, on-time delivery and driver hours used."
     },
     {
@@ -159,53 +159,50 @@
   },
   "tables": [
     {
-      "title": "What do forecasting and freight AI tools cost?",
-      "intro": "Prices from each vendor's own page, read 26 November 2026.[^36][^37] Freight agents publish no price.[^38][^39][^40]",
+      "title": "Where do supply chain AI rollouts fail, and what fixes each?",
+      "intro": "Only 13% of logistics providers report measurable AI value, and 92% of operations leaders say tech spend hasn't fully delivered.[^1][^2]",
       "headers": [
-        "Tool",
-        "Job",
-        "Price"
+        "Failure mode",
+        "What breaks in operations",
+        "Control or engineering fix"
       ],
       "rows": [
         {
-          "name": "Netstock",
-          "url": "https://www.netstock.com/packages",
+          "name": "Dirty master data",
           "cells": [
-            "Demand planning and reorders for mid-size firms",
-            "From $900/mo; $1,500 and $2,000 tiers; annual terms[^36]"
+            "Bad SKU data helped sink Nike's planning rollout ($90M overbought),[^29] and data access beat algorithm choice in 2026.[^10]",
+            "Clean item master and sales history on one product line before tuning forecast models.[^10][^29]"
           ]
         },
         {
-          "name": "Inventory Planner (Sage)",
+          "name": "Lab-vs-floor vision failure",
           "cells": [
-            "Forecasts and reorders for wholesale and ecommerce",
-            "Quote only; priced by inventory volume[^37]"
+            "Starbucks scrapped a store counting tool after nine months when reflections doubled milk counts despite 99% lab accuracy.[^28]",
+            "Pilot on one live warehouse or site and tie outputs into your legacy backend early.[^28][^2]"
           ]
         },
         {
-          "name": "Lokad",
-          "url": "https://www.lokad.com/contractual-agreement/",
+          "name": "Planner tweaks hurting accuracy",
           "cells": [
-            "Probabilistic forecasting and inventory optimization",
-            "From the low thousands a month per decision type; onboarding usually billed as 6 months[^46]"
+            "Small and upward manual adjustments made forecasts worse across 60,000+ forecasts studied.[^12]",
+            "Log every planner override and restrict manual edits to known promotions or lost accounts.[^12][^14]"
           ]
         },
         {
-          "name": "StockIQ",
+          "name": "Freight email and carrier fraud",
           "cells": [
-            "Supply chain planning",
-            "Quote only; priced by ERP, SKU count and locations[^47]"
+            "Cyber-enabled cargo theft cost about $725M in 2025, with fictitious pickups about 25% of incidents.[^25][^26]",
+            "Require a human callback to a number on file before changing carrier or bank details.[^40][^25]"
           ]
         },
         {
-          "name": "C.H. Robinson, project44, Parade",
+          "name": "Undisclosed warehouse quotas",
           "cells": [
-            "Quote, visibility and carrier-sales agents",
-            "Not published[^38][^39][^40]"
+            "California, New York, Washington, Minnesota, and Oregon regulate algorithm-set warehouse quotas.[^15][^16][^17][^18][^19]",
+            "Disclose pick-rate rules in writing and keep break time out of quota math.[^15][^16]"
           ]
         }
-      ],
-      "note": "Netstock puts its own setup at 6-10 weeks.[^36] Freight vendors' speed claims are their own: C.H. Robinson says quotes in 32 seconds, Parade says 4x rep bandwidth.[^38][^40]"
+      ]
     },
     {
       "title": "What do the studies and surveys say?",
@@ -351,18 +348,18 @@
   },
   "pickElse": [
     "Lumpy, slow-moving demand such as spare parts: try a simple method like Croston's first. Croston-type methods beat a seasonal baseline on low-volume items in M5.[^8]",
-    "One depot or a regional fleet: buy off-the-shelf routing software. A custom optimizer like UPS's ORION pays only at UPS scale.[^41]"
+    "One depot or a regional fleet: buy off-the-shelf routing software. A custom optimizer like UPS's ORION pays only at UPS scale.[^37]"
   ],
   "resources": [
     {
       "name": "US Census Bureau, Monthly Wholesale Trade",
       "url": "https://www.census.gov/wholesale/current/index.html",
-      "what": "Benchmark your inventory-to-sales ratio against wholesalers nationally (1.21 in Sept 2026).[^42]"
+      "what": "Benchmark your inventory-to-sales ratio against wholesalers nationally (1.21 in Sept 2026).[^38]"
     },
     {
       "name": "BTS Supply Chain and Freight Indicators",
       "url": "https://www.bts.gov/freight-indicators",
-      "what": "Free monthly freight, port and trucking signals to sense-check a forecast.[^43]"
+      "what": "Free monthly freight, port and trucking signals to sense-check a forecast.[^39]"
     },
     {
       "name": "APQC Open Standards Benchmarking",
@@ -607,26 +604,6 @@
       "what": "Vendor price page, read 26 Nov 2026: Essentials from $900/mo, Advanced $1,500/mo, Commercial $2,000/mo, annual terms; 60+ ERP integrations; implementation typically 6-10 weeks."
     },
     {
-      "name": "Inventory Planner by Sage, pricing",
-      "url": "https://www.inventory-planner.com/pricing",
-      "what": "Vendor price page, read 26 Nov 2026: priced by inventory volume, quote only, unlimited users."
-    },
-    {
-      "name": "C.H. Robinson, how it ensures ROI from agentic AI",
-      "url": "https://www.chrobinson.com/en-us/resources/blog/how-chrobinson-ensures-roi-from-agentic-ai",
-      "what": "Vendor claim: an AI agent answers emailed quote requests in 32 seconds. No price published. Read 26 Nov 2026."
-    },
-    {
-      "name": "project44, AI agent orchestration",
-      "url": "https://www.project44.com/ai-agent-orchestration/",
-      "what": "Vendor claim: up to 4% lower freight spend and 70% less manual coordination. No price published. Read 26 Nov 2026."
-    },
-    {
-      "name": "Parade",
-      "url": "https://www.parade.ai/",
-      "what": "Vendor claim: 4x carrier rep bandwidth. No price published. Read 26 Nov 2026."
-    },
-    {
       "name": "INFORMS, UPS ORION wins the 2016 Franz Edelman Award",
       "url": "https://pubsonline.informs.org/do/10.1287/orms.2016.03.10/full",
       "what": "ORION saves about 100M miles and 10M gallons of fuel a year, worth $300-400M; middle managers resisted more than drivers."
@@ -650,16 +627,6 @@
       "name": "APQC, How Do You Benchmark Procurement? (13 Nov 2026)",
       "url": "https://www.apqc.org/blog/how-do-you-benchmark-procurement",
       "what": "Ordering materials and services is the costliest procurement process and takes the largest share of procurement staff time."
-    },
-    {
-      "name": "Lokad, FAQ: Contractual Agreement (vendor page, read 26 Nov 2026)",
-      "url": "https://www.lokad.com/contractual-agreement/",
-      "what": "Flat monthly fee per type of supply chain decision, starting in the low-digit thousands of EUR or USD; implementation typically equals six months of fees, billed monthly; monthly commitment."
-    },
-    {
-      "name": "StockIQ Technologies, pricing (vendor page, read 26 Nov 2026)",
-      "url": "https://stockiqtech.com/pricing/",
-      "what": "Quote only; priced by ERP integration, SKU and location scale and capabilities; unlimited users. Read 26 Nov 2026."
     }
   ],
   "reviews": [
@@ -685,26 +652,26 @@
     }
   ],
   "answers": {
-    "human-role": "Planners, buyers, dispatchers and warehouse managers keep every decision: the plan, the award, the carrier and the quota. AI only drafts.[^12][^11][^26][^15] A person checks every new carrier and any change to a supplier's bank details.[^25][^44]",
+    "human-role": "Planners, buyers, dispatchers and warehouse managers keep every decision: the plan, the award, the carrier and the quota. AI only drafts.[^12][^11][^26][^15] A person checks every new carrier and any change to a supplier's bank details.[^25][^40]",
     "ranked": "AI pays first on paperwork: keying emailed orders into your ERP, then demand forecasts and reorder suggestions, then check calls and freight-bill matching.[^5][^8][^6]",
-    "table-1": "Planning tools start around $900 a month[^36], while most others and every freight AI agent are quote only.[^37][^47][^38][^39][^40]",
+    "table-1": "Supply chain AI rollouts fail on dirty master data, lab-vs-floor gaps, harmful planner tweaks, cargo fraud, and quota rules.[^29][^28][^12][^25][^15] Fix them by cleaning item records, piloting live, and requiring callbacks on carrier changes.[^10][^40]",
     "table-2": "The surveys find most firms trying AI, but few seeing measurable value yet. The M5 contest shows machine learning forecasts beating statistical ones by over 14%.[^8]",
     "rules": "Warehouse quota laws in California, New York, Washington, Minnesota and Oregon cover pick rates an algorithm sets, and federal hours-of-service limits bind any route AI.[^15][^16][^17][^18][^19][^20] Importers also carry forced-labor proof under UFLPA, and the FTC polices vendors' AI claims.[^21][^24]",
     "what-goes-wrong": "Supply chain AI goes wrong when lab results fail on a real site, master data is dirty, vendors oversell agents, or fraudsters target email-reading agents.[^28][^29][^27][^25] Pilots also stall when no one owns the data and the decision.[^30]",
     "buy-or-build": "Buy mature tools for forecasting, routing, visibility and freight audit, and build only the glue, like email-to-ERP order intake and approval steps.[^33][^7][^32]",
-    "something-else": "Pick something simpler for lumpy, slow-moving demand like spare parts, where Croston's method works, and for one depot or a regional fleet, where off-the-shelf routing software fits.[^8][^41]"
+    "something-else": "Pick something simpler for lumpy, slow-moving demand like spare parts, where Croston's method works, and for one depot or a regional fleet, where off-the-shelf routing software fits.[^8][^37]"
   },
   "sourceCheck": {
     "date": "2026-11-28",
     "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
     "checked": 6,
     "fixed": [
-      "2026-11-28 padding cleanup, ranked[1].why: moved [^10] (Weisz and Prataviera: data access mattered) off 20-50% to the clean-history clause",
-      "2026-11-28 padding cleanup, watchOuts[1]: dropped [^4] (Mecalux/MIT survey) from $90M: its note doesn't state it",
-      "2026-11-28 padding cleanup, faq[0].a: dropped [^9] (McKinsey forecasting) from 14%: its note doesn't state it",
-      "2026-11-28 padding cleanup, faq[4].a: moved [^1] (BCG and Alpega) off 18% to the reskilling clause",
-      "2026-11-28 padding cleanup, answers.table-1: moved [^37][^47][^38][^39][^40] off $900 to the quote-only clause; $900 keeps [^36] (Netstock)",
-      "2026-11-28 padding cleanup, answers.table-2: dropped [^2] (PwC) and [^1] (BCG and Alpega) from 14%: their notes don't state it"
+      "2026-11-28 padding cleanup, ranked[1].why: moved fn-10 (Weisz and Prataviera: data access mattered) off 20-50% to the clean-history clause",
+      "2026-11-28 padding cleanup, watchOuts[1]: dropped fn-4 (Mecalux/MIT survey) from $90M: its note doesn't state it",
+      "2026-11-28 padding cleanup, faq[0].a: dropped fn-9 (McKinsey forecasting) from 14%: its note doesn't state it",
+      "2026-11-28 padding cleanup, faq[4].a: moved fn-1 (BCG and Alpega) off 18% to the reskilling clause",
+      "2026-11-28 padding cleanup, answers.table-1: moved fn-37fn-47fn-38fn-39fn-40 off $900 to the quote-only clause; $900 keeps fn-36 (Netstock)",
+      "2026-11-28 padding cleanup, answers.table-2: dropped fn-2 (PwC) and fn-1 (BCG and Alpega) from 14%: their notes don't state it"
     ]
   }
 }

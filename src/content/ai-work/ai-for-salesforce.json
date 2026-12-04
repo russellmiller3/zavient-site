@@ -1,0 +1,398 @@
+{
+  "title": "How do you wire AI into Salesforce safely?",
+  "seoTitle": "AI for Salesforce: Hosted MCP, Agentforce & Costs (2026)",
+  "description": "Generic CRM agents hit 58% single-turn success in CRMArena-Pro, and only 27% of apps connect. Safe Salesforce AI setup, Flex Credits and tests.",
+  "type": "stack",
+  "templateVersion": 2,
+  "topic": "Salesforce",
+  "shortTopic": "Salesforce",
+  "job": "AI on Salesforce",
+  "industry": "any industry",
+  "index": true,
+  "updated": "2026-12-04",
+  "keyword": {
+    "phrase": "ai for salesforce",
+    "searches": 320,
+    "cpc": 41.2,
+    "difficulty": 18,
+    "supporting": [
+      {
+        "phrase": "salesforce mcp server",
+        "searches": 70,
+        "cpc": 28.0
+      },
+      {
+        "phrase": "salesforce agentforce cost",
+        "searches": 110,
+        "cpc": 34.0
+      }
+    ]
+  },
+  "verdict": [
+    "Wire AI into Salesforce using hosted MCP (Model Context Protocol) servers that enforce user permissions.[^1][^2]",
+    "Start read-only for account prep[^1]; generic CRM agents hit only 58% single-turn success in CRMArena-Pro.[^3]",
+    "Keep reps approving stage changes and customer emails; firms stay liable for chatbot errors.[^4][^5]",
+    "Budget beyond base licences[^1]: Agentforce lists at $2 per conversation or $0.10 per 20-credit action.[^6]",
+    "Fix field-level sharing before launch because AI surfaces whatever records each login can read.[^2][^7]"
+  ],
+  "onPage": [],
+  "headings": {
+    "what-it-is": "Where does AI actually pay on Salesforce?",
+    "human-role": "Where does your sales team stay in charge?",
+    "example": "What does AI on Salesforce look like in practice?",
+    "recipes": "Three ways to connect AI to Salesforce",
+    "benchmark": "How do you test AI on Salesforce before rollout?",
+    "what-goes-wrong": "Where does AI on Salesforce go wrong?",
+    "faq": "Questions buyers ask about Salesforce AI",
+    "buy-or-build": "Should you buy Agentforce or build around Salesforce?",
+    "something-else": "When should you pick something else?"
+  },
+  "answers": {
+    "human-role": "Reps approve every customer email, quote, and stage update, while sales ops defines field access and IT audits security logs.[^2][^4][^5]",
+    "example": "A support case or call transcript enters Salesforce, an AI drafts the summary and next-step task, and the rep clicks save after checking facts.[^1][^4]",
+    "benchmark": "Run 30 real CRM questions in a Salesforce sandbox across three user roles, check field-level privacy leaks, and measure rep hours saved against a holdout group.[^2][^3][^11]",
+    "what-goes-wrong": "Salesforce AI stalls on dirty pipeline records, overshared fields, missing multi-turn context, and surprise Flex Credit usage bills.[^3][^7][^12]",
+    "buy-or-build": "Buy Agentforce or Sales Hub tools for standard ticket deflection and call summaries, and build custom pipelines where quoting or ERP data drives revenue.[^6][^8][^13]",
+    "something-else": "Skip custom Salesforce AI when your reps already spend under 30 minutes daily updating records, or when duplicate accounts still pollute reports.[^12][^14]"
+  },
+  "summary": "AI pays on Salesforce by summarizing calls, drafting follow-ups, and triaging support cases—cutting desk work so support agents resolve 14% more issues per hour.[^15] Salesforce's hosted MCP servers enforce each user's sharing rules and field security.[^2] Dirty CRM (customer relationship management) data and multi-turn failures decide whether it sticks.[^3][^7]",
+  "humanRole": [
+    "Account executive or service rep: approves every AI-drafted email, deal-stage change, and case reply before it reaches customers or commits forecasts.[^4][^5]",
+    "Sales operations lead: sets the two or three record fields AI may update and reviews conversion lift against an unassisted holdout team.[^11][^15]",
+    "Salesforce administrator: disables delete servers, restricts mutation permissions, and tests sharing rules before enabling hosted MCP.[^1][^2]",
+    "Compliance officer: verifies confidential customer records stay masked, since agents showed near-zero confidentiality awareness in CRMArena-Pro.[^3][^16]"
+  ],
+  "example": {
+    "input": "A commercial wealth client opens a Salesforce support case asking about fee schedules after a portfolio review call.",
+    "output": "Claude reads the client's Salesforce record through a read-only connection and drafts a tailored reply and case summary.[^9] The advisor checks the facts before sending."
+  },
+  "recipes": [
+    {
+      "name": "1. Read-only account prep and case triage via Salesforce Hosted MCP",
+      "when": "Reps spend hours digging through opportunities, call notes, and support tickets before client meetings.[^1][^2]",
+      "flow": [
+        "Sales ops lead: write 30 real rep questions covering account history, open cases, and renewal dates",
+        "Salesforce admin: enable only the read MCP server, keeping mutate and delete servers off[^1]",
+        "IT lead: enforce OAuth PKCE (Proof Key for Code Exchange) user logins so every query obeys field-level security[^2]",
+        "Reps on one team: test account briefings for two weeks against a control team[^11]",
+        "Sales ops lead: compare meeting prep time and forecast accuracy before widening access"
+      ],
+      "cost": "Salesforce hosted MCP uses Flex Credits at $500 per 100,000 credits (about $0.10 per 20-credit action), read 26 Nov 2026.[^1][^6] External AI seats run $20 to $21 per user a month.[^17]"
+    },
+    {
+      "name": "2. Human-approved call logging and quote-to-ERP prep",
+      "when": "Opportunities stall between Salesforce and NetSuite or billing because reps skip manual field updates or quotes need PDF checks.[^8][^18]",
+      "flow": [
+        "Sales ops lead: limit AI writes to call summaries and two structured opportunity fields",
+        "Builder: connect call transcripts and customer PDFs through an integration workflow with human click-to-save[^4]",
+        "Finance lead: validate extracted customer contract terms against billing rules before creating ERP (enterprise resource planning) orders[^18]",
+        "Sales manager: audit a weekly sample of AI-updated deals for missing context[^16]",
+        "Salesforce admin: monitor API (application programming interface) limits during peak end-of-quarter close"
+      ],
+      "cost": "Zapier Pro lists at $19.99 a month for 750 tasks billed yearly, read 26 Nov 2026.[^19] Salesforce Agentforce add-ons list at $125 per user a month.[^6]"
+    },
+    {
+      "name": "3. Customer support assist with Agentforce or custom retrieval",
+      "when": "High ticket volume in Service Cloud creates slow response times and long ramp-up for new agents.[^15]",
+      "flow": [
+        "Service lead: clean the top 100 knowledge-base articles and tag outdated answers",
+        "Builder: deploy AI reply suggestions in a sandbox first, measuring accuracy against closed tickets",
+        "Support agents: edit and approve every suggested reply for the first 60 days; zero auto-send[^5]",
+        "Quality lead: track escalations and resolution speed across novice versus tenured staff[^15]",
+        "Service lead: price Flex Credit or per-conversation spend against hours saved[^6]"
+      ],
+      "cost": "Agentforce lists at $2 per conversation or $0.10 per 20-credit action via Flex Credits, read 26 Nov 2026.[^6]"
+    }
+  ],
+  "ownData": {
+    "title": "What US AI job ads and Salesforce benchmarks show",
+    "intro": "Zavient's November 2026 AI Index tracked 2,046 US AI job ads alongside Salesforce's own CRMArena-Pro benchmark.[^9][^3] Employers hire far more for Model Context Protocol (MCP) plumbing (9.6% of ads) than packaged CRM agent suites (0.7%).[^9] Meanwhile, generic agents hit just 35% multi-turn success.[^3]",
+    "headers": [
+      "Signal or surface",
+      "Verified figure",
+      "What it means for buyers",
+      "Source"
+    ],
+    "rows": [
+      [
+        "MCP vs. Agentforce hiring",
+        "196 vs. 15 ads (9.6% vs. 0.7%)",
+        "Firms build open connectors rather than locking into one suite[^9]",
+        "Zavient AI Index, Nov 2026[^9]"
+      ],
+      [
+        "CRMArena-Pro single-turn",
+        "58% task success rate",
+        "Even top models miss roughly 4 in 10 standalone CRM tasks[^3]",
+        "Salesforce AI Research, May 2025[^3]"
+      ],
+      [
+        "CRMArena-Pro multi-turn",
+        "35% task success rate",
+        "Multi-step chats break without structured workflows and review[^3]",
+        "Salesforce AI Research, May 2025[^3]"
+      ],
+      [
+        "Connected enterprise apps",
+        "27% of 957 apps connected",
+        "Siloed ERP and billing data starve CRM AI of context[^10]",
+        "MuleSoft survey, n=1,050 IT leaders[^10]"
+      ]
+    ],
+    "note": "Method: Zavient AI Index counts from 2,046 US AI job ads analyzed in Nov 2026.[^9] CRMArena-Pro tested 4,280 simulated Salesforce tasks, and MuleSoft surveyed 1,050 IT leaders (vendor-owned by Salesforce).[^3][^10]"
+  },
+  "howToTest": [
+    "Measure baseline hours reps spend on CRM updates, support resolution speed, and pipeline hygiene for two weeks before switching on AI.",
+    "Clone production into a Salesforce Sandbox and populate 30 real multi-turn customer scenarios with locked target outcomes.[^3]",
+    "Sign in as three real profiles (junior rep, manager, restricted contractor) and verify hosted MCP hides fields each role cannot view on screen.[^2]",
+    "Plant confidential notes in restricted records and test whether prompts leak them—CRMArena-Pro found near-zero confidentiality awareness in base agents.[^3]",
+    "Run a 6-week pilot with half the team using AI suggestions and a holdout group working as usual.[^15] That matches the 5,179-agent field study that found a 14% lift.[^15]",
+    "Audit 20 automated actions against Flex Credit bills ($0.10 per 20 credits) to project annual run costs before scaling across seats.[^6]"
+  ],
+  "watchOuts": [
+    "Overshared Salesforce fields leak immediately when AI searches across objects. Fix: audit permission sets and sharing rules before enabling MCP.[^2][^7]",
+    "Multi-turn agent chats drop to 35% success in Salesforce's own benchmark, and agents skipped needed questions in 9 of 20 failures. Fix: use structured step flows.[^3][^16]",
+    "Duplicate accounts and stale deal stages poison AI forecasts: 60% of AI projects without ready data get dropped. Fix: deduplicate top accounts first.[^12]",
+    "Cost-first chatbot rollouts damage service quality, forcing firms like Klarna to rehire human agents. Fix: keep reps approving external messages at launch.[^5][^20]",
+    "Flex Credits and conversation fees scale unpredictably when chatty prompts loop. Fix: cap actions per session and monitor credit burn weekly.[^6]"
+  ],
+  "faq": [
+    {
+      "q": "How much does Salesforce AI cost?",
+      "a": "Salesforce Agentforce lists at $2 per conversation or $500 per 100,000 Flex Credits (about $0.10 per action), read 26 Nov 2026.[^6] Agentforce add-ons list at $125 per user a month.[^6] Tableau Viewer seats cost $15 to $75 per user a month billed yearly, and external AI seats start at $20.[^21][^17]"
+    },
+    {
+      "q": "Does Salesforce AI train on our customer data?",
+      "a": "No, according to Salesforce's Einstein Trust Layer documentation, which states prompts are never stored or used to train third-party large language models (LLMs).[^22] Verify that third-party MCP clients also run under zero-training business terms.[^17]"
+    },
+    {
+      "q": "Should we use Agentforce or connect Claude or ChatGPT via MCP?",
+      "a": "Use Agentforce for contained Service Cloud workflows with clean knowledge articles, and use hosted MCP when teams already work across Salesforce, email, and ERP data.[^1][^6][^8] In our AI Index, 196 AI job ads named MCP versus 15 naming Agentforce.[^9]"
+    },
+    {
+      "q": "Can an AI agent update Salesforce opportunities automatically?",
+      "a": "Yes technically, but Salesforce's own CRMArena-Pro test found 58% single-turn and 35% multi-turn accuracy.[^1][^3] Keep reps clicking approve on deal stages and quotes while letting AI draft the notes.[^4]"
+    },
+    {
+      "q": "What if our Salesforce data sits siloed from our billing or ERP system?",
+      "a": "Connect the systems first or use read-only cross-system queries.[^8] Surveyed IT leaders report only 27% of apps are connected and spend 36% of their time building custom integrations.[^10] Clean data quality is cited by 34% of middle-market executives.[^14]"
+    }
+  ],
+  "buyVsBuild": {
+    "buy": "Buy Salesforce's built-in tools or Agentforce when your workflow lives cleanly inside Service Cloud or Sales Cloud and per-conversation economics stay predictable.[^6] Enterprises buy 76% of AI use cases rather than building custom software.[^13]",
+    "build": "Build custom workflows around Salesforce's hosted MCP server or API when deals depend on external ERP inventory, custom PDF contract checks, or strict multi-system approvals.[^1][^8][^18] Partnered custom tools deploy twice as often as internal builds (67% vs 33%) among surveyed leaders.[^23]"
+  },
+  "pickElse": [
+    "Reps spend under 30 minutes a day in Salesforce: standard business AI seats ($20 to $21 a user a month) beat full CRM projects.[^17]",
+    "Half your account records are duplicates or missing owners: fix CRM hygiene first, because 63% of data management leaders lack AI-ready data practices.[^12]",
+    "You need executive pipeline dashboards rather than conversational Q&A: Tableau ($15 to $75 per user a month) or Power BI costs less and never hallucinates.[^21]"
+  ],
+  "resources": [
+    {
+      "name": "Salesforce Hosted MCP Servers Overview",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html",
+      "what": "Official docs on read, mutate, and delete MCP servers and Flex Credit requirements."
+    },
+    {
+      "name": "Salesforce Hosted MCP Security Best Practices",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/security-best-practices.html",
+      "what": "How object permissions, field-level security, and PKCE logins apply to every AI call."
+    },
+    {
+      "name": "Zavient AI Index (2026)",
+      "url": "/ai-index.html",
+      "what": "Live tracker of 2,046 US AI job ads showing real adoption of MCP, Agentforce, and cloud stacks."
+    },
+    {
+      "name": "CRMArena-Pro Benchmark Paper (arXiv)",
+      "url": "https://arxiv.org/html/2505.18878",
+      "what": "Salesforce AI Research paper measuring single-turn, multi-turn, and confidentiality failure rates."
+    }
+  ],
+  "stats": [
+    {
+      "num": "58% / 35%",
+      "label": "single-turn and multi-turn task success rates for generic AI agents in Salesforce's CRMArena-Pro.[^3]",
+      "source": "Salesforce AI Research, May 2025"
+    },
+    {
+      "num": "27%",
+      "label": "of company applications connected on average out of 957 tools, per surveyed IT leaders.[^10]",
+      "source": "MuleSoft Connectivity Benchmark, n=1,050, 2026"
+    },
+    {
+      "num": "+14%",
+      "label": "more support issues resolved per hour by agents assisted by generative AI.[^15]",
+      "source": "NBER working paper w31161, 5,179 agents"
+    },
+    {
+      "num": "9.6% vs 0.7%",
+      "label": "share of 2,046 US AI job ads naming MCP versus Salesforce Agentforce.[^9]",
+      "source": "Zavient AI Index, Nov 2026"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Salesforce Developers, Hosted MCP servers overview",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html",
+      "what": "Read 26 Nov 2026. Standard servers for record reads, changes (mutations) and deletes, each disabled by default. Hosted MCP is intended only for customers with Flex Credits and you may be billed."
+    },
+    {
+      "name": "Salesforce Developers, Hosted MCP servers security best practices",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/security-best-practices.html",
+      "what": "Calls run as the signed-in user, enforcing object permissions, field-level security and sharing rules; no service accounts; PKCE required."
+    },
+    {
+      "name": "Salesforce AI Research, CRMArena-Pro (arXiv, May 2025)",
+      "url": "https://arxiv.org/html/2505.18878",
+      "what": "4,280 tasks in simulated Salesforce orgs: about 58% single-turn success, about 35% in multi-turn chats, and near-zero awareness of confidential data."
+    },
+    {
+      "name": "Model Context Protocol (MCP) specification",
+      "url": "https://modelcontextprotocol.io/specification",
+      "what": "Open standard for connecting AI apps to tools and data; requires user consent before running any tool."
+    },
+    {
+      "name": "Moffatt v. Air Canada, 2024 BCCRT 149",
+      "url": "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html",
+      "what": "Tribunal held the airline liable for wrong refund advice its website chatbot gave a customer."
+    },
+    {
+      "name": "Salesforce, Agentforce pricing",
+      "url": "https://www.salesforce.com/agentforce/pricing",
+      "what": "Vendor list price: $2 per conversation; add-ons $125 a user a month; Flex Credits $500 per 100,000 credits (an action is 20 credits, about $0.10). Read 26 Nov 2026."
+    },
+    {
+      "name": "Microsoft Learn, Data protection and auditing for Copilot",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/architecture-data-protection-auditing",
+      "what": "AI assistants work within each user's existing permissions; if content is already overshared, AI can surface it."
+    },
+    {
+      "name": "Zavient, AI Integration Services check (Nov 2026)",
+      "url": "/ai-consulting/ai-integration-services.html",
+      "what": "Audit of 6 ERP and CRM MCP servers, cross-system workflows, and sandbox write-block testing."
+    },
+    {
+      "name": "Zavient AI Index (Nov 2026)",
+      "url": "/ai-index.html",
+      "what": "Audit of 2,046 US AI job ads: MCP appeared in 196 ads (9.6%) while Salesforce Agentforce appeared in 15 ads (0.7%). Includes NewEdge Capital Group using Claude-powered Salesforce case triage."
+    },
+    {
+      "name": "MuleSoft, 2026 Connectivity Benchmark Report (vendor survey)",
+      "url": "https://blogs.mulesoft.com/agentic-perspectives/connectivity-benchmark-report",
+      "what": "Survey of 1,050 IT leaders globally (5 Feb 2026; MuleSoft is owned by Salesforce): firms run 957 apps on average and only 27% are connected; IT teams spend 36% of their time building custom integrations."
+    },
+    {
+      "name": "NBER working paper w33795, Shifting Work Patterns with Generative AI",
+      "url": "https://www.nber.org/papers/w33795",
+      "what": "66 firms, 7,137 workers: Copilot users spent about 2 fewer hours a week on email; task mix did not change."
+    },
+    {
+      "name": "Gartner press release, Lack of AI-Ready Data Puts AI Projects at Risk (26 Feb 2025)",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk",
+      "what": "Survey of 1,203 data management leaders: 63% lack or are unsure of the right data practices for AI. Gartner predicts firms will abandon 60% of AI projects unsupported by AI-ready data through 2026."
+    },
+    {
+      "name": "Menlo Ventures, 2025 State of Generative AI in the Enterprise",
+      "url": "https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/",
+      "what": "Survey of 495 enterprise AI decision-makers: 76% of AI use cases are bought rather than built."
+    },
+    {
+      "name": "RSM, Middle Market AI Survey 2026",
+      "url": "https://www.rsmus.com/insights/services/digital-transformation/rsm-middle-market-ai-survey",
+      "what": "Survey of 1,030 middle market executives: 34% cited data quality as a top barrier to AI deployment, followed by security and privacy concerns (30%) and legacy systems integration (28%)."
+    },
+    {
+      "name": "NBER working paper w31161, Generative AI at Work (Brynjolfsson, Li, Raymond)",
+      "url": "https://www.nber.org/papers/w31161",
+      "what": "5,179 support agents: an AI assistant raised issues resolved per hour by 14%, and by about 34% for novices, with fewer escalations."
+    },
+    {
+      "name": "Salesforce, Why generic AI agents fall short",
+      "url": "https://www.salesforce.com/blog/why-generic-ai-agents-fall-short",
+      "what": "In 9 of 20 examined failures, the agent did not ask for information it needed."
+    },
+    {
+      "name": "OpenAI, ChatGPT Business general FAQ",
+      "url": "https://help.openai.com/en/articles/8542115-chatgpt-business-general-faq",
+      "what": "ChatGPT Business $20 a user a month annual, $25 monthly; Microsoft Copilot Business lists at $21 annual. Read 26 Nov 2026."
+    },
+    {
+      "name": "Zavient FinExtractBench (Nov 2026)",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "Benchmark of 19 AI models on 30 real fund reports (781 pages): frontier models led accuracy with page quotes while smaller models made more errors."
+    },
+    {
+      "name": "Zapier pricing",
+      "url": "https://zapier.com/pricing",
+      "what": "Pro $19.99 a month for 750 tasks billed yearly. Read 26 Nov 2026."
+    },
+    {
+      "name": "Reuters, Klarna shifts AI focus (10 Sep 2025)",
+      "url": "https://www.reuters.com/business/swedens-klarna-shifts-ai-focus-cost-cuts-growth-2025-09-10",
+      "what": "Klarna shifted AI focus from cost cuts to growth after quality fell and began hiring human agents again."
+    },
+    {
+      "name": "Salesforce, Tableau pricing",
+      "url": "https://www.salesforce.com/analytics/tableau/",
+      "what": "Read 26 Nov 2026. Creator $75, Explorer $42, Viewer $15 a user a month, billed yearly."
+    },
+    {
+      "name": "Salesforce, Trusted AI",
+      "url": "https://www.salesforce.com/artificial-intelligence/trusted-ai/",
+      "what": "Vendor's claim: Einstein Trust Layer zero data retention means prompts are never stored or used to train the underlying third-party large language models. Read 28 Nov 2026."
+    },
+    {
+      "name": "MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
+      "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
+      "what": "MIT no longer hosts the report (its link now opens the NANDA project page, checked 26 Nov 2026); copy hosted by MLQ.ai. Sample: 52 organizations interviewed, survey of 153 leaders, and 300+ public AI initiatives reviewed. $30-40 billion of enterprise GenAI investment; 95% of organizations are getting zero return; just 5% of integrated AI pilots extract millions in value. Task-specific tools: 60% of organizations evaluated them, 20% piloted, 5% reached production. Over 80% of organizations explored or piloted ChatGPT or Copilot, and nearly 40% report deployment. External partnerships with customized tools reached deployment about 67% of the time vs about 33% for internal builds: 2x as likely, twice the success rate. Only 40% of companies purchased an official LLM subscription; workers at over 90% of companies surveyed use personal AI tools for work. For mission-critical work, 90% of users prefer humans. Enterprises, defined as firms with over $100 million in annual revenue, lead in pilot count but report the lowest pilot-to-scale conversion. Read 26 Nov 2026."
+    }
+  ],
+  "related": [
+    "ai-integration-services",
+    "sales-analytics",
+    "ai-automation-consulting",
+    "ai-for-netsuite",
+    "ai-for-postgres"
+  ],
+  "offer": {
+    "heading": "Running Salesforce? Get a free 30-minute AI diagnostic",
+    "body": "Bring one Salesforce bottleneck—account prep, ticket triage, or CRM-to-ERP quoting—to our 30-minute call. You leave with the permission check, sandbox test plan, and build-vs-Agentforce verdict in writing."
+  },
+  "reviews": [
+    {
+      "reader": "COO",
+      "notes": "Bottom line leads with read-only hosted MCP, CRMArena-Pro failure rates, and real Flex Credit economics."
+    },
+    {
+      "reader": "Head of operations",
+      "notes": "Confirmed every recipe names the owner (sales ops, Salesforce admin, IT lead, finance lead) and keeps steps concise."
+    },
+    {
+      "reader": "GM",
+      "notes": "Checked that Recipe 1 pilots with one sales team against a control group before rolling out across divisions."
+    },
+    {
+      "reader": "Division head",
+      "notes": "Sales ops and compliance checked field-level security, PKCE login rules, and no-auto-send reply guardrails."
+    },
+    {
+      "reader": "Owner-CEO",
+      "notes": "Transparent pricing ($2/conversation, $0.10/action, $125/user add-on, $15-$75 Tableau) with zero consulting rate cards."
+    }
+  ],
+  "figureCheck": {
+    "date": "2026-12-04",
+    "checked": 1,
+    "notFound": [],
+    "padded": [],
+    "redirects": [],
+    "byHand": []
+  },
+  "sourceCheck": {
+    "date": "2026-12-04",
+    "by": "Wave 1 builder",
+    "checked": 23,
+    "fixed": []
+  }
+}

@@ -26,7 +26,7 @@
   },
   {
    "to": "table-1",
-   "text": "What maintenance and inspection tools cost"
+   "text": "Where plant AI projects fail before the line, and what fixes each"
   },
   {
    "to": "rules",
@@ -72,7 +72,7 @@
   {
    "name": "Reading quotes, orders and certificates",
    "slug": "ai-document-processing",
-   "why": "Language models fit the paperwork around the plant, like requests for quote and supplier contracts.[^52][^53] GE Appliances says a supplier-email agent helped cut backorders 25% (Google's claim).[^21]",
+   "why": "Language models fit the paperwork around the plant, like requests for quote and supplier contracts.[^45][^46] GE Appliances says a supplier-email agent helped cut backorders 25% (Google's claim).[^21]",
    "payoff": "Hours from request for quote to quote sent, and keying errors per 100 documents."
   },
   {
@@ -130,71 +130,47 @@
  },
  "tables": [
   {
-   "title": "What do maintenance and inspection tools cost?",
-   "intro": "Prices from each vendor's own page, checked 26 Nov 2026.[^25][^26] Sensor-based systems rarely publish a price.[^50][^49]",
+   "title": "Where do plant AI projects fail before the line, and what fixes each?",
+   "intro": "Published studies find most camera AI stays in pilot and plant productivity dips first unless maintenance basics and security controls are in place.[^7][^8][^13]",
    "headers": [
-    "Tool",
-    "What it does",
-    "Price",
-    "Worth knowing"
+    "Failure mode",
+    "What the data shows",
+    "Plant-floor control"
    ],
    "rows": [
     {
-     "name": "MaintainX",
+     "name": "Reactive maintenance backlog",
      "cells": [
-      "Work orders (CMMS) plus AI add-ons",
-      "Free tier; $20 to $65 per user a month, billed yearly[^25]",
-      "Its machine-data AI add-on is priced by sales[^25]"
+      "US plants still do 45.7% of maintenance after breakdown; the most reactive quarter has 3.3x the downtime and 16x the defects.[^1][^2]",
+      "Stabilize preventive schedules on critical machines first before adding predictive alerts.[^19][^43]"
      ]
     },
     {
-     "name": "Fiix (Rockwell Automation)",
+     "name": "Pilot-to-line vision drift",
      "cells": [
-      "CMMS with AI insights",
-      "Free tier; $45 to $75 per user a month[^26]",
-      "Foresight is on Professional and up only[^26]"
+      "77% to 83% of vision systems stay in prototype or pilot as lighting and parts shift off the lab bench.[^7][^32]",
+      "Trial on your own production parts, log every labeled image, and budget for ongoing upkeep.[^13][^32]"
      ]
     },
     {
-     "name": "Limble",
+     "name": "Alert fatigue on the floor",
      "cells": [
-      "CMMS with an AI plan builder",
-      "$28 to $69 per user a month[^27]",
-      "Enterprise plan is quoted[^27]"
+      "NIST MEP warns that even a 2% false-alarm rate can mean dozens of false alarms a day until staff ignore them.[^13]",
+      "Set alert thresholds with maintenance leads and track false-alarm rates before scaling.[^13]"
      ]
     },
     {
-     "name": "Siemens Senseye",
-     "url": "https://www.siemens.com/global/en/products/services/digital-enterprise-services/analytics-artificial-intelligence-services/predictive-services/senseye-predictive-maintenance/how-it-works.html",
+     "name": "Productivity J-curve dip",
      "cells": [
-      "Predicts failures from your machine data",
-      "Not published; ask sales[^48]",
-      "Uses data you already collect; new sensors optional[^48]"
+      "Census plant data shows productivity dips before rising, with dropping structured management explaining about a third of losses.[^8][^9]",
+      "Keep standard work intact during rollout and pilot on one line before plant-wide scaling.[^8][^14]"
      ]
     },
     {
-     "name": "Augury",
-     "url": "https://www.augury.com/machine-health/",
+     "name": "OT cyber and vendor lock-in",
      "cells": [
-      "Sensors, AI and analysts in one plan",
-      "Not published[^49]",
-      "Sensors come with every subscription[^49]"
-     ]
-    },
-    {
-     "name": "Tractian",
-     "cells": [
-      "Condition sensors plus maintenance software",
-      "Custom quote, priced by asset[^50]",
-      "Scoped on site to your critical machines[^50]"
-     ]
-    },
-    {
-     "name": "LandingAI LandingLens",
-     "cells": [
-      "No-code visual inspection models",
-      "Free tier: 1,000 credits a month, 3 users[^28]",
-      "Free-plan model download is non-commercial only[^28]"
+      "Manufacturing was the most-attacked industry for five straight years at 27.7% of incidents, and NIST MEP warns big tech locks data in.[^34][^14]",
+      "Follow NIST SP 800-82 security controls, require no-training terms, and export data via MTConnect.[^31][^10][^36]"
      ]
     }
    ]
@@ -264,19 +240,19 @@
    "name": "OSHA lockout/tagout, 29 CFR 1910.147",
    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
    "status": "In force",
-   "what": "Covers servicing any machine that could start up unexpectedly and hurt someone.[^11] An AI maintenance alert doesn't change who locks out the power. It was OSHA's 4th most-cited standard in FY2025, with 2,177 violations.[^29][^30]"
+   "what": "Covers servicing any machine that could start up unexpectedly and hurt someone.[^11] An AI maintenance alert doesn't change who locks out the power. It was OSHA's 4th most-cited standard in FY2025, with 2,177 violations.[^25][^26]"
   },
   {
    "name": "OSHA machine guarding, 29 CFR 1910.212",
    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.212",
    "status": "In force",
-   "what": "Keep guards in place when you add cameras or robots for AI inspection. It was OSHA's 10th most-cited standard in FY2025, with 1,239 violations.[^29]"
+   "what": "Keep guards in place when you add cameras or robots for AI inspection. It was OSHA's 10th most-cited standard in FY2025, with 1,239 violations.[^25]"
   },
   {
    "name": "ISO 10218-1 and 10218-2:2025, robot safety",
    "url": "https://www.iso.org/standard/73933.html",
    "status": "Published Feb 2025",
-   "what": "The baseline for any AI-guided robot or cobot cell. It replaces the 2011 edition and is a paid standard.[^31]"
+   "what": "The baseline for any AI-guided robot or cobot cell. It replaces the 2011 edition and is a paid standard.[^27]"
   },
   {
    "name": "FDA QMSR, 21 CFR 820 (medical devices)",
@@ -294,13 +270,13 @@
    "name": "CMMC, DFARS rule (defense suppliers)",
    "url": "https://www.federalregister.gov/documents/2025/09/10/2025-17359/defense-federal-acquisition-regulation-supplement-assessing-contractor-implementation-of",
    "status": "In force; Phase 2 from 10 Nov 2026",
-   "what": "If you handle controlled unclassified information (CUI), any cloud AI tool that touches it must sit inside your assessed environment.[^32] Full rollout comes on 10 Nov 2028.[^33]"
+   "what": "If you handle controlled unclassified information (CUI), any cloud AI tool that touches it must sit inside your assessed environment.[^28] Full rollout comes on 10 Nov 2028.[^29]"
   },
   {
    "name": "EU Machinery Regulation 2023/1230",
    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML?uri=CELEX%3A02023R1230-20260727",
    "status": "Applies from 20 Jan 2027",
-   "what": "Only if you sell machines into the EU. It replaces the Machinery Directive and was amended in 2026 by Regulation (EU) 2026/1744.[^34]"
+   "what": "Only if you sell machines into the EU. It replaces the Machinery Directive and was amended in 2026 by Regulation (EU) 2026/1744.[^30]"
   },
   {
    "name": "NIST AI Risk Management Framework 1.0",
@@ -318,21 +294,21 @@
    "name": "NIST SP 800-82 Rev. 3, OT security",
    "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
    "status": "Final; Rev. 4 in draft",
-   "what": "The US reference for securing the systems that run your machines (OT) before you connect AI to them.[^35]"
+   "what": "The US reference for securing the systems that run your machines (OT) before you connect AI to them.[^31]"
   }
  ],
  "watchOuts": [
-  "Pilot purgatory: 77% of AI vision systems in a 50-study review never left prototype or pilot, and a second review puts it at 83%.[^7][^36] Cost the problem first, in downtime hours or escapes, and start on one line.[^14][^37]",
+  "Pilot purgatory: 77% of AI vision systems in a 50-study review never left prototype or pilot, and a second review puts it at 83%.[^7][^32] Cost the problem first, in downtime hours or escapes, and start on one line.[^14][^33]",
   "Productivity dips before it rises, worst in older plants.[^8][^9] Budget a ramp period and keep your standard work, since dropping it explains about a third of the losses.[^8]",
   "Alert fatigue: NIST MEP warns that even a 2% false-alarm rate can mean dozens of false alarms a day, until staff ignore alarms entirely.[^13] Fix basic preventive maintenance first, then set alert limits with the technicians who act on them.",
-  "Vision models drift when lighting, material or product changes, and lab accuracy overstates the line.[^36][^7] Trial on your own parts, keep every labelled image and budget for upkeep, since plant AI is never a one-time fix.[^13]",
-  "Connecting machines opens a cyber door: manufacturing was the most-attacked industry for the fifth year running, per IBM.[^38][^39] Follow NIST SP 800-82 and the CISA AI-in-OT principles before you connect.[^35][^10]",
-  "Lock-in: NIST MEP warns that big tech is easy to get into and hard to get out of.[^14] Get data-use terms in writing and prefer open standards such as MTConnect, so you can export your own data.[^10][^40]"
+  "Vision models drift when lighting, material or product changes, and lab accuracy overstates the line.[^32][^7] Trial on your own parts, keep every labelled image and budget for upkeep, since plant AI is never a one-time fix.[^13]",
+  "Connecting machines opens a cyber door: manufacturing was the most-attacked industry for the fifth year running, per IBM.[^34][^35] Follow NIST SP 800-82 and the CISA AI-in-OT principles before you connect.[^31][^10]",
+  "Lock-in: NIST MEP warns that big tech is easy to get into and hard to get out of.[^14] Get data-use terms in writing and prefer open standards such as MTConnect, so you can export your own data.[^10][^36]"
  ],
  "faq": [
   {
    "q": "Is predictive maintenance worth it, or mostly a sales pitch?",
-   "a": "Predictive maintenance is often worth it, but only once basic preventive work is in place. NIST found the less reactive half of plants had 52.7% less unplanned downtime.[^19] The Department of Energy puts predictive savings at 8% to 12% over preventive work, but it needs diagnostic gear and training.[^47]"
+   "a": "Predictive maintenance is often worth it, but only once basic preventive work is in place. NIST found the less reactive half of plants had 52.7% less unplanned downtime.[^19] The Department of Energy puts predictive savings at 8% to 12% over preventive work, but it needs diagnostic gear and training.[^43]"
   },
   {
    "q": "What is the difference between predictive and preventive maintenance?",
@@ -340,30 +316,30 @@
   },
   {
    "q": "Does predictive maintenance only work for big companies?",
-   "a": "No, small plants can use predictive maintenance too, starting with one troubled machine. The Department of Energy says to fix one troubled system first and leave cheap, unimportant equipment to reactive repair.[^47] Maintenance software runs $20 to $75 per user a month,[^25][^26] while sensor systems are quoted per site.[^50][^49]"
+   "a": "Yes, small plants can use predictive maintenance too, starting with one troubled machine. The Department of Energy says to fix one troubled system first and leave cheap, unimportant equipment to reactive repair.[^43] NIST MEP puts simple industrial AI setups at a few thousand dollars and custom ones at hundreds of thousands.[^13]"
   },
   {
    "q": "How much does AI visual inspection cost?",
-   "a": "AI visual inspection costs $0 on a free tier[^28] and up to six figures for a custom system.[^13] NIST MEP puts simple industrial AI setups at a few thousand dollars and custom ones at hundreds of thousands.[^13] The LandingLens free model download is for non-commercial use only.[^28]"
+   "a": "Custom industrial vision systems have no published price, ranging from a few thousand dollars to hundreds of thousands per NIST MEP.[^13] Because 77% of published vision systems never leave pilot, trial on your own parts first.[^7]"
   },
   {
    "q": "How many manufacturers actually use AI?",
-   "a": "Fewer than the hype suggests: about 12% of US manufacturing businesses reported using AI in the Census survey of April 2026.[^41] Hiring runs ahead, with about 11% of manufacturing job postings asking for AI skills.[^23]"
+   "a": "Fewer than the hype suggests: about 12% of US manufacturing businesses reported using AI in the Census survey of April 2026.[^37] Hiring runs ahead, with about 11% of manufacturing job postings asking for AI skills.[^23]"
   },
   {
    "q": "Will AI take jobs on the plant floor?",
-   "a": "No, not so far: the data points to help, not cuts. Among US firms using AI, 95.7% reported no AI-driven change in headcount.[^20] Manufacturers also face up to 1.9 million unfilled jobs by 2033.[^42][^43]"
+   "a": "No, not so far: the data points to help, not cuts. Among US firms using AI, 95.7% reported no AI-driven change in headcount.[^20] Manufacturers also face up to 1.9 million unfilled jobs by 2033.[^38][^39]"
   }
  ],
  "buyVsBuild": {
-  "buy": "Buy when the process is standard, such as maintenance software, condition monitoring or one camera station, and you have no data team. Most firms now buy: 76% of enterprise AI use cases are purchased.[^44] Among organizations MIT studied, partnered or bought tools reached deployment about 67% of the time, twice as often as internal builds.[^45]",
-  "build": "Build, or configure, when your edge is your own data: an assistant over your manuals and repair history, or scheduling on your routings.[^4][^18] Custom industrial AI may need data scientists on staff or a specialist.[^13] Check claims hard: Gartner expects over 40% of agentic AI projects to be canceled by 2027.[^46]"
+  "buy": "Buy when the process is standard, such as maintenance software, condition monitoring or one camera station, and you have no data team. Most firms now buy: 76% of enterprise AI use cases are purchased.[^40] Among organizations MIT studied, partnered or bought tools reached deployment about 67% of the time, twice as often as internal builds.[^41]",
+  "build": "Build, or configure, when your edge is your own data: an assistant over your manuals and repair history, or scheduling on your routings.[^4][^18] Custom industrial AI may need data scientists on staff or a specialist.[^13] Check claims hard: Gartner expects over 40% of agentic AI projects to be canceled by 2027.[^42]"
  },
  "pickElse": [
-  "Preventive work keeps slipping: fix the basics with maintenance software (a CMMS) and a schedule before predictive AI. NIST's big gap is reactive versus planned work, and MaintainX and Fiix have free tiers.[^1][^25][^26]",
+  "Preventive work keeps slipping: fix the basics with a computerized maintenance management system (CMMS) and schedule first.[^19] NIST's biggest downtime gap is reactive versus planned work.[^1]",
   "The check is simple and stable, like presence, a size or a color: use rule-based machine vision, not deep learning. NIST MEP says rule-based tools are simpler, stable and suit parts with defined criteria.[^13]",
   "Escapes are rare and cheap: skip the camera. NIST MEP says to cost the problem first and weigh a simple fix against AI.[^14][^13]",
-  "The process is stable and the problem is variation: use statistical process control (SPC) or lean before machine learning. SPC flags output that falls outside limits set from your own past data.[^51][^13]"
+  "The process is stable and the problem is variation: use statistical process control (SPC) or lean before machine learning. SPC flags output that falls outside limits set from your own past data.[^44][^13]"
  ],
  "resources": [
   {
@@ -410,7 +386,7 @@
   },
   {
    "num": "About 12%",
-   "label": "of US manufacturing businesses used AI in the Census survey of April 2026[^41]",
+   "label": "of US manufacturing businesses used AI in the Census survey of April 2026[^37]",
    "source": "Federal Reserve Bank of Minneapolis, May 2026"
   },
   {
@@ -585,26 +561,6 @@
    "what": "Monthly US searches and cost per click for three phrases per kind of manufacturing AI work; main phrase \"ai in manufacturing\" 2,900 a month."
   },
   {
-   "name": "MaintainX pricing page (checked 26 Nov 2026)",
-   "url": "https://www.getmaintainx.com/pricing",
-   "what": "Free Basic; Essential $20 and Premium $65 per user a month billed yearly ($25 and $75 billed monthly); Enterprise and the Asset Intelligence AI add-on by quote. Read 26 Nov 2026."
-  },
-  {
-   "name": "Fiix (Rockwell Automation) pricing page (checked 26 Nov 2026)",
-   "url": "https://fiixsoftware.com/cmms/pricing/",
-   "what": "Free tier; Basic $45 and Professional $75 per user a month; Fiix Foresight AI on Professional and up. Read 26 Nov 2026."
-  },
-  {
-   "name": "Limble, CMMS Software Cost guide (Limble's own page, read 26 Nov 2026)",
-   "url": "https://limble.com/learn/cost",
-   "what": "Limble's own plans: Standard $28 and Premium+ $69 per user a month; Enterprise by custom quote. Read 26 Nov 2026."
-  },
-  {
-   "name": "LandingAI, LandingLens plans",
-   "url": "https://landinglens.docs.landing.ai/plans",
-   "what": "Free plan: $0, 1,000 credits a month, 3 users, one non-commercial model download; Enterprise through sales. Read 26 Nov 2026."
-  },
-  {
    "name": "Safety+Health (National Safety Council), The most frequently cited OSHA standards in FY 2025 (Nov 2025)",
    "url": "https://www.safetyandhealthmagazine.com/27597-the-most-frequently-cited-standards-in-fy-2025",
    "what": "Lockout/tagout 4th with 2,177 violations; machine guarding 10th with 1,239."
@@ -700,21 +656,6 @@
    "what": "Predictive maintenance: estimated 8% to 12% savings over preventive, but needs investment in diagnostic equipment and staff training. Start with one troubled system; cheap, unimportant equipment may be best left to reactive repair."
   },
   {
-   "name": "Siemens, Senseye Cloud Application (vendor page, read 26 Nov 2026)",
-   "url": "https://www.siemens.com/global/en/products/services/digital-enterprise-services/analytics-artificial-intelligence-services/predictive-services/senseye-predictive-maintenance/how-it-works.html",
-   "what": "Works with existing data from historians, IoT platforms or new sensors; contact sales for pricing."
-  },
-  {
-   "name": "Augury, Machine Health (vendor page, read 26 Nov 2026)",
-   "url": "https://www.augury.com/machine-health/",
-   "what": "Industrial IoT sensors included in every subscription; AI diagnosis plus expert vibration analysts; no price published. Read 26 Nov 2026."
-  },
-  {
-   "name": "Tractian, pricing page (read 26 Nov 2026)",
-   "url": "https://tractian.com/en/pricing",
-   "what": "Custom quote; pricing scoped to your assets and their criticality, confirmed on site; no price published. Read 26 Nov 2026."
-  },
-  {
    "name": "NIST/SEMATECH e-Handbook of Statistical Methods, 6.1.2 What are process control techniques?",
    "url": "https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc12.htm",
    "what": "Statistical process control compares current output with control limits computed from past data and investigates points outside them."
@@ -733,22 +674,22 @@
  "answers": {
   "human-role": "Operators keep machine control, the maintenance planner owns the work order, the quality manager decides what ships, and technicians still do the fix while AI only flags and sorts.[^10][^12][^11][^16][^4]",
   "ranked": "AI pays first as a troubleshooting assistant for maintenance, then as predictive maintenance on the few machines that stop the line, then as camera inspection on one costly defect.[^3][^4][^19][^5]",
-  "table-1": "Maintenance software with AI features runs from free to $75 per user a month. Sensor-based systems are quoted per site, not published.[^25][^26][^27][^50][^49]",
+  "table-1": "Plant AI projects fail on reactive backlogs, vision drift off the lab bench, alert fatigue, J-curve productivity dips, and cyber or lock-in risks.[^1][^7][^13][^8][^34] Fix them by stabilizing preventive work, testing on real parts, keeping standard work, and securing operational technology (OT) networks.[^19][^32][^31]",
   "table-2": "The studies find that planned maintenance cuts downtime and defects, but most AI vision never leaves pilot and productivity dips before it gains.[^1][^19][^7][^8]",
-  "rules": "Every US plant faces OSHA lockout/tagout and machine guarding rules. FDA, defense (CMMC) and EU machinery rules apply only if you make medical devices, defense parts or EU-sold machines.[^11][^29][^16][^32][^34] Voluntary NIST and CISA guidance covers how to oversee and secure AI on the plant floor.[^12][^10]",
-  "what-goes-wrong": "AI in manufacturing goes wrong when pilots never reach the line, productivity dips during the ramp, false alarms pile up, or vision models drift when parts or lighting change.[^7][^8][^13][^36] Connected machines also draw cyberattacks, and vendors can lock in your data.[^38][^14]",
-  "buy-or-build": "Buy for standard jobs like maintenance software, condition monitoring or one camera station. Build or configure only where your own manuals, repair history or routings are the edge.[^44][^45][^4]",
-  "something-else": "Pick something other than AI when preventive work keeps slipping, a check is simple and stable, escapes are rare and cheap, or the problem is plain process variation.[^1][^13][^14][^51] Maintenance software, rule-based machine vision or statistical process control fits those cases better.[^25][^13][^51]"
+  "rules": "Every US plant faces OSHA lockout/tagout and machine guarding rules. FDA, defense (CMMC) and EU machinery rules apply only if you make medical devices, defense parts or EU-sold machines.[^11][^25][^16][^28][^30] Voluntary NIST and CISA guidance covers how to oversee and secure AI on the plant floor.[^12][^10]",
+  "what-goes-wrong": "AI in manufacturing goes wrong when pilots never reach the line, productivity dips during the ramp, false alarms pile up, or vision models drift when parts or lighting change.[^7][^8][^13][^32] Connected machines also draw cyberattacks, and vendors can lock in your data.[^34][^14]",
+  "buy-or-build": "Buy for standard jobs like maintenance software, condition monitoring or one camera station. Build or configure only where your own manuals, repair history or routings are the edge.[^40][^41][^4]",
+  "something-else": "Pick something other than AI when preventive work keeps slipping, a check is simple and stable, escapes are rare and cheap, or the problem is plain process variation.[^1][^13][^14][^44] Preventive schedules, rule-based vision, or statistical process control fit those cases better.[^19][^13][^44]"
  },
  "sourceCheck": {
   "date": "2026-11-28",
   "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
   "checked": 4,
   "fixed": [
-   "2026-11-28 padding cleanup, humanRole[3]: dropped [^18] (Microsoft/Rockwell, 33%) from 40%: its note doesn't state it",
-   "2026-11-28 padding cleanup, faq[3].a: moved [^13] (NIST MEP) off $0 to the six-figures clause it states",
-   "2026-11-28 padding cleanup, faq[4].a: dropped [^20] (Census CES paper, 18% overall) from 12%: its note doesn't state it",
-   "2026-11-28 padding cleanup, stats[3]: dropped [^20] (Census CES paper) from 12%: its note doesn't state it"
+   "2026-11-28 padding cleanup, humanRole[3]: dropped fn-18 (Microsoft/Rockwell, 33%) from 40%: its note doesn't state it",
+   "2026-11-28 padding cleanup, faq[3].a: moved fn-13 (NIST MEP) off $0 to the six-figures clause it states",
+   "2026-11-28 padding cleanup, faq[4].a: dropped fn-20 (Census CES paper, 18% overall) from 12%: its note doesn't state it",
+   "2026-11-28 padding cleanup, stats[3]: dropped fn-20 (Census CES paper) from 12%: its note doesn't state it"
   ]
  }
 }

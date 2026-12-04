@@ -1,7 +1,7 @@
 {
   "title": "Insurance claims automation: can AI speed claims and stay compliant?",
-  "seoTitle": "Insurance Claims Automation: Rules, Costs & Tools (2026)",
-  "description": "US P&C claims handling costs $86B/yr and 46.6% of premium sits under NAIC AI rules. Compare 6 tool types, 10 state deadlines and adjuster sign-offs.",
+  "seoTitle": "Insurance Claims Automation: Rules & Controls (2026)",
+  "description": "US P&C claims handling costs $86B/yr and 46.6% of premium sits under NAIC AI rules. See 6 workflow checkpoints, 10 state deadlines and adjuster sign-offs.",
   "type": "usecase",
   "templateVersion": 1,
   "topic": "AI claims processing",
@@ -12,7 +12,7 @@
     "AI takes the first pass: intake, documents, triage, fraud flags, reserve suggestions. Adjusters keep coverage, payment and the customer.[^1][^2]",
     "Regulators apply the same unfair-claims rules to AI-assisted decisions. Texas expects a person to agree before acting.[^3][^4]",
     "Nearly half of US P&C premium sits where the NAIC AI bulletin applies, by our count.[^5][^6]",
-    "No claims AI vendor we checked publishes a price. Start with intake on one line, tested on your closed claims.[^7][^8]",
+    "Start with intake on one line, tested on closed claims against your adjusting cost.[^6][^12]",
     "This page covers property and casualty (P&C) claims. Health claims follow different laws on medical necessity and AI.[^9][^10]"
   ],
   "onPage": [
@@ -26,7 +26,7 @@
     },
     {
       "to": "table-1",
-      "text": "Which kind of claims AI tool does which job, and what each costs"
+      "text": "Where AI fits in claims, and the control checkpoint for each stage"
     },
     {
       "to": "recipes",
@@ -58,11 +58,11 @@
     "human-role": "The adjuster decides, claims supervisors approve payments within their authority and spot-check AI-filled files, investigators treat fraud flags as leads, and the head of claims owns the AI program.[^1][^3][^11][^14]",
     "team-after": "Adjusters spend the freed time on investigation, coverage analysis and customers, while intake reps confirm AI-filled fields instead of keying them.[^17][^18]",
     "example": "On one water-damage claim, AI fills the fields, quotes the policy clauses and drafts the acknowledgment letter, and the adjuster decides coverage, reserve and payment.[^4]",
-    "recipes": "Small teams start with AI at intake and documents, multi-client TPAs (third-party administrators) add triage and deadline tracking, and document-heavy lines use summaries with citations.[^8][^11][^34]",
+    "recipes": "Small teams start with AI at intake and documents, multi-client TPAs (third-party administrators) add triage and deadline tracking, and document-heavy lines use summaries with citations.[^8][^11][^32]",
     "rules": "The NAIC AI bulletin, each state's unfair-claims law and deadlines, and state guidance such as Texas Bulletin B-0003-26 apply to AI claims decisions.[^11][^3][^4] Health claims follow separate rules.[^10]",
-    "benchmark": "Run the tool in shadow mode on 200 to 500 of your closed claims, then compare its fields, flags and reserves with what your adjusters recorded.[^54]",
-    "what-goes-wrong": "AI claims processing goes wrong through biased fraud scores, one bad rule repeated on every claim, missed state deadlines, and adjusters stuck fixing its mistakes.[^15][^3][^54][^21]",
-    "something-else": "Pick something else when your claims are mostly simple auto damage, your real problem is talking to claimants, or your core claims system is the bottleneck.[^7][^24]"
+    "benchmark": "Run the tool in shadow mode on 200 to 500 of your closed claims, then compare its fields, flags and reserves with what your adjusters recorded.[^52]",
+    "what-goes-wrong": "AI claims processing goes wrong through biased fraud scores, one bad rule repeated on every claim, missed state deadlines, and adjusters stuck fixing its mistakes.[^15][^3][^52][^21]",
+    "something-else": "Pick something else when your claims are mostly simple auto damage, your real problem is talking to claimants, or your core claims system is the bottleneck.[^7]"
   },
   "humanRole": [
     "The adjuster keeps it: they decide coverage, set the reserve, sign any denial and talk to the customer.[^1][^3] Texas expects a person to review and agree with any consequential AI decision before action.[^4]",
@@ -82,68 +82,61 @@
   },
   "tables": [
     {
-      "title": "Which kind of claims AI tool does which job?",
-      "intro": "Six kinds of tool split the work: a core system holds the file, and intake, photo, fraud, triage and document tools each take one job.[^7][^8] Figures marked as vendor claims are the seller's own, read 26 Nov 2026. None list a price, so budget from a quote on your claim volume.[^7][^24]",
+      "title": "Where does AI fit in P&C claims, and what control keeps it compliant?",
+      "intro": "AI handles intake, photo triage and document reading, while adjusters own coverage, reserves and denials.[^1][^3] State rules and core-system hand-offs decide where each control sits.[^4][^11]",
       "headers": [
-        "Tool type and examples",
-        "What it does",
-        "Price",
-        "Worth knowing"
+        "Claims stage",
+        "What AI handles",
+        "Control checkpoint and failure risk"
       ],
       "rows": [
         {
-          "name": "Core claims system with AI: Guidewire ClaimCenter, Duck Creek Claims, Five Sigma",
+          "name": "First notice of loss intake",
           "cells": [
-            "Holds the file, reserves and payments, with AI for triage and data entry[^7]",
-            "Not published[^7]",
-            "Five Sigma claims 33% higher adjuster productivity (vendor claim)[^25]"
+            "Reads reports, fills claim fields and opens state deadline tasks.[^18][^22]",
+            "Intake rep confirms uncertain fields; missed deadlines drive exam violations.[^52][^23]"
           ]
         },
         {
-          "name": "First report and texting: Hi Marley, Ushur",
+          "name": "Auto and property damage photos",
           "cells": [
-            "Takes the first report of loss by text and runs claim conversations[^8]",
-            "Not published; private offer per user[^24]",
-            "Sold on AWS Marketplace[^24]"
+            "Spots likely total losses and drafts initial damage estimates.[^7]",
+            "Adjuster checks valuations; total-loss valuation suits target automated tools.[^50]"
           ]
         },
         {
-          "name": "Photo estimating: CCC, Tractable, Snapsheet",
+          "name": "Medical and demand documents",
           "cells": [
-            "Estimates damage from photos and spots likely total losses[^7]",
-            "Not published[^7]",
-            "CCC agreed in Oct 2026 to be taken private by a GTCR-led group with Elliott, at about $6.1B enterprise value. Still pending: shareholder vote and antitrust clearance; closing expected Q1 2027.[^26]"
+            "Extracts bills and records into cited claim summaries.[^26][^32]",
+            "Adjuster checks each fact against its source page to avoid rework.[^21][^30]"
           ]
         },
         {
-          "name": "Fraud scoring: Shift Technology, FRISS",
+          "name": "Litigation and severity triage",
           "cells": [
-            "Scores claims at first report and routes leads to SIU[^8]",
-            "Not published[^8]",
-            "Algorithmic claim screening is at issue in a pending homeowners' lawsuit (allegations)[^15]"
+            "Scores claims at intake for severity and litigation risk.[^25][^17]",
+            "Supervisor assigns files; late-reported claims carry ten times the litigation risk.[^17]"
           ]
         },
         {
-          "name": "Casualty and workers' comp triage: CLARA Analytics, Milliman IntelliScript",
+          "name": "Fraud scoring and referrals",
           "cells": [
-            "Flags claims likely to turn severe or go to litigation[^27]",
-            "Not published[^8]",
-            "A public-entity pool flagged 85% of severe comp claims within 10 days (vendor case study)[^27]"
+            "Scores claims at first report and routes leads to SIU.[^8]",
+            "Investigators treat flags as leads; test flag rates across ZIP codes for bias.[^15][^58]"
           ]
         },
         {
-          "name": "Document reading: Sprout.ai, Roots (Bevaya)",
+          "name": "Coverage, reserves and denials",
           "cells": [
-            "Reads medical records, invoices and police reports into claim fields[^28]",
-            "Not published[^8]",
-            "A comp carrier handles 87% of documents with no manual touch (vendor case study)[^28]"
+            "Drafts acknowledgment letters and suggests reserve ranges.[^4]",
+            "Adjuster decides and signs; Texas expects human agreement before action.[^4][^3]"
           ]
         }
       ]
     },
     {
       "title": "What do claims take today, before any AI?",
-      "intro": "Today a home claim takes about 41 days from report to payment, an auto repair 15, and adjusting about 9 cents per premium dollar.[^31][^29][^6] Set these public baselines beside your own numbers to see whether you sit high or low.",
+      "intro": "Today a home claim takes about 41 days from report to payment, an auto repair 15, and adjusting about 9 cents per premium dollar.[^29][^27][^6] Set these public baselines beside your own numbers to see whether you sit high or low.",
       "headers": [
         "Measure",
         "Figure",
@@ -160,28 +153,28 @@
         {
           "name": "Adjusting cost per premium dollar",
           "cells": [
-            "About 9 cents: 9.0% of earned premium in 2025, our arithmetic; 9.35% in 2024[^6][^30]",
+            "About 9 cents: 9.0% of earned premium in 2025, our arithmetic; 9.35% in 2024[^6][^28]",
             "NAIC; US Treasury"
           ]
         },
         {
           "name": "Auto repair, keys to keys",
           "cells": [
-            "15.3 days, 10 days shorter than Q1 2024[^29]",
+            "15.3 days, 10 days shorter than Q1 2024[^27]",
             "J.D. Power, 8,261 claimants"
           ]
         },
         {
           "name": "Auto claims that are total losses",
           "cells": [
-            "26%, up from 16% four years earlier[^29]",
+            "26%, up from 16% four years earlier[^27]",
             "J.D. Power"
           ]
         },
         {
           "name": "Home claims, first report to final payment",
           "cells": [
-            "40.7 days[^31]",
+            "40.7 days[^29]",
             "J.D. Power, 5,093 claimants"
           ]
         }
@@ -189,7 +182,7 @@
     },
     {
       "title": "What do published results show, and who measured them?",
-      "intro": "Published results show real gains, such as complaints down 65% at Aviva[^33], but vendors and the insurers themselves measured most of them.[^27][^28] The regulator survey is the only independent count here, so read the rest as upper bounds.[^2]",
+      "intro": "Published results show real gains, such as complaints down 65% at Aviva[^31], but vendors and the insurers themselves measured most of them.[^25][^26] The regulator survey is the only independent count here, so read the rest as upper bounds.[^2]",
       "headers": [
         "Study or case",
         "Result",
@@ -206,28 +199,28 @@
         {
           "name": "Nordic insurer, claim documents",
           "cells": [
-            "70% of documents read correctly, so by our math 30% still needed a person[^32]",
+            "70% of documents read correctly, so by our math 30% still needed a person[^30]",
             "Published case"
           ]
         },
         {
           "name": "Aviva, complex liability claims",
           "cells": [
-            "Assessed 23 days faster; complaints down 65%[^33]",
+            "Assessed 23 days faster; complaints down 65%[^31]",
             "Published case"
           ]
         },
         {
           "name": "One insurer's claim summaries (Accenture insurance report)",
           "cells": [
-            "35-45% of time saved on complex claims, in one insurer's case in an insurance report[^34]",
+            "35-45% of time saved on complex claims, in one insurer's case in an insurance report[^32]",
             "Published case"
           ]
         },
         {
           "name": "Specialty carrier, document intake",
           "cells": [
-            "80% less manual data entry[^35]",
+            "80% less manual data entry[^33]",
             "Vendor case study"
           ]
         }
@@ -245,7 +238,7 @@
         "Claims supervisor: spot-check 10% of AI-filled files each week",
         "Compliance lead: add the tool to the AI inventory the bulletin asks for"
       ],
-      "cost": "Not published; vendors quote by claim volume or users, so ask for a price on your volume.[^24][^8] Size it against your adjusting cost, about 9 cents per premium dollar across US P&C.[^6][^30]"
+      "cost": "Size software and build spend against your adjusting cost, about 9 cents per premium dollar across US P&C.[^6][^28] Pilot on one line and one office first."
     },
     {
       "name": "2. Multi-client TPA or mid-size carrier: triage plus deadline tracking",
@@ -258,23 +251,23 @@
         "SIU investigator: work the ranked fraud referrals and record which proved out",
         "Client service lead: report deadline compliance per client each month"
       ],
-      "cost": "Not published; triage tools are licensed by claim volume or line.[^8] Late-reported claims carry about ten times the litigation risk (TPA report), which is where triage pays.[^17]"
+      "cost": "Late-reported claims carry about ten times the litigation risk (TPA report), which is where triage pays.[^17] Put audit rights in every vendor contract.[^11]"
     },
     {
       "name": "3. Document-heavy lines (workers' comp, casualty, bodily injury): summaries with citations",
-      "when": "Teams buried in medical records, legal demands and invoices. In one insurer's case in Accenture's insurance report, claim summaries saved 35-45% of time on complex claims.[^34]",
+      "when": "Teams buried in medical records, legal demands and invoices. In one insurer's case in Accenture's insurance report, claim summaries saved 35-45% of time on complex claims.[^32]",
       "flow": [
         "Claims ops lead: route medical records, demands and invoices to the reading tool",
         "Adjuster or nurse case manager: check each fact against the page the summary cites",
         "Claims supervisor: approve any reserve change",
         "Adjuster: send the checked summary to defense counsel"
       ],
-      "cost": "Not published; document tools price by volume and lines.[^8] Budget review time too: a Nordic insurer's tool read 70% of documents correctly.[^32]"
+      "cost": "Budget review time alongside extraction: a Nordic insurer's tool read 70% of documents correctly, leaving 30% for a person by our math.[^30]"
     }
   ],
   "ownData": {
     "title": "The 10 biggest P&C states: AI bulletin status and claim deadlines",
-    "intro": "We ranked states by 2025 P&C direct premium (NAIC), then read each AI rule status on the NAIC map of 13 Nov 2026.[^6][^5] Six of the ten adopted the NAIC AI bulletin, two run their own rules and two have neither.[^5] By our math, Texas alone lifted the adopted share of US premium from 37.1% to 46.6%.[^5][^6][^36]",
+    "intro": "We ranked states by 2025 P&C direct premium (NAIC), then read each AI rule status on the NAIC map of 13 Nov 2026.[^6][^5] Six of the ten adopted the NAIC AI bulletin, two run their own rules and two have neither.[^5] By our math, Texas alone lifted the adopted share of US premium from 37.1% to 46.6%.[^5][^6][^34]",
     "headers": [
       "State",
       "2025 premium",
@@ -287,8 +280,8 @@
         "California",
         "$133.9B (12.1% by our math)[^6]",
         "Own rules: Bulletin 2022-5[^5]",
-        "15 calendar days[^37]",
-        "Accept or deny within 40 days of proof; pay within 30 days of accepting[^38]"
+        "15 calendar days[^35]",
+        "Accept or deny within 40 days of proof; pay within 30 days of accepting[^36]"
       ],
       [
         "Texas",
@@ -300,58 +293,58 @@
       [
         "Florida",
         "$94.4B (8.5% by our math)[^6]",
-        "Not adopted; AI-denial bills died Mar 2026[^5][^39]",
+        "Not adopted; AI-denial bills died Mar 2026[^5][^37]",
         "7 calendar days[^22]",
         "Pay or deny residential property claims within 60 days of notice[^22]"
       ],
       [
         "New York",
         "$72.3B (6.5% by our math)[^6]",
-        "Own rules: NY Department of Financial Services (DFS) Circular Letter 7, Jul 2024[^5][^40]",
-        "15 business days[^41]",
-        "Accept or deny within 15 business days of proof of loss[^42]"
+        "Own rules: NY Department of Financial Services (DFS) Circular Letter 7, Jul 2024[^5][^38]",
+        "15 business days[^39]",
+        "Accept or deny within 15 business days of proof of loss[^40]"
       ],
       [
         "Illinois",
         "$40.6B (3.7% by our math)[^6]",
         "Adopted: Bulletin 2024-08, Mar 2024[^14]",
-        "15 working days[^43]",
-        "Pay within 30 days of affirming liability; written delay notice by day 75[^43]"
+        "15 working days[^41]",
+        "Pay within 30 days of affirming liability; written delay notice by day 75[^41]"
       ],
       [
         "Georgia",
         "$37.7B (3.4% by our math)[^6]",
         "Not adopted[^5]",
-        "15 days[^44]",
-        "Motor vehicle: 15 days after proof of loss. Fire: 60 days, then pay within 10[^44]"
+        "15 days[^42]",
+        "Motor vehicle: 15 days after proof of loss. Fire: 60 days, then pay within 10[^42]"
       ],
       [
         "Pennsylvania",
         "$36.7B (3.3% by our math)[^6]",
         "Adopted: Notice 2024-04, Apr 2024[^5]",
-        "10 working days[^45]",
-        "Accept or deny within 15 working days of proofs of loss[^45]"
+        "10 working days[^43]",
+        "Accept or deny within 15 working days of proofs of loss[^43]"
       ],
       [
         "New Jersey",
         "$34.2B (3.1% by our math)[^6]",
         "Adopted: Bulletin 25-03, Feb 2025[^5]",
-        "10 working days[^46]",
-        "Pay first-party claims within 30 calendar days of proof of loss[^46]"
+        "10 working days[^44]",
+        "Pay first-party claims within 30 calendar days of proof of loss[^44]"
       ],
       [
         "Michigan",
         "$28.4B (2.6% by our math)[^6]",
         "Adopted: Bulletin 2024-20-INS, Aug 2024[^5]",
-        "30 days to say what proof of loss is needed[^47]",
-        "Timely if paid within 60 days of proof of loss; after that, 12% interest[^47]"
+        "30 days to say what proof of loss is needed[^45]",
+        "Timely if paid within 60 days of proof of loss; after that, 12% interest[^45]"
       ],
       [
         "North Carolina",
         "$28.1B (2.5% by our math)[^6]",
         "Adopted: Bulletin 24-B-19, Dec 2024[^5]",
-        "30 days[^67]",
-        "No fixed day count; must affirm or deny within a reasonable time after proof of loss[^48]"
+        "30 days[^65]",
+        "No fixed day count; must affirm or deny within a reasonable time after proof of loss[^46]"
       ],
       [
         "All US",
@@ -361,26 +354,26 @@
         "15 business or working days (TX, NY, PA) to 60 days (FL, MI)"
       ]
     ],
-    "note": "Zavient check, 26 Nov 2026, from the NAIC state premium table (Arizona split from Arkansas by hand) and each state's rule text.[^6] The NAIC map dated 13 Nov 2026 counts 30 jurisdictions; trackers reading other versions count 29.[^5][^49][^36] Deadlines show the main first-party rule only; Georgia mixes motor and fire rules, and none of this is legal advice."
+    "note": "Zavient check, 26 Nov 2026, from the NAIC state premium table (Arizona split from Arkansas by hand) and each state's rule text.[^6] The NAIC map dated 13 Nov 2026 counts 30 jurisdictions; trackers reading other versions count 29.[^5][^47][^34] Deadlines show the main first-party rule only; Georgia mixes motor and fire rules, and none of this is legal advice."
   },
   "rules": [
     {
       "name": "NAIC Model Bulletin: Use of AI Systems by Insurers",
       "url": "https://content.naic.org/sites/default/files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf",
       "status": "Adopted in 30 jurisdictions (NAIC map, 13 Nov 2026)",
-      "what": "It names claim administration, payment and fraud detection as covered uses.[^11] Decisions must not be inaccurate, arbitrary, capricious or unfairly discriminatory.[^11][^50] You answer for vendor AI, so keep it in your written AI program.[^11]"
+      "what": "It names claim administration, payment and fraud detection as covered uses.[^11] Decisions must not be inaccurate, arbitrary, capricious or unfairly discriminatory.[^11][^48] You answer for vendor AI, so keep it in your written AI program.[^11]"
     },
     {
       "name": "NAIC Unfair Claims Settlement Practices Act (Model 900)",
       "url": "https://content.naic.org/sites/default/files/model-law-900.pdf",
       "status": "Model law; states adopted their own versions (NAIC chart MC-50)",
-      "what": "It bars refusing to pay without a reasonable investigation, and failing to explain a denial.[^3][^51] A rule built into software runs on every claim, so one bad rule can become a general business practice.[^3][^52]"
+      "what": "It bars refusing to pay without a reasonable investigation, and failing to explain a denial.[^3][^49] A rule built into software runs on every claim, so one bad rule can become a general business practice.[^3][^50]"
     },
     {
       "name": "NAIC Unfair P&C Claims Settlement Practices Model Regulation (Model 902)",
       "url": "https://content.naic.org/sites/default/files/model-law-902.pdf",
       "status": "Model regulation; state versions vary",
-      "what": "The model clock: acknowledge in 15 days, accept or deny within 21 days of proof of loss, pay within 30.[^13] Your state's own rule governs; see our table above.[^51]"
+      "what": "The model clock: acknowledge in 15 days, accept or deny within 21 days of proof of loss, pay within 30.[^13] Your state's own rule governs; see our table above.[^49]"
     },
     {
       "name": "Texas Commissioner's Bulletin B-0003-26",
@@ -392,45 +385,45 @@
       "name": "Florida HB 527 and SB 202 (2026)",
       "url": "https://www.flsenate.gov/Session/Bill/2026/527/Analyses/h0527a.IBS.PDF",
       "status": "Died 13 Mar 2026",
-      "what": "They would have required a qualified human professional to review AI output and be named on any claim denial.[^39][^53] HB 527 passed the House 108-0 before it died, so the idea may return.[^39]"
+      "what": "They would have required a qualified human professional to review AI output and be named on any claim denial.[^37][^51] HB 527 passed the House 108-0 before it died, so the idea may return.[^37]"
     },
     {
       "name": "California fair claims rules (10 CCR 2695) and Bulletin 2022-5",
       "url": "https://govt.westlaw.com/calregs/Document/IE642F9A05C2F11EC9C68000D3A7C4BC3",
       "status": "In force",
-      "what": "California issues its own AI guidance instead of the NAIC bulletin.[^5] Its 2026 exam of one insurer's wildfire claims found 398 violations in 114 of 220 sampled files, many on missed deadlines.[^54]"
+      "what": "California issues its own AI guidance instead of the NAIC bulletin.[^5] Its 2026 exam of one insurer's wildfire claims found 398 violations in 114 of 220 sampled files, many on missed deadlines.[^52]"
     },
     {
       "name": "NAIC AI Risk Evaluation Supplement",
       "url": "https://content.naic.org/sites/default/files/national_meeting/slides-bdaiwg20261116.pdf",
       "status": "Piloted by 12 states Mar-Sep 2026; version 7.0 up for adoption Nov 2026",
-      "what": "Examiners will use it to ask which AI you use, how you govern it and which systems are high-risk.[^55][^56] P&C insurers made up 55% of the pilot survey responses.[^56]"
+      "what": "Examiners will use it to ask which AI you use, how you govern it and which systems are high-risk.[^53][^54] P&C insurers made up 55% of the pilot survey responses.[^54]"
     },
     {
       "name": "Health claims: Medicare Advantage rule and state laws",
       "url": "https://www.kff.org/patient-consumer-protections/regulation-of-ai-in-prior-authorization-and-claims-review-a-look-at-federal-and-state-consumer-protections",
       "status": "Health only; in force",
-      "what": "Medicare Advantage decisions must rest on the patient's own circumstances, though an algorithm may assist.[^10][^57] California bars AI as the sole basis for medical-necessity denials.[^58][^9] None of this binds P&C claims.[^59]"
+      "what": "Medicare Advantage decisions must rest on the patient's own circumstances, though an algorithm may assist.[^10][^55] California bars AI as the sole basis for medical-necessity denials.[^56][^9] None of this binds P&C claims.[^57]"
     }
   ],
   "howToTest": [
-    "Test it on 200 to 500 of your own closed claims from one line or office, and compare its output with what your adjusters did.[^54] Pull the last 12 months, split by state and outcome, as examiners do; California's 2026 exam sampled 220.[^54]",
-    "Record today's numbers on those files: days to acknowledge, decide and pay, the share inside each state's deadline, reopens and complaints.[^23][^37]",
+    "Test it on 200 to 500 of your own closed claims from one line or office, and compare its output with what your adjusters did.[^52] Pull the last 12 months, split by state and outcome, as examiners do; California's 2026 exam sampled 220.[^52]",
+    "Record today's numbers on those files: days to acknowledge, decide and pay, the share inside each state's deadline, reopens and complaints.[^23][^35]",
     "Run the tool in shadow mode on the same files. It fills fields, scores triage and fraud and suggests reserves, but changes nothing.",
-    "Score document reading field by field against what the adjuster recorded, counting wrong fields as well as missing ones. Published rates run from 70% read correctly to 87% handled with no manual touch.[^32][^28]",
+    "Score document reading field by field against what the adjuster recorded, counting wrong fields as well as missing ones. Published rates run from 70% read correctly to 87% handled with no manual touch.[^30][^26]",
     "Compare flags with what happened: how many fraud flags SIU would have opened and proved, and how many simple files went to litigation. Late reporting carries about ten times the litigation risk (TPA report).[^17]",
     "Compare reserve suggestions with the adjuster's reserve and with what the claim finally cost, at 30 and 90 days.",
-    "Check for unfair discrimination: compare flag rates and days to payment across ZIP codes and other proxies for protected groups.[^11][^60]",
-    "Price the lift in dollars: hours saved times loaded adjuster cost[^1], plus late-payment interest avoided, such as Michigan's 12%.[^47] Set it against your adjusting cost baseline.[^6]",
-    "Write the decision rule before go-live: which outputs a person confirms, who signs off and what the file shows. Texas expects that sign-off, and examiners will ask for the record.[^4][^55]"
+    "Check for unfair discrimination: compare flag rates and days to payment across ZIP codes and other proxies for protected groups.[^11][^58]",
+    "Price the lift in dollars: hours saved times loaded adjuster cost[^1], plus late-payment interest avoided, such as Michigan's 12%.[^45] Set it against your adjusting cost baseline.[^6]",
+    "Write the decision rule before go-live: which outputs a person confirms, who signs off and what the file shows. Texas expects that sign-off, and examiners will ask for the record.[^4][^53]"
   ],
   "watchOuts": [
-    "It goes wrong in biased scores, bad rules repeated on every claim, missed state deadlines, adjuster rework, vendor black boxes and a thinner junior pipeline.[^15][^54] Each has a fix below.",
-    "Biased fraud and routing scores. A homeowners' lawsuit alleges an insurer's tools gave Black policyholders' claims more scrutiny; test flag rates by area before go-live and each quarter.[^15][^60]",
-    "One bad rule, repeated on every claim, can become a general business practice under unfair-claims law.[^3][^52] Have compliance review each automated rule before it runs.",
-    "Missed state deadlines. California's 2026 wildfire-claims exam cited missed 15-, 40- and 30-day clocks; have the tool open a deadline task on day one.[^54][^37]",
+    "It goes wrong in biased scores, bad rules repeated on every claim, missed state deadlines, adjuster rework, vendor black boxes and a thinner junior pipeline.[^15][^52] Each has a fix below.",
+    "Biased fraud and routing scores. A homeowners' lawsuit alleges an insurer's tools gave Black policyholders' claims more scrutiny; test flag rates by area before go-live and each quarter.[^15][^58]",
+    "One bad rule, repeated on every claim, can become a general business practice under unfair-claims law.[^3][^50] Have compliance review each automated rule before it runs.",
+    "Missed state deadlines. California's 2026 wildfire-claims exam cited missed 15-, 40- and 30-day clocks; have the tool open a deadline task on day one.[^52][^35]",
     "Adjusters fixing the AI instead of being helped by it: one adjuster describes 15 to 20 minutes correcting AI mistakes.[^21] Show the source page for every fact the tool pulls, and track rework time.",
-    "Vendor black boxes: you answer for vendor AI, and in a health case a court ordered an insurer to show how its tool worked.[^11][^61] Put audit and testing rights in the contract.",
+    "Vendor black boxes: you answer for vendor AI, and in a health case a court ordered an insurer to show how its tool worked.[^11][^59] Put audit and testing rights in the contract.",
     "A thinner talent pipeline: junior adjuster postings are down about half since early 2024[^21], and 25% of adjusters may retire by 2027 (TPA report).[^17] Keep juniors on AI-checked files so they still learn."
   ],
   "faq": [
@@ -448,24 +441,24 @@
     },
     {
       "q": "Can an insurer deny a P&C claim using AI alone?",
-      "a": "No P&C state law bans it outright yet; Florida's attempt died in March 2026.[^39][^59] Denials still need a reasonable investigation and a stated reason, and Texas expects a person to agree first.[^3][^4]"
+      "a": "No P&C state law bans it outright yet; Florida's attempt died in March 2026.[^37][^57] Denials still need a reasonable investigation and a stated reason, and Texas expects a person to agree first.[^3][^4]"
     },
     {
       "q": "Does the AI bulletin reach a TPA or MGA handling claims for a carrier?",
-      "a": "Indirectly: it is addressed to insurers, but they stay responsible for AI from outside firms, so expect questions in your contracts and audits.[^11][^62]"
+      "a": "Indirectly: it is addressed to insurers, but they stay responsible for AI from outside firms, so expect questions in your contracts and audits.[^11][^60]"
     },
     {
       "q": "Do the same rules apply to health insurance claims?",
-      "a": "No, because health claims run on medical-necessity rules, and California bars AI as the sole basis for those denials.[^58][^9] Medicare Advantage decisions must rest on each patient's circumstances.[^10]"
+      "a": "No, because health claims run on medical-necessity rules, and California bars AI as the sole basis for those denials.[^56][^9] Medicare Advantage decisions must rest on each patient's circumstances.[^10]"
     }
   ],
   "buyVsBuild": {
-    "buy": "Most claims teams should buy if they have no data team, a common core claims system and standard work like reports and photos.[^63] Purchased AI tools succeed about 67% of the time[^64], twice the rate of internal builds.[^65]",
-    "build": "Build, or configure heavily, when your own claims history is the edge or you must show a regulator every rule.[^11] Either way, 45% of senior insurance executives rank access to enough quality data among their top three barriers, so clean the claim data first.[^34] Only 24% of insurance leaders are very confident they'd pass an AI governance review in 90 days.[^66]"
+    "buy": "Most claims teams should buy if they have no data team, a common core claims system and standard work like reports and photos.[^61] Purchased AI tools succeed about 67% of the time[^62], twice the rate of internal builds.[^63]",
+    "build": "Build, or configure heavily, when your own claims history is the edge or you must show a regulator every rule.[^11] Either way, 45% of senior insurance executives rank access to enough quality data among their top three barriers, so clean the claim data first.[^32] Only 24% of insurance leaders are very confident they'd pass an AI governance review in 90 days.[^64]"
   },
   "pickElse": [
-    "When your claims are mostly simple auto physical damage: a photo-estimating network such as CCC, Tractable or Snapsheet already does this job.[^7][^26]",
-    "The problem is talking to claimants, not reading files: a texting platform such as Hi Marley may fix more.[^24][^7]",
+    "When your claims are mostly simple auto physical damage: a photo-estimating network such as CCC, Tractable or Snapsheet already does this job.[^7][^24]",
+    "The problem is talking to claimants, not reading files: fix claimant messaging workflows inside your core claims system first.[^7]",
     "Your core claims system is the bottleneck: upgrade or replace it first, such as Guidewire, Duck Creek or Five Sigma.[^7] AI on a system nobody trusts adds rework.",
     "Low volume across varied lines: rules in your current system plus a weekly report on state deadlines may cost less than AI.[^13][^23]"
   ],
@@ -509,7 +502,7 @@
     },
     {
       "num": "15.3 days",
-      "label": "Auto repair cycle time, keys to keys, in the 2026 study, 10 days shorter than Q1 2024.[^29]",
+      "label": "Auto repair cycle time, keys to keys, in the 2026 study, 10 days shorter than Q1 2024.[^27]",
       "source": "J.D. Power, Oct 2026"
     },
     {
@@ -633,16 +626,6 @@
       "name": "Texas Insurance Code, Chapter 542 (prompt payment of claims)",
       "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.542.htm",
       "what": "542.055: acknowledge in 15 days; 542.056: accept or reject in 15 business days of all items, 45 more days with notice; 542.057: pay in 5 business days."
-    },
-    {
-      "name": "AWS Marketplace, Hi Marley listing (read 26 Nov 2026)",
-      "url": "https://aws.amazon.com/marketplace/pp/prodview-tdxtqhwhbviik",
-      "what": "No list price; sold by private offer priced per user."
-    },
-    {
-      "name": "Five Sigma homepage (vendor claims, read 26 Nov 2026)",
-      "url": "https://fivesigmalabs.com/",
-      "what": "Vendor claims: 33% higher adjuster productivity and 70% fewer errors; its Clive agents run on any claims system. No price shown."
     },
     {
       "name": "CCC Intelligent Solutions, definitive agreement to be acquired (15 Oct 2026)",
@@ -900,11 +883,11 @@
     "by": "padding cleanup (flagged footnotes only, not a full source-claim check)",
     "checked": 3,
     "fixed": [
-      "2026-11-28 padding cleanup, tables[2].intro: moved [^27][^28] (vendor cases) off 65% to the vendors-measured clause they illustrate",
-      "2026-11-28 padding cleanup, howToTest[7]: moved [^1] (BLS OOH adjusters) off 12% to the adjuster-cost clause",
-      "2026-11-28 padding cleanup, watchOuts[6]: moved [^21] (Insurance Business) off 25% to the postings-down-half clause it states",
-      "Independent check 28 Nov: source [^64] (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%",
-      "Independent check 28 Nov: buyVsBuild.buy: said internal builds succeed \"a third as often\" (Fortune's misreading); now 67% on Fortune [^64] and \"twice\" on MIT [^65], whose report has ~67% vs ~33%"
+      "2026-11-28 padding cleanup, tables[2].intro: moved fn-27fn-28 (vendor cases) off 65% to the vendors-measured clause they illustrate",
+      "2026-11-28 padding cleanup, howToTest[7]: moved fn-1 (BLS OOH adjusters) off 12% to the adjuster-cost clause",
+      "2026-11-28 padding cleanup, watchOuts[6]: moved fn-21 (Insurance Business) off 25% to the postings-down-half clause it states",
+      "Independent check 28 Nov: source fn-64 (Fortune on MIT NANDA) set to the canonical Fortune note (src/lib/canonical-sources.mjs), read 28 Nov 2026: it backs the 67% and its headline figures; MIT carries the ratio. The old note said internal builds succeed \"a third as often\", which contradicts MIT's ~67% vs ~33%",
+      "Independent check 28 Nov: buyVsBuild.buy: said internal builds succeed \"a third as often\" (Fortune's misreading); now 67% on Fortune fn-64 and \"twice\" on MIT fn-65, whose report has ~67% vs ~33%"
     ]
   }
 }
