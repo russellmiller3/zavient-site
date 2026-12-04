@@ -1,0 +1,459 @@
+{
+  "id": "q016-automating-family-office-fund-pdf-and-k-1-",
+  "query": "automating family office fund pdf and k-1 extraction with ai",
+  "surface": "chatgpt",
+  "fetched_at": "2026-12-04T22:30:12.151602+00:00",
+  "cost_usd": 0.0028,
+  "payload": {
+    "output": {
+      "answer": "Automating Family Office Fund PDFs and K-1 Extraction with AI\n\nA family office can use AI to automate the collection, reading, extraction, validation, and organization of investment documents\u2014including:\n\nSchedule K-1 (Form 1065, 1120-S, and 1041).\nPrivate equity fund statements.\nHedge fund statements.\nVenture capital capital account statements.\nCapital calls and distribution notices.\nQuarterly and annual investor reports.\nPartnership tax packages.\nAlternative investment tax documents.\nNAV statements and investor capital account reports.\n\nThe goal is to build an AI-powered investment document processing system that turns unstructured PDFs into structured, searchable financial data that can feed the family office's accounting, tax, and investment reporting systems.\n\n1. What the automated workflow should look like\n\nI would structure the system as follows:\n\nDOCUMENT COLLECTION\n|\nEmail / SharePoint /\nBox / Investor Portals\n|\nv\nAI DOCUMENT INTAKE\n|\nIdentify document type\nIdentify fund and entity\nIdentify tax year\nIdentify investor\n|\nv\nAI DOCUMENT EXTRACTION\n|\nOCR + LLM + Financial\nData Extraction\n|\nv\nSTRUCTURED DATA\n|\nFund Name\nInvestment Entity\nTax Year\nEIN\nOrdinary Business Income\nInterest Income\nDividend Income\nCapital Gains\nSection 1231 Gains\nForeign Tax Credits\nDistributions\nCapital Contributions\n|\nv\nVALIDATION & RECONCILIATION\n|\nCompare against prior years\nCheck mathematical totals\nIdentify missing K-1s\nFlag unusual amounts\n|\nv\nCENTRAL DATABASE\n|\nDashboard / Excel / API\nTax Software / Accounting\n\nThe most important design principle is that AI should extract and organize the information, while deterministic rules validate financial figures.\n\n2. What information should AI extract?\n\nI would establish a standardized data dictionary covering five categories.\n\nA. K-1 tax information\n\nCategory\nFields to extract\nIdentification\nFund name, partnership name, EIN\nOwnership\nPartner name, ownership percentage\nTax year\nTax year, amended K-1 indicator\nOrdinary income\nBox 1\nRental income\nBoxes 2 and 3\nInterest\nBox 5\nDividends\nBoxes 6a and 6b\nCapital gains\nBoxes 8 and 9a\u20139c\nSection 1231\nBox 10\nOther income\nBox 11\nDeductions\nBoxes 12\u201313\nCredits\nBox 15\nForeign activity\nBoxes 16\u201321\nTax attributes\nQBI, Section 199A, UBTI, passive activity details\n\nImportantly, don't limit extraction to the numbered K-1 boxes. The supplemental footnotes often contain information that is just as important for tax reporting.\n\nB. Private fund financial information\n\nExtract:\n\nBeginning NAV.\nEnding NAV.\nContributions.\nDistributions.\nRealized gains and losses.\nUnrealized gains and losses.\nManagement fees.\nCarried interest.\nFund expenses.\nCommitment.\nUnfunded commitment.\nIRR and multiples, when provided.\n\nC. Capital call notices\n\nExtract:\n\nFund name.\nInvestor entity.\nCapital call date.\nPayment due date.\nCapital call amount.\nInvestment allocation.\nManagement fee allocation.\nExpense allocation.\nWire instructions.\n\nD. Distribution notices\n\nExtract:\n\nGross distribution.\nReturn of capital.\nRealized gain.\nIncome distribution.\nWithholding.\nNet proceeds.\nRemaining commitment.\n\nE. Document management information\n\nEvery document should also be tagged with:\n\nFamily member or beneficial owner.\nTrust or investment entity.\nFund.\nGP or investment manager.\nTax year or reporting period.\nDocument type.\nReceipt date.\nVersion.\nProcessing status.\n\nThis is essential because the same family office may have dozens of entities investing in hundreds of funds.\n\n3. AI platforms worth evaluating\n\nThere are two approaches: purchase an existing extraction solution or build a proprietary document processing platform.\n\nOption 1: Specialized K-1 extraction\n\nPlatform\nBest use\nAdditive\nComplex K-1s, K-3s, footnotes and tax workpapers\nLido\nK-1s, PCAPs and alternative investment statements\nKPMG Tax Data Reader\nEnterprise K-1 extraction workflows\n\nMy first two products to evaluate would be:\n\nAdditive \u2014 Particularly interesting for family offices because it supports K-1s, K-3s, supplemental disclosures and API integration.\nLido \u2014 Worth evaluating for extracting both tax and investment accounting data from different fund administrators.\n\nOption 2: Build a proprietary AI extraction system\n\nFor a family office that wants control over its data and workflows, I would consider:\n\nComponent\nTechnology\nDocument storage\nSharePoint, Box or AWS S3\nDocument intake\nOutlook / Microsoft Power Automate\nOCR\nAzure Document Intelligence\nAI extraction\nLLM with structured JSON output\nValidation\nPython / SQL\nDatabase\nPostgreSQL or Azure SQL\nDashboard\nPower BI\nIntegration\nAPIs / Excel\n\nUseful documentation:\n\nAzure Document Intelligence\nAmazon Textract\n\nAzure has particular appeal for mixed document processing because it supports document classification, custom extraction models, and structured field extraction.\n\n4. The most valuable feature: Cross-document reconciliation\n\nThis is where AI can deliver substantially more value than basic OCR.\n\nImagine receiving:\n\nA K-1 from a private equity fund.\nA capital account statement from the fund administrator.\nA quarterly investment statement.\nA capital distribution notice.\n\nAI should recognize that all four documents relate to the same investment and compare their information.\n\nFor example:\n\nData point\nK-1\nCapital statement\nFund income\n$125,000\n$125,000\nDistributions\n$200,000\n$200,000\nEnding capital\n$1,450,000\n$1,450,000\n\nThe system should flag discrepancies rather than silently accepting conflicting information.\n\nOther useful automated checks:\n\nDetect duplicate K-1s.\nIdentify amended K-1s that supersede originals.\nIdentify missing K-1s by fund and entity.\nCompare current-year information with prior years.\nIdentify unexpected changes in tax allocations.\nCompare capital calls against actual cash transactions.\nIdentify investments with missing quarterly statements.\n\n5. What the family office dashboard could look like\n\nI would build five primary dashboard views.\n\n1. Document management\n\nDocuments received.\nDocuments awaiting processing.\nDocuments requiring review.\nMissing tax documents.\nDocuments by investment manager.\n\n2. K-1 tax summary\n\nTotal ordinary business income.\nInterest income.\nDividend income.\nShort-term and long-term capital gains.\nForeign income and credits.\nUBTI.\nIncome by family member and legal entity.\n\n3. Investment reporting\n\nNAV by fund.\nCapital contributions.\nDistributions.\nRealized and unrealized gains.\nUnfunded commitments.\n\n4. Exception management\n\nExtraction errors.\nMissing information.\nConflicting financial information.\nUnusual year-over-year changes.\nAmended documents.\n\n5. Family-level consolidated reporting\n\nA consolidated view showing the tax and investment activity across all trusts, LLCs, partnerships, and individual family members.\n\n6. Security and controls\n\nThis is particularly important for a family office.\n\nI would require:\n\nEncryption at rest and in transit.\nRole-based access by family entity.\nMulti-factor authentication.\nAudit logs showing who uploaded, reviewed, and changed information.\nDocument-level permissions.\nSecure retention and deletion policies.\nContractual restrictions on using confidential documents to train external AI models.\nHuman approval before extracted information enters official tax or accounting records.\n\nEvery extracted number should retain a reference to its original document, page, and location on the page.\n\nAI-extracted data should not automatically become tax-return-ready data without appropriate review.\n\n7. My recommended implementation plan\n\nI would implement this in three phases.\n\nPhase\nScope\nDeliverable\nPhase 1\nK-1 PDF extraction\nStructured K-1 database and Excel exports\nPhase 2\nFund statements, capital calls and distributions\nConsolidated investment document database\nPhase 3\nReconciliation, dashboards and integrations\nAutomated family office reporting platform\n\nStart with 50\u2013100 historical K-1s from different fund administrators. Test extraction accuracy on actual documents, especially footnotes, state schedules, K-3s, and amended filings.\n\nMeasure:\n\nField-level accuracy.\nFootnote extraction accuracy.\nPercentage requiring manual review.\nProcessing time per document.\nCost per document.\nReconciliation exception rate.\n\nDo not rely solely on vendor-reported accuracy claims.\n\n8. A few questions to determine the best solution\n\nThere are three substantially different ways to approach this, and the right architecture depends on the family office's needs.\n\n1. What is the primary objective?\n\nA. Extract K-1 information into Excel.\nB. Extract all fund PDFs, including K-1s, capital statements, capital calls, and distributions.\nC. Build a comprehensive AI-powered family office document and investment reporting platform.\n\n2. Approximately how many documents are processed annually?\n\nUnder 500\n500\u20132,500\n2,500\u201310,000\nMore than 10,000\n\n3. What systems are currently being used?\n\nExcel\nSharePoint / OneDrive\nBox\nAddepar\nArchway / Eton Solutions\nFundCount\nOther accounting or family office software\n\nMy recommendation: If the objective is B or C, I would lean toward building a centralized AI document extraction and reconciliation layer rather than purchasing a standalone K-1 OCR product. That would let you process virtually every type of investment PDF, not just tax forms, and consolidate the information across all family investment entities.",
+      "markdown": "# Automating Family Office Fund PDFs and K-1 Extraction with AI\n\nA family office can use AI to automate the collection, reading, extraction, validation, and organization of investment documents\u2014including:\n\n- Schedule K-1 (Form 1065, 1120-S, and 1041).\n- Private equity fund statements.\n- Hedge fund statements.\n- Venture capital capital account statements.\n- Capital calls and distribution notices.\n- Quarterly and annual investor reports.\n- Partnership tax packages.\n- Alternative investment tax documents.\n- NAV statements and investor capital account reports.\n\nThe goal is to build an **AI-powered investment document processing system** that turns unstructured PDFs into structured, searchable financial data that can feed the family office's accounting, tax, and investment reporting systems.\n\n## 1. What the automated workflow should look like\n\nI would structure the system as follows:\n\n```text\n       DOCUMENT COLLECTION\n                |\n       Email / SharePoint /\n       Box / Investor Portals\n                |\n                v\n        AI DOCUMENT INTAKE\n                |\n       Identify document type\n       Identify fund and entity\n       Identify tax year\n       Identify investor\n                |\n                v\n       AI DOCUMENT EXTRACTION\n                |\n       OCR + LLM + Financial\n       Data Extraction\n                |\n                v\n       STRUCTURED DATA\n                |\n       Fund Name\n       Investment Entity\n       Tax Year\n       EIN\n       Ordinary Business Income\n       Interest Income\n       Dividend Income\n       Capital Gains\n       Section 1231 Gains\n       Foreign Tax Credits\n       Distributions\n       Capital Contributions\n                |\n                v\n       VALIDATION & RECONCILIATION\n                |\n       Compare against prior years\n       Check mathematical totals\n       Identify missing K-1s\n       Flag unusual amounts\n                |\n                v\n       CENTRAL DATABASE\n                |\n       Dashboard / Excel / API\n       Tax Software / Accounting\n```\n\nThe most important design principle is that AI should extract and organize the information, while deterministic rules validate financial figures.\n\n## 2. What information should AI extract?\n\nI would establish a standardized data dictionary covering five categories.\n\n### A. K-1 tax information\n\n| Category | Fields to extract |\n|---|---|\n| Identification | Fund name, partnership name, EIN |\n| Ownership | Partner name, ownership percentage |\n| Tax year | Tax year, amended K-1 indicator |\n| Ordinary income | Box 1 |\n| Rental income | Boxes 2 and 3 |\n| Interest | Box 5 |\n| Dividends | Boxes 6a and 6b |\n| Capital gains | Boxes 8 and 9a\u20139c |\n| Section 1231 | Box 10 |\n| Other income | Box 11 |\n| Deductions | Boxes 12\u201313 |\n| Credits | Box 15 |\n| Foreign activity | Boxes 16\u201321 |\n| Tax attributes | QBI, Section 199A, UBTI, passive activity details |\n\nImportantly, don't limit extraction to the numbered K-1 boxes. The supplemental footnotes often contain information that is just as important for tax reporting.\n\n### B. Private fund financial information\n\nExtract:\n\n- Beginning NAV.\n- Ending NAV.\n- Contributions.\n- Distributions.\n- Realized gains and losses.\n- Unrealized gains and losses.\n- Management fees.\n- Carried interest.\n- Fund expenses.\n- Commitment.\n- Unfunded commitment.\n- IRR and multiples, when provided.\n\n### C. Capital call notices\n\nExtract:\n\n- Fund name.\n- Investor entity.\n- Capital call date.\n- Payment due date.\n- Capital call amount.\n- Investment allocation.\n- Management fee allocation.\n- Expense allocation.\n- Wire instructions.\n\n### D. Distribution notices\n\nExtract:\n\n- Gross distribution.\n- Return of capital.\n- Realized gain.\n- Income distribution.\n- Withholding.\n- Net proceeds.\n- Remaining commitment.\n\n### E. Document management information\n\nEvery document should also be tagged with:\n\n- Family member or beneficial owner.\n- Trust or investment entity.\n- Fund.\n- GP or investment manager.\n- Tax year or reporting period.\n- Document type.\n- Receipt date.\n- Version.\n- Processing status.\n\nThis is essential because the same family office may have dozens of entities investing in hundreds of funds.\n\n## 3. AI platforms worth evaluating\n\nThere are two approaches: purchase an existing extraction solution or build a proprietary document processing platform.\n\n### Option 1: Specialized K-1 extraction\n\n| Platform | Best use |\n|---|---|\n| Additive | Complex K-1s, K-3s, footnotes and tax workpapers |\n| Lido | K-1s, PCAPs and alternative investment statements |\n| KPMG Tax Data Reader | Enterprise K-1 extraction workflows |\n\nMy first two products to evaluate would be:\n\n- [Additive](https://www.additive.ai/?utm_source=chatgpt.com) \u2014 Particularly interesting for family offices because it supports K-1s, K-3s, supplemental disclosures and API integration.\n- [Lido](https://www.lido.app/documents/k1-tax-software?utm_source=chatgpt.com) \u2014 Worth evaluating for extracting both tax and investment accounting data from different fund administrators.\n\n### Option 2: Build a proprietary AI extraction system\n\nFor a family office that wants control over its data and workflows, I would consider:\n\n| Component | Technology |\n|---|---|\n| Document storage | SharePoint, Box or AWS S3 |\n| Document intake | Outlook / Microsoft Power Automate |\n| OCR | Azure Document Intelligence |\n| AI extraction | LLM with structured JSON output |\n| Validation | Python / SQL |\n| Database | PostgreSQL or Azure SQL |\n| Dashboard | Power BI |\n| Integration | APIs / Excel |\n\nUseful documentation:\n- [Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0&utm_source=chatgpt.com)\n- [Amazon Textract](https://docs.aws.amazon.com/textract/latest/dg/?utm_source=chatgpt.com)\n\nAzure has particular appeal for mixed document processing because it supports document classification, custom extraction models, and structured field extraction.\n\n## 4. The most valuable feature: Cross-document reconciliation\n\nThis is where AI can deliver substantially more value than basic OCR.\n\nImagine receiving:\n- A K-1 from a private equity fund.\n- A capital account statement from the fund administrator.\n- A quarterly investment statement.\n- A capital distribution notice.\n\nAI should recognize that all four documents relate to the same investment and compare their information.\n\nFor example:\n\n| Data point | K-1 | Capital statement |\n|---|---:|---:|\n| Fund income | $125,000 | $125,000 |\n| Distributions | $200,000 | $200,000 |\n| Ending capital | $1,450,000 | $1,450,000 |\n\nThe system should flag discrepancies rather than silently accepting conflicting information.\n\nOther useful automated checks:\n\n- Detect duplicate K-1s.\n- Identify amended K-1s that supersede originals.\n- Identify missing K-1s by fund and entity.\n- Compare current-year information with prior years.\n- Identify unexpected changes in tax allocations.\n- Compare capital calls against actual cash transactions.\n- Identify investments with missing quarterly statements.\n\n## 5. What the family office dashboard could look like\n\nI would build five primary dashboard views.\n\n**1. Document management**\n- Documents received.\n- Documents awaiting processing.\n- Documents requiring review.\n- Missing tax documents.\n- Documents by investment manager.\n\n**2. K-1 tax summary**\n- Total ordinary business income.\n- Interest income.\n- Dividend income.\n- Short-term and long-term capital gains.\n- Foreign income and credits.\n- UBTI.\n- Income by family member and legal entity.\n\n**3. Investment reporting**\n- NAV by fund.\n- Capital contributions.\n- Distributions.\n- Realized and unrealized gains.\n- Unfunded commitments.\n\n**4. Exception management**\n- Extraction errors.\n- Missing information.\n- Conflicting financial information.\n- Unusual year-over-year changes.\n- Amended documents.\n\n**5. Family-level consolidated reporting**\n\nA consolidated view showing the tax and investment activity across all trusts, LLCs, partnerships, and individual family members.\n\n## 6. Security and controls\n\nThis is particularly important for a family office.\n\nI would require:\n\n- Encryption at rest and in transit.\n- Role-based access by family entity.\n- Multi-factor authentication.\n- Audit logs showing who uploaded, reviewed, and changed information.\n- Document-level permissions.\n- Secure retention and deletion policies.\n- Contractual restrictions on using confidential documents to train external AI models.\n- Human approval before extracted information enters official tax or accounting records.\n\nEvery extracted number should retain a reference to its original document, page, and location on the page.\n\nAI-extracted data should not automatically become tax-return-ready data without appropriate review.\n\n## 7. My recommended implementation plan\n\nI would implement this in three phases.\n\n| Phase | Scope | Deliverable |\n|---|---|---|\n| Phase 1 | K-1 PDF extraction | Structured K-1 database and Excel exports |\n| Phase 2 | Fund statements, capital calls and distributions | Consolidated investment document database |\n| Phase 3 | Reconciliation, dashboards and integrations | Automated family office reporting platform |\n\nStart with 50\u2013100 historical K-1s from different fund administrators. Test extraction accuracy on actual documents, especially footnotes, state schedules, K-3s, and amended filings.\n\nMeasure:\n- Field-level accuracy.\n- Footnote extraction accuracy.\n- Percentage requiring manual review.\n- Processing time per document.\n- Cost per document.\n- Reconciliation exception rate.\n\nDo not rely solely on vendor-reported accuracy claims.\n\n---\n\n# 8. A few questions to determine the best solution\n\nThere are three substantially different ways to approach this, and the right architecture depends on the family office's needs.\n\n**1. What is the primary objective?**\n- A. Extract K-1 information into Excel.\n- B. Extract all fund PDFs, including K-1s, capital statements, capital calls, and distributions.\n- C. Build a comprehensive AI-powered family office document and investment reporting platform.\n\n**2. Approximately how many documents are processed annually?**\n- Under 500\n- 500\u20132,500\n- 2,500\u201310,000\n- More than 10,000\n\n**3. What systems are currently being used?**\n- Excel\n- SharePoint / OneDrive\n- Box\n- Addepar\n- Archway / Eton Solutions\n- FundCount\n- Other accounting or family office software\n\n**My recommendation:** If the objective is B or C, I would lean toward building a centralized AI document extraction and reconciliation layer rather than purchasing a standalone K-1 OCR product. That would let you process virtually every type of investment PDF, not just tax forms, and consolidate the information across all family investment entities.",
+      "sources": [
+        {
+          "position": 1,
+          "label": "Lido | Automate K1 Data Extraction",
+          "url": "https://www.lido.app/documents/k1-tax-software",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "label": "Additive - From K-1 PDF to Excel in minutes",
+          "url": "https://www.additive.ai/",
+          "footnote": false
+        },
+        {
+          "position": 3,
+          "label": "What is Amazon Textract? - Amazon Textract",
+          "url": "https://docs.aws.amazon.com/textract/latest/dg/",
+          "footnote": false
+        },
+        {
+          "position": 4,
+          "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0",
+          "footnote": false
+        },
+        {
+          "position": 5,
+          "label": "Amazon Textract Documentation",
+          "url": "https://aws.amazon.com/documentation-overview/textract/",
+          "footnote": true
+        },
+        {
+          "position": 6,
+          "label": "Azure Document Intelligence (now part of Azure Content Understanding in Foundry Tools) | Microsoft Azure",
+          "url": "https://azure.microsoft.com/en-us/products/ai-foundry/tools/document-intelligence?msockid=3c4890d8526369573e51866953436832",
+          "footnote": true
+        },
+        {
+          "position": 7,
+          "label": "Amazon Textract Core - Amazon Textract",
+          "url": "https://docs.aws.amazon.com/textract/latest/dg/amazon-textract-core.html",
+          "footnote": true
+        },
+        {
+          "position": 8,
+          "label": "Amazon Textract document processing skill - Amazon Textract",
+          "url": "https://docs.aws.amazon.com/textract/latest/dg/textract-document-processing-skill.html",
+          "footnote": true
+        },
+        {
+          "position": 9,
+          "label": "Kledge | AI-Powered K-1 & PFIC Tax Automation for Fund Administrators",
+          "url": "https://kledge.tech/",
+          "footnote": true
+        },
+        {
+          "position": 10,
+          "label": "Tax Data Reader",
+          "url": "https://kpmg.com/us/en/capabilities-services/tax-services/tax-technology-and-innovation/tax-reimagined/ignition-tax/data-analytics/tax-data-reader.html",
+          "footnote": true
+        },
+        {
+          "position": 11,
+          "label": "Azure Content Understanding in Foundry Tools Document Overview - Foundry Tools | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview",
+          "footnote": true
+        },
+        {
+          "position": 12,
+          "label": "Choose the best Document Intelligence model for your applications and workflows. - Foundry Tools | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/choose-model-feature?preserve-view=true&view=doc-intel-3.1.0",
+          "footnote": true
+        },
+        {
+          "position": 13,
+          "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?preserve-view=true&view=doc-intel-4.0.0",
+          "footnote": true
+        },
+        {
+          "position": 14,
+          "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?tabs=v3-0&view=doc-intel-3.0.0",
+          "footnote": true
+        },
+        {
+          "position": 15,
+          "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-3.1.0",
+          "footnote": true
+        },
+        {
+          "position": 16,
+          "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/applied-ai-services/form-recognizer/overview",
+          "footnote": true
+        },
+        {
+          "position": 17,
+          "label": "K-1 processing software | Additive\u00a0 | Thomson Reuters",
+          "url": "https://tax.thomsonreuters.com/en/products/additive",
+          "footnote": true
+        },
+        {
+          "position": 18,
+          "label": "Thomson Reuters",
+          "url": "https://taxprof.thomsonreuters.com/power-of-sureprep",
+          "footnote": true
+        },
+        {
+          "position": 19,
+          "label": "K-1 OCR: Extract Data from Schedule K-1 Tax Forms with AI | K1OCR.com",
+          "url": "https://www.k1ocr.com/",
+          "footnote": true
+        },
+        {
+          "position": 20,
+          "label": "Best AI Document Ingestion Tools for Family Offices | MYFO",
+          "url": "https://www.myfotech.com/insights/best-ai-document-ingestion-tools-for-family-offices",
+          "footnote": true
+        }
+      ]
+    },
+    "raw": {
+      "success": true,
+      "result": {
+        "model": null,
+        "text": "Automating Family Office Fund PDFs and K-1 Extraction with AI\n\nA family office can use AI to automate the collection, reading, extraction, validation, and organization of investment documents\u2014including:\n\nSchedule K-1 (Form 1065, 1120-S, and 1041).\nPrivate equity fund statements.\nHedge fund statements.\nVenture capital capital account statements.\nCapital calls and distribution notices.\nQuarterly and annual investor reports.\nPartnership tax packages.\nAlternative investment tax documents.\nNAV statements and investor capital account reports.\n\nThe goal is to build an AI-powered investment document processing system that turns unstructured PDFs into structured, searchable financial data that can feed the family office's accounting, tax, and investment reporting systems.\n\n1. What the automated workflow should look like\n\nI would structure the system as follows:\n\nDOCUMENT COLLECTION\n|\nEmail / SharePoint /\nBox / Investor Portals\n|\nv\nAI DOCUMENT INTAKE\n|\nIdentify document type\nIdentify fund and entity\nIdentify tax year\nIdentify investor\n|\nv\nAI DOCUMENT EXTRACTION\n|\nOCR + LLM + Financial\nData Extraction\n|\nv\nSTRUCTURED DATA\n|\nFund Name\nInvestment Entity\nTax Year\nEIN\nOrdinary Business Income\nInterest Income\nDividend Income\nCapital Gains\nSection 1231 Gains\nForeign Tax Credits\nDistributions\nCapital Contributions\n|\nv\nVALIDATION & RECONCILIATION\n|\nCompare against prior years\nCheck mathematical totals\nIdentify missing K-1s\nFlag unusual amounts\n|\nv\nCENTRAL DATABASE\n|\nDashboard / Excel / API\nTax Software / Accounting\n\nThe most important design principle is that AI should extract and organize the information, while deterministic rules validate financial figures.\n\n2. What information should AI extract?\n\nI would establish a standardized data dictionary covering five categories.\n\nA. K-1 tax information\n\nCategory\nFields to extract\nIdentification\nFund name, partnership name, EIN\nOwnership\nPartner name, ownership percentage\nTax year\nTax year, amended K-1 indicator\nOrdinary income\nBox 1\nRental income\nBoxes 2 and 3\nInterest\nBox 5\nDividends\nBoxes 6a and 6b\nCapital gains\nBoxes 8 and 9a\u20139c\nSection 1231\nBox 10\nOther income\nBox 11\nDeductions\nBoxes 12\u201313\nCredits\nBox 15\nForeign activity\nBoxes 16\u201321\nTax attributes\nQBI, Section 199A, UBTI, passive activity details\n\nImportantly, don't limit extraction to the numbered K-1 boxes. The supplemental footnotes often contain information that is just as important for tax reporting.\n\nB. Private fund financial information\n\nExtract:\n\nBeginning NAV.\nEnding NAV.\nContributions.\nDistributions.\nRealized gains and losses.\nUnrealized gains and losses.\nManagement fees.\nCarried interest.\nFund expenses.\nCommitment.\nUnfunded commitment.\nIRR and multiples, when provided.\n\nC. Capital call notices\n\nExtract:\n\nFund name.\nInvestor entity.\nCapital call date.\nPayment due date.\nCapital call amount.\nInvestment allocation.\nManagement fee allocation.\nExpense allocation.\nWire instructions.\n\nD. Distribution notices\n\nExtract:\n\nGross distribution.\nReturn of capital.\nRealized gain.\nIncome distribution.\nWithholding.\nNet proceeds.\nRemaining commitment.\n\nE. Document management information\n\nEvery document should also be tagged with:\n\nFamily member or beneficial owner.\nTrust or investment entity.\nFund.\nGP or investment manager.\nTax year or reporting period.\nDocument type.\nReceipt date.\nVersion.\nProcessing status.\n\nThis is essential because the same family office may have dozens of entities investing in hundreds of funds.\n\n3. AI platforms worth evaluating\n\nThere are two approaches: purchase an existing extraction solution or build a proprietary document processing platform.\n\nOption 1: Specialized K-1 extraction\n\nPlatform\nBest use\nAdditive\nComplex K-1s, K-3s, footnotes and tax workpapers\nLido\nK-1s, PCAPs and alternative investment statements\nKPMG Tax Data Reader\nEnterprise K-1 extraction workflows\n\nMy first two products to evaluate would be:\n\nAdditive \u2014 Particularly interesting for family offices because it supports K-1s, K-3s, supplemental disclosures and API integration.\nLido \u2014 Worth evaluating for extracting both tax and investment accounting data from different fund administrators.\n\nOption 2: Build a proprietary AI extraction system\n\nFor a family office that wants control over its data and workflows, I would consider:\n\nComponent\nTechnology\nDocument storage\nSharePoint, Box or AWS S3\nDocument intake\nOutlook / Microsoft Power Automate\nOCR\nAzure Document Intelligence\nAI extraction\nLLM with structured JSON output\nValidation\nPython / SQL\nDatabase\nPostgreSQL or Azure SQL\nDashboard\nPower BI\nIntegration\nAPIs / Excel\n\nUseful documentation:\n\nAzure Document Intelligence\nAmazon Textract\n\nAzure has particular appeal for mixed document processing because it supports document classification, custom extraction models, and structured field extraction.\n\n4. The most valuable feature: Cross-document reconciliation\n\nThis is where AI can deliver substantially more value than basic OCR.\n\nImagine receiving:\n\nA K-1 from a private equity fund.\nA capital account statement from the fund administrator.\nA quarterly investment statement.\nA capital distribution notice.\n\nAI should recognize that all four documents relate to the same investment and compare their information.\n\nFor example:\n\nData point\nK-1\nCapital statement\nFund income\n$125,000\n$125,000\nDistributions\n$200,000\n$200,000\nEnding capital\n$1,450,000\n$1,450,000\n\nThe system should flag discrepancies rather than silently accepting conflicting information.\n\nOther useful automated checks:\n\nDetect duplicate K-1s.\nIdentify amended K-1s that supersede originals.\nIdentify missing K-1s by fund and entity.\nCompare current-year information with prior years.\nIdentify unexpected changes in tax allocations.\nCompare capital calls against actual cash transactions.\nIdentify investments with missing quarterly statements.\n\n5. What the family office dashboard could look like\n\nI would build five primary dashboard views.\n\n1. Document management\n\nDocuments received.\nDocuments awaiting processing.\nDocuments requiring review.\nMissing tax documents.\nDocuments by investment manager.\n\n2. K-1 tax summary\n\nTotal ordinary business income.\nInterest income.\nDividend income.\nShort-term and long-term capital gains.\nForeign income and credits.\nUBTI.\nIncome by family member and legal entity.\n\n3. Investment reporting\n\nNAV by fund.\nCapital contributions.\nDistributions.\nRealized and unrealized gains.\nUnfunded commitments.\n\n4. Exception management\n\nExtraction errors.\nMissing information.\nConflicting financial information.\nUnusual year-over-year changes.\nAmended documents.\n\n5. Family-level consolidated reporting\n\nA consolidated view showing the tax and investment activity across all trusts, LLCs, partnerships, and individual family members.\n\n6. Security and controls\n\nThis is particularly important for a family office.\n\nI would require:\n\nEncryption at rest and in transit.\nRole-based access by family entity.\nMulti-factor authentication.\nAudit logs showing who uploaded, reviewed, and changed information.\nDocument-level permissions.\nSecure retention and deletion policies.\nContractual restrictions on using confidential documents to train external AI models.\nHuman approval before extracted information enters official tax or accounting records.\n\nEvery extracted number should retain a reference to its original document, page, and location on the page.\n\nAI-extracted data should not automatically become tax-return-ready data without appropriate review.\n\n7. My recommended implementation plan\n\nI would implement this in three phases.\n\nPhase\nScope\nDeliverable\nPhase 1\nK-1 PDF extraction\nStructured K-1 database and Excel exports\nPhase 2\nFund statements, capital calls and distributions\nConsolidated investment document database\nPhase 3\nReconciliation, dashboards and integrations\nAutomated family office reporting platform\n\nStart with 50\u2013100 historical K-1s from different fund administrators. Test extraction accuracy on actual documents, especially footnotes, state schedules, K-3s, and amended filings.\n\nMeasure:\n\nField-level accuracy.\nFootnote extraction accuracy.\nPercentage requiring manual review.\nProcessing time per document.\nCost per document.\nReconciliation exception rate.\n\nDo not rely solely on vendor-reported accuracy claims.\n\n8. A few questions to determine the best solution\n\nThere are three substantially different ways to approach this, and the right architecture depends on the family office's needs.\n\n1. What is the primary objective?\n\nA. Extract K-1 information into Excel.\nB. Extract all fund PDFs, including K-1s, capital statements, capital calls, and distributions.\nC. Build a comprehensive AI-powered family office document and investment reporting platform.\n\n2. Approximately how many documents are processed annually?\n\nUnder 500\n500\u20132,500\n2,500\u201310,000\nMore than 10,000\n\n3. What systems are currently being used?\n\nExcel\nSharePoint / OneDrive\nBox\nAddepar\nArchway / Eton Solutions\nFundCount\nOther accounting or family office software\n\nMy recommendation: If the objective is B or C, I would lean toward building a centralized AI document extraction and reconciliation layer rather than purchasing a standalone K-1 OCR product. That would let you process virtually every type of investment PDF, not just tax forms, and consolidate the information across all family investment entities.",
+        "sources": [
+          {
+            "position": 1,
+            "label": "Lido | Automate K1 Data Extraction",
+            "url": "https://www.lido.app/documents/k1-tax-software",
+            "footnote": false
+          },
+          {
+            "position": 2,
+            "label": "Additive - From K-1 PDF to Excel in minutes",
+            "url": "https://www.additive.ai/",
+            "footnote": false
+          },
+          {
+            "position": 3,
+            "label": "What is Amazon Textract? - Amazon Textract",
+            "url": "https://docs.aws.amazon.com/textract/latest/dg/",
+            "footnote": false
+          },
+          {
+            "position": 4,
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0",
+            "footnote": false
+          },
+          {
+            "position": 5,
+            "label": "Amazon Textract Documentation",
+            "url": "https://aws.amazon.com/documentation-overview/textract/",
+            "footnote": true
+          },
+          {
+            "position": 6,
+            "label": "Azure Document Intelligence (now part of Azure Content Understanding in Foundry Tools) | Microsoft Azure",
+            "url": "https://azure.microsoft.com/en-us/products/ai-foundry/tools/document-intelligence?msockid=3c4890d8526369573e51866953436832",
+            "footnote": true
+          },
+          {
+            "position": 7,
+            "label": "Amazon Textract Core - Amazon Textract",
+            "url": "https://docs.aws.amazon.com/textract/latest/dg/amazon-textract-core.html",
+            "footnote": true
+          },
+          {
+            "position": 8,
+            "label": "Amazon Textract document processing skill - Amazon Textract",
+            "url": "https://docs.aws.amazon.com/textract/latest/dg/textract-document-processing-skill.html",
+            "footnote": true
+          },
+          {
+            "position": 9,
+            "label": "Kledge | AI-Powered K-1 & PFIC Tax Automation for Fund Administrators",
+            "url": "https://kledge.tech/",
+            "footnote": true
+          },
+          {
+            "position": 10,
+            "label": "Tax Data Reader",
+            "url": "https://kpmg.com/us/en/capabilities-services/tax-services/tax-technology-and-innovation/tax-reimagined/ignition-tax/data-analytics/tax-data-reader.html",
+            "footnote": true
+          },
+          {
+            "position": 11,
+            "label": "Azure Content Understanding in Foundry Tools Document Overview - Foundry Tools | Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview",
+            "footnote": true
+          },
+          {
+            "position": 12,
+            "label": "Choose the best Document Intelligence model for your applications and workflows. - Foundry Tools | Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/choose-model-feature?preserve-view=true&view=doc-intel-3.1.0",
+            "footnote": true
+          },
+          {
+            "position": 13,
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?preserve-view=true&view=doc-intel-4.0.0",
+            "footnote": true
+          },
+          {
+            "position": 14,
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?tabs=v3-0&view=doc-intel-3.0.0",
+            "footnote": true
+          },
+          {
+            "position": 15,
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-3.1.0",
+            "footnote": true
+          },
+          {
+            "position": 16,
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/applied-ai-services/form-recognizer/overview",
+            "footnote": true
+          },
+          {
+            "position": 17,
+            "label": "K-1 processing software | Additive\u00a0 | Thomson Reuters",
+            "url": "https://tax.thomsonreuters.com/en/products/additive",
+            "footnote": true
+          },
+          {
+            "position": 18,
+            "label": "Thomson Reuters",
+            "url": "https://taxprof.thomsonreuters.com/power-of-sureprep",
+            "footnote": true
+          },
+          {
+            "position": 19,
+            "label": "K-1 OCR: Extract Data from Schedule K-1 Tax Forms with AI | K1OCR.com",
+            "url": "https://www.k1ocr.com/",
+            "footnote": true
+          },
+          {
+            "position": 20,
+            "label": "Best AI Document Ingestion Tools for Family Offices | MYFO",
+            "url": "https://www.myfotech.com/insights/best-ai-document-ingestion-tools-for-family-offices",
+            "footnote": true
+          }
+        ],
+        "entities": [
+          {
+            "type": "company",
+            "name": "Additive"
+          },
+          {
+            "type": "company",
+            "name": "Lido"
+          },
+          {
+            "type": "company",
+            "name": "KPMG"
+          }
+        ],
+        "map": [],
+        "followUpForm": null,
+        "markdown": "# Automating Family Office Fund PDFs and K-1 Extraction with AI\n\nA family office can use AI to automate the collection, reading, extraction, validation, and organization of investment documents\u2014including:\n\n- Schedule K-1 (Form 1065, 1120-S, and 1041).\n- Private equity fund statements.\n- Hedge fund statements.\n- Venture capital capital account statements.\n- Capital calls and distribution notices.\n- Quarterly and annual investor reports.\n- Partnership tax packages.\n- Alternative investment tax documents.\n- NAV statements and investor capital account reports.\n\nThe goal is to build an **AI-powered investment document processing system** that turns unstructured PDFs into structured, searchable financial data that can feed the family office's accounting, tax, and investment reporting systems.\n\n## 1. What the automated workflow should look like\n\nI would structure the system as follows:\n\n```text\n       DOCUMENT COLLECTION\n                |\n       Email / SharePoint /\n       Box / Investor Portals\n                |\n                v\n        AI DOCUMENT INTAKE\n                |\n       Identify document type\n       Identify fund and entity\n       Identify tax year\n       Identify investor\n                |\n                v\n       AI DOCUMENT EXTRACTION\n                |\n       OCR + LLM + Financial\n       Data Extraction\n                |\n                v\n       STRUCTURED DATA\n                |\n       Fund Name\n       Investment Entity\n       Tax Year\n       EIN\n       Ordinary Business Income\n       Interest Income\n       Dividend Income\n       Capital Gains\n       Section 1231 Gains\n       Foreign Tax Credits\n       Distributions\n       Capital Contributions\n                |\n                v\n       VALIDATION & RECONCILIATION\n                |\n       Compare against prior years\n       Check mathematical totals\n       Identify missing K-1s\n       Flag unusual amounts\n                |\n                v\n       CENTRAL DATABASE\n                |\n       Dashboard / Excel / API\n       Tax Software / Accounting\n```\n\nThe most important design principle is that AI should extract and organize the information, while deterministic rules validate financial figures.\n\n## 2. What information should AI extract?\n\nI would establish a standardized data dictionary covering five categories.\n\n### A. K-1 tax information\n\n| Category | Fields to extract |\n|---|---|\n| Identification | Fund name, partnership name, EIN |\n| Ownership | Partner name, ownership percentage |\n| Tax year | Tax year, amended K-1 indicator |\n| Ordinary income | Box 1 |\n| Rental income | Boxes 2 and 3 |\n| Interest | Box 5 |\n| Dividends | Boxes 6a and 6b |\n| Capital gains | Boxes 8 and 9a\u20139c |\n| Section 1231 | Box 10 |\n| Other income | Box 11 |\n| Deductions | Boxes 12\u201313 |\n| Credits | Box 15 |\n| Foreign activity | Boxes 16\u201321 |\n| Tax attributes | QBI, Section 199A, UBTI, passive activity details |\n\nImportantly, don't limit extraction to the numbered K-1 boxes. The supplemental footnotes often contain information that is just as important for tax reporting.\n\n### B. Private fund financial information\n\nExtract:\n\n- Beginning NAV.\n- Ending NAV.\n- Contributions.\n- Distributions.\n- Realized gains and losses.\n- Unrealized gains and losses.\n- Management fees.\n- Carried interest.\n- Fund expenses.\n- Commitment.\n- Unfunded commitment.\n- IRR and multiples, when provided.\n\n### C. Capital call notices\n\nExtract:\n\n- Fund name.\n- Investor entity.\n- Capital call date.\n- Payment due date.\n- Capital call amount.\n- Investment allocation.\n- Management fee allocation.\n- Expense allocation.\n- Wire instructions.\n\n### D. Distribution notices\n\nExtract:\n\n- Gross distribution.\n- Return of capital.\n- Realized gain.\n- Income distribution.\n- Withholding.\n- Net proceeds.\n- Remaining commitment.\n\n### E. Document management information\n\nEvery document should also be tagged with:\n\n- Family member or beneficial owner.\n- Trust or investment entity.\n- Fund.\n- GP or investment manager.\n- Tax year or reporting period.\n- Document type.\n- Receipt date.\n- Version.\n- Processing status.\n\nThis is essential because the same family office may have dozens of entities investing in hundreds of funds.\n\n## 3. AI platforms worth evaluating\n\nThere are two approaches: purchase an existing extraction solution or build a proprietary document processing platform.\n\n### Option 1: Specialized K-1 extraction\n\n| Platform | Best use |\n|---|---|\n| Additive | Complex K-1s, K-3s, footnotes and tax workpapers |\n| Lido | K-1s, PCAPs and alternative investment statements |\n| KPMG Tax Data Reader | Enterprise K-1 extraction workflows |\n\nMy first two products to evaluate would be:\n\n- [Additive](https://www.additive.ai/?utm_source=chatgpt.com) \u2014 Particularly interesting for family offices because it supports K-1s, K-3s, supplemental disclosures and API integration.\n- [Lido](https://www.lido.app/documents/k1-tax-software?utm_source=chatgpt.com) \u2014 Worth evaluating for extracting both tax and investment accounting data from different fund administrators.\n\n### Option 2: Build a proprietary AI extraction system\n\nFor a family office that wants control over its data and workflows, I would consider:\n\n| Component | Technology |\n|---|---|\n| Document storage | SharePoint, Box or AWS S3 |\n| Document intake | Outlook / Microsoft Power Automate |\n| OCR | Azure Document Intelligence |\n| AI extraction | LLM with structured JSON output |\n| Validation | Python / SQL |\n| Database | PostgreSQL or Azure SQL |\n| Dashboard | Power BI |\n| Integration | APIs / Excel |\n\nUseful documentation:\n- [Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0&utm_source=chatgpt.com)\n- [Amazon Textract](https://docs.aws.amazon.com/textract/latest/dg/?utm_source=chatgpt.com)\n\nAzure has particular appeal for mixed document processing because it supports document classification, custom extraction models, and structured field extraction.\n\n## 4. The most valuable feature: Cross-document reconciliation\n\nThis is where AI can deliver substantially more value than basic OCR.\n\nImagine receiving:\n- A K-1 from a private equity fund.\n- A capital account statement from the fund administrator.\n- A quarterly investment statement.\n- A capital distribution notice.\n\nAI should recognize that all four documents relate to the same investment and compare their information.\n\nFor example:\n\n| Data point | K-1 | Capital statement |\n|---|---:|---:|\n| Fund income | $125,000 | $125,000 |\n| Distributions | $200,000 | $200,000 |\n| Ending capital | $1,450,000 | $1,450,000 |\n\nThe system should flag discrepancies rather than silently accepting conflicting information.\n\nOther useful automated checks:\n\n- Detect duplicate K-1s.\n- Identify amended K-1s that supersede originals.\n- Identify missing K-1s by fund and entity.\n- Compare current-year information with prior years.\n- Identify unexpected changes in tax allocations.\n- Compare capital calls against actual cash transactions.\n- Identify investments with missing quarterly statements.\n\n## 5. What the family office dashboard could look like\n\nI would build five primary dashboard views.\n\n**1. Document management**\n- Documents received.\n- Documents awaiting processing.\n- Documents requiring review.\n- Missing tax documents.\n- Documents by investment manager.\n\n**2. K-1 tax summary**\n- Total ordinary business income.\n- Interest income.\n- Dividend income.\n- Short-term and long-term capital gains.\n- Foreign income and credits.\n- UBTI.\n- Income by family member and legal entity.\n\n**3. Investment reporting**\n- NAV by fund.\n- Capital contributions.\n- Distributions.\n- Realized and unrealized gains.\n- Unfunded commitments.\n\n**4. Exception management**\n- Extraction errors.\n- Missing information.\n- Conflicting financial information.\n- Unusual year-over-year changes.\n- Amended documents.\n\n**5. Family-level consolidated reporting**\n\nA consolidated view showing the tax and investment activity across all trusts, LLCs, partnerships, and individual family members.\n\n## 6. Security and controls\n\nThis is particularly important for a family office.\n\nI would require:\n\n- Encryption at rest and in transit.\n- Role-based access by family entity.\n- Multi-factor authentication.\n- Audit logs showing who uploaded, reviewed, and changed information.\n- Document-level permissions.\n- Secure retention and deletion policies.\n- Contractual restrictions on using confidential documents to train external AI models.\n- Human approval before extracted information enters official tax or accounting records.\n\nEvery extracted number should retain a reference to its original document, page, and location on the page.\n\nAI-extracted data should not automatically become tax-return-ready data without appropriate review.\n\n## 7. My recommended implementation plan\n\nI would implement this in three phases.\n\n| Phase | Scope | Deliverable |\n|---|---|---|\n| Phase 1 | K-1 PDF extraction | Structured K-1 database and Excel exports |\n| Phase 2 | Fund statements, capital calls and distributions | Consolidated investment document database |\n| Phase 3 | Reconciliation, dashboards and integrations | Automated family office reporting platform |\n\nStart with 50\u2013100 historical K-1s from different fund administrators. Test extraction accuracy on actual documents, especially footnotes, state schedules, K-3s, and amended filings.\n\nMeasure:\n- Field-level accuracy.\n- Footnote extraction accuracy.\n- Percentage requiring manual review.\n- Processing time per document.\n- Cost per document.\n- Reconciliation exception rate.\n\nDo not rely solely on vendor-reported accuracy claims.\n\n---\n\n# 8. A few questions to determine the best solution\n\nThere are three substantially different ways to approach this, and the right architecture depends on the family office's needs.\n\n**1. What is the primary objective?**\n- A. Extract K-1 information into Excel.\n- B. Extract all fund PDFs, including K-1s, capital statements, capital calls, and distributions.\n- C. Build a comprehensive AI-powered family office document and investment reporting platform.\n\n**2. Approximately how many documents are processed annually?**\n- Under 500\n- 500\u20132,500\n- 2,500\u201310,000\n- More than 10,000\n\n**3. What systems are currently being used?**\n- Excel\n- SharePoint / OneDrive\n- Box\n- Addepar\n- Archway / Eton Solutions\n- FundCount\n- Other accounting or family office software\n\n**My recommendation:** If the objective is B or C, I would lean toward building a centralized AI document extraction and reconciliation layer rather than purchasing a standalone K-1 OCR product. That would let you process virtually every type of investment PDF, not just tax forms, and consolidate the information across all family investment entities.",
+        "citationPills": [
+          {
+            "url": "https://www.lido.app/documents/k1-tax-software",
+            "label": "Lido | Automate K1 Data Extraction",
+            "domain": "lido.app",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 1
+          },
+          {
+            "url": "https://www.additive.ai/",
+            "label": "Additive - From K-1 PDF to Excel in minutes",
+            "domain": "additive.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 2
+          },
+          {
+            "url": "https://docs.aws.amazon.com/textract/latest/dg/",
+            "label": "What is Amazon Textract? - Amazon Textract",
+            "domain": "docs.aws.amazon.com",
+            "type": "groupedWebpage",
+            "citationPillId": 2,
+            "position": 3
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0",
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "domain": "learn.microsoft.com",
+            "type": "groupedWebpage",
+            "citationPillId": 3,
+            "position": 4
+          },
+          {
+            "url": "https://aws.amazon.com/documentation-overview/textract/",
+            "label": "Amazon Textract Documentation",
+            "domain": "aws.amazon.com",
+            "type": "groupedWebpage",
+            "citationPillId": 4,
+            "position": 5
+          },
+          {
+            "url": "https://azure.microsoft.com/en-us/products/ai-foundry/tools/document-intelligence?msockid=3c4890d8526369573e51866953436832",
+            "label": "Azure Document Intelligence (now part of Azure Content Understanding in Foundry Tools) | Microsoft Azure",
+            "domain": "azure.microsoft.com",
+            "type": "groupedWebpage",
+            "citationPillId": 5,
+            "position": 6
+          },
+          {
+            "url": "https://docs.aws.amazon.com/textract/latest/dg/amazon-textract-core.html",
+            "label": "Amazon Textract Core - Amazon Textract",
+            "domain": "docs.aws.amazon.com",
+            "type": "groupedWebpage",
+            "citationPillId": 6,
+            "position": 7
+          },
+          {
+            "url": "https://docs.aws.amazon.com/textract/latest/dg/textract-document-processing-skill.html",
+            "label": "Amazon Textract document processing skill - Amazon Textract",
+            "domain": "docs.aws.amazon.com",
+            "type": "groupedWebpage",
+            "citationPillId": 7,
+            "position": 8
+          },
+          {
+            "url": "https://kledge.tech/",
+            "label": "Kledge | AI-Powered K-1 & PFIC Tax Automation for Fund Administrators",
+            "domain": "kledge.tech",
+            "type": "groupedWebpage",
+            "citationPillId": 8,
+            "position": 9
+          },
+          {
+            "url": "https://kpmg.com/us/en/capabilities-services/tax-services/tax-technology-and-innovation/tax-reimagined/ignition-tax/data-analytics/tax-data-reader.html",
+            "label": "Tax Data Reader",
+            "domain": "kpmg.com",
+            "type": "groupedWebpage",
+            "citationPillId": 9,
+            "position": 10
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview",
+            "label": "Azure Content Understanding in Foundry Tools Document Overview - Foundry Tools | Microsoft Learn",
+            "domain": "learn.microsoft.com",
+            "type": "groupedWebpage",
+            "citationPillId": 10,
+            "position": 11
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/choose-model-feature?preserve-view=true&view=doc-intel-3.1.0",
+            "label": "Choose the best Document Intelligence model for your applications and workflows. - Foundry Tools | Microsoft Learn",
+            "domain": "learn.microsoft.com",
+            "type": "groupedWebpage",
+            "citationPillId": 11,
+            "position": 12
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?preserve-view=true&view=doc-intel-4.0.0",
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "domain": "learn.microsoft.com",
+            "type": "groupedWebpage",
+            "citationPillId": 12,
+            "position": 13
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?tabs=v3-0&view=doc-intel-3.0.0",
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "domain": "learn.microsoft.com",
+            "type": "groupedWebpage",
+            "citationPillId": 13,
+            "position": 14
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-3.1.0",
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "domain": "learn.microsoft.com",
+            "type": "groupedWebpage",
+            "citationPillId": 14,
+            "position": 15
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/applied-ai-services/form-recognizer/overview",
+            "label": "What Is Azure Document Intelligence in Foundry Tools? - Foundry Tools | Microsoft Learn",
+            "domain": "learn.microsoft.com",
+            "type": "groupedWebpage",
+            "citationPillId": 15,
+            "position": 16
+          },
+          {
+            "url": "https://tax.thomsonreuters.com/en/products/additive",
+            "label": "K-1 processing software | Additive\u00a0 | Thomson Reuters",
+            "domain": "tax.thomsonreuters.com",
+            "type": "groupedWebpage",
+            "citationPillId": 16,
+            "position": 17
+          },
+          {
+            "url": "https://taxprof.thomsonreuters.com/power-of-sureprep",
+            "label": "Thomson Reuters",
+            "domain": "taxprof.thomsonreuters.com",
+            "type": "groupedWebpage",
+            "citationPillId": 17,
+            "position": 18
+          },
+          {
+            "url": "https://www.k1ocr.com/",
+            "label": "K-1 OCR: Extract Data from Schedule K-1 Tax Forms with AI | K1OCR.com",
+            "domain": "k1ocr.com",
+            "type": "groupedWebpage",
+            "citationPillId": 18,
+            "position": 19
+          },
+          {
+            "url": "https://www.myfotech.com/insights/best-ai-document-ingestion-tools-for-family-offices",
+            "label": "Best AI Document Ingestion Tools for Family Offices | MYFO",
+            "domain": "myfotech.com",
+            "type": "groupedWebpage",
+            "citationPillId": 19,
+            "position": 20
+          }
+        ]
+      }
+    },
+    "_treg": {
+      "served_by": "cloro.ai-search.chatgpt.scrape",
+      "provider": "cloro",
+      "tier": "platform",
+      "outcome": "hit",
+      "tried": [
+        {
+          "endpoint_id": "cloro.ai-search.chatgpt.scrape",
+          "provider": "cloro",
+          "outcome": "hit",
+          "status": 200,
+          "charged_micro": 2800
+        }
+      ],
+      "charged_micro": 2800
+    }
+  }
+}

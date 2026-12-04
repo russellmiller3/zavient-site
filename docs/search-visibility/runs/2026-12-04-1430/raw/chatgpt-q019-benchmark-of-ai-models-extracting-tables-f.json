@@ -1,0 +1,235 @@
+{
+  "id": "q019-benchmark-of-ai-models-extracting-tables-f",
+  "query": "benchmark of ai models extracting tables from financial pdf reports",
+  "surface": "chatgpt",
+  "fetched_at": "2026-12-04T22:30:47.193021+00:00",
+  "cost_usd": 0.0028,
+  "payload": {
+    "output": {
+      "answer": "As of December 2026, there are several useful benchmarks for evaluating AI models that extract tables from financial PDF reports. The most relevant ones are FinTabNet, Needl.ai's PDF Extraction Benchmark, and the 2026 PDF Extraction Benchmark.\n\nIf your objective is to compare GPT, Claude, Gemini, and document-AI solutions for extracting financial statements, I would use these as the starting point.\n\n1. Existing benchmarks\n\nBenchmark\n\nDataset / scope\n\nWhat it measures\n\nRelevance\n\nFinTabNet\n\n112,000+ financial tables from S&P 500 annual reports\n\nTable detection, structure, cell recognition\n\nVery high\n\nNeedl.ai PDF Benchmark (2026)\n\n42 extraction libraries and VLMs\n\nText, tables, structure, hallucinations, cost\n\nVery high\n\nPDF Extraction Benchmark (2026)\n\n599 pages, finance/business PDFs\n\nStructure-aware extraction, content preservation, cost\n\nVery high\n\nPulseBench-Tab (2026)\n\n1,820 real-world tables, 9 languages\n\nTable structure and cell accuracy\n\nHigh\n\nPubTabNet\n\n568K+ scientific tables\n\nTable structure recognition\n\nMedium\n\nFinTab\n\n19 financial PDFs, 1,600+ tables\n\nComplex financial table extraction\n\nHigh\n\nParticularly useful resources\n\n1. FinTabNet \u2014 The foundational financial table dataset from IBM. Includes annual reports, multi-level headers, merged cells and dense numeric data.\n\nOriginal FinTabNet research paper .\n\n2. Needl.ai PDF Extraction Benchmark (June 2026) \u2014 Compares 42 extraction libraries and vision-language models, including Gemini, Claude, GPT, Qwen, Kimi and traditional PDF parsers.\n\nRead the benchmark and methodology .\n\n3. PDF Extraction Benchmark (June 2026) \u2014 Tests 11 approaches on 599 pages of financial and business documents, with particular emphasis on whether extracted values remain connected to their correct rows and columns.\n\nRead the full benchmark and results .\n\n4. PulseBench-Tab \u2014 Evaluates 1,820 tables using a metric called T-LAG, which considers both structural fidelity and cell content.\n\nRead PulseBench-Tab .\n\n2. Model comparison: published results\n\nOne particularly interesting comparison comes from Needl.ai's 2026 benchmark.\n\nIts reported findings include:\n\nModel\n\nReported finding\n\nClaude Opus 4.8\n\nHighest composite extraction quality\n\nGemini 3 Flash\n\nStrong quality and cost efficiency\n\nGemini 3.1 Flash-Lite\n\nStrong value-for-money\n\nClaude Sonnet 4.6\n\nAmong the leading models\n\nQwen3-VL-235B\n\nAmong the leading models\n\nGPT-5.5\n\nStrong overall fidelity, but systematic financial-table value errors\n\nImportantly, this is a whole-document extraction evaluation, not an isolated table-only leaderboard.\n\nA second benchmark provides a useful comparison:\n\nStructure-aware document extraction scores\n\nPDF Extraction Benchmark, June 2026. These are overall document scores, not table-only accuracy.\n\nApproach\n\nScore\n\nGemini 3.5 Flash\n\n89%\n\nLanding AI DPT-2\n\n86%\n\nGemini 3.1 Flash-Lite\n\n86%\n\nLlamaParse\n\n86%\n\nPulse Ultra 2\n\n86%\n\nMistral OCR 4\n\n80%\n\nPyMuPDF\n\n68%\n\nThe key observation: extracting the correct number is insufficient. The model must also preserve its association with the correct financial statement row, column, reporting period and unit.\n\n3. What I would benchmark for financial reports\n\nI would create a dedicated benchmark rather than rely exclusively on existing leaderboards.\n\nSuggested model candidates\n\nGeneral-purpose multimodal models\n\nGPT-5\n\nClaude Opus\n\nClaude Sonnet\n\nGemini Pro\n\nGemini Flash\n\nQwen-VL\n\nSpecialized document extraction\n\nLlamaParse\n\nMistral OCR\n\nAzure Document Intelligence\n\nGoogle Document AI\n\nAWS Textract\n\nDocling\n\nTraditional baselines\n\nCamelot\n\nTabula\n\nPyMuPDF\n\npdfplumber\n\n4. Recommended evaluation methodology\n\nFor financial reports, I would evaluate six dimensions.\n\nDimension\n\nEvaluation metric\n\nImportance\n\nTable detection\n\nPrecision, recall, F1\n\nHigh\n\nTable structure\n\nTEDS / GriTS\n\nVery high\n\nCell extraction\n\nExact match accuracy\n\nCritical\n\nNumeric accuracy\n\nNumeric exact match\n\nCritical\n\nHeader interpretation\n\nHeader-to-column mapping accuracy\n\nCritical\n\nFinancial context\n\nRow labels, units, periods, signs\n\nCritical\n\nFinancial-specific test cases\n\nThe benchmark should include:\n\nIncome statements\n\nBalance sheets\n\nCash flow statements\n\nSegment reporting\n\nNotes to financial statements\n\nDebt maturity schedules\n\nFinancial ratios\n\nMulti-year comparative tables\n\nTables spanning multiple pages\n\nTables with nested headers and merged cells\n\nI would also explicitly test:\n\nNegative numbers represented by parentheses.\n\nValues expressed in thousands versus millions.\n\nMissing values versus zero.\n\nRestated financial figures.\n\nCurrency and unit conversions.\n\nFootnotes and references.\n\nColumn alignment across multiple reporting periods.\n\n5. My proposed benchmark design\n\nFinancial PDF Table Extraction Benchmark\n\n100\n\nFinancial reports\n\n2,000\n\nAnnotated tables\n\n10\u201315\n\nAI extraction systems\n\n6\n\nEvaluation dimensions\n\nProposed scoring weights\n\nMetric\n\nWeight\n\nNumeric accuracy\n\n30%\n\nCell extraction accuracy\n\n20%\n\nTable structure\n\n20%\n\nHeader interpretation\n\n15%\n\nFinancial context\n\n10%\n\nTable detection\n\n5%\n\nTotal\n\n100%\n\nThese are proposed benchmark weights, not published benchmark results.\n\nI would use a human-verified ground truth, ideally reconciled against the original financial statements and XBRL data where available.\n\nThe most important metric should be financially correct cell extraction, not merely OCR accuracy or Markdown table similarity.\n\n6. Which direction are you interested in?\n\nThere are two substantially different benchmarking objectives:\n\nA. Academic / research benchmark\n\nCompare state-of-the-art AI models using publicly available financial PDF datasets such as FinTabNet, with reproducible experiments and published evaluation metrics.\n\nB. Practical enterprise benchmark\n\nCompare GPT, Claude, Gemini, LlamaParse, Mistral OCR, Azure and other tools on real annual reports (10-K, 20-F, annual reports and financial statements), measuring accuracy, cost, speed and reliability.\n\nMy recommendation is B, with FinTabNet as an additional standardized test set. This gives you both academic comparability and a realistic assessment of financial data extraction performance.",
+      "markdown": "As of December 2026, there are several useful benchmarks for evaluating AI models that extract tables from financial PDF reports. The most relevant ones are FinTabNet, Needl.ai's PDF Extraction Benchmark, and the 2026 PDF Extraction Benchmark.\n\nIf your objective is to compare GPT, Claude, Gemini, and document-AI solutions for extracting financial statements, I would use these as the starting point.\n\n## 1. Existing benchmarks\n\n| Benchmark | Dataset / scope | What it measures | Relevance |\n| --- | --- | --- | --- |\n| FinTabNet | 112,000+ financial tables from S&P 500 annual reports | Table detection, structure, cell recognition | Very high |\n| Needl.ai PDF Benchmark (2026) | 42 extraction libraries and VLMs | Text, tables, structure, hallucinations, cost | Very high |\n| PDF Extraction Benchmark (2026) | 599 pages, finance/business PDFs | Structure-aware extraction, content preservation, cost | Very high |\n| PulseBench-Tab (2026) | 1,820 real-world tables, 9 languages | Table structure and cell accuracy | High |\n| PubTabNet | 568K+ scientific tables | Table structure recognition | Medium |\n| FinTab | 19 financial PDFs, 1,600+ tables | Complex financial table extraction | High |\n\n### Particularly useful resources\n\n1. FinTabNet \u2014 The foundational financial table dataset from IBM. Includes annual reports, multi-level headers, merged cells and dense numeric data.\n\n[Original FinTabNet research paper](https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf?utm_source=chatgpt.com). [Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context](https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=3)[Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context](https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=8)\n\n2. Needl.ai PDF Extraction Benchmark (June 2026) \u2014 Compares 42 extraction libraries and vision-language models, including Gemini, Claude, GPT, Qwen, Kimi and traditional PDF parsers.\n\n[Read the benchmark and methodology](https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools?utm_source=chatgpt.com). [Benchmarking PDF Extraction Tools](https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools)\n\n3. PDF Extraction Benchmark (June 2026) \u2014 Tests 11 approaches on 599 pages of financial and business documents, with particular emphasis on whether extracted values remain connected to their correct rows and columns.\n\n[Read the full benchmark and results](https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md?utm_source=chatgpt.com). [pdf-extraction-benchmark/FINAL\\_REPORT.md at main \u00b7 Victor-EU/pdf-extraction-benchmark](https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md)\n\n4. PulseBench-Tab \u2014 Evaluates 1,820 tables using a metric called T-LAG, which considers both structural fidelity and cell content.\n\n[Read PulseBench-Tab](https://www.documentbenchmark.com/research-report?utm_source=chatgpt.com#page=1). [PulseBench-Tab: A Multilingual Benchmark for Table Extraction with Graph-Based Evaluation](https://www.documentbenchmark.com/research-report#page=1)\n\n## 2. Model comparison: published results\n\nOne particularly interesting comparison comes from Needl.ai's 2026 benchmark.\n\nIts reported findings include:\n\n| Model | Reported finding |\n| --- | --- |\n| Claude Opus 4.8 | Highest composite extraction quality |\n| Gemini 3 Flash | Strong quality and cost efficiency |\n| Gemini 3.1 Flash-Lite | Strong value-for-money |\n| Claude Sonnet 4.6 | Among the leading models |\n| Qwen3-VL-235B | Among the leading models |\n| GPT-5.5 | Strong overall fidelity, but systematic financial-table value errors |\n\nImportantly, this is a whole-document extraction evaluation, not an isolated table-only leaderboard. [Benchmarking PDF Extraction Tools](https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools)\n\nA second benchmark provides a useful comparison:\n\nStructure-aware document extraction scores\n\nPDF Extraction Benchmark, June 2026. These are overall document scores, not table-only accuracy.\n\n| Approach | Score |\n| --- | --- |\n| Gemini 3.5 Flash | 89% |\n| Landing AI DPT-2 | 86% |\n| Gemini 3.1 Flash-Lite | 86% |\n| LlamaParse | 86% |\n| Pulse Ultra 2 | 86% |\n| Mistral OCR 4 | 80% |\n| PyMuPDF | 68% |\n\n[pdf-extraction-benchmark/FINAL\\_REPORT.md at main \u00b7 Victor-EU/pdf-extraction-benchmark](https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md)\n\nThe key observation: extracting the correct number is insufficient. The model must also preserve its association with the correct financial statement row, column, reporting period and unit.\n\n## 3. What I would benchmark for financial reports\n\nI would create a dedicated benchmark rather than rely exclusively on existing leaderboards.\n\nSuggested model candidates\n\nGeneral-purpose multimodal models\n\n- GPT-5\n- Claude Opus\n- Claude Sonnet\n- Gemini Pro\n- Gemini Flash\n- Qwen-VL\n\nSpecialized document extraction\n\n- LlamaParse\n- Mistral OCR\n- Azure Document Intelligence\n- Google Document AI\n- AWS Textract\n- Docling\n\nTraditional baselines\n\n- Camelot\n- Tabula\n- PyMuPDF\n- pdfplumber\n\n## 4. Recommended evaluation methodology\n\nFor financial reports, I would evaluate six dimensions.\n\n| Dimension | Evaluation metric | Importance |\n| --- | --- | --- |\n| Table detection | Precision, recall, F1 | High |\n| Table structure | TEDS / GriTS | Very high |\n| Cell extraction | Exact match accuracy | Critical |\n| Numeric accuracy | Numeric exact match | Critical |\n| Header interpretation | Header-to-column mapping accuracy | Critical |\n| Financial context | Row labels, units, periods, signs | Critical |\n\n### Financial-specific test cases\n\nThe benchmark should include:\n\n- Income statements\n- Balance sheets\n- Cash flow statements\n- Segment reporting\n- Notes to financial statements\n- Debt maturity schedules\n- Financial ratios\n- Multi-year comparative tables\n- Tables spanning multiple pages\n- Tables with nested headers and merged cells\n\nI would also explicitly test:\n\n- Negative numbers represented by parentheses.\n- Values expressed in thousands versus millions.\n- Missing values versus zero.\n- Restated financial figures.\n- Currency and unit conversions.\n- Footnotes and references.\n- Column alignment across multiple reporting periods.\n\n## 5. My proposed benchmark design\n\nFinancial PDF Table Extraction Benchmark\n\n# 100\n\nFinancial reports\n\n# 2,000\n\nAnnotated tables\n\n# 10\u201315\n\nAI extraction systems\n\n# 6\n\nEvaluation dimensions\n\nProposed scoring weights\n\n| Metric | Weight |\n| --- | --- |\n| Numeric accuracy | 30% |\n| Cell extraction accuracy | 20% |\n| Table structure | 20% |\n| Header interpretation | 15% |\n| Financial context | 10% |\n| Table detection | 5% |\n| Total | 100% |\n\nThese are proposed benchmark weights, not published benchmark results.\n\nI would use a human-verified ground truth, ideally reconciled against the original financial statements and XBRL data where available.\n\nThe most important metric should be financially correct cell extraction, not merely OCR accuracy or Markdown table similarity.\n\n## 6. Which direction are you interested in?\n\nThere are two substantially different benchmarking objectives:\n\nA. Academic / research benchmark\n\nCompare state-of-the-art AI models using publicly available financial PDF datasets such as FinTabNet, with reproducible experiments and published evaluation metrics.\n\nB. Practical enterprise benchmark\n\nCompare GPT, Claude, Gemini, LlamaParse, Mistral OCR, Azure and other tools on real annual reports (10-K, 20-F, annual reports and financial statements), measuring accuracy, cost, speed and reliability.\n\nMy recommendation is B, with FinTabNet as an additional standardized test set. This gives you both academic comparability and a realistic assessment of financial data extraction performance.",
+      "sources": [
+        {
+          "position": 1,
+          "label": "Original FinTabNet research paper",
+          "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "label": "Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context",
+          "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=3",
+          "footnote": false
+        },
+        {
+          "position": 3,
+          "label": "Benchmarking PDF Extraction Tools",
+          "url": "https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools",
+          "footnote": false
+        },
+        {
+          "position": 4,
+          "label": "Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context",
+          "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=8",
+          "footnote": false
+        },
+        {
+          "position": 5,
+          "label": "pdf-extraction-benchmark/FINAL_REPORT.md at main \u00b7 Victor-EU/pdf-extraction-benchmark",
+          "url": "https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md",
+          "footnote": false
+        },
+        {
+          "position": 6,
+          "label": "PulseBench-Tab: A Multilingual Benchmark for Table Extraction with Graph-Based Evaluation",
+          "url": "https://www.documentbenchmark.com/research-report#page=1",
+          "footnote": false
+        }
+      ]
+    },
+    "raw": {
+      "success": true,
+      "result": {
+        "model": null,
+        "text": "As of December 2026, there are several useful benchmarks for evaluating AI models that extract tables from financial PDF reports. The most relevant ones are FinTabNet, Needl.ai's PDF Extraction Benchmark, and the 2026 PDF Extraction Benchmark.\n\nIf your objective is to compare GPT, Claude, Gemini, and document-AI solutions for extracting financial statements, I would use these as the starting point.\n\n1. Existing benchmarks\n\nBenchmark\n\nDataset / scope\n\nWhat it measures\n\nRelevance\n\nFinTabNet\n\n112,000+ financial tables from S&P 500 annual reports\n\nTable detection, structure, cell recognition\n\nVery high\n\nNeedl.ai PDF Benchmark (2026)\n\n42 extraction libraries and VLMs\n\nText, tables, structure, hallucinations, cost\n\nVery high\n\nPDF Extraction Benchmark (2026)\n\n599 pages, finance/business PDFs\n\nStructure-aware extraction, content preservation, cost\n\nVery high\n\nPulseBench-Tab (2026)\n\n1,820 real-world tables, 9 languages\n\nTable structure and cell accuracy\n\nHigh\n\nPubTabNet\n\n568K+ scientific tables\n\nTable structure recognition\n\nMedium\n\nFinTab\n\n19 financial PDFs, 1,600+ tables\n\nComplex financial table extraction\n\nHigh\n\nParticularly useful resources\n\n1. FinTabNet \u2014 The foundational financial table dataset from IBM. Includes annual reports, multi-level headers, merged cells and dense numeric data.\n\nOriginal FinTabNet research paper .\n\n2. Needl.ai PDF Extraction Benchmark (June 2026) \u2014 Compares 42 extraction libraries and vision-language models, including Gemini, Claude, GPT, Qwen, Kimi and traditional PDF parsers.\n\nRead the benchmark and methodology .\n\n3. PDF Extraction Benchmark (June 2026) \u2014 Tests 11 approaches on 599 pages of financial and business documents, with particular emphasis on whether extracted values remain connected to their correct rows and columns.\n\nRead the full benchmark and results .\n\n4. PulseBench-Tab \u2014 Evaluates 1,820 tables using a metric called T-LAG, which considers both structural fidelity and cell content.\n\nRead PulseBench-Tab .\n\n2. Model comparison: published results\n\nOne particularly interesting comparison comes from Needl.ai's 2026 benchmark.\n\nIts reported findings include:\n\nModel\n\nReported finding\n\nClaude Opus 4.8\n\nHighest composite extraction quality\n\nGemini 3 Flash\n\nStrong quality and cost efficiency\n\nGemini 3.1 Flash-Lite\n\nStrong value-for-money\n\nClaude Sonnet 4.6\n\nAmong the leading models\n\nQwen3-VL-235B\n\nAmong the leading models\n\nGPT-5.5\n\nStrong overall fidelity, but systematic financial-table value errors\n\nImportantly, this is a whole-document extraction evaluation, not an isolated table-only leaderboard.\n\nA second benchmark provides a useful comparison:\n\nStructure-aware document extraction scores\n\nPDF Extraction Benchmark, June 2026. These are overall document scores, not table-only accuracy.\n\nApproach\n\nScore\n\nGemini 3.5 Flash\n\n89%\n\nLanding AI DPT-2\n\n86%\n\nGemini 3.1 Flash-Lite\n\n86%\n\nLlamaParse\n\n86%\n\nPulse Ultra 2\n\n86%\n\nMistral OCR 4\n\n80%\n\nPyMuPDF\n\n68%\n\nThe key observation: extracting the correct number is insufficient. The model must also preserve its association with the correct financial statement row, column, reporting period and unit.\n\n3. What I would benchmark for financial reports\n\nI would create a dedicated benchmark rather than rely exclusively on existing leaderboards.\n\nSuggested model candidates\n\nGeneral-purpose multimodal models\n\nGPT-5\n\nClaude Opus\n\nClaude Sonnet\n\nGemini Pro\n\nGemini Flash\n\nQwen-VL\n\nSpecialized document extraction\n\nLlamaParse\n\nMistral OCR\n\nAzure Document Intelligence\n\nGoogle Document AI\n\nAWS Textract\n\nDocling\n\nTraditional baselines\n\nCamelot\n\nTabula\n\nPyMuPDF\n\npdfplumber\n\n4. Recommended evaluation methodology\n\nFor financial reports, I would evaluate six dimensions.\n\nDimension\n\nEvaluation metric\n\nImportance\n\nTable detection\n\nPrecision, recall, F1\n\nHigh\n\nTable structure\n\nTEDS / GriTS\n\nVery high\n\nCell extraction\n\nExact match accuracy\n\nCritical\n\nNumeric accuracy\n\nNumeric exact match\n\nCritical\n\nHeader interpretation\n\nHeader-to-column mapping accuracy\n\nCritical\n\nFinancial context\n\nRow labels, units, periods, signs\n\nCritical\n\nFinancial-specific test cases\n\nThe benchmark should include:\n\nIncome statements\n\nBalance sheets\n\nCash flow statements\n\nSegment reporting\n\nNotes to financial statements\n\nDebt maturity schedules\n\nFinancial ratios\n\nMulti-year comparative tables\n\nTables spanning multiple pages\n\nTables with nested headers and merged cells\n\nI would also explicitly test:\n\nNegative numbers represented by parentheses.\n\nValues expressed in thousands versus millions.\n\nMissing values versus zero.\n\nRestated financial figures.\n\nCurrency and unit conversions.\n\nFootnotes and references.\n\nColumn alignment across multiple reporting periods.\n\n5. My proposed benchmark design\n\nFinancial PDF Table Extraction Benchmark\n\n100\n\nFinancial reports\n\n2,000\n\nAnnotated tables\n\n10\u201315\n\nAI extraction systems\n\n6\n\nEvaluation dimensions\n\nProposed scoring weights\n\nMetric\n\nWeight\n\nNumeric accuracy\n\n30%\n\nCell extraction accuracy\n\n20%\n\nTable structure\n\n20%\n\nHeader interpretation\n\n15%\n\nFinancial context\n\n10%\n\nTable detection\n\n5%\n\nTotal\n\n100%\n\nThese are proposed benchmark weights, not published benchmark results.\n\nI would use a human-verified ground truth, ideally reconciled against the original financial statements and XBRL data where available.\n\nThe most important metric should be financially correct cell extraction, not merely OCR accuracy or Markdown table similarity.\n\n6. Which direction are you interested in?\n\nThere are two substantially different benchmarking objectives:\n\nA. Academic / research benchmark\n\nCompare state-of-the-art AI models using publicly available financial PDF datasets such as FinTabNet, with reproducible experiments and published evaluation metrics.\n\nB. Practical enterprise benchmark\n\nCompare GPT, Claude, Gemini, LlamaParse, Mistral OCR, Azure and other tools on real annual reports (10-K, 20-F, annual reports and financial statements), measuring accuracy, cost, speed and reliability.\n\nMy recommendation is B, with FinTabNet as an additional standardized test set. This gives you both academic comparability and a realistic assessment of financial data extraction performance.",
+        "sources": [
+          {
+            "position": 1,
+            "label": "Original FinTabNet research paper",
+            "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf",
+            "footnote": false
+          },
+          {
+            "position": 2,
+            "label": "Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context",
+            "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=3",
+            "footnote": false
+          },
+          {
+            "position": 3,
+            "label": "Benchmarking PDF Extraction Tools",
+            "url": "https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools",
+            "footnote": false
+          },
+          {
+            "position": 4,
+            "label": "Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context",
+            "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=8",
+            "footnote": false
+          },
+          {
+            "position": 5,
+            "label": "pdf-extraction-benchmark/FINAL_REPORT.md at main \u00b7 Victor-EU/pdf-extraction-benchmark",
+            "url": "https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md",
+            "footnote": false
+          },
+          {
+            "position": 6,
+            "label": "PulseBench-Tab: A Multilingual Benchmark for Table Extraction with Graph-Based Evaluation",
+            "url": "https://www.documentbenchmark.com/research-report#page=1",
+            "footnote": false
+          }
+        ],
+        "entities": [
+          {
+            "type": "other",
+            "name": "FinTabNet"
+          },
+          {
+            "type": "software",
+            "name": "GPT-5"
+          },
+          {
+            "type": "software",
+            "name": "Claude Opus"
+          },
+          {
+            "type": "software",
+            "name": "Claude Sonnet"
+          },
+          {
+            "type": "software",
+            "name": "Gemini Pro"
+          },
+          {
+            "type": "software",
+            "name": "Gemini Flash"
+          },
+          {
+            "type": "software",
+            "name": "Qwen-VL"
+          },
+          {
+            "type": "software",
+            "name": "LlamaParse"
+          },
+          {
+            "type": "software",
+            "name": "Mistral OCR"
+          },
+          {
+            "type": "software",
+            "name": "Azure Document Intelligence"
+          },
+          {
+            "type": "software",
+            "name": "Google Document AI"
+          },
+          {
+            "type": "software",
+            "name": "AWS Textract"
+          },
+          {
+            "type": "software",
+            "name": "Docling"
+          }
+        ],
+        "map": [],
+        "followUpForm": null,
+        "markdown": "As of December 2026, there are several useful benchmarks for evaluating AI models that extract tables from financial PDF reports. The most relevant ones are FinTabNet, Needl.ai's PDF Extraction Benchmark, and the 2026 PDF Extraction Benchmark.\n\nIf your objective is to compare GPT, Claude, Gemini, and document-AI solutions for extracting financial statements, I would use these as the starting point.\n\n## 1. Existing benchmarks\n\n| Benchmark | Dataset / scope | What it measures | Relevance |\n| --- | --- | --- | --- |\n| FinTabNet | 112,000+ financial tables from S&P 500 annual reports | Table detection, structure, cell recognition | Very high |\n| Needl.ai PDF Benchmark (2026) | 42 extraction libraries and VLMs | Text, tables, structure, hallucinations, cost | Very high |\n| PDF Extraction Benchmark (2026) | 599 pages, finance/business PDFs | Structure-aware extraction, content preservation, cost | Very high |\n| PulseBench-Tab (2026) | 1,820 real-world tables, 9 languages | Table structure and cell accuracy | High |\n| PubTabNet | 568K+ scientific tables | Table structure recognition | Medium |\n| FinTab | 19 financial PDFs, 1,600+ tables | Complex financial table extraction | High |\n\n### Particularly useful resources\n\n1. FinTabNet \u2014 The foundational financial table dataset from IBM. Includes annual reports, multi-level headers, merged cells and dense numeric data.\n\n[Original FinTabNet research paper](https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf?utm_source=chatgpt.com). [Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context](https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=3)[Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context](https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=8)\n\n2. Needl.ai PDF Extraction Benchmark (June 2026) \u2014 Compares 42 extraction libraries and vision-language models, including Gemini, Claude, GPT, Qwen, Kimi and traditional PDF parsers.\n\n[Read the benchmark and methodology](https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools?utm_source=chatgpt.com). [Benchmarking PDF Extraction Tools](https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools)\n\n3. PDF Extraction Benchmark (June 2026) \u2014 Tests 11 approaches on 599 pages of financial and business documents, with particular emphasis on whether extracted values remain connected to their correct rows and columns.\n\n[Read the full benchmark and results](https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md?utm_source=chatgpt.com). [pdf-extraction-benchmark/FINAL\\_REPORT.md at main \u00b7 Victor-EU/pdf-extraction-benchmark](https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md)\n\n4. PulseBench-Tab \u2014 Evaluates 1,820 tables using a metric called T-LAG, which considers both structural fidelity and cell content.\n\n[Read PulseBench-Tab](https://www.documentbenchmark.com/research-report?utm_source=chatgpt.com#page=1). [PulseBench-Tab: A Multilingual Benchmark for Table Extraction with Graph-Based Evaluation](https://www.documentbenchmark.com/research-report#page=1)\n\n## 2. Model comparison: published results\n\nOne particularly interesting comparison comes from Needl.ai's 2026 benchmark.\n\nIts reported findings include:\n\n| Model | Reported finding |\n| --- | --- |\n| Claude Opus 4.8 | Highest composite extraction quality |\n| Gemini 3 Flash | Strong quality and cost efficiency |\n| Gemini 3.1 Flash-Lite | Strong value-for-money |\n| Claude Sonnet 4.6 | Among the leading models |\n| Qwen3-VL-235B | Among the leading models |\n| GPT-5.5 | Strong overall fidelity, but systematic financial-table value errors |\n\nImportantly, this is a whole-document extraction evaluation, not an isolated table-only leaderboard. [Benchmarking PDF Extraction Tools](https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools)\n\nA second benchmark provides a useful comparison:\n\nStructure-aware document extraction scores\n\nPDF Extraction Benchmark, June 2026. These are overall document scores, not table-only accuracy.\n\n| Approach | Score |\n| --- | --- |\n| Gemini 3.5 Flash | 89% |\n| Landing AI DPT-2 | 86% |\n| Gemini 3.1 Flash-Lite | 86% |\n| LlamaParse | 86% |\n| Pulse Ultra 2 | 86% |\n| Mistral OCR 4 | 80% |\n| PyMuPDF | 68% |\n\n[pdf-extraction-benchmark/FINAL\\_REPORT.md at main \u00b7 Victor-EU/pdf-extraction-benchmark](https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md)\n\nThe key observation: extracting the correct number is insufficient. The model must also preserve its association with the correct financial statement row, column, reporting period and unit.\n\n## 3. What I would benchmark for financial reports\n\nI would create a dedicated benchmark rather than rely exclusively on existing leaderboards.\n\nSuggested model candidates\n\nGeneral-purpose multimodal models\n\n- GPT-5\n- Claude Opus\n- Claude Sonnet\n- Gemini Pro\n- Gemini Flash\n- Qwen-VL\n\nSpecialized document extraction\n\n- LlamaParse\n- Mistral OCR\n- Azure Document Intelligence\n- Google Document AI\n- AWS Textract\n- Docling\n\nTraditional baselines\n\n- Camelot\n- Tabula\n- PyMuPDF\n- pdfplumber\n\n## 4. Recommended evaluation methodology\n\nFor financial reports, I would evaluate six dimensions.\n\n| Dimension | Evaluation metric | Importance |\n| --- | --- | --- |\n| Table detection | Precision, recall, F1 | High |\n| Table structure | TEDS / GriTS | Very high |\n| Cell extraction | Exact match accuracy | Critical |\n| Numeric accuracy | Numeric exact match | Critical |\n| Header interpretation | Header-to-column mapping accuracy | Critical |\n| Financial context | Row labels, units, periods, signs | Critical |\n\n### Financial-specific test cases\n\nThe benchmark should include:\n\n- Income statements\n- Balance sheets\n- Cash flow statements\n- Segment reporting\n- Notes to financial statements\n- Debt maturity schedules\n- Financial ratios\n- Multi-year comparative tables\n- Tables spanning multiple pages\n- Tables with nested headers and merged cells\n\nI would also explicitly test:\n\n- Negative numbers represented by parentheses.\n- Values expressed in thousands versus millions.\n- Missing values versus zero.\n- Restated financial figures.\n- Currency and unit conversions.\n- Footnotes and references.\n- Column alignment across multiple reporting periods.\n\n## 5. My proposed benchmark design\n\nFinancial PDF Table Extraction Benchmark\n\n# 100\n\nFinancial reports\n\n# 2,000\n\nAnnotated tables\n\n# 10\u201315\n\nAI extraction systems\n\n# 6\n\nEvaluation dimensions\n\nProposed scoring weights\n\n| Metric | Weight |\n| --- | --- |\n| Numeric accuracy | 30% |\n| Cell extraction accuracy | 20% |\n| Table structure | 20% |\n| Header interpretation | 15% |\n| Financial context | 10% |\n| Table detection | 5% |\n| Total | 100% |\n\nThese are proposed benchmark weights, not published benchmark results.\n\nI would use a human-verified ground truth, ideally reconciled against the original financial statements and XBRL data where available.\n\nThe most important metric should be financially correct cell extraction, not merely OCR accuracy or Markdown table similarity.\n\n## 6. Which direction are you interested in?\n\nThere are two substantially different benchmarking objectives:\n\nA. Academic / research benchmark\n\nCompare state-of-the-art AI models using publicly available financial PDF datasets such as FinTabNet, with reproducible experiments and published evaluation metrics.\n\nB. Practical enterprise benchmark\n\nCompare GPT, Claude, Gemini, LlamaParse, Mistral OCR, Azure and other tools on real annual reports (10-K, 20-F, annual reports and financial statements), measuring accuracy, cost, speed and reliability.\n\nMy recommendation is B, with FinTabNet as an additional standardized test set. This gives you both academic comparability and a realistic assessment of financial data extraction performance.",
+        "citationPills": [
+          {
+            "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=3",
+            "label": "Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context",
+            "domain": "openaccess.thecvf.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 2
+          },
+          {
+            "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf#page=8",
+            "label": "Global Table Extractor (GTE): A Framework for Joint Table Identification and Cell Structure Recognition Using Visual Context",
+            "domain": "openaccess.thecvf.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 4
+          },
+          {
+            "url": "https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools",
+            "label": "Benchmarking PDF Extraction Tools",
+            "domain": "needl.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 3
+          },
+          {
+            "url": "https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md",
+            "label": "pdf-extraction-benchmark/FINAL_REPORT.md at main \u00b7 Victor-EU/pdf-extraction-benchmark",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 2,
+            "position": 5
+          },
+          {
+            "url": "https://www.documentbenchmark.com/research-report#page=1",
+            "label": "PulseBench-Tab: A Multilingual Benchmark for Table Extraction with Graph-Based Evaluation",
+            "domain": "documentbenchmark.com",
+            "type": "groupedWebpage",
+            "citationPillId": 3,
+            "position": 6
+          },
+          {
+            "url": "https://needl.ai/technical-notes/benchmarking-pdf-extraction-tools",
+            "label": "Benchmarking PDF Extraction Tools",
+            "domain": "needl.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 4,
+            "position": 3
+          },
+          {
+            "url": "https://github.com/Victor-EU/pdf-extraction-benchmark/blob/main/FINAL_REPORT.md",
+            "label": "pdf-extraction-benchmark/FINAL_REPORT.md at main \u00b7 Victor-EU/pdf-extraction-benchmark",
+            "domain": "github.com",
+            "type": "groupedWebpage",
+            "citationPillId": 5,
+            "position": 5
+          },
+          {
+            "url": "https://openaccess.thecvf.com/content/WACV2021/papers/Zheng_Global_Table_Extractor_GTE_A_Framework_for_Joint_Table_Identification_WACV_2021_paper.pdf",
+            "label": "Original FinTabNet research paper",
+            "domain": "openaccess.thecvf.com",
+            "type": "groupedWebpage",
+            "citationPillId": 6,
+            "position": 1
+          }
+        ]
+      }
+    },
+    "_treg": {
+      "served_by": "cloro.ai-search.chatgpt.scrape",
+      "provider": "cloro",
+      "tier": "platform",
+      "outcome": "hit",
+      "tried": [
+        {
+          "endpoint_id": "cloro.ai-search.chatgpt.scrape",
+          "provider": "cloro",
+          "outcome": "hit",
+          "status": 200,
+          "charged_micro": 2800
+        }
+      ],
+      "charged_micro": 2800
+    }
+  }
+}

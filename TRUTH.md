@@ -143,7 +143,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `.github` | 3 |  |
 | `archive` | 45 |  |
 | `ask-ai-migrations` | 3 |  |
-| `docs` | 208 |  |
+| `docs` | 282 |  |
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
 | `public` | 19 |  |
@@ -537,7 +537,7 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
-| `docs/` |  |  | unknown | 208 | unknown | 208 | 2026-12-04 |
+| `docs/` |  |  | unknown | 282 | unknown | 282 | 2026-12-04 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
 | `public/` |  |  | unknown | 19 | unknown | 19 | 2026-12-04 |
 | `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
@@ -560,12 +560,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 26 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 29 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 280 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 46 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 280 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 280 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 27 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 30 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 281 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 47 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 281 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 281 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -580,6 +580,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-04 | Upgrade Zavient shared v2 template (graceful citations, tabbed playbooks, 6-pillar nav) and stri |
 | 2026-12-04 | Add v2 consulting-intent retargeting plan and FinExtractBench magnet map |
 | 2026-12-04 | AI visibility loop: FAQPage JSON-LD, AI crawler robots.txt, 24-query baseline & buyer FAQs |
 | 2026-12-04 | Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs |
@@ -599,7 +600,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-01 | Update quote attribution to CEO of Zavient and cross-link /ai-index.html <-> /press.html |
 | 2026-12-01 | Fix AI Index industry filter bar: use div instead of nav to avoid sticky header collision and so |
 | 2026-12-01 | Add Zavient AI Index (/ai-index.html) with industry filters, SEC 10-K trends, and PNG/CSV export |
-| 2026-11-30 | Record press & data-story selection rule in TRUTH.md |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

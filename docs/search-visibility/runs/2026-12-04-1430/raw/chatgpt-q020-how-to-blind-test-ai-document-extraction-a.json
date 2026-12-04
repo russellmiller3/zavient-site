@@ -1,0 +1,286 @@
+{
+  "id": "q020-how-to-blind-test-ai-document-extraction-a",
+  "query": "how to blind test ai document extraction accuracy before buying",
+  "surface": "chatgpt",
+  "fetched_at": "2026-12-04T22:30:53.668454+00:00",
+  "cost_usd": 0.0028,
+  "payload": {
+    "output": {
+      "answer": "The best way to blind-test AI document extraction before buying is to run a controlled benchmark using real documents, hidden ground-truth answers, and identical test conditions for every vendor.\n\nThe key principle: Don't let vendors choose the documents, configure the test around their strengths, or see the correct answers before submitting results.\n\nHere's a practical approach you can use to evaluate vendors before signing a contract.\n\n1. Build a blind-test document dataset\n\nPrepare a representative sample of around 100\u2013300 documents from your actual business workflows.\n\nInclude different document types and difficulty levels.\n\nCategory\nExample documents\nSuggested share\nSimple\nStandard invoices, forms\n20%\nComplex\nMulti-page invoices, statements\n20%\nPoor quality\nScanned, skewed, blurry documents\n15%\nVariable layouts\nDifferent templates and formats\n15%\nHandwritten\nHandwritten forms and annotations\n10%\nTables\nLine items, totals, financial schedules\n10%\nEdge cases\nMissing fields, conflicting values, unusual formats\n10%\n\nImportant: Include documents the AI has never encountered before.\n\nAvoid using only clean PDFs or documents supplied by the vendor.\n\n2. Create a hidden ground-truth dataset\n\nThis is the most important part of the exercise.\n\nFor every document, manually establish the correct extraction results.\n\nFor example, an invoice might have:\n\nField\nCorrect answer\nInvoice Number\nINV-2026-001\nInvoice Date\n2026-11-15\nSupplier\nABC Technologies\nTax ID\n123456789\nSubtotal\n1,000.00\nTax\n100.00\nTotal\n1,100.00\n\nStore these answers separately in a master spreadsheet or database.\n\nHave a second person verify the ground truth to minimize human labeling errors.\n\nKeep this dataset hidden from vendors.\n\n3. Establish blind-testing rules\n\nGive every vendor exactly the same test conditions.\n\nRecommended rules:\n\nSame documents for every vendor.\nSame extraction fields and output schema.\nSame document quality and file formats.\nNo advance access to test documents.\nNo manual correction of extracted results.\nNo vendor-specific document preprocessing unless disclosed.\nNo human intervention during extraction.\nRecord processing time and API costs.\nRequire structured output, preferably JSON.\n\nAsk vendors to return:\n\nExtracted values.\nConfidence scores for individual fields.\nPage number or source location for each extracted value.\nProcessing time.\nError or failure status.\n\nThis makes it possible to compare not just accuracy, but also reliability and traceability.\n\n4. Measure accuracy using objective metrics\n\nDon't rely on the vendor's claimed accuracy percentage.\n\nCalculate your own results.\n\nMetric\nWhat it measures\nField-level accuracy\nPercentage of correctly extracted fields\nExact match accuracy\nWhether the extracted value exactly matches the expected value\nDocument-level accuracy\nPercentage of documents with all required fields correct\nNumeric accuracy\nAccuracy of amounts, dates, quantities and totals\nTable extraction accuracy\nAccuracy of rows, columns and line items\nHallucination rate\nFrequency of invented or unsupported values\nMissing-field accuracy\nAbility to identify fields that aren't present\nProcessing success rate\nPercentage of documents successfully processed\n\nExample\n\nSuppose you test 100 invoices with 10 required fields each.\n\nTotal expected fields: 1,000\nCorrectly extracted fields: 950\nIncorrect fields: 30\nMissing fields: 20\n\nField-level accuracy:\n\n950 / 1,000 \u00d7 100 = 95%\n\nHowever, imagine only 65 invoices have all 10 fields correct.\n\nDocument-level accuracy:\n\n65 / 100 \u00d7 100 = 65%\n\nThis distinction is important. A vendor can advertise 95% field accuracy while producing completely correct documents only 65% of the time.\n\n5. Introduce hidden challenge documents\n\nThis is where blind testing becomes particularly valuable.\n\nInclude documents designed to expose weaknesses:\n\nDocuments with missing invoice numbers.\nDuplicate invoice numbers.\nMultiple dates on the same page.\nDifferent currencies.\nNegative amounts and credit notes.\nMultiple tax rates.\nTables spanning multiple pages.\nPoorly scanned documents.\nHandwritten amendments.\nDocuments with similar-looking supplier names.\nFields appearing in unexpected locations.\n\nPay particular attention to whether the AI invents missing information.\n\nA good extraction system should distinguish between:\n\nCorrectly extracted information.\nInformation it cannot identify.\nInformation that is ambiguous.\nInformation that is absent.\n\nNever reward a system for confidently guessing.\n\n6. Test vendors without revealing the answers\n\nA good process looks like this:\n\nStage\nWhat happens\n1\nBuyer prepares and labels documents\n2\nBuyer creates a hidden test dataset\n3\nVendors receive identical documents\n4\nVendors run their extraction systems\n5\nVendors submit structured results\n6\nBuyer compares results against ground truth\n7\nBuyer generates an independent scorecard\n\nIdeally, use a neutral evaluator who does not work for any vendor.\n\nFor additional protection, split your dataset into:\n\nDevelopment set: Vendors can use this to configure their systems.\nBlind test set: Vendors cannot see these documents before the final evaluation.\nChallenge set: Reserved for unusual and difficult documents.\n\nThis prevents vendors from optimizing exclusively for the test.\n\n7. Create a vendor comparison scorecard\n\nI recommend a weighted scorecard like this:\n\nEvaluation criteria\nWeight\nField extraction accuracy\n25%\nDocument-level accuracy\n20%\nTable and line-item extraction\n15%\nHandling poor-quality documents\n10%\nHandling missing information\n10%\nHallucination prevention\n10%\nProcessing speed\n5%\nCost per document\n5%\nTotal\n100%\n\nYou can score each vendor from 0\u2013100 for each category and calculate the weighted score.\n\nHowever, don't let a high overall score compensate for a critical weakness. For example, a system that frequently invents financial amounts should fail regardless of its overall score.\n\n8. Set minimum purchase acceptance criteria\n\nBefore testing, agree on minimum acceptable performance.\n\nAn illustrative acceptance framework:\n\nMetric\nSuggested threshold\nCritical field accuracy\n\u226599%\nOverall field accuracy\n\u226597%\nComplete-document accuracy\n\u226590%\nTable extraction accuracy\n\u226595%\nUnsupported value generation\n<0.5%\nMissing-field identification\n\u226598%\nProcessing success\n\u226599%\n\nThese are suggested procurement targets, not universal industry benchmarks. Adjust them based on the consequences of errors in your workflow.\n\nAlso calculate confidence intervals around the results. A 99% score on 100 fields is not sufficient evidence that the true accuracy is 99%.\n\n9. Test the economics, not just accuracy\n\nA vendor might have excellent accuracy but require extensive manual correction.\n\nMeasure:\n\nCost per document.\nCost per successfully extracted document.\nHuman review time.\nPercentage of documents requiring intervention.\nCost of correcting extraction errors.\nProcessing time at production volumes.\n\nFor example:\n\nMetric\nVendor A\nVendor B\nExtraction accuracy\n98%\n96%\nDocuments processed\n1,000\n1,000\nManual review required\n15%\n5%\nProcessing cost\n$100\n$70\nReview cost\n$300\n$100\nTotal cost\n$400\n$170\n\nVendor B might deliver better operational economics despite lower extraction accuracy.\n\n10. My recommended blind-test strategy\n\nIf I were designing this procurement exercise, I'd use the following structure:\n\nPhase 1: Initial screening\n\n50 documents.\n2\u20133 vendors.\nIdentical extraction schema.\nEliminate vendors with obvious weaknesses.\n\nPhase 2: Blind benchmark\n\n200\u2013300 unseen documents.\nHidden ground truth.\nIndependent scoring.\nDetailed error analysis.\n\nPhase 3: Stress testing\n\n50 difficult documents.\nPoor scans, unusual layouts, missing fields and complex tables.\nTest hallucinations and reliability.\n\nPhase 4: Production simulation\n\n500\u20131,000 documents.\nMeasure throughput, latency, costs and human intervention.\nTest repeatability.\n\nPhase 5: Procurement decision\n\nCompare weighted scores.\nReview critical errors.\nCalculate total cost of ownership.\nRequire successful completion of agreed acceptance criteria.\n\nFor further reading, this methodology is also useful: Rillor's document extraction accuracy testing methodology.\n\nOne particularly important recommendation\n\nDon't ask vendors:\n\n\"What is your document extraction accuracy?\"\n\nInstead, ask:\n\n\"Can you extract these 200 previously unseen documents, return structured results, and let us independently measure your field-level accuracy against our hidden ground truth?\"\n\nThat changes the conversation from a sales demonstration into an objective technical evaluation.\n\nThe result is a much more defensible purchasing decision.",
+      "markdown": "The best way to blind-test AI document extraction before buying is to run a **controlled benchmark using real documents, hidden ground-truth answers, and identical test conditions for every vendor.**\n\nThe key principle: **Don't let vendors choose the documents, configure the test around their strengths, or see the correct answers before submitting results.**\n\nHere's a practical approach you can use to evaluate vendors before signing a contract.\n\n# 1. Build a blind-test document dataset\n\nPrepare a representative sample of around **100\u2013300 documents** from your actual business workflows.\n\nInclude different document types and difficulty levels.\n\n| Category | Example documents | Suggested share |\n|---|---|---:|\n| Simple | Standard invoices, forms | 20% |\n| Complex | Multi-page invoices, statements | 20% |\n| Poor quality | Scanned, skewed, blurry documents | 15% |\n| Variable layouts | Different templates and formats | 15% |\n| Handwritten | Handwritten forms and annotations | 10% |\n| Tables | Line items, totals, financial schedules | 10% |\n| Edge cases | Missing fields, conflicting values, unusual formats | 10% |\n\n**Important:** Include documents the AI has never encountered before.\n\nAvoid using only clean PDFs or documents supplied by the vendor.\n\n# 2. Create a hidden ground-truth dataset\n\nThis is the most important part of the exercise.\n\nFor every document, manually establish the correct extraction results.\n\nFor example, an invoice might have:\n\n| Field | Correct answer |\n|---|---|\n| Invoice Number | INV-2026-001 |\n| Invoice Date | 2026-11-15 |\n| Supplier | ABC Technologies |\n| Tax ID | 123456789 |\n| Subtotal | 1,000.00 |\n| Tax | 100.00 |\n| Total | 1,100.00 |\n\nStore these answers separately in a master spreadsheet or database.\n\nHave a second person verify the ground truth to minimize human labeling errors.\n\n**Keep this dataset hidden from vendors.**\n\n# 3. Establish blind-testing rules\n\nGive every vendor exactly the same test conditions.\n\nRecommended rules:\n\n- Same documents for every vendor.\n- Same extraction fields and output schema.\n- Same document quality and file formats.\n- No advance access to test documents.\n- No manual correction of extracted results.\n- No vendor-specific document preprocessing unless disclosed.\n- No human intervention during extraction.\n- Record processing time and API costs.\n- Require structured output, preferably JSON.\n\nAsk vendors to return:\n\n1. Extracted values.\n2. Confidence scores for individual fields.\n3. Page number or source location for each extracted value.\n4. Processing time.\n5. Error or failure status.\n\nThis makes it possible to compare not just accuracy, but also reliability and traceability.\n\n# 4. Measure accuracy using objective metrics\n\nDon't rely on the vendor's claimed accuracy percentage.\n\nCalculate your own results.\n\n| Metric | What it measures |\n|---|---|\n| Field-level accuracy | Percentage of correctly extracted fields |\n| Exact match accuracy | Whether the extracted value exactly matches the expected value |\n| Document-level accuracy | Percentage of documents with all required fields correct |\n| Numeric accuracy | Accuracy of amounts, dates, quantities and totals |\n| Table extraction accuracy | Accuracy of rows, columns and line items |\n| Hallucination rate | Frequency of invented or unsupported values |\n| Missing-field accuracy | Ability to identify fields that aren't present |\n| Processing success rate | Percentage of documents successfully processed |\n\n### Example\n\nSuppose you test 100 invoices with 10 required fields each.\n\n- Total expected fields: 1,000\n- Correctly extracted fields: 950\n- Incorrect fields: 30\n- Missing fields: 20\n\nField-level accuracy:\n\n950 / 1,000 \u00d7 100 = **95%**\n\nHowever, imagine only 65 invoices have all 10 fields correct.\n\nDocument-level accuracy:\n\n65 / 100 \u00d7 100 = **65%**\n\nThis distinction is important. A vendor can advertise 95% field accuracy while producing completely correct documents only 65% of the time.\n\n# 5. Introduce hidden challenge documents\n\nThis is where blind testing becomes particularly valuable.\n\nInclude documents designed to expose weaknesses:\n\n- Documents with missing invoice numbers.\n- Duplicate invoice numbers.\n- Multiple dates on the same page.\n- Different currencies.\n- Negative amounts and credit notes.\n- Multiple tax rates.\n- Tables spanning multiple pages.\n- Poorly scanned documents.\n- Handwritten amendments.\n- Documents with similar-looking supplier names.\n- Fields appearing in unexpected locations.\n\nPay particular attention to whether the AI invents missing information.\n\nA good extraction system should distinguish between:\n- Correctly extracted information.\n- Information it cannot identify.\n- Information that is ambiguous.\n- Information that is absent.\n\nNever reward a system for confidently guessing.\n\n# 6. Test vendors without revealing the answers\n\nA good process looks like this:\n\n| Stage | What happens |\n|---|---|\n| 1 | Buyer prepares and labels documents |\n| 2 | Buyer creates a hidden test dataset |\n| 3 | Vendors receive identical documents |\n| 4 | Vendors run their extraction systems |\n| 5 | Vendors submit structured results |\n| 6 | Buyer compares results against ground truth |\n| 7 | Buyer generates an independent scorecard |\n\nIdeally, use a neutral evaluator who does not work for any vendor.\n\nFor additional protection, split your dataset into:\n- **Development set:** Vendors can use this to configure their systems.\n- **Blind test set:** Vendors cannot see these documents before the final evaluation.\n- **Challenge set:** Reserved for unusual and difficult documents.\n\nThis prevents vendors from optimizing exclusively for the test.\n\n# 7. Create a vendor comparison scorecard\n\nI recommend a weighted scorecard like this:\n\n| Evaluation criteria | Weight |\n|---|---:|\n| Field extraction accuracy | 25% |\n| Document-level accuracy | 20% |\n| Table and line-item extraction | 15% |\n| Handling poor-quality documents | 10% |\n| Handling missing information | 10% |\n| Hallucination prevention | 10% |\n| Processing speed | 5% |\n| Cost per document | 5% |\n| **Total** | **100%** |\n\nYou can score each vendor from 0\u2013100 for each category and calculate the weighted score.\n\nHowever, don't let a high overall score compensate for a critical weakness. For example, a system that frequently invents financial amounts should fail regardless of its overall score.\n\n# 8. Set minimum purchase acceptance criteria\n\nBefore testing, agree on minimum acceptable performance.\n\nAn illustrative acceptance framework:\n\n| Metric | Suggested threshold |\n|---|---:|\n| Critical field accuracy | \u226599% |\n| Overall field accuracy | \u226597% |\n| Complete-document accuracy | \u226590% |\n| Table extraction accuracy | \u226595% |\n| Unsupported value generation | <0.5% |\n| Missing-field identification | \u226598% |\n| Processing success | \u226599% |\n\nThese are suggested procurement targets, not universal industry benchmarks. Adjust them based on the consequences of errors in your workflow.\n\nAlso calculate confidence intervals around the results. A 99% score on 100 fields is not sufficient evidence that the true accuracy is 99%.\n\n# 9. Test the economics, not just accuracy\n\nA vendor might have excellent accuracy but require extensive manual correction.\n\nMeasure:\n\n- Cost per document.\n- Cost per successfully extracted document.\n- Human review time.\n- Percentage of documents requiring intervention.\n- Cost of correcting extraction errors.\n- Processing time at production volumes.\n\nFor example:\n\n| Metric | Vendor A | Vendor B |\n|---|---:|---:|\n| Extraction accuracy | 98% | 96% |\n| Documents processed | 1,000 | 1,000 |\n| Manual review required | 15% | 5% |\n| Processing cost | $100 | $70 |\n| Review cost | $300 | $100 |\n| Total cost | $400 | $170 |\n\nVendor B might deliver better operational economics despite lower extraction accuracy.\n\n---\n\n# 10. My recommended blind-test strategy\n\nIf I were designing this procurement exercise, I'd use the following structure:\n\n**Phase 1: Initial screening**\n- 50 documents.\n- 2\u20133 vendors.\n- Identical extraction schema.\n- Eliminate vendors with obvious weaknesses.\n\n**Phase 2: Blind benchmark**\n- 200\u2013300 unseen documents.\n- Hidden ground truth.\n- Independent scoring.\n- Detailed error analysis.\n\n**Phase 3: Stress testing**\n- 50 difficult documents.\n- Poor scans, unusual layouts, missing fields and complex tables.\n- Test hallucinations and reliability.\n\n**Phase 4: Production simulation**\n- 500\u20131,000 documents.\n- Measure throughput, latency, costs and human intervention.\n- Test repeatability.\n\n**Phase 5: Procurement decision**\n- Compare weighted scores.\n- Review critical errors.\n- Calculate total cost of ownership.\n- Require successful completion of agreed acceptance criteria.\n\nFor further reading, this methodology is also useful: [Rillor's document extraction accuracy testing methodology](https://rillor.com/insights/testing-document-extraction-accuracy?utm_source=chatgpt.com).\n\n## One particularly important recommendation\n\nDon't ask vendors:\n\n*\"What is your document extraction accuracy?\"*\n\nInstead, ask:\n\n**\"Can you extract these 200 previously unseen documents, return structured results, and let us independently measure your field-level accuracy against our hidden ground truth?\"**\n\nThat changes the conversation from a sales demonstration into an objective technical evaluation.\n\nThe result is a much more defensible purchasing decision.",
+      "sources": [
+        {
+          "position": 1,
+          "label": "How to test document extraction accuracy before you buy | Rillor",
+          "url": "https://rillor.com/insights/testing-document-extraction-accuracy",
+          "footnote": false
+        },
+        {
+          "position": 2,
+          "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+          "url": "https://arxiv.org/abs/2606.07401",
+          "footnote": true
+        },
+        {
+          "position": 3,
+          "label": "How to evaluate document AI accuracy: a buyer's method | bem",
+          "url": "https://bem.ai/guides/evaluate-document-ai-accuracy",
+          "footnote": true
+        },
+        {
+          "position": 4,
+          "label": "Benchmarks | DataDistill",
+          "url": "https://datadistill.co/benchmarks/",
+          "footnote": true
+        },
+        {
+          "position": 5,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=10",
+          "footnote": true
+        },
+        {
+          "position": 6,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=15",
+          "footnote": true
+        },
+        {
+          "position": 7,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=16",
+          "footnote": true
+        },
+        {
+          "position": 8,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=3",
+          "footnote": true
+        },
+        {
+          "position": 9,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=4",
+          "footnote": true
+        },
+        {
+          "position": 10,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=5",
+          "footnote": true
+        },
+        {
+          "position": 11,
+          "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+          "url": "https://rillor.com/insights/testing-document-extraction-accuracy/report",
+          "footnote": true
+        },
+        {
+          "position": 12,
+          "label": "Evaluating AI Agent prompting and fine-tuning strategies for structured data extraction from industrial PDFs",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2590005626004418",
+          "footnote": true
+        }
+      ]
+    },
+    "raw": {
+      "success": true,
+      "result": {
+        "model": null,
+        "text": "The best way to blind-test AI document extraction before buying is to run a controlled benchmark using real documents, hidden ground-truth answers, and identical test conditions for every vendor.\n\nThe key principle: Don't let vendors choose the documents, configure the test around their strengths, or see the correct answers before submitting results.\n\nHere's a practical approach you can use to evaluate vendors before signing a contract.\n\n1. Build a blind-test document dataset\n\nPrepare a representative sample of around 100\u2013300 documents from your actual business workflows.\n\nInclude different document types and difficulty levels.\n\nCategory\nExample documents\nSuggested share\nSimple\nStandard invoices, forms\n20%\nComplex\nMulti-page invoices, statements\n20%\nPoor quality\nScanned, skewed, blurry documents\n15%\nVariable layouts\nDifferent templates and formats\n15%\nHandwritten\nHandwritten forms and annotations\n10%\nTables\nLine items, totals, financial schedules\n10%\nEdge cases\nMissing fields, conflicting values, unusual formats\n10%\n\nImportant: Include documents the AI has never encountered before.\n\nAvoid using only clean PDFs or documents supplied by the vendor.\n\n2. Create a hidden ground-truth dataset\n\nThis is the most important part of the exercise.\n\nFor every document, manually establish the correct extraction results.\n\nFor example, an invoice might have:\n\nField\nCorrect answer\nInvoice Number\nINV-2026-001\nInvoice Date\n2026-11-15\nSupplier\nABC Technologies\nTax ID\n123456789\nSubtotal\n1,000.00\nTax\n100.00\nTotal\n1,100.00\n\nStore these answers separately in a master spreadsheet or database.\n\nHave a second person verify the ground truth to minimize human labeling errors.\n\nKeep this dataset hidden from vendors.\n\n3. Establish blind-testing rules\n\nGive every vendor exactly the same test conditions.\n\nRecommended rules:\n\nSame documents for every vendor.\nSame extraction fields and output schema.\nSame document quality and file formats.\nNo advance access to test documents.\nNo manual correction of extracted results.\nNo vendor-specific document preprocessing unless disclosed.\nNo human intervention during extraction.\nRecord processing time and API costs.\nRequire structured output, preferably JSON.\n\nAsk vendors to return:\n\nExtracted values.\nConfidence scores for individual fields.\nPage number or source location for each extracted value.\nProcessing time.\nError or failure status.\n\nThis makes it possible to compare not just accuracy, but also reliability and traceability.\n\n4. Measure accuracy using objective metrics\n\nDon't rely on the vendor's claimed accuracy percentage.\n\nCalculate your own results.\n\nMetric\nWhat it measures\nField-level accuracy\nPercentage of correctly extracted fields\nExact match accuracy\nWhether the extracted value exactly matches the expected value\nDocument-level accuracy\nPercentage of documents with all required fields correct\nNumeric accuracy\nAccuracy of amounts, dates, quantities and totals\nTable extraction accuracy\nAccuracy of rows, columns and line items\nHallucination rate\nFrequency of invented or unsupported values\nMissing-field accuracy\nAbility to identify fields that aren't present\nProcessing success rate\nPercentage of documents successfully processed\n\nExample\n\nSuppose you test 100 invoices with 10 required fields each.\n\nTotal expected fields: 1,000\nCorrectly extracted fields: 950\nIncorrect fields: 30\nMissing fields: 20\n\nField-level accuracy:\n\n950 / 1,000 \u00d7 100 = 95%\n\nHowever, imagine only 65 invoices have all 10 fields correct.\n\nDocument-level accuracy:\n\n65 / 100 \u00d7 100 = 65%\n\nThis distinction is important. A vendor can advertise 95% field accuracy while producing completely correct documents only 65% of the time.\n\n5. Introduce hidden challenge documents\n\nThis is where blind testing becomes particularly valuable.\n\nInclude documents designed to expose weaknesses:\n\nDocuments with missing invoice numbers.\nDuplicate invoice numbers.\nMultiple dates on the same page.\nDifferent currencies.\nNegative amounts and credit notes.\nMultiple tax rates.\nTables spanning multiple pages.\nPoorly scanned documents.\nHandwritten amendments.\nDocuments with similar-looking supplier names.\nFields appearing in unexpected locations.\n\nPay particular attention to whether the AI invents missing information.\n\nA good extraction system should distinguish between:\n\nCorrectly extracted information.\nInformation it cannot identify.\nInformation that is ambiguous.\nInformation that is absent.\n\nNever reward a system for confidently guessing.\n\n6. Test vendors without revealing the answers\n\nA good process looks like this:\n\nStage\nWhat happens\n1\nBuyer prepares and labels documents\n2\nBuyer creates a hidden test dataset\n3\nVendors receive identical documents\n4\nVendors run their extraction systems\n5\nVendors submit structured results\n6\nBuyer compares results against ground truth\n7\nBuyer generates an independent scorecard\n\nIdeally, use a neutral evaluator who does not work for any vendor.\n\nFor additional protection, split your dataset into:\n\nDevelopment set: Vendors can use this to configure their systems.\nBlind test set: Vendors cannot see these documents before the final evaluation.\nChallenge set: Reserved for unusual and difficult documents.\n\nThis prevents vendors from optimizing exclusively for the test.\n\n7. Create a vendor comparison scorecard\n\nI recommend a weighted scorecard like this:\n\nEvaluation criteria\nWeight\nField extraction accuracy\n25%\nDocument-level accuracy\n20%\nTable and line-item extraction\n15%\nHandling poor-quality documents\n10%\nHandling missing information\n10%\nHallucination prevention\n10%\nProcessing speed\n5%\nCost per document\n5%\nTotal\n100%\n\nYou can score each vendor from 0\u2013100 for each category and calculate the weighted score.\n\nHowever, don't let a high overall score compensate for a critical weakness. For example, a system that frequently invents financial amounts should fail regardless of its overall score.\n\n8. Set minimum purchase acceptance criteria\n\nBefore testing, agree on minimum acceptable performance.\n\nAn illustrative acceptance framework:\n\nMetric\nSuggested threshold\nCritical field accuracy\n\u226599%\nOverall field accuracy\n\u226597%\nComplete-document accuracy\n\u226590%\nTable extraction accuracy\n\u226595%\nUnsupported value generation\n<0.5%\nMissing-field identification\n\u226598%\nProcessing success\n\u226599%\n\nThese are suggested procurement targets, not universal industry benchmarks. Adjust them based on the consequences of errors in your workflow.\n\nAlso calculate confidence intervals around the results. A 99% score on 100 fields is not sufficient evidence that the true accuracy is 99%.\n\n9. Test the economics, not just accuracy\n\nA vendor might have excellent accuracy but require extensive manual correction.\n\nMeasure:\n\nCost per document.\nCost per successfully extracted document.\nHuman review time.\nPercentage of documents requiring intervention.\nCost of correcting extraction errors.\nProcessing time at production volumes.\n\nFor example:\n\nMetric\nVendor A\nVendor B\nExtraction accuracy\n98%\n96%\nDocuments processed\n1,000\n1,000\nManual review required\n15%\n5%\nProcessing cost\n$100\n$70\nReview cost\n$300\n$100\nTotal cost\n$400\n$170\n\nVendor B might deliver better operational economics despite lower extraction accuracy.\n\n10. My recommended blind-test strategy\n\nIf I were designing this procurement exercise, I'd use the following structure:\n\nPhase 1: Initial screening\n\n50 documents.\n2\u20133 vendors.\nIdentical extraction schema.\nEliminate vendors with obvious weaknesses.\n\nPhase 2: Blind benchmark\n\n200\u2013300 unseen documents.\nHidden ground truth.\nIndependent scoring.\nDetailed error analysis.\n\nPhase 3: Stress testing\n\n50 difficult documents.\nPoor scans, unusual layouts, missing fields and complex tables.\nTest hallucinations and reliability.\n\nPhase 4: Production simulation\n\n500\u20131,000 documents.\nMeasure throughput, latency, costs and human intervention.\nTest repeatability.\n\nPhase 5: Procurement decision\n\nCompare weighted scores.\nReview critical errors.\nCalculate total cost of ownership.\nRequire successful completion of agreed acceptance criteria.\n\nFor further reading, this methodology is also useful: Rillor's document extraction accuracy testing methodology.\n\nOne particularly important recommendation\n\nDon't ask vendors:\n\n\"What is your document extraction accuracy?\"\n\nInstead, ask:\n\n\"Can you extract these 200 previously unseen documents, return structured results, and let us independently measure your field-level accuracy against our hidden ground truth?\"\n\nThat changes the conversation from a sales demonstration into an objective technical evaluation.\n\nThe result is a much more defensible purchasing decision.",
+        "sources": [
+          {
+            "position": 1,
+            "label": "How to test document extraction accuracy before you buy | Rillor",
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy",
+            "footnote": false
+          },
+          {
+            "position": 2,
+            "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+            "url": "https://arxiv.org/abs/2606.07401",
+            "footnote": true
+          },
+          {
+            "position": 3,
+            "label": "How to evaluate document AI accuracy: a buyer's method | bem",
+            "url": "https://bem.ai/guides/evaluate-document-ai-accuracy",
+            "footnote": true
+          },
+          {
+            "position": 4,
+            "label": "Benchmarks | DataDistill",
+            "url": "https://datadistill.co/benchmarks/",
+            "footnote": true
+          },
+          {
+            "position": 5,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=10",
+            "footnote": true
+          },
+          {
+            "position": 6,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=15",
+            "footnote": true
+          },
+          {
+            "position": 7,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=16",
+            "footnote": true
+          },
+          {
+            "position": 8,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=3",
+            "footnote": true
+          },
+          {
+            "position": 9,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=4",
+            "footnote": true
+          },
+          {
+            "position": 10,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=5",
+            "footnote": true
+          },
+          {
+            "position": 11,
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy/report",
+            "footnote": true
+          },
+          {
+            "position": 12,
+            "label": "Evaluating AI Agent prompting and fine-tuning strategies for structured data extraction from industrial PDFs",
+            "url": "https://www.sciencedirect.com/science/article/pii/S2590005626004418",
+            "footnote": true
+          }
+        ],
+        "entities": [],
+        "map": [],
+        "followUpForm": null,
+        "markdown": "The best way to blind-test AI document extraction before buying is to run a **controlled benchmark using real documents, hidden ground-truth answers, and identical test conditions for every vendor.**\n\nThe key principle: **Don't let vendors choose the documents, configure the test around their strengths, or see the correct answers before submitting results.**\n\nHere's a practical approach you can use to evaluate vendors before signing a contract.\n\n# 1. Build a blind-test document dataset\n\nPrepare a representative sample of around **100\u2013300 documents** from your actual business workflows.\n\nInclude different document types and difficulty levels.\n\n| Category | Example documents | Suggested share |\n|---|---|---:|\n| Simple | Standard invoices, forms | 20% |\n| Complex | Multi-page invoices, statements | 20% |\n| Poor quality | Scanned, skewed, blurry documents | 15% |\n| Variable layouts | Different templates and formats | 15% |\n| Handwritten | Handwritten forms and annotations | 10% |\n| Tables | Line items, totals, financial schedules | 10% |\n| Edge cases | Missing fields, conflicting values, unusual formats | 10% |\n\n**Important:** Include documents the AI has never encountered before.\n\nAvoid using only clean PDFs or documents supplied by the vendor.\n\n# 2. Create a hidden ground-truth dataset\n\nThis is the most important part of the exercise.\n\nFor every document, manually establish the correct extraction results.\n\nFor example, an invoice might have:\n\n| Field | Correct answer |\n|---|---|\n| Invoice Number | INV-2026-001 |\n| Invoice Date | 2026-11-15 |\n| Supplier | ABC Technologies |\n| Tax ID | 123456789 |\n| Subtotal | 1,000.00 |\n| Tax | 100.00 |\n| Total | 1,100.00 |\n\nStore these answers separately in a master spreadsheet or database.\n\nHave a second person verify the ground truth to minimize human labeling errors.\n\n**Keep this dataset hidden from vendors.**\n\n# 3. Establish blind-testing rules\n\nGive every vendor exactly the same test conditions.\n\nRecommended rules:\n\n- Same documents for every vendor.\n- Same extraction fields and output schema.\n- Same document quality and file formats.\n- No advance access to test documents.\n- No manual correction of extracted results.\n- No vendor-specific document preprocessing unless disclosed.\n- No human intervention during extraction.\n- Record processing time and API costs.\n- Require structured output, preferably JSON.\n\nAsk vendors to return:\n\n1. Extracted values.\n2. Confidence scores for individual fields.\n3. Page number or source location for each extracted value.\n4. Processing time.\n5. Error or failure status.\n\nThis makes it possible to compare not just accuracy, but also reliability and traceability.\n\n# 4. Measure accuracy using objective metrics\n\nDon't rely on the vendor's claimed accuracy percentage.\n\nCalculate your own results.\n\n| Metric | What it measures |\n|---|---|\n| Field-level accuracy | Percentage of correctly extracted fields |\n| Exact match accuracy | Whether the extracted value exactly matches the expected value |\n| Document-level accuracy | Percentage of documents with all required fields correct |\n| Numeric accuracy | Accuracy of amounts, dates, quantities and totals |\n| Table extraction accuracy | Accuracy of rows, columns and line items |\n| Hallucination rate | Frequency of invented or unsupported values |\n| Missing-field accuracy | Ability to identify fields that aren't present |\n| Processing success rate | Percentage of documents successfully processed |\n\n### Example\n\nSuppose you test 100 invoices with 10 required fields each.\n\n- Total expected fields: 1,000\n- Correctly extracted fields: 950\n- Incorrect fields: 30\n- Missing fields: 20\n\nField-level accuracy:\n\n950 / 1,000 \u00d7 100 = **95%**\n\nHowever, imagine only 65 invoices have all 10 fields correct.\n\nDocument-level accuracy:\n\n65 / 100 \u00d7 100 = **65%**\n\nThis distinction is important. A vendor can advertise 95% field accuracy while producing completely correct documents only 65% of the time.\n\n# 5. Introduce hidden challenge documents\n\nThis is where blind testing becomes particularly valuable.\n\nInclude documents designed to expose weaknesses:\n\n- Documents with missing invoice numbers.\n- Duplicate invoice numbers.\n- Multiple dates on the same page.\n- Different currencies.\n- Negative amounts and credit notes.\n- Multiple tax rates.\n- Tables spanning multiple pages.\n- Poorly scanned documents.\n- Handwritten amendments.\n- Documents with similar-looking supplier names.\n- Fields appearing in unexpected locations.\n\nPay particular attention to whether the AI invents missing information.\n\nA good extraction system should distinguish between:\n- Correctly extracted information.\n- Information it cannot identify.\n- Information that is ambiguous.\n- Information that is absent.\n\nNever reward a system for confidently guessing.\n\n# 6. Test vendors without revealing the answers\n\nA good process looks like this:\n\n| Stage | What happens |\n|---|---|\n| 1 | Buyer prepares and labels documents |\n| 2 | Buyer creates a hidden test dataset |\n| 3 | Vendors receive identical documents |\n| 4 | Vendors run their extraction systems |\n| 5 | Vendors submit structured results |\n| 6 | Buyer compares results against ground truth |\n| 7 | Buyer generates an independent scorecard |\n\nIdeally, use a neutral evaluator who does not work for any vendor.\n\nFor additional protection, split your dataset into:\n- **Development set:** Vendors can use this to configure their systems.\n- **Blind test set:** Vendors cannot see these documents before the final evaluation.\n- **Challenge set:** Reserved for unusual and difficult documents.\n\nThis prevents vendors from optimizing exclusively for the test.\n\n# 7. Create a vendor comparison scorecard\n\nI recommend a weighted scorecard like this:\n\n| Evaluation criteria | Weight |\n|---|---:|\n| Field extraction accuracy | 25% |\n| Document-level accuracy | 20% |\n| Table and line-item extraction | 15% |\n| Handling poor-quality documents | 10% |\n| Handling missing information | 10% |\n| Hallucination prevention | 10% |\n| Processing speed | 5% |\n| Cost per document | 5% |\n| **Total** | **100%** |\n\nYou can score each vendor from 0\u2013100 for each category and calculate the weighted score.\n\nHowever, don't let a high overall score compensate for a critical weakness. For example, a system that frequently invents financial amounts should fail regardless of its overall score.\n\n# 8. Set minimum purchase acceptance criteria\n\nBefore testing, agree on minimum acceptable performance.\n\nAn illustrative acceptance framework:\n\n| Metric | Suggested threshold |\n|---|---:|\n| Critical field accuracy | \u226599% |\n| Overall field accuracy | \u226597% |\n| Complete-document accuracy | \u226590% |\n| Table extraction accuracy | \u226595% |\n| Unsupported value generation | <0.5% |\n| Missing-field identification | \u226598% |\n| Processing success | \u226599% |\n\nThese are suggested procurement targets, not universal industry benchmarks. Adjust them based on the consequences of errors in your workflow.\n\nAlso calculate confidence intervals around the results. A 99% score on 100 fields is not sufficient evidence that the true accuracy is 99%.\n\n# 9. Test the economics, not just accuracy\n\nA vendor might have excellent accuracy but require extensive manual correction.\n\nMeasure:\n\n- Cost per document.\n- Cost per successfully extracted document.\n- Human review time.\n- Percentage of documents requiring intervention.\n- Cost of correcting extraction errors.\n- Processing time at production volumes.\n\nFor example:\n\n| Metric | Vendor A | Vendor B |\n|---|---:|---:|\n| Extraction accuracy | 98% | 96% |\n| Documents processed | 1,000 | 1,000 |\n| Manual review required | 15% | 5% |\n| Processing cost | $100 | $70 |\n| Review cost | $300 | $100 |\n| Total cost | $400 | $170 |\n\nVendor B might deliver better operational economics despite lower extraction accuracy.\n\n---\n\n# 10. My recommended blind-test strategy\n\nIf I were designing this procurement exercise, I'd use the following structure:\n\n**Phase 1: Initial screening**\n- 50 documents.\n- 2\u20133 vendors.\n- Identical extraction schema.\n- Eliminate vendors with obvious weaknesses.\n\n**Phase 2: Blind benchmark**\n- 200\u2013300 unseen documents.\n- Hidden ground truth.\n- Independent scoring.\n- Detailed error analysis.\n\n**Phase 3: Stress testing**\n- 50 difficult documents.\n- Poor scans, unusual layouts, missing fields and complex tables.\n- Test hallucinations and reliability.\n\n**Phase 4: Production simulation**\n- 500\u20131,000 documents.\n- Measure throughput, latency, costs and human intervention.\n- Test repeatability.\n\n**Phase 5: Procurement decision**\n- Compare weighted scores.\n- Review critical errors.\n- Calculate total cost of ownership.\n- Require successful completion of agreed acceptance criteria.\n\nFor further reading, this methodology is also useful: [Rillor's document extraction accuracy testing methodology](https://rillor.com/insights/testing-document-extraction-accuracy?utm_source=chatgpt.com).\n\n## One particularly important recommendation\n\nDon't ask vendors:\n\n*\"What is your document extraction accuracy?\"*\n\nInstead, ask:\n\n**\"Can you extract these 200 previously unseen documents, return structured results, and let us independently measure your field-level accuracy against our hidden ground truth?\"**\n\nThat changes the conversation from a sales demonstration into an objective technical evaluation.\n\nThe result is a much more defensible purchasing decision.",
+        "citationPills": [
+          {
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy",
+            "label": "How to test document extraction accuracy before you buy | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 0,
+            "position": 1
+          },
+          {
+            "url": "https://arxiv.org/abs/2606.07401",
+            "label": "RealDocBench: A Benchmark for Field-Level QA and Layout Understanding on Real-World Regulated Documents",
+            "domain": "arxiv.org",
+            "type": "groupedWebpage",
+            "citationPillId": 1,
+            "position": 2
+          },
+          {
+            "url": "https://bem.ai/guides/evaluate-document-ai-accuracy",
+            "label": "How to evaluate document AI accuracy: a buyer's method | bem",
+            "domain": "bem.ai",
+            "type": "groupedWebpage",
+            "citationPillId": 2,
+            "position": 3
+          },
+          {
+            "url": "https://datadistill.co/benchmarks/",
+            "label": "Benchmarks | DataDistill",
+            "domain": "datadistill.co",
+            "type": "groupedWebpage",
+            "citationPillId": 3,
+            "position": 4
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=10",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 4,
+            "position": 5
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=15",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 5,
+            "position": 6
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=16",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 6,
+            "position": 7
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=3",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 7,
+            "position": 8
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=4",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 8,
+            "position": 9
+          },
+          {
+            "url": "https://rillor.com/insights/pdf/testing-document-extraction-accuracy.pdf#page=5",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 9,
+            "position": 10
+          },
+          {
+            "url": "https://rillor.com/insights/testing-document-extraction-accuracy/report",
+            "label": "How to test document extraction accuracy before you buy: full report | Rillor",
+            "domain": "rillor.com",
+            "type": "groupedWebpage",
+            "citationPillId": 10,
+            "position": 11
+          },
+          {
+            "url": "https://www.sciencedirect.com/science/article/pii/S2590005626004418",
+            "label": "Evaluating AI Agent prompting and fine-tuning strategies for structured data extraction from industrial PDFs",
+            "domain": "sciencedirect.com",
+            "type": "groupedWebpage",
+            "citationPillId": 11,
+            "position": 12
+          }
+        ]
+      }
+    },
+    "_treg": {
+      "served_by": "cloro.ai-search.chatgpt.scrape",
+      "provider": "cloro",
+      "tier": "platform",
+      "outcome": "hit",
+      "tried": [
+        {
+          "endpoint_id": "cloro.ai-search.chatgpt.scrape",
+          "provider": "cloro",
+          "outcome": "hit",
+          "status": 200,
+          "charged_micro": 2800
+        }
+      ],
+      "charged_micro": 2800
+    }
+  }
+}
