@@ -100,7 +100,7 @@ export const BLOCKS = {
   },
   'own-data': {
     field: 'ownData', h: 'What did our own check find?',
-    brief: 'The number only Zavient has: a benchmark we ran, a price check of N vendor pages on a date, a count from public registries or package stats. Table of 4-10 rows with method, date pulled and a note on limits. This is the publish gate: no own data, no index.',
+    brief: 'The number only Zavient has: a benchmark we ran (e.g. FinExtractBench), a count from public registries/EDGAR/job ads (AI Index), or a failure-mode teardown. NEVER scrape or publish a multi-vendor SaaS substitute pricing catalog (blocked by src/lib/funnel-guard.mjs).',
   },
   example: {
     field: 'example', h: 'What does {topic} look like in practice?',
@@ -112,7 +112,7 @@ export const BLOCKS = {
   },
   tables: {
     field: 'tables', h: null,
-    brief: '1-3 tables: tools and vendors (what it does, price or "not published", one fact worth knowing, vendor claims marked as such), public datasets or benchmarks, published study results. Every cell with a number gets a footnote.',
+    brief: '1-2 focused tables: failure modes, AI-vs-human control matrices, Systems-of-Record integration patterns (NetSuite, Salesforce, QuickBooks, Postgres), or published study results. NEVER build a G2/Capterra SaaS substitute shopping catalog or link to substitute /pricing pages (blocked by src/lib/funnel-guard.mjs).',
   },
   rules: {
     field: 'rules', h: 'Which rules apply to {topic}?',

@@ -72,7 +72,14 @@ const playbookSlug = PLAYBOOK_MAP[page.id] || '';
         </nav>
       )}
       <p class="byline">By <a href="/about.html" rel="author">Russell Miller</a>, Zavient &middot; updated <time datetime={d.updated}>{d.updated}</time></p>
-      {isIndexed && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, dateModified: d.updated, author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html', worksFor: { '@type': 'Organization', name: 'Zavient' } }, publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' }, mainEntityOfPage: `https://zavient.com${url}` })} />}
+      {isIndexed && <script type="application/ld+json" set:html={JSON.stringify(
+        d.faq?.length
+          ? [
+              { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, dateModified: d.updated, author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html', worksFor: { '@type': 'Organization', name: 'Zavient' } }, publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' }, mainEntityOfPage: `https://zavient.com${url}` },
+              { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((x) => ({ '@type': 'Question', name: x.q.replace(/\[\^\d+\]/g, '').trim(), acceptedAnswer: { '@type': 'Answer', text: x.a.replace(/\[\^\d+\]/g, '').trim() } })) },
+            ]
+          : { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, dateModified: d.updated, author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html', worksFor: { '@type': 'Organization', name: 'Zavient' } }, publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' }, mainEntityOfPage: `https://zavient.com${url}` }
+      )} />}
     </div>
   </header>
   <article class="article-body">

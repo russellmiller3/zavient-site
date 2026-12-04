@@ -50,7 +50,7 @@ Each entry says what the capability does and points to its code, its tests and i
 - **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 - **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 
-### Code files no capability names (79)
+### Code files no capability names (80)
 
 Each one is either part of a capability above that does not list it yet, or a capability not yet written up.
 
@@ -106,6 +106,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 - `src/lib/fetch-source.mjs`: Fetch a cited source for the live figure check (scripts/check-source-figures.mjs), 28 Nov 2026.
 - `src/lib/figure-check.mjs`: import { wordsToNumbers } from './source-numbers.mjs';
 - `src/lib/footnotes.mjs`: Footnote placement (28 Nov 2026). The site's convention: the marker follows the punctuation, "gaps.[^1]", which 40
+- `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
 - `src/lib/lead-rules.mjs`: Lead-sentence rules (26 Nov 2026). Russell: "Make it so every fix is structual to templates so it doesnt reoccur".
 - `src/lib/no-own-price.mjs`: No Zavient price anywhere (Russell, 26 Nov 2026: "No dont have a starting prcie", then "Take off" for the
 - `src/lib/page-schema.mjs`: The AI-work page schema, shared by the content collection (src/content/config.ts) and the page check
@@ -138,7 +139,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 
 | Folder | Tracked files | What it holds |
 |---|---|---|
-| `(top level)` | 12 |  |
+| `(top level)` | 13 |  |
 | `.github` | 3 |  |
 | `archive` | 45 |  |
 | `ask-ai-migrations` | 3 |  |
@@ -146,8 +147,8 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `drafts` | 2 |  |
 | `public` | 19 |  |
 | `scripts` | 13 |  |
-| `src` | 135 |  |
-| `tests` | 22 |  |
+| `src` | 136 |  |
+| `tests` | 23 |  |
 | `worker` | 13 |  |
 
 ### Every code file, its capability and its tests
@@ -206,6 +207,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `src/lib/fetch-source.mjs`: Fetch a cited source for the live figure check (scripts/check-source-figures.mjs), 28 Nov 2026. Capability: none named. Tests: `tests/check-gaps.test.mjs`.
 - `src/lib/figure-check.mjs`: import { wordsToNumbers } from './source-numbers.mjs'; Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs`, `tests/round5-checks.test.mjs`.
 - `src/lib/footnotes.mjs`: Footnote placement (28 Nov 2026). The site's convention: the marker follows the punctuation, "gaps.[^1]", which 40 Capability: none named. Tests: `tests/check-gaps.test.mjs`.
+- `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026). Capability: none named. Tests: `tests/funnel-guard.test.mjs`.
 - `src/lib/lead-rules.mjs`: Lead-sentence rules (26 Nov 2026). Russell: "Make it so every fix is structual to templates so it doesnt reoccur". Capability: none named. Tests: `tests/structural-checks.test.mjs`.
 - `src/lib/no-own-price.mjs`: No Zavient price anywhere (Russell, 26 Nov 2026: "No dont have a starting prcie", then "Take off" for the Capability: none named. Tests: `tests/no-own-price.test.mjs`.
 - `src/lib/page-schema.mjs`: The AI-work page schema, shared by the content collection (src/content/config.ts) and the page check Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs`.
@@ -521,6 +523,7 @@ question, the one named here wins.
 | `CLAUDE.md` | Project rules that override defaults for agents working here. |
 | `TOOLS.md` | Every tool, with the first line of its own description (generated). Search it before building one. |
 | `docs/` | Reference material. Never the entry point. |
+| `plans/` | Numbered implementation plans. Historical once executed. |
 <!-- truth:generated:document-map END -->
 
 ## The code map — the parts and where they live
@@ -533,15 +536,16 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
-| `public/` |  |  | unknown | 19 | unknown | 19 | 2026-12-03 |
+| `docs/` |  |  | unknown | 207 | unknown | 207 | 2026-12-04 |
+| `public/` |  |  | unknown | 19 | unknown | 19 | 2026-12-04 |
+| `src/` |  |  | unknown | 136 | unknown | 136 | 2026-12-04 |
+| `tests/` |  |  | unknown | 23 | unknown | 23 | 2026-12-04 |
 | `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-03 |
-| `src/` |  |  | unknown | 135 | unknown | 135 | 2026-12-03 |
-| `tests/` |  |  | unknown | 22 | unknown | 22 | 2026-12-03 |
 | `worker/` |  |  | unknown | 13 | unknown | 13 | 2026-12-03 |
-| `docs/` |  |  | unknown | 142 | unknown | 142 | 2026-12-01 |
 | `ask-ai-migrations/` |  |  | unknown | 3 | unknown | 3 | 2026-11-28 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
 | `drafts/` |  |  | unknown | 2 | unknown | 2 | 2026-11-26 |
+| `plans/` |  |  | unknown | 1 | unknown | 1 | — |
 
 Data models — the tables each part already defines, so storage is never rebuilt:
 - `ask-ai-migrations/`: `ask_ai_leads`, `ask_ai_transcript_emails`, `ask_ai_transcript_turns`, `ask_ai_turns`, `ask_ai_voice_limits`
@@ -555,12 +559,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 22 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 25 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 276 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 42 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 276 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 276 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 23 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 26 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 277 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 43 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 277 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 277 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -575,6 +579,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-04 | SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages |
 | 2026-12-03 | H7: a page with no visible byline now fails; bylines added to the readiness check and guides hub |
 | 2026-12-03 | TOOLS.md: list the voice-checker sync script |
 | 2026-12-03 | Human rules H1-H8: every page answers its searcher, sounds human, and fails the build if not |
@@ -594,7 +599,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-11-30 | Upgrade About page: lead with proof, ROI focus, and mid-page diagnostic CTA |
 | 2026-11-30 | Remove moralistic staff-cutting bullet from About page |
 | 2026-11-30 | Fix COO wording on press and about pages (privately owned, not PE-backed) |
-| 2026-11-30 | Add Press & Media Kit page (/press.html) with footer link and tests |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

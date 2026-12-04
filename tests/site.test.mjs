@@ -334,3 +334,16 @@ test('AI Index page builds with industry filter, 4 sections, PNG export buttons,
   assert.match(html, /"@type":"Dataset"/, 'Dataset JSON-LD missing');
   assert.match(readFileSync(join(dist, 'sitemap.xml'), 'utf8'), /zavient\.com\/ai-index\.html/, 'ai-index.html missing from sitemap');
 });
+
+test('every indexed AI-work page with FAQs emits clean FAQPage JSON-LD without footnote markers', () => {
+  for (const s of slugs('ai-work')) {
+    const data = JSON.parse(readFileSync(join(root, 'src/content/ai-work', `${s}.json`), 'utf8'));
+    if (!data.index || !data.faq?.length) continue;
+    const html = readFileSync(aiWorkFile(s), 'utf8');
+    const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(m, `${s}: missing JSON-LD`);
+    assert.ok(!/\[\^\d+\]/.test(m[1]), `${s}: raw footnote marker in JSON-LD`);
+    const parsed = JSON.parse(m[1]);
+    assert.ok(Array.isArray(parsed) && parsed.some((x) => x['@type'] === 'FAQPage' && x.mainEntity?.length === data.faq.length), `${s}: FAQPage JSON-LD missing or incomplete`);
+  }
+});

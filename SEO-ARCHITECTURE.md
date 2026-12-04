@@ -3,9 +3,17 @@
 ## Rule #1: every page helps a person do what they searched for
 
 Russell's words (3 Dec 2026): "every page should help humans do what they are searching for, and content should
-sound human." Every other rule here serves this one. Google ranks pages that answer the searcher, and a reader who
-gets the answer is the reader who books a call. The human rules H1 to H8 below turn rule #1 into checks that fail
-the build.
+sound human." And (4 Dec 2026): "Purpose of site is to get me AI work. So every page should pass that test. Either
+it's down or up funnel, but it shouldn't promote competitors." Every other rule here serves these two. Google ranks
+pages that answer the searcher, and a reader who gets real operator insight (not an unpaid SaaS shopping catalog) is
+the reader who books a call.
+
+- **Funnel Guard (`src/lib/funnel-guard.mjs`, `tests/funnel-guard.test.mjs`):** blocks any new, clean, or v2 page from
+  recommending turnkey SaaS substitutes in its verdict/summary, linking out to substitute `/pricing` or `/demo` pages
+  inside tables/resources, or building 3+ row "quote/demo only" vendor catalogs. Systems of Record clients already own
+  (NetSuite, Salesforce, QuickBooks, Postgres, Snowflake, Microsoft 365) remain allies and down-funnel entry points.
+  Legacy v1 pages written before 4 Dec 2026 sit on a shrinking remediation set (`LEGACY_FUNNEL_REMEDIATION`) and emit
+  warnings until rewritten with the `zavient-page` skill.
 
 **Why this exists:** Google indexes a site well when each page has exactly one address. On 3 Dec 2026, Search
 Console showed 13 zavient.com addresses as not indexed. Five were the home page with a `?tid=…` tag added.

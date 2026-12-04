@@ -13,12 +13,17 @@ Every number below is recounted at session start.
 - **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. evidence: `SEO-ARCHITECTURE.md`.
 - **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. evidence: `SEO-ARCHITECTURE.md`.
 
+## Built since the last ledger review (listed automatically)
+
+- `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages
+
 ## Missing: the only open work
 
 - Not yet recorded. List what is missing against the goals.
 
 
-Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 79 code files no capability names yet).
+Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 80 code files no capability names yet).
 
 Before proposing to build anything: search this card, then `TRUTH.md`.
 

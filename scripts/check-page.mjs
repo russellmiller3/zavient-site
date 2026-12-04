@@ -20,6 +20,7 @@ import { figureCheckProblems } from '../src/lib/figure-check.mjs';
 import { edgarProblems } from '../src/lib/edgar-hits.mjs';
 import { schemaProblems } from '../src/lib/page-schema.mjs';
 import { everyPageProblems } from '../src/lib/every-page.mjs';
+import { funnelProblems } from '../src/lib/funnel-guard.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const contentDir = join(root, 'src/content/ai-work');
@@ -159,6 +160,10 @@ export function gate(d, { slug = '', siblings = [] } = {}) {
   // (src/lib/edgar-hits.mjs). Pages built before each rule are listed there, and those lists only shrink.
   for (const p of figureCheckProblems(d, slug)) fail.push(`figure check: ${p}`);
   for (const p of edgarProblems(d, slug)) fail.push(`own data: ${p}`);
+  // Consulting-site Funnel Guard (4 Dec 2026): never promote SaaS substitutes or build Capterra pricing catalogs.
+  const funnel = funnelProblems(d, slug);
+  for (const p of funnel.fail) fail.push(`funnel: ${p}`);
+  for (const p of funnel.warn) warn.push(`funnel (legacy v1): ${p}`);
 
   return { fail, warn };
 }
