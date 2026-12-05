@@ -149,10 +149,74 @@ export function canonicalPageUrl(href) {
   return moved ? url.toString() : null;
 }
 
+const ZEON_ALLOWED_RECIPIENTS = new Set(['rmiller@zavient.com', 'russellmiller486@gmail.com']);
+
+function timingSafeStrEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function handleZeonSend(request, env) {
+  if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
+  const secret = String(env.ZEON_SEND_SECRET || '').trim();
+  if (!secret) return Response.json({ error: 'zeon sender not configured' }, { status: 503 });
+  const auth = String(request.headers.get('authorization') || '');
+  const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  if (!token || !timingSafeStrEqual(token, secret)) return Response.json({ error: 'unauthorized' }, { status: 401 });
+
+  let payload;
+  try { payload = await request.json(); } catch { return Response.json({ error: 'invalid json' }, { status: 400 }); }
+  const toRaw = String(payload?.to || '').trim();
+  const toMatch = toRaw.match(/<([^>]+)>/) || [null, toRaw];
+  const toEmail = String(toMatch[1] || '').trim().toLowerCase();
+  if (!ZEON_ALLOWED_RECIPIENTS.has(toEmail)) {
+    return Response.json({ error: 'recipient not allowed' }, { status: 403 });
+  }
+  const subject = String(payload?.subject || '').trim().slice(0, 300);
+  const text = String(payload?.text || '');
+  const html = typeof payload?.html === 'string' && payload.html.trim() ? payload.html : undefined;
+  if (!subject || (!text && !html)) return Response.json({ error: 'subject and body required' }, { status: 400 });
+
+  const headers = {};
+  if (payload?.inReplyTo) headers['In-Reply-To'] = String(payload.inReplyTo).replace(/[\r\n]+/g, ' ').trim();
+  if (payload?.references) headers['References'] = String(payload.references).replace(/[\r\n]+/g, ' ').trim();
+  if (payload?.routerHeader && payload?.routerHeaderValue) {
+    headers[String(payload.routerHeader).replace(/[\r\n:]+/g, '')] = String(payload.routerHeaderValue).replace(/[\r\n]+/g, ' ').trim();
+  }
+
+  const msg = {
+    from: { name: 'Zeon', email: 'zeon@alerts.zavient.com' },
+    to: toEmail,
+    replyTo: String(payload?.replyTo || 'agent@zavient.com').trim(),
+    subject,
+    text: text || 'See HTML version.',
+    ...(html ? { html } : {}),
+    ...(Object.keys(headers).length ? { headers } : {}),
+  };
+  if (Array.isArray(payload?.attachments) && payload.attachments.length) {
+    msg.attachments = payload.attachments.slice(0, 10).map((a) => ({
+      filename: String(a.filename || 'attachment.bin').slice(0, 180),
+      type: String(a.type || 'application/octet-stream'),
+      content: String(a.content || ''),
+      disposition: 'attachment',
+    }));
+  }
+
+  try {
+    const result = await env.ASK_AI_EMAIL.send(msg);
+    return Response.json({ ok: true, messageId: result?.messageId || null });
+  } catch (err) {
+    return Response.json({ error: String(err?.message || err || 'send failed') }, { status: 502 });
+  }
+}
+
 async function route(request, env, ctx) {
     const url = new URL(request.url);
     const canonical = canonicalPageUrl(request.url);
     if (canonical) return Response.redirect(canonical, 301);
+    if (url.pathname === '/api/zeon-send') return handleZeonSend(request, env);
     if (Object.hasOwn(askRoutes, url.pathname)) {
       const { method, handler, limit } = askRoutes[url.pathname];
       if (request.method !== method) return new Response('method not allowed', { status: 405, headers: { Allow: method } });
