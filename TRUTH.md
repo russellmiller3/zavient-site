@@ -291,6 +291,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 
 ## Where we are
 
+- **Auto-indexing deploy script (5 Dec 2026):** `npm run deploy` (`package.json`) runs `npm run build && npx wrangler deploy && python3 ~/.claude/scripts/web-page-indexer.py --domain zavient.com --sitemap https://zavient.com/sitemap.xml --limit 50`, automatically pinging IndexNow + Google URL Inspection + Google Indexing API after every deploy.
 - **Live on zavient.com (Cloudflare Worker since 27 Nov 2026, from `master`; see README):** home, About, the
   AI-work pages built from `src/content/ai-work/`, and since 28 Nov the FinExtractBench benchmark page
   (`/benchmarks/finextractbench.html`; the russellmiller.io copy forwards to it). The 5 job-market data stories and
@@ -560,12 +561,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 39 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 42 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 293 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 59 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 293 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 293 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 40 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 43 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 294 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 60 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 294 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 294 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -580,6 +581,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-04 | Newsjack Dec 2 Salesforce agent pricing and registration update |
 | 2026-12-04 | seo: upgrade top 5 Page-1 zero-click titles and meta descriptions |
 | 2026-12-04 | Page-1 CTR polish: add verified proof numbers to homepage, compliance, and loan-review meta desc |
 | 2026-12-04 | Add /api/zeon-send endpoint for Switchboard replies from Zeon <zeon@alerts.zavient.com> |
@@ -599,7 +601,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages |
 | 2026-12-03 | H7: a page with no visible byline now fails; bylines added to the readiness check and guides hub |
 | 2026-12-03 | TOOLS.md: list the voice-checker sync script |
-| 2026-12-03 | Human rules H1-H8: every page answers its searcher, sounds human, and fails the build if not |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
