@@ -560,12 +560,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 36 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 39 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 290 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 56 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 290 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 290 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 37 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 40 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 291 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 57 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 291 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 291 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -580,6 +580,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-04 | Add /api/zeon-send endpoint for Switchboard replies from Zeon <zeon@alerts.zavient.com> |
 | 2026-12-04 | Add sendZarlentLeadAlert RPC on AskAiTranscriptEmail (agent@alerts.zarlent.com) |
 | 2026-12-04 | Add PE and mid-market CFO AI reading list page |
 | 2026-12-04 | Winner-note optimizations: add 2026 blind-test FAQs & FinExtractBench PDF links across 4 consult |
@@ -599,7 +600,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-03 | Human rules H1-H8: every page answers its searcher, sounds human, and fails the build if not |
 | 2026-12-03 | SEO-ARCHITECTURE.md: live Search Console inspection results and index requests (3 Dec 2026) |
 | 2026-12-03 | SEO rules: one address per page, each rule a build-failing check |
-| 2026-12-03 | README: log the home-page founder card |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
