@@ -1,7 +1,7 @@
 {
   "title": "How do you wire AI into Salesforce safely?",
-  "seoTitle": "AI for Salesforce: Hosted MCP, Agentforce & Costs (2026)",
-  "description": "Generic CRM agents hit 58% single-turn success in CRMArena-Pro, and only 27% of apps connect. Safe Salesforce AI setup, Flex Credits and tests.",
+  "seoTitle": "Salesforce AI Pricing & MCP: $0.01 vs $0.10 Trap (Dec 2026)",
+  "description": "Dec 2026 update: personal Salesforce agents include 200-12,500 actions free, while Flow triggers jump enterprise cost 10x to $0.10. Setup & controls.",
   "type": "stack",
   "templateVersion": 2,
   "topic": "Salesforce",
@@ -29,11 +29,11 @@
     ]
   },
   "verdict": [
-    "Wire AI into Salesforce using hosted MCP (Model Context Protocol) servers that enforce user permissions.[^1][^2]",
-    "Start read-only for account prep[^1]; generic CRM agents hit only 58% single-turn success in CRMArena-Pro.[^3]",
-    "Keep reps approving stage changes and customer emails; firms stay liable for chatbot errors.[^4][^5]",
-    "Budget beyond base licences[^1]: Agentforce lists at $2 per conversation or $0.10 per 20-credit action.[^6]",
-    "Fix field-level sharing before launch because AI surfaces whatever records each login can read.[^2][^7]"
+    "Connect AI through Salesforce's unified MCP (Model Context Protocol) server under each user's permissions.[^1][^24]",
+    "Personal agents include 200 to 12,500 monthly actions at $0 extra starting 8 Dec 2026.[^24][^25]",
+    "Enterprise agents cost $0.01 per single-object action, or $0.10 whenever a Flow or Apex trigger fires.[^6][^24]",
+    "Register every agent identity by 8 Mar 2027, as hiding agents as APIs violates Salesforce terms.[^2][^24]",
+    "Keep rep sign-off: generic CRM agents hit 58% single-turn success in CRMArena-Pro.[^3][^5]"
   ],
   "onPage": [],
   "headings": {
@@ -55,7 +55,7 @@
     "buy-or-build": "Buy Agentforce or Sales Hub tools for standard ticket deflection and call summaries, and build custom pipelines where quoting or ERP data drives revenue.[^6][^8][^13]",
     "something-else": "Skip custom Salesforce AI when your reps already spend under 30 minutes daily updating records, or when duplicate accounts still pollute reports.[^12][^14]"
   },
-  "summary": "AI pays on Salesforce by summarizing calls, drafting follow-ups, and triaging support cases—cutting desk work so support agents resolve 14% more issues per hour.[^15] Salesforce's hosted MCP servers enforce each user's sharing rules and field security.[^2] Dirty CRM (customer relationship management) data and multi-turn failures decide whether it sticks.[^3][^7]",
+  "summary": "AI pays on Salesforce by drafting calls and triaging cases, raising support output 14%.[^15] Starting 8 Dec 2026, personal agent actions are included in seats, while enterprise agents cost $0.01 or $0.10 per action.[^24] Clean CRM (customer relationship management) data and Flow triggers decide payoff.[^3][^24]",
   "humanRole": [
     "Account executive or service rep: approves every AI-drafted email, deal-stage change, and case reply before it reaches customers or commits forecasts.[^4][^5]",
     "Sales operations lead: sets the two or three record fields AI may update and reviews conversion lift against an unassisted holdout team.[^11][^15]",
@@ -77,7 +77,7 @@
         "Reps on one team: test account briefings for two weeks against a control team[^11]",
         "Sales ops lead: compare meeting prep time and forecast accuracy before widening access"
       ],
-      "cost": "Salesforce hosted MCP uses Flex Credits at $500 per 100,000 credits (about $0.10 per 20-credit action), read 26 Nov 2026.[^1][^6] External AI seats run $20 to $21 per user a month.[^17]"
+      "cost": "From 8 Dec 2026, seats pool 200 (Starter/Pro), 500 (Enterprise), 5,000 (Core/Advanced), or 12,500 (Max) monthly actions.[^24] External AI seats run $20 to $21 per user a month.[^17]"
     },
     {
       "name": "2. Human-approved call logging and quote-to-ERP prep",
@@ -115,6 +115,18 @@
     ],
     "rows": [
       [
+        "Personal agent seat pool (Dec 2026)",
+        "200 to 12,500 actions/user/mo",
+        "Included at $0 extra on eligible editions (GA 8 Dec 2026); typical beta user takes under 200/mo[^24]",
+        "Salesforce update, 2 Dec 2026[^24]"
+      ],
+      [
+        "Enterprise agent metering (Feb 2027)",
+        "$0.01 standard vs $0.10 advanced",
+        "Any record-triggered Flow or Apex trigger bumps a $0.01 update to $0.10[^24]",
+        "Salesforce update, 2 Dec 2026[^24]"
+      ],
+      [
         "MCP vs. Agentforce hiring",
         "196 vs. 15 ads (9.6% vs. 0.7%)",
         "Firms build open connectors rather than locking into one suite[^9]",
@@ -147,19 +159,20 @@
     "Sign in as three real profiles (junior rep, manager, restricted contractor) and verify hosted MCP hides fields each role cannot view on screen.[^2]",
     "Plant confidential notes in restricted records and test whether prompts leak them—CRMArena-Pro found near-zero confidentiality awareness in base agents.[^3]",
     "Run a 6-week pilot with half the team using AI suggestions and a holdout group working as usual.[^15] That matches the 5,179-agent field study that found a 14% lift.[^15]",
-    "Audit 20 automated actions against Flex Credit bills ($0.10 per 20 credits) to project annual run costs before scaling across seats.[^6]"
+    "Audit 20 automated actions against Flex Credit bills ($0.01 standard vs $0.10 with Flow triggers).[^6][^24] Register every agent identity before 8 Mar 2027.[^24]"
   ],
   "watchOuts": [
     "Overshared Salesforce fields leak immediately when AI searches across objects. Fix: audit permission sets and sharing rules before enabling MCP.[^2][^7]",
     "Multi-turn agent chats drop to 35% success in Salesforce's own benchmark, and agents skipped needed questions in 9 of 20 failures. Fix: use structured step flows.[^3][^16]",
     "Duplicate accounts and stale deal stages poison AI forecasts: 60% of AI projects without ready data get dropped. Fix: deduplicate top accounts first.[^12]",
     "Cost-first chatbot rollouts damage service quality, forcing firms like Klarna to rehire human agents. Fix: keep reps approving external messages at launch.[^5][^20]",
-    "Flex Credits and conversation fees scale unpredictably when chatty prompts loop. Fix: cap actions per session and monitor credit burn weekly.[^6]"
+    "Flex Credits jump from $0.01 to $0.10 when an unattended agent fires a Flow or Apex trigger. Fix: use pooled personal-agent capacity first, audit triggers, and cap actions per session.[^24]",
+    "Unregistered agents disguised as standard API integrations violate Salesforce's Dec 2026 rules. Fix: register every personal agent before 8 Mar 2027 and verify Agent Identity audit logs.[^24]"
   ],
   "faq": [
     {
       "q": "How much does Salesforce AI cost?",
-      "a": "Salesforce Agentforce lists at $2 per conversation or $500 per 100,000 Flex Credits (about $0.10 per action), read 26 Nov 2026.[^6] Agentforce add-ons list at $125 per user a month.[^6] Tableau Viewer seats cost $15 to $75 per user a month billed yearly, and external AI seats start at $20.[^21][^17]"
+      "a": "Personal agents are included at $0 extra from 8 Dec 2026 (200 to 12,500 monthly actions per user).[^24] Unattended enterprise agents cost $0.01 (2 Flex Credits) per single-object action or $0.10 (20 credits) when triggering Flow or Apex.[^24] Legacy Agentforce add-ons list at $125 per user a month, and external AI seats start at $20.[^6][^17]"
     },
     {
       "q": "Does Salesforce AI train on our customer data?",
@@ -346,6 +359,16 @@
       "name": "MIT NANDA, The GenAI Divide: State of AI in Business 2025 (Jul 2025)",
       "url": "https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf",
       "what": "MIT no longer hosts the report (its link now opens the NANDA project page, checked 26 Nov 2026); copy hosted by MLQ.ai. Sample: 52 organizations interviewed, survey of 153 leaders, and 300+ public AI initiatives reviewed. $30-40 billion of enterprise GenAI investment; 95% of organizations are getting zero return; just 5% of integrated AI pilots extract millions in value. Task-specific tools: 60% of organizations evaluated them, 20% piloted, 5% reached production. Over 80% of organizations explored or piloted ChatGPT or Copilot, and nearly 40% report deployment. External partnerships with customized tools reached deployment about 67% of the time vs about 33% for internal builds: 2x as likely, twice the success rate. Only 40% of companies purchased an official LLM subscription; workers at over 90% of companies surveyed use personal AI tools for work. For mission-critical work, 90% of users prefer humans. Enterprises, defined as firms with over $100 million in annual revenue, lead in pilot count but report the lowest pilot-to-scale conversion. Read 26 Nov 2026."
+    },
+    {
+      "name": "Salesforce, How Agents Will Work with Salesforce, and What It Will Cost (2 Dec 2026)",
+      "url": "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/",
+      "what": "Read 4 Dec 2026. Official 2 Dec 2026 pricing and rollout policy: personal agents included at $0 extra on Starter/Pro (200 actions/user/mo), Enterprise/Unlimited (500), Core/Advanced (5,000), and Max/Agentforce 1 (12,500), pooled monthly; Discover/Describe free. Enterprise agents metered at 2 Flex Credits ($0.01) for single-object Standard actions and 20 Flex Credits ($0.10) for multi-object or Flow/Apex-triggered Advanced actions. Rollout: 8 Dec 2026 personal agents & registration GA (register existing personal agents by 8 Mar 2027), 14 Dec 2026 Salesforce in Claude GA, 21 Jan 2027 Premium Agentic Security GA, Feb 2027 enterprise agents GA; metering starts only after 30 days written notice."
+    },
+    {
+      "name": "Salesforce, FY27 Q3 Product Releases and Corporate Announcements (2 Dec 2026)",
+      "url": "https://www.salesforce.com/news/stories/fy27-q3-highlights/",
+      "what": "Official 2 Dec 2026 product summary: Claudeforce launches with Salesforce in Claude (37 prebuilt sales skills), AIforce interface layer, Koa CRM reasoning model on NVIDIA Nemotron, and consolidated Core, Advanced, and Max editions."
     }
   ],
   "related": [
