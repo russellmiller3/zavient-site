@@ -50,7 +50,7 @@ Each entry says what the capability does and points to its code, its tests and i
 - **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 - **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 
-### Code files no capability names (80)
+### Code files no capability names (81)
 
 Each one is either part of a capability above that does not list it yet, or a capability not yet written up.
 
@@ -83,6 +83,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 - `docs/ai-work-site/keyword-research/ai-work-taxonomy-11-25-2026/traffic_total.py`: Adds up every measured phrase (all runs, duplicates and look-alike software names removed) and estimates monthly visits
 - `docs/ai-work-site/site-mock/build.py`: Builds the Zavient site mock book: injects the shared style and the offer block into each sample page,
 - `scripts/apply-canonical-sources.mjs`: Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note.
+- `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages.
 - `scripts/check-answers.mjs`: Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the
 - `scripts/check-edgar-hits.mjs`: Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026.
 - `scripts/check-links.mjs`: Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that
@@ -185,6 +186,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `docs/ai-work-site/keyword-research/ai-work-taxonomy-11-25-2026/traffic_total.py`: Adds up every measured phrase (all runs, duplicates and look-alike software names removed) and estimates monthly visits Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/site-mock/build.py`: Builds the Zavient site mock book: injects the shared style and the offer block into each sample page, Capability: none named. Tests: none found by name or import.
 - `scripts/apply-canonical-sources.mjs`: Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note. Capability: none named. Tests: none found by name or import.
+- `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages. Capability: none named. Tests: none found by name or import.
 - `scripts/check-answers.mjs`: Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the Capability: none named. Tests: none found by name or import.
 - `scripts/check-edgar-hits.mjs`: Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026. Capability: none named. Tests: none found by name or import.
 - `scripts/check-links.mjs`: Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that Capability: none named. Tests: none found by name or import.
@@ -234,7 +236,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `worker/ask-ai-kit/transcripts.mjs`: import { json, uuid } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/usage.mjs`: import { json } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/voice.mjs`: import { json, text, uuid } from './common.mjs'; Capability: none named. Tests: `tests/content-quality.test.mjs`.
-- `worker/index.js`: Cloudflare Worker in front of the static site (dist/). Static files are served by Cloudflare directly; this Capability: none named. Tests: `tests/seo-architecture.test.mjs`, `tests/tracking-alerts.test.mjs`.
+- `worker/index.js`: Cloudflare Worker in front of the static site (dist/). Static files are served by Cloudflare directly; this Capability: none named. Tests: `tests/seo-architecture.test.mjs`, `tests/tracking-alerts.test.mjs`, `tests/zeon-send.test.mjs`.
 - `worker/tracking-alerts.js`: Recipient details stay in private KV, not in the public site or repository. Capability: none named. Tests: `tests/tracking-alerts.test.mjs`.
 
 ### Branches
@@ -561,12 +563,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 40 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 43 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 294 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 60 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 294 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 294 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 41 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 44 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 295 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 61 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 295 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 295 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -581,6 +583,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-05 | feat: wire page-indexer into npm run deploy and document in TRUTH.md |
 | 2026-12-04 | Newsjack Dec 2 Salesforce agent pricing and registration update |
 | 2026-12-04 | seo: upgrade top 5 Page-1 zero-click titles and meta descriptions |
 | 2026-12-04 | Page-1 CTR polish: add verified proof numbers to homepage, compliance, and loan-review meta desc |
@@ -600,7 +603,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs |
 | 2026-12-04 | SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages |
 | 2026-12-03 | H7: a page with no visible byline now fails; bylines added to the readiness check and guides hub |
-| 2026-12-03 | TOOLS.md: list the voice-checker sync script |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
@@ -610,3 +612,9 @@ Edit the section that owns a fact; replace, never append. Run
 before committing.
 
 ## Notes by hand — the compiler never edits below this line
+
+### 2026-12-09 — Beacon Read-Time Tracking on `zavient.com`
+
+- **What shipped:** Added `<script defer src="https://go.zavient.com/t/page.js"></script>` across all Astro pages via `src/layouts/Base.astro` and across static `public/` HTML files (`/ai-readiness-assessment.html` and `/tools/embed/*.html`) via `worker/index.js` `HTMLRewriter` (`injectPageBeaconIfStaticHtml`).
+- **Why & SEO guardrail:** Lets Beacon (`https://go.zavient.com`) measure active reading seconds and per-viewer (`Viewer 1`, `Viewer 2`) breakdowns on any Zavient link emailed by Russell. Visit tickets travel in the `#_bt=<ticket>` hash fragment (never `?` query params, preserving SEO Rule 1 canonical URLs) and are stripped immediately via `history.replaceState`.
+- **Verification:** `npm run build` (`225/225` tests pass), `node --test tests/seo-architecture.test.mjs tests/tracking-alerts.test.mjs tests/zeon-send.test.mjs` (`35/35` pass), deployed live (`npx wrangler deploy`), and `curl` verified `1` script tag each on `/`, `/ai-2026.html`, `/benchmarks/finextractbench.html`, `/ai-readiness-assessment.html`, and `/tools/embed/ai-roi-calculator.html`.

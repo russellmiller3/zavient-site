@@ -5,14 +5,14 @@
 // `updated` (YYYY-MM-DD) becomes article:modified_time, which the self-updating sitemap reads as lastmod.
 // `searchTask` (3 Dec 2026, SEO-ARCHITECTURE.md rule H1) is the question a searcher brings to this page, in their words.
 // The page's "Bottom line" box answers it on the first screen; tests/content-quality.test.mjs checks both.
-const { title, description, noindex = false, theme = 'blue', canonical = '', updated = '', searchTask = '' } = Astro.props;
+const { title, description, noindex = false, theme = 'blue', canonical = '', updated = '', searchTask = '', ogImage = 'https://zavient.com/og-card.png' } = Astro.props;
 const fonts = theme === 'blue'
   ? 'https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap'
   : 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
 const css = theme === 'blue' ? '/ai-work/ai-work.css' : '/insights/article.css';
 const pageUrl = canonical || (Astro.url ? `https://zavient.com${Astro.url.pathname}` : 'https://zavient.com/');
+const currentPath = Astro.url ? Astro.url.pathname : '/';
 const canonicalUrl = canonical || (!noindex ? pageUrl : '');
-const ogImage = 'https://zavient.com/og-card.png';
 const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
 ---
 <!DOCTYPE html>
@@ -56,6 +56,11 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
       --ask-cta-bg: var(--blue-wash);
       --ask-cta-rule: var(--line);
     }
+    nav:not(.on-page) .nav-links a[aria-current="page"] {
+      color: var(--blue);
+      font-weight: 700;
+      box-shadow: inset 0 -2px 0 var(--blue);
+    }
   </style>
 </head>
 <body class={theme === 'blue' ? 'theme-blue' : undefined}>
@@ -68,7 +73,8 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
       <a href="/ai-work.html#stack">Your stack</a>
       <a href="/ai-work.html#comparisons">Compare</a>
       <a href="/ai-work.html#tools">Free tools</a>
-      <a href="/ai-index.html">AI Index</a>
+      <a href="/ai-2026.html" aria-current={currentPath === '/ai-2026.html' ? 'page' : undefined}>AI 2026</a>
+      <a href="/ai-index.html" aria-current={currentPath === '/ai-index.html' ? 'page' : undefined}>AI Index</a>
       <a href="#diagnostic" class="nav-cta">Free diagnostic</a>
     </div>
   </nav>
@@ -78,7 +84,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
   <footer>
     <a href="/" class="logo" style="font-size:18px;">Zavient<em>.</em></a>
     <span>&copy; 2026 Zavient LLC &middot; AI that helps your team do more</span>
-    <span><a href="/ai-work.html#tools">Free tools</a> &middot; <a href="/ai-index.html">AI Index</a> &middot; <a href="/about.html">About</a> &middot; <a href="/press.html">Press</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="https://www.linkedin.com/in/russellmiller" rel="me">LinkedIn</a> &middot; <a href="mailto:hello@zavient.com">Email us</a></span>
+    <span><a href="/ai-work.html#tools">Free tools</a> &middot; <a href="/ai-2026.html">AI 2026</a> &middot; <a href="/ai-index.html">AI Index</a> &middot; <a href="/about.html">About</a> &middot; <a href="/press.html">Press</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="https://www.linkedin.com/in/russellmiller" rel="me">LinkedIn</a> &middot; <a href="mailto:hello@zavient.com">Email us</a></span>
   </footer>
   <script is:inline>
     // Mobile reading helpers (26 Nov 2026), on every page:
@@ -223,6 +229,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
     };
   </script>
   <script is:inline src="/assets/ask-ai-widget.js?v=5" defer></script>
+  <script is:inline defer src="https://go.zavient.com/t/page.js"></script>
   {cfBeacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeacon })}></script>}
 </body>
 </html>

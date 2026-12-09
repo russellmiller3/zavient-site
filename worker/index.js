@@ -151,6 +151,38 @@ export function canonicalPageUrl(href) {
 
 const ZEON_ALLOWED_RECIPIENTS = new Set(['rmiller@zavient.com', 'russellmiller486@gmail.com']);
 
+function decodeAttachmentBytes(rawContent) {
+  if (rawContent instanceof Uint8Array) return rawContent;
+  if (rawContent instanceof ArrayBuffer) return new Uint8Array(rawContent);
+  const compact = String(rawContent || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  if (!compact) return new Uint8Array(0);
+  const rem = compact.length % 4;
+  if (rem === 1) throw new Error('invalid base64 attachment content');
+  const padded = rem === 0 ? compact : compact + '='.repeat(4 - rem);
+  if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{4})$/.test(padded)) {
+    throw new Error('invalid base64 attachment content');
+  }
+  const binary = atob(padded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function mapZeonAttachment(item, { forceInline = false } = {}) {
+  const contentId = String(item?.contentId || '').replace(/[<>]/g, '').trim().slice(0, 120);
+  const isInline = forceInline || (item?.disposition === 'inline' && Boolean(contentId));
+  if (forceInline && (!item?.content || !contentId)) return null;
+  const content = decodeAttachmentBytes(item?.content || '');
+  if (forceInline && content.byteLength === 0) return null;
+  return {
+    filename: String(item?.filename || (isInline ? `${contentId}.png` : 'attachment.bin')).slice(0, 180),
+    type: String(item?.type || (isInline ? 'image/png' : 'application/octet-stream')),
+    content,
+    disposition: isInline ? 'inline' : 'attachment',
+    ...(isInline ? { contentId } : {}),
+  };
+}
+
 function timingSafeStrEqual(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
   let diff = 0;
@@ -195,13 +227,21 @@ async function handleZeonSend(request, env) {
     ...(html ? { html } : {}),
     ...(Object.keys(headers).length ? { headers } : {}),
   };
-  if (Array.isArray(payload?.attachments) && payload.attachments.length) {
-    msg.attachments = payload.attachments.slice(0, 10).map((a) => ({
-      filename: String(a.filename || 'attachment.bin').slice(0, 180),
-      type: String(a.type || 'application/octet-stream'),
-      content: String(a.content || ''),
-      disposition: 'attachment',
-    }));
+  const mappedAttachments = [];
+  try {
+    for (const img of Array.isArray(payload?.inlineImages) ? payload.inlineImages : []) {
+      const mapped = mapZeonAttachment(img, { forceInline: true });
+      if (mapped) mappedAttachments.push(mapped);
+    }
+    for (const a of Array.isArray(payload?.attachments) ? payload.attachments : []) {
+      const mapped = mapZeonAttachment(a, { forceInline: false });
+      if (mapped) mappedAttachments.push(mapped);
+    }
+  } catch (err) {
+    return Response.json({ error: String(err?.message || 'invalid attachment') }, { status: 400 });
+  }
+  if (mappedAttachments.length) {
+    msg.attachments = mappedAttachments.slice(0, 12);
   }
 
   try {
@@ -210,6 +250,22 @@ async function handleZeonSend(request, env) {
   } catch (err) {
     return Response.json({ error: String(err?.message || err || 'send failed') }, { status: 502 });
   }
+}
+
+const NEEDS_PAGE_BEACON = (p) =>
+  p === '/ai-readiness-assessment' || p === '/ai-readiness-assessment.html' || p.startsWith('/tools/embed/');
+
+function injectPageBeaconIfStaticHtml(pathname, res) {
+  if (!res.ok || !NEEDS_PAGE_BEACON(pathname) || typeof HTMLRewriter !== 'function') return res;
+  const ct = res.headers.get('content-type') || '';
+  if (!ct.includes('text/html')) return res;
+  return new HTMLRewriter()
+    .on('body', {
+      element(el) {
+        el.append('<script defer src="https://go.zavient.com/t/page.js"></script>', { html: true });
+      },
+    })
+    .transform(res);
 }
 
 async function route(request, env, ctx) {
@@ -233,5 +289,6 @@ async function route(request, env, ctx) {
       url.pathname = '/index.html';
       return env.ASSETS.fetch(new Request(url, request));
     }
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    return injectPageBeaconIfStaticHtml(url.pathname, assetRes);
 }

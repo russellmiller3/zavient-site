@@ -21,3 +21,14 @@ this page; a session-start step rebuilds and prints it; a reminder repeats it be
 - **Always use the `zavient-page` skill** (`~/.claude/skills/zavient-page/SKILL.md` / `~/.gemini/config/skills/zavient-page/SKILL.md`) before creating or rewriting any page.
 - **Every page must pass the Funnel Test** (`src/lib/funnel-guard.mjs`, enforced by `scripts/check-page.mjs` and `tests/funnel-guard.test.mjs`): up-funnel authority or down-funnel conversion for paid AI work. Target Systems of Record (NetSuite, Salesforce, QuickBooks, Postgres, Snowflake) as allies; never promote turnkey SaaS substitutes or build multi-vendor pricing catalogs.
 - When rewriting any legacy page listed in `LEGACY_FUNNEL_REMEDIATION`, remove its slug from that set so the build permanently locks it clean.
+
+## AI 2026 & Press Framing Rules (Russell, 2026-12-08)
+
+- **Lead with a Playbook of Wins + real trends** across **spend, closed vs. open models, top model vendors, work types, and departments** from 10-Ks and job ads.
+- **NEVER use gotcha framing** ("lying", "costume party", "title theater"); show only gentle contrast ("some failed, some succeeded") + soft-sell consultant quotes showing why readers should hire Russell.
+- **Reporter accessibility:** keep press/reporter pages at a 10th-grade reading level with inline jargon explainers on a dedicated `AI 2026` tab.
+
+## Beacon Read-Time Tracking (2026-12-09)
+
+- Every Zavient page loads `<script defer src="https://go.zavient.com/t/page.js"></script>` via `src/layouts/Base.astro` (Astro pages) and `worker/index.js` `HTMLRewriter` (`injectPageBeaconIfStaticHtml` for `/ai-readiness-assessment.html` and `/tools/embed/*.html`).
+- Keep it intact on all pages: email clicks hand off `#_bt=<ticket>` in the URL hash (never `?` query strings, preserving SEO Rule 1 canonical URLs), strip `_bt` via `history.replaceState`, and log active reading seconds + per-viewer splits back to Beacon (`https://go.zavient.com`).
