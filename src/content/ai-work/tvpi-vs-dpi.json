@@ -1,10 +1,10 @@
 {
- "title": "TVPI vs DPI: which should a family office trust when comparing funds?",
- "seoTitle": "TVPI vs DPI Explained: Paper Value vs Cash in PE (2026)",
- "description": "69% of value in Oregon's 2018-2022 PE funds is still unsold and credit lines lift IRR by 1.9 pts. Side-by-side TVPI, DPI, RVPI and MOIC formulas.",
+ "title": "RVPI vs TVPI vs DPI: which metric should LPs trust?",
+ "seoTitle": "RVPI vs TVPI vs DPI: Cash vs Paper Value in PE (2026)",
+ "description": "RVPI vs TVPI vs DPI: 69% of Oregon's 2018-2022 PE fund value is still unsold RVPI. Compare formulas, worked 1.6x math, credit lines and AI checks.",
  "type": "compare",
  "templateVersion": 1,
- "topic": "TVPI vs DPI",
+ "topic": "RVPI vs TVPI vs DPI",
  "job": "comparing private equity funds on cash returned versus reported value",
  "industry": "family offices",
  "index": true,
@@ -42,13 +42,13 @@
   }
  ],
  "headings": {
-  "what-it-is": "What is the difference between TVPI and DPI?",
-  "recipes": "Which matters more, TVPI or DPI?",
-  "example": "What does recomputing fund metrics with AI look like?",
-  "what-goes-wrong": "When do TVPI and DPI mislead you?",
-  "faq": "Questions family offices ask about TVPI and DPI",
+  "what-it-is": "What is the difference between RVPI, TVPI and DPI?",
+  "recipes": "Which matters more: RVPI, TVPI or DPI?",
+  "example": "What does recomputing RVPI, TVPI and DPI with AI look like?",
+  "what-goes-wrong": "When do RVPI, TVPI and DPI mislead you?",
+  "faq": "Questions family offices ask about RVPI, TVPI and DPI",
   "buy-or-build": "Should you buy fund analytics or build your own?",
-  "something-else": "When should you look past both metrics?"
+  "something-else": "When should you look past all three multiples?"
  },
  "summary": "Distributions to paid-in capital (DPI) counts only cash a fund has paid back, while total value to paid-in (TVPI) also counts what it still holds[^1][^2]. The gap is residual value to paid-in (RVPI): TVPI equals DPI plus RVPI[^2]. RVPI is the manager's estimate, not cash[^2][^17].",
  "tables": [
@@ -435,7 +435,7 @@
  },
  "example": {
   "input": "Illustrative: a family office holds 40 funds from 25 managers. Each quarter, statements arrive as PDFs with different layouts, dates and labels. An analyst retypes paid-in, distributions and NAV, then copies each manager's TVPI and IRR.",
-  "output": "AI reads every statement and pulls paid-in, distributions, recallable amounts, NAV and as-of date into one ledger[^16]. A plain calculator, not the AI, recomputes DPI, RVPI, TVPI and IRR one way and flags gaps with the managers' figures[^15]. The analyst checks each flag against its source page, and the head of investment operations calls the GP about real mismatches[^20]."
+  "output": "AI pulls paid-in, distributions, recallable amounts and NAV into one ledger, where FinExtractBench saw 0 errors at $0.12 a report.[^16][^24] A plain calculator, not the AI, recomputes DPI, RVPI, TVPI and IRR and flags gaps.[^15] The analyst checks each flag against its source page, and operations calls the GP.[^20]"
  },
  "watchOuts": [
   "Reading DPI too early: fees and early calls keep a young fund's multiples low, a pattern known as the J-curve[^20]. Hold rankings until year six or later[^7].",
@@ -446,6 +446,10 @@
   "Ranking on one quarter: 85% of funds by IRR pass through three or four quartiles before they settle[^6]. Compare with the same vintage, and expect ranks to move[^7]."
  ],
  "faq": [
+  {
+   "q": "What is RVPI in private equity, and how does it relate to TVPI and DPI?",
+   "a": "RVPI (residual value to paid-in) is remaining net asset value divided by paid-in capital, so TVPI always equals DPI plus RVPI[^1][^2]. Because RVPI reflects unsold holdings, it measures unrealized paper value rather than cash in hand[^2][^17]."
+  },
   {
    "q": "What is DPI in private equity?",
    "a": "DPI is the cash a fund has distributed to its limited partners (LPs), divided by the capital they have paid in[^1][^2]. A DPI of 0.5x means half your paid-in money has come back."
@@ -511,6 +515,11 @@
    "name": "ILPA, Enhancing Transparency Around Subscription Lines of Credit",
    "url": "https://ilpa.org/wp-content/uploads/2020/06/ILPA-Guidance-on-Disclosures-Related-to-Subscription-Lines-of-Credit_2020_FINAL.pdf",
    "what": "What to ask a manager about its credit line, with a worked IRR example."
+  },
+  {
+   "name": "Zavient FinExtractBench: 19 AIs Tested on 30 Real Fund Reports",
+   "url": "/benchmarks/finextractbench.html",
+   "what": "Blind extraction benchmark across 781 real private-fund PDF pages showing exact error rates and cost per report."
   },
   {
    "name": "Oregon State Treasury, OPERF Private Equity Portfolio",
@@ -665,6 +674,11 @@
    "name": "SEC, Announcement Regarding the Private Fund Advisers Rules",
    "url": "https://www.sec.gov/announcement-regarding-private-fund-advisers-rules",
    "what": "On 5 June 2024 the Fifth Circuit vacated the Private Fund Advisers rules, including the private fund quarterly statements rule. Read 28 Nov 2026."
+  },
+  {
+   "name": "Zavient, FinExtractBench (Nov 2026)",
+   "url": "/benchmarks/finextractbench.html",
+   "what": "19 AI models tested on 30 real private-fund PDFs (781 pages): Gemini 4 Hydrogen scored 0 errors in 90 reads at $0.12 a report; 7 of 10 earlier-round tools picked the wrong look-alike table."
   }
  ],
  "related": [

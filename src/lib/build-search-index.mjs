@@ -123,6 +123,8 @@ export async function buildSiteSearchIndex(distDir, site = 'https://zavient.com'
     synonyms: ZAVIENT_SYNONYMS,
     docs,
   };
-  await writeFile(join(outDir, 'site-search-index.json'), JSON.stringify(payload));
+  const json = JSON.stringify(payload);
+  await writeFile(join(outDir, 'site-search-index.json'), json);
+  await writeFile(join(distDir, 'search-index.json'), json);
   return { pages: docs.length };
 }

@@ -150,9 +150,9 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `plans` | 1 |  |
 | `public` | 22 |  |
 | `scripts` | 13 |  |
-| `src` | 143 |  |
+| `src` | 148 |  |
 | `tests` | 24 |  |
-| `worker` | 14 |  |
+| `worker` | 15 |  |
 
 ### Every code file, its capability and its tests
 
@@ -542,14 +542,14 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
-| `src/` |  |  | unknown | 143 | unknown | 143 | 2026-12-09 |
-| `worker/` |  |  | unknown | 14 | unknown | 14 | 2026-12-09 |
+| `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
+| `public/` |  |  | unknown | 22 | unknown | 22 | 2026-12-10 |
+| `src/` |  |  | unknown | 148 | unknown | 148 | 2026-12-10 |
+| `tests/` |  |  | unknown | 24 | unknown | 24 | 2026-12-10 |
+| `worker/` |  |  | unknown | 15 | unknown | 15 | 2026-12-10 |
 | `docs/` |  |  | unknown | 360 | unknown | 360 | 2026-12-04 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
-| `public/` |  |  | unknown | 22 | unknown | 22 | 2026-12-04 |
 | `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
-| `tests/` |  |  | unknown | 24 | unknown | 24 | 2026-12-04 |
-| `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-11-28 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
 | `drafts/` |  |  | unknown | 2 | unknown | 2 | 2026-11-26 |
 
@@ -565,12 +565,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 42 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 45 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 296 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 62 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 296 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 296 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 43 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 46 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 297 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 63 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 297 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 297 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -585,6 +585,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-10 | Add fast site search with autocomplete suggestions and D1 query logging |
 | 2026-12-09 | feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages |
 | 2026-12-05 | feat: wire page-indexer into npm run deploy and document in TRUTH.md |
 | 2026-12-04 | Newsjack Dec 2 Salesforce agent pricing and registration update |
@@ -604,7 +605,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Add v2 consulting-intent retargeting plan and FinExtractBench magnet map |
 | 2026-12-04 | AI visibility loop: FAQPage JSON-LD, AI crawler robots.txt, 24-query baseline & buyer FAQs |
 | 2026-12-04 | Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs |
-| 2026-12-04 | SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

@@ -40,7 +40,19 @@ The public site for Zavient LLC. Pushing to `master` on GitHub publishes it thro
 
 Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instructions, site scope, starter questions, private chat archive, and visitor email. It also documents usage reports and the deployment checks.
 
+## For Agents & CLI Search
+
+- Human + agent reference page: `src/pages/for-agents.astro` (`/for-agents.html`), linked from `src/layouts/Base.astro` footer and `dist/llms.txt` (`src/integrations/sitemap.mjs`).
+- Live JSON search API: `GET /api/search?q=<query>&limit=<n>&section=<section>` implemented in `worker/agent-search.mjs` and wired in `worker/index.js`. Queries `dist/assets/site-search-index.json` via `env.ASSETS`, expands domain synonyms (`pe`, `ap`, `erp`, etc.), and returns JSON with `Access-Control-Allow-Origin: *`.
+- Offline index mirror: `src/lib/build-search-index.mjs` writes both `dist/assets/site-search-index.json` and `dist/search-index.json` on every build.
+- Example CLI call: `curl -s "https://zavient.com/api/search?q=private+credit+covenant&limit=5"`.
+
 ## Change log
+
+- 2026-12-10: Shipped 4 high-intent demand pages, 5 SEO/Ask-AI upgrades, and the `/for-agents.html` + `/api/search` agent-discovery layer:
+  - New pages: `/compare/ai-workforce-readiness-vs-tool-training.html`, `/ai-work/private-credit-covenant-ai-monitoring.html`, `/industries/pe-field-service-ai.html`, `/ai-work/agentic-ai-private-equity.html`, and `/for-agents.html`.
+  - Upgraded pages: `/ai-consulting/ai-training-for-employees.html`, `/ai-consulting/ai-agent-development-services.html`, `/ai-consulting/data-engineering-consulting.html`, `/compare/tvpi-vs-dpi.html` (RVPI+TVPI+DPI + FinExtractBench), and `/ai-consulting/ai-consulting-services.html` (Ask-AI offer FAQ).
+  - Proof: `npm run build` passes 230/230 tests (`check-page.mjs --indexed`, `content-quality`, `phone-width`, `seo-architecture`, `funnel-guard`, `site-search`); deployed live to Cloudflare (`zavient.com`, all 12 checked URLs HTTP 200; live `GET /api/search?q=private+credit+covenant&limit=3` returns JSON with `private-credit-covenant-ai-monitoring.html` #1); submitted via IndexNow (HTTP 200, 50 URLs) and `web-page-indexer.py`.
 
 - 2026-12-04: Published `src/pages/benchmarks/ai-reading-list.astro` (`/benchmarks/ai-reading-list.html` — 7 vetted independent guides for PE operating partners and mid-market CFOs: Fed SR 26-2, NIST AI RMF GenAI Profile, Posit vitals LLM Evals, Langfuse AI Engineering Library, Houseblend NetSuite PE Playbook, Glacier Lake Partners, US Census Bureau), linked from `finextractbench.astro`. Proof: `npm run build` passes 223/223 tests; deployed live (`HTTP/2 200`).
 

@@ -11,6 +11,7 @@ import { transcripts as askTranscripts } from './ask-ai-kit/transcripts.mjs';
 import { usage as askUsage } from './ask-ai-kit/usage.mjs';
 import { voice as askVoice } from './ask-ai-kit/voice.mjs';
 import { logSiteSearch, querySiteSearch } from './search-log.mjs';
+import { handleAgentSearch } from './agent-search.mjs';
 
 const askRoutes = {
   '/api/ask': { method: 'POST', handler: ask, limit: 'ASK_AI_QUESTION_LIMIT' },
@@ -276,6 +277,7 @@ async function route(request, env, ctx) {
     const canonical = canonicalPageUrl(request.url);
     if (canonical) return Response.redirect(canonical, 301);
     if (url.pathname === '/api/zeon-send') return handleZeonSend(request, env);
+    if (url.pathname === '/api/search') return handleAgentSearch(request, env);
     if (Object.hasOwn(askRoutes, url.pathname)) {
       const { method, handler, limit } = askRoutes[url.pathname];
       if (request.method !== method) return new Response('method not allowed', { status: 405, headers: { Allow: method } });

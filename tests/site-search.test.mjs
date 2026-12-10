@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { scrubQuery, normalizeQuery, logSiteSearch } from '../worker/search-log.mjs';
+import { searchIndexDocs, handleAgentSearch } from '../worker/agent-search.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 
@@ -58,4 +59,54 @@ test('built site ships site-search-index.json and nav search trigger', { skip: !
   assert.match(home, /data-site-search-open/);
   assert.match(home, /\/assets\/site-search\.js/);
   assert.match(home, /\/assets\/site-search\.css/);
+  assert.equal(existsSync(root + 'dist/search-index.json'), true, 'dist/search-index.json must exist');
+  assert.equal(existsSync(root + 'dist/for-agents.html'), true, 'dist/for-agents.html must exist');
+});
+
+test('handleAgentSearch returns ranked JSON with CORS headers for /api/search', async () => {
+  const fakeIndex = {
+    version: 1,
+    site: 'zavient',
+    synonyms: { pe: ['private equity'], ap: ['accounts payable'] },
+    docs: [
+      {
+        u: '/ai-work/private-credit-covenant-ai-monitoring.html',
+        t: 'Private Credit Real-Time Covenant AI Monitoring',
+        s: 'Tasks',
+        d: 'Compress 2-3 week quarterly IC prep into real-time borrower covenant monitoring.',
+        k: ['Real-time covenant monitoring', 'FinExtractBench accuracy'],
+      },
+      {
+        u: '/compare/tvpi-vs-dpi.html',
+        t: 'RVPI vs TVPI vs DPI: Cash vs Paper Value in PE (2026)',
+        s: 'Compare',
+        d: 'Compare RVPI, TVPI, and DPI across private equity vintages.',
+        k: ['RVPI vs TVPI vs DPI'],
+      },
+    ],
+  };
+  const env = {
+    ASSETS: {
+      fetch: async () => new Response(JSON.stringify(fakeIndex), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    },
+  };
+  const res = await handleAgentSearch(
+    new Request('https://zavient.com/api/search?q=private+credit+covenant&limit=5'),
+    env
+  );
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  assert.match(res.headers.get('content-type') || '', /application\/json/);
+  const body = await res.json();
+  assert.equal(body.query, 'private credit covenant');
+  assert.ok(body.results.length >= 1);
+  assert.equal(body.results[0].url, 'https://zavient.com/ai-work/private-credit-covenant-ai-monitoring.html');
+  assert.ok(body.results[0].score > (body.results[1]?.score || 0));
+  assert.equal(body.indexUrl, 'https://zavient.com/search-index.json');
+
+  const syn = searchIndexDocs(fakeIndex, 'pe', { limit: 5 });
+  assert.ok(syn.results.length >= 1, 'synonym expansion should match pe -> private equity');
 });

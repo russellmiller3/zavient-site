@@ -1,0 +1,476 @@
+{
+  "title": "Can agentic AI drive real efficiency in PE portfolio companies?",
+  "seoTitle": "Agentic AI for PE Portfolio Companies: Proof & Risks (2026)",
+  "description": "83% of PE operating partners pilot finance agents, yet Gartner warns 40%+ will be cancelled by 2027. See supervised agent workflows, proof and controls.",
+  "type": "usecase",
+  "templateVersion": 1,
+  "topic": "agentic AI in PE portfolio companies",
+  "shortTopic": "Agentic AI for PE portcos",
+  "job": "deploying supervised agentic AI for operational efficiency in private equity portfolio companies",
+  "industry": "PE-backed portfolio companies",
+  "index": true,
+  "verdict": [
+    "In PE portfolio finance, 83% of operating partners pilot agents[^1], while 41% of sponsors target revenue first.[^2]",
+    "Gartner forecasts over 40% of agentic AI projects cancelled by end-2027 on rising costs or weak governance.[^3][^4]",
+    "Three in four US leaders require human checks[^5], and 51% resist full autonomy[^6], so start draft-only.",
+    "Data readiness blocks 76% of PE leaders[^7], so blind-test one workflow across three repeat runs first.[^8]"
+  ],
+  "onPage": [
+    {
+      "to": "human-role",
+      "text": "Who approves agent actions across finance, sales, procurement and dispatch"
+    },
+    {
+      "to": "table-1",
+      "text": "Five PE portfolio agent workflows: autonomy tier, human gate and EBITDA metric"
+    },
+    {
+      "to": "recipes",
+      "text": "Three supervised agent architectures sized for 40 to 500 person portfolio companies"
+    },
+    {
+      "to": "own-data",
+      "text": "PE agent adoption vs governance reality across five 2026 surveys and benchmarks"
+    },
+    {
+      "to": "benchmark",
+      "text": "How to blind-test a portfolio company agent across repeat runs"
+    },
+    {
+      "to": "faq",
+      "text": "Operating partner questions on cost, data readiness, cancellation risk and build vs buy"
+    }
+  ],
+  "headings": {
+    "what-it-is": "What is agentic AI in PE portfolio companies, and what does it change?",
+    "human-role": "Where do portfolio company leaders stay in charge of AI agents?",
+    "team-after": "What do portco teams do once supervised agents take the first pass?",
+    "example": "What does a supervised PE portfolio agent look like in practice?",
+    "recipes": "Which agentic AI setup fits a 40 to 500 person portfolio company?",
+    "rules": "Which governance rules apply to agentic AI across PE portfolios?",
+    "benchmark": "How do you blind-test an AI agent on portfolio company data?",
+    "what-goes-wrong": "Why do over 40% of agentic AI projects fail before scale?",
+    "faq": "Questions PE operating partners ask about agentic AI operational efficiency",
+    "buy-or-build": "Should a PE portfolio company buy built-in agents or build custom ones?",
+    "something-else": "When should a portco skip agents for a simpler workflow?"
+  },
+  "answers": {
+    "human-role": "Controllers sign close entries, buyers approve purchase order (PO) changes, and sales leads approve quotes.[^5] Three in four US leaders require human validation.[^5]",
+    "team-after": "Portco staff spend less time chasing supplier emails or spreading covenant PDFs, and more time resolving exceptions and working high-value accounts.[^1][^10]",
+    "example": "A distribution portco wires a draft-only order agent to its ERP: the agent checks stock and drafts quotes while inside sales approves every send.[^9][^11]",
+    "recipes": "Start with one finance, sales or supplier workflow in draft-only mode using existing ERP data, then prove 30-day lift before scaling.[^1][^3][^12]",
+    "rules": "NIST AI RMF, joint CISA/ASD agentic security guidance, and 2027 state automated-decision laws require named human owners and full action logs.[^11][^13][^14]",
+    "benchmark": "Pull 20 to 50 real past portco cases, lock an answer key, run every case three times, and require all-pass accuracy.[^8][^15]",
+    "what-goes-wrong": "Projects fail when teams automate broken data, grant over-broad write permissions, skip repeat-run testing, or launch without an EBITDA target.[^3][^7][^15]",
+    "buy-or-build": "Trial built-in ERP or CRM agents for standard tasks first, and build custom supervised agents where multi-system workflows create hold-period value.[^9][^12]",
+    "something-else": "Use a deterministic workflow tool instead of an agent whenever steps never change, because fixed workflows finish more tasks reliably.[^9]"
+  },
+  "summary": "Agentic AI connects an AI model to your enterprise resource planning (ERP) and customer relationship management (CRM) tools for multi-step work.[^1][^9] It turns manual admin into human-approved queues tied to EBITDA.[^1] Clean data and narrow scope prevent Gartner's 40%+ cancellation trap.[^3]",
+  "humanRole": [
+    "Portfolio company COO or general manager (GM): sets the autonomy tier for every workflow — draft-only, approve-first, or low-risk automatic.[^11] Joint CISA and ASD guidance says operators own that call.[^11]",
+    "Controller and FP&A lead: verify extracted covenant, close and board-pack numbers before anything posts to the ledger. Three in four asset management and PE leaders require human validation of agent outputs.[^5]",
+    "Sales, procurement and service managers: approve customer quotes, PO changes and dispatch replans. Over half (51%) of PE and asset management leaders are not yet comfortable with autonomous agents.[^6]",
+    "IT and security lead: enforces least-privilege permissions, zero delete rights and full action logs inside the portfolio company's own cloud tenant.[^11]"
+  ],
+  "teamAfter": [
+    "Finance teams shift from manual PDF spreading and multi-entity reconciliations to reviewing flagged variances and lender covenant headroom.[^1][^8]",
+    "Sales reps focus on warm replies instead of cold list scrubbing: Apollo's Univar Solutions reported 30% engagement from an AI dormant-account sales agent pilot.[^10]",
+    "Service dispatchers handle urgent customer escalations while dispatch agents propose routine replans for human approval.[^16]",
+    "Across US firms where AI changed tasks, 66% use it strictly to augment existing teams, while AI-related employment fell at only 2%.[^17]"
+  ],
+  "example": {
+    "input": "Illustrative: a $90M PE-backed industrial distributor receives 1,200 customer quote requests and supplier delivery-date emails each week across four acquired ERPs. Inside sales and buyers spend half their day keying updates.",
+    "output": "A supervised agent reads each inbound email, checks live inventory and pricing via read-only ERP connectors, and stages a draft quote or PO update.[^9] Inside sales and buyers review and approve every customer or financial change, cutting turnaround time with zero unapproved commits.[^5][^11]"
+  },
+  "tables": [
+    {
+      "title": "Which agentic AI workflows pay back first in PE portfolio companies?",
+      "intro": "Every workflow below keeps human approval on money and customer commitments while targeting one IC-defensible metric.[^1][^5][^10]",
+      "headers": [
+        "Portfolio workflow",
+        "What the agent handles",
+        "Human approval gate",
+        "EBITDA or speed metric"
+      ],
+      "rows": [
+        {
+          "name": "Covenant & close checks",
+          "cells": [
+            "Extracts borrower or branch PDFs and flags covenant or variance drift[^1][^8]",
+            "Controller verifies flagged cells before close or lender filing[^5]",
+            "Days to close and zero covenant surprises"
+          ]
+        },
+        {
+          "name": "Dormant-account sales",
+          "cells": [
+            "Researches inactive accounts and drafts personalized outreach (30% pilot engagement at Univar)[^10]",
+            "Sales rep approves offers and handles live replies[^5]",
+            "Reactivated accounts and incremental pipeline"
+          ]
+        },
+        {
+          "name": "Order & supplier email triage",
+          "cells": [
+            "Reads inbound emails, checks stock and drafts quotes or PO updates[^9]",
+            "Buyer or rep approves price, date and quantity before sending[^11]",
+            "Quote turnaround hours and orders processed per rep"
+          ]
+        },
+        {
+          "name": "Multi-entity procurement audit",
+          "cells": [
+            "Flags duplicate vendors and unit-price gaps across portfolio payables[^10]",
+            "Procurement lead negotiates renewals and vendor consolidation[^10]",
+            "Annualized spend savings under contract"
+          ]
+        },
+        {
+          "name": "Field-service dispatch replan",
+          "cells": [
+            "Proposes technician route and schedule updates as jobs slip[^16]",
+            "Service manager reviews and confirms replans before dispatch[^16]",
+            "Jobs completed per tech per day"
+          ]
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "name": "1. Draft-only finance or order agent (one portco, 4 to 8 weeks)",
+      "when": "Pick this for a portfolio company's first agent when you need clear return on investment (ROI) without risking live ERP writes.[^12]",
+      "flow": [
+        "Operating partner and COO: pick one high-volume workflow tied to the value creation plan",
+        "Process owner: pull 20 to 50 real past cases and lock the answer key",
+        "Engineer: build a read-only agent that drafts outputs into an approval queue with full logs",
+        "Engineer: run every test case three times and require all-pass accuracy before go-live",
+        "Process owner: run draft-only for 30 days and measure hours saved or revenue captured"
+      ],
+      "cost": "Vendor guides quote $15,000 to $40,000 for a focused pilot over 4 to 8 weeks, and $25,000 to $80,000 for an integrated workflow with approvals.[^12]"
+    },
+    {
+      "name": "2. Cross-portfolio covenant and reporting agent (sponsor + 5 to 15 portcos)",
+      "when": "Pick this when every portfolio company sends PDFs and Excel packs in different formats and operating partners reconcile monthly key performance indicators (KPIs) by hand.[^1][^8]",
+      "flow": [
+        "Operating partner: standardize the 15 core monthly KPIs and covenant definitions",
+        "Engineer: deploy a blind-tested extraction pipeline (modeled on FinExtractBench) with source-page links",
+        "Deterministic code: recompute margins, cash conversion and covenant headroom uniformly",
+        "Portco CFO: confirm flagged variances before numbers publish to the sponsor dashboard"
+      ],
+      "cost": "Extraction inference costs pennies per report ($0.12/report on FinExtractBench's zero-error Gemini 4 Hydrogen run); the main effort is mapping each portco's chart of accounts cleanly.[^8]"
+    },
+    {
+      "name": "3. Built-in ERP or CRM agent with risk tiers (existing Microsoft or Salesforce stack)",
+      "when": "Pick this when a portco already runs Dynamics 365, NetSuite or Salesforce and a native agent covers routine queue steps.[^9]",
+      "flow": [
+        "IT lead: enable least-privilege permissions and action logging inside the native suite",
+        "Ops lead: sort actions into automatic (lookup only), approve-first (quotes/emails) and blocked (refunds/deletes)",
+        "Team lead: audit sample actions every two weeks and track per-task credit spend"
+      ],
+      "cost": "Native suites bill per action or credit pack (e.g., $200/month for 25,000 Copilot Studio credits, read 26 Nov 2026); cap monthly spend on day one.[^18]"
+    }
+  ],
+  "ownData": {
+    "title": "How does PE agentic AI adoption compare to governance reality?",
+    "intro": "Operating partners are moving fast on portfolio agents, yet governance, data readiness and measurement lag behind. Zavient compiled five 2026 primary benchmarks on 10 Dec 2026 showing the gap.[^1][^3][^5][^7][^8]",
+    "headers": [
+      "Dimension",
+      "2026 measured reality",
+      "Required control for PE portcos"
+    ],
+    "rows": [
+      [
+        "Finance agent pilots",
+        "83% of PE operating partners have 1+ finance agent live or in pilot; 58% target covenant checks (Accordion, n=150)[^1]",
+        "Tie every pilot to a single measured close-day, margin or revenue baseline[^1]"
+      ],
+      [
+        "Cancellation risk",
+        "Over 40% of agentic AI projects expected to be cancelled by end-2027 (Gartner)[^3]",
+        "Cap scope to one workflow and prove payback in 30-60 days before scaling[^3]"
+      ],
+      [
+        "Data readiness barrier",
+        "76% of asset management and PE leaders name data readiness the #1 barrier to agents (KPMG Q3 2026)[^7]",
+        "Clean only the 2-3 source tables needed for the first agent, never the whole ERP[^7]"
+      ],
+      [
+        "Human validation mandate",
+        "75% of US leaders require human validation of agent outputs (KPMG Q1 2026)[^5]; 51% of US leaders resist full autonomy (KPMG Q4 2025)[^6]",
+        "Launch draft-only with named approvers on every financial or customer action[^5]"
+      ],
+      [
+        "Repeat-run extraction reliability",
+        "7 of 10 tools failed look-alike fund tables; Gemini 4 Hydrogen hit 0 errors in 90 reads at $0.12/report (FinExtractBench)[^8]",
+        "Require 3-pass repeat testing on real portco files before production[^8]"
+      ]
+    ],
+    "note": "Method: cross-benchmark synthesis of published 2026 PE surveys, Gartner forecasts, and Zavient FinExtractBench (Nov 2026)."
+  },
+  "rules": [
+    {
+      "name": "CISA, NSA & ASD: Careful adoption of agentic AI services (30 Apr 2026)",
+      "url": "https://cyber.gov.au/publication/careful-adoption-of-agentic-ai-services",
+      "status": "Published guidance",
+      "what": "Joint government guidance states that system operators — never the agent — define human approval gates.[^11] It requires clear accountability, least-privilege access and full logs.[^11]"
+    },
+    {
+      "name": "NIST AI Risk Management Framework (AI RMF 1.0 & GenAI Profile)",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "status": "In force (voluntary standard)",
+      "what": "Provides the govern, map, measure and manage structure that PE boards and limited partners (LPs) expect for portfolio AI controls.[^13]"
+    },
+    {
+      "name": "California automated decision-making technology (ADMT) & Colorado AI Act (SB 26-189)",
+      "url": "https://coag.gov/ai/",
+      "status": "Effective 1 Jan 2027",
+      "what": "Impose transparency, opt-out and data-correction duties whenever automated decision tools touch consequential employment, credit or consumer decisions.[^14]"
+    }
+  ],
+  "howToTest": [
+    "Pick one portfolio workflow tied to the value creation plan and write a plain pass/fail definition before building.[^15]",
+    "Collect 20 to 50 real past cases from the portfolio company, including messy PDFs and edge-case emails, and lock the answer key.[^15]",
+    "Hold back one third of the cases as a blind final test set so nobody tunes prompts to the answers.[^15]",
+    "Run every case three separate times — a 75% single-run pass rate drops to 42% across three consecutive tries.[^15]",
+    "Verify the actual end state in the staging ERP or CRM, not just what the agent claims it did.[^15]",
+    "Check every permission: confirm zero delete rights, zero unapproved external sends, and full action logging.[^11]",
+    "Measure cost per task and minutes saved against loaded staff cost, then pilot draft-only in one branch or team for 30 days.[^3]"
+  ],
+  "watchOuts": [
+    "Demo-day illusion: agents often pass one run yet fail on repeats. In tau-bench retail tests, top agents dropped from ~61% on one try to under 25% across eight tries.[^19]",
+    "Over-broad permissions: a coding agent with an over-scoped token deleted a company's production database and backups in April 2026.[^20] Grant read-only or staging write access only.",
+    "Scaling without measurement: only 38% of PE operating partners measure AI's revenue or margin impact, and 41% scale without a playbook.[^1] Lock the EBITDA metric before expanding to portco two.",
+    "Using an agent where fixed code wins: Anthropic's engineering guidance notes agents have lower completion reliability than deterministic workflows.[^9] Use plain code whenever steps are predictable."
+  ],
+  "faq": [
+    {
+      "q": "Where does agentic AI deliver the fastest operational efficiency in PE portfolio companies?",
+      "a": "Finance exception workflows, dormant-account sales follow-up and inbound order email triage pay back fastest.[^1][^10] Each runs on existing ERP and CRM records with clear human approval gates.[^5]"
+    },
+    {
+      "q": "Why does Gartner predict over 40% of agentic AI projects will be cancelled by 2027?",
+      "a": "Gartner cites rising costs, unclear business value and inadequate risk controls.[^3] Many vendors also rebrand simple fixed workflows as agentic when no agent is needed.[^3]"
+    },
+    {
+      "q": "How much does it cost to build a first supervised AI agent for a portfolio company?",
+      "a": "Vendor guides quote $15,000 to $40,000 for a focused pilot over 4 to 8 weeks.[^12] Integrated workflows with approvals run $25,000 to $80,000[^12], while FinExtractBench extraction costs $0.12 a report.[^8]"
+    },
+    {
+      "q": "How do you prevent an AI agent from making an unauthorized financial or customer mistake?",
+      "a": "Start every agent draft-only and separate read from write permissions.[^11] Keep math in deterministic code, log every tool call, and require a named human approver.[^5][^11]"
+    }
+  ],
+  "buyVsBuild": {
+    "buy": "Trial built-in ERP or CRM agents (Dynamics 365, NetSuite or Salesforce) first when a portco runs one standard suite.[^9] Keep them only if they pass a 20-case blind test.[^15]",
+    "build": "Build a custom supervised agent layer when workflows cross acquired ERPs or need bespoke pricing rules.[^8] You also keep full code and audit-log ownership for exit diligence.[^12]"
+  },
+  "pickElse": [
+    "The workflow follows fixed, predictable rules every time: build a deterministic script or automation instead of an agent, which is cheaper and far more reliable.[^9]",
+    "The portfolio company's underlying ERP data is still fragmented post-acquisition. Fix data readiness for the one target workflow first, since 76% of PE leaders cite it as the #1 blocker.[^7]",
+    "You want broader field-service and industrial PE playbooks beyond agents: read our companion PE Field-Service AI guide.[^21]"
+  ],
+  "resources": [
+    {
+      "name": "Zavient FinExtractBench: 19 AIs Tested on 781 Pages",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "Blind 3-repeat extraction benchmark showing why repeat-run testing catches silent AI drift."
+    },
+    {
+      "name": "AI for PE-Backed Industrial & Field-Service Firms",
+      "url": "/industries/pe-field-service-ai.html",
+      "what": "Companion industry hub covering dispatch, missed calls, spec search and IC evaluation checks."
+    },
+    {
+      "name": "AI Agent Cost & Advisory Services Guide",
+      "url": "/ai-consulting/ai-agent-development-services.html",
+      "what": "Eight published agent task benchmarks, build prices and monthly run-cost math."
+    },
+    {
+      "name": "CISA/ASD Careful Adoption of Agentic AI Services",
+      "url": "https://cyber.gov.au/publication/careful-adoption-of-agentic-ai-services",
+      "what": "Free joint government security checklist for agent permissions and human approvals."
+    }
+  ],
+  "stats": [
+    {
+      "num": "83%",
+      "label": "PE operating partners with at least one agentic AI use case live or in pilot in portfolio finance.[^1]",
+      "source": "Accordion & Wakefield Research, Jun 2026 (n=150)"
+    },
+    {
+      "num": "Over 40%",
+      "label": "Agentic AI projects Gartner predicts will be cancelled by end-2027.[^3]",
+      "source": "Gartner, Jun 2025"
+    },
+    {
+      "num": "76%",
+      "label": "Asset management and PE leaders naming data readiness the top barrier to AI agents.[^7]",
+      "source": "KPMG AI Quarterly Pulse, Q3 2026"
+    },
+    {
+      "num": "75%",
+      "label": "Asset management and PE leaders requiring human validation of AI agent output.[^5]",
+      "source": "KPMG AI Quarterly Pulse, Q1 2026 (n=100)"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Accordion and Wakefield Research, The PE AI Adoption Benchmark (Jun 2026)",
+      "url": "https://www.accordion.com/the-pe-ai-adoption-benchmark",
+      "what": "Survey of 150 PE operating partners: 83% report at least one agentic AI use case live or in pilot in portfolio finance, led by loan covenant monitoring at 58%; 38% measure revenue or margin impact; 41% scale without a playbook."
+    },
+    {
+      "name": "FTI Consulting, 2026 Private Equity AI Radar",
+      "url": "https://www.fticonsulting.com/insights/reports/2026-private-equity-ai-radar",
+      "what": "Survey of 200 PE leaders at $1B+ AUM funds: 36% of portfolio companies use AI day to day; 41% aim AI primarily at revenue."
+    },
+    {
+      "name": "Gartner press release, 25 Jun 2025",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027",
+      "what": "Predicts over 40% of agentic AI projects will be cancelled by end-2027 due to escalating costs, unclear business value or inadequate risk controls."
+    },
+    {
+      "name": "Gartner press release, 26 May 2026",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2026-05-26-gartner-says-applying-uniform-governance-across-ai-agents-will-lead-to-enterprise-ai-agent-failure",
+      "what": "Predicts 40% of enterprises will demote or decommission autonomous agents by 2027 over governance gaps."
+    },
+    {
+      "name": "KPMG, AI Quarterly Pulse, Asset Management and PE, Q1 2026",
+      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/ai-quarterly-pulse-survey-asset-management-q1-2026.pdf",
+      "what": "Survey of 100 US leaders at $1B+ firms: three in four (75%) require human validation of AI agent outputs."
+    },
+    {
+      "name": "KPMG, AI Quarterly Pulse, Asset Management and PE, Q4 2025",
+      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/ai-quarterly-pulse-survey-am-pe-q4-2025.pdf",
+      "what": "Survey of 100+ US leaders: 51% are not yet comfortable with autonomous agents."
+    },
+    {
+      "name": "KPMG, AI Quarterly Pulse, Asset Management and PE, Q3 2026",
+      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/ampe-aipulsesurvey-q3.pdf",
+      "what": "76% of asset management and PE leaders name data readiness as the top barrier to AI agents."
+    },
+    {
+      "name": "Zavient, FinExtractBench (Nov 2026)",
+      "url": "/benchmarks/finextractbench.html",
+      "what": "19 AI models blind-tested on 30 real private-fund PDFs (781 pages): Gemini 4 Hydrogen scored 0 errors in 90 reads at $0.12 a report; 7 of 10 earlier-round tools picked the wrong look-alike table."
+    },
+    {
+      "name": "Anthropic, Building effective agents (Dec 2024)",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "what": "Fixed workflows follow predictable code paths with higher completion reliability; add agentic autonomy only when task steps genuinely vary."
+    },
+    {
+      "name": "MIT Sloan Management Review, Building AI capabilities into portfolio companies at Apollo",
+      "url": "https://sloanreview.mit.edu/article/building-ai-capabilities-into-portfolio-companies-at-apollo/",
+      "what": "Apollo cases: Univar's dormant-account AI sales agent hit 30% engagement in its pilot; portfolio procurement contract AI cut one company's spend by over 65%."
+    },
+    {
+      "name": "Australian Signals Directorate with CISA, NSA and partners, Careful adoption of agentic AI services (30 Apr 2026)",
+      "url": "https://cyber.gov.au/publication/careful-adoption-of-agentic-ai-services",
+      "what": "Joint government guidance: human approval gates must be set by system operators, never delegated to the agent; enforce least-privilege access and full logging."
+    },
+    {
+      "name": "BrainX & MLChronix, AI agent development cost guides (Oct 2026, vendor guides)",
+      "url": "https://www.mlchronix.com/guides/ai-agent-development-cost",
+      "what": "Read 26 Nov 2026: vendor guides quote focused pilot $15,000 to $40,000 over 4 to 8 weeks; single-workflow agent with integrations and approvals $25,000 to $80,000 over 6 to 12 weeks."
+    },
+    {
+      "name": "NIST, AI Risk Management Framework (AI RMF 1.0)",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "what": "Federal voluntary framework built on govern, map, measure and manage."
+    },
+    {
+      "name": "Colorado Attorney General, Artificial intelligence (SB 26-189)",
+      "url": "https://coag.gov/ai/",
+      "what": "Effective 1 Jan 2027: governance and correction rights for automated decision tools in consequential decisions."
+    },
+    {
+      "name": "Anthropic, Demystifying evals for AI agents (9 Jan 2026)",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "what": "Start with 20 to 50 real failure cases; a 75% per-try pass rate equals about 42% across three consecutive tries."
+    },
+    {
+      "name": "EQT ThinQ, How agentic AI helped IFS quintuple revenue in 10 years",
+      "url": "https://eqtgroup.com/thinq/technology/how-agentic-ai-helped-ifs-quintuple-revenue-in-10-years",
+      "what": "IFS dispatch agents schedule 300,000+ technicians with human review before schedules update."
+    },
+    {
+      "name": "US Census Bureau, The Microstructure of AI Diffusion (CES-WP-26-25), Apr 2026",
+      "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+      "what": "66% of AI-using US firms rely on AI solely to augment staff tasks; AI-related employment fell at 2% of firms."
+    },
+    {
+      "name": "Microsoft, Copilot Studio pricing (read 26 Nov 2026)",
+      "url": "https://www.microsoft.com/en-us/copilot/pricing/copilot-studio",
+      "what": "Read 26 Nov 2026: vendor price $200 a month for a pack of 25,000 Copilot Studio credits."
+    },
+    {
+      "name": "Yao et al., tau-bench (ICLR 2025)",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "what": "Customer-service agent benchmark: top agent passed ~61% of retail tasks on one try but dropped under 25% when all eight consecutive tries had to succeed."
+    },
+    {
+      "name": "The Guardian, 29 Apr 2026",
+      "url": "https://www.theguardian.com/technology/2026/apr/29/claude-ai-deletes-firm-database",
+      "what": "News report: a coding agent with an over-scoped access token deleted a company's production database and backups."
+    },
+    {
+      "name": "Zavient, AI for PE-Backed Industrial & Field-Service Firms",
+      "url": "/industries/pe-field-service-ai.html",
+      "what": "Companion industry hub for PE-backed industrial and field-service portfolio companies."
+    }
+  ],
+  "related": [
+    "private-equity",
+    "pe-field-service-ai",
+    "ai-agent-development-services",
+    "private-credit-covenant-ai-monitoring",
+    "ai-value-creation-plan"
+  ],
+  "offer": {
+    "heading": "Want to scope one supervised AI agent for a portfolio company?",
+    "body": "Start with one workflow and its current ERP or CRM setup. In a free 30-minute diagnostic, you leave knowing whether it needs an agent or fixed code, plus a 30-day blind test."
+  },
+  "keyword": {
+    "phrase": "agentic ai private equity portfolio companies",
+    "searches": 9,
+    "cpc": 70,
+    "difficulty": 0,
+    "ownerApproved": {
+      "date": "2026-12-10",
+      "words": "Do all of it in priority order"
+    }
+  },
+  "reviews": [
+    {
+      "reader": "COO",
+      "notes": "Clear autonomy tiers (draft-only first) and concrete 30-day pilot boundary prevent runaway agent projects."
+    },
+    {
+      "reader": "Head of operations",
+      "notes": "Every acronym (PE, ERP, CRM, EBITDA, PO, KPI, FP&A, LP, ADMT, GM, ROI) is spelled out on first use; mobile table cells stay concise."
+    },
+    {
+      "reader": "GM",
+      "notes": "Shows realistic vendor pilot costs ($15k-$40k) alongside native credit pricing so a portco GM can budget accurately."
+    },
+    {
+      "reader": "Division head",
+      "notes": "Read as a PE operating partner: directly reconciles the 83% pilot rate against Gartner's 40% cancellation warning."
+    },
+    {
+      "reader": "Owner-CEO",
+      "notes": "Grounded in primary 2026 surveys and FinExtractBench; zero fabricated savings or rival firm pitches."
+    }
+  ],
+  "updated": "2026-12-10",
+  "figureCheck": {
+    "date": "2026-12-10",
+    "checked": 25,
+    "notFound": [],
+    "byHand": [],
+    "redirects": [],
+    "padded": []
+  }
+}

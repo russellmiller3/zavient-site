@@ -34,7 +34,7 @@ export function pageEntry(html, url) {
 
 function groupFor(loc, site) {
   const path = loc.slice(site.length);
-  if (path === '/' || path === '/about.html' || path === '/ai-work.html' || path === '/privacy.html') return 'Core pages';
+  if (path === '/' || path === '/about.html' || path === '/ai-work.html' || path === '/for-agents.html' || path === '/privacy.html') return 'Core pages';
   if (path.startsWith('/tools/') || path === '/ai-readiness-assessment.html') return 'Free interactive tools';
   if (path.startsWith('/industries/')) return 'Industry hubs';
   if (path.startsWith('/ai-work/')) return 'Workflow playbooks';
@@ -66,6 +66,13 @@ export async function buildLlmsTxt(distDir, site, entries) {
     '> Independent AI consulting for companies of 40 to 500 people, across every kind of work and industry. Focus: AI that augments teams rather than replacing staff. Every market claim is sourced and footnoted.',
     '',
     'Contact: hello@zavient.com | Free 30-minute diagnostic: https://zavient.com/#diagnostic',
+    '',
+    '## For AI agents and CLI tools',
+    '',
+    '- [For Agents: Live Search API & Machine Discovery](https://zavient.com/for-agents.html): CLI curl examples, JSON search endpoint, full index download, and primary benchmark references.',
+    '- Live JSON search API: `GET https://zavient.com/api/search?q=<query>&limit=5` (returns ranked JSON with title, url, snippet, section, headings, and score)',
+    '- Full search index JSON: `https://zavient.com/search-index.json` (also at `/assets/site-search-index.json`)',
+    '- XML sitemap: `https://zavient.com/sitemap.xml`',
     '',
   ];
   for (const name of order) {
