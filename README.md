@@ -149,3 +149,12 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
   list layout, so no style rule changed. Checked in a browser at desktop width: the section renders, the menu
   does not overflow. Not checked: phone width. Next step: a real worked example to replace the fund-report
   benchmark as proof.
+
+## Site Search & Query Analytics (2026-12-10)
+
+Fast sub-5ms client-side site search with autocomplete suggestions and D1 query logging:
+
+- **Build-time index:** `src/lib/build-search-index.mjs` (called from `src/integrations/sitemap.mjs` during `astro:build:done`) writes `dist/assets/site-search-index.json` (~77 KB, 104 public pages, curated popular queries, and domain synonyms).
+- **UI & shortcuts:** Trigger button in `src/layouts/Base.astro` (`/` or `Cmd/Ctrl+K`) loads `/assets/site-search.css` and `/assets/site-search.js` lazily on open/hover. Supports typeahead suggestions (`Tab` to complete), typo-tolerant matching, and mobile-safe layout.
+- **Query logging:** `worker/search-log.mjs` exposes `POST /api/search-log` (scrubs emails/phones, writes to `site_search_queries` in D1 `zavient-ask-ai`, migration `ask-ai-migrations/0004_site_search_queries.sql`) and `GET /api/search-queries?days=30` (Bearer `ASK_AI_ADMIN_TOKEN`).
+- **Verification:** `npm run build` (229/229 tests including `tests/site-search.test.mjs`) + live `POST https://zavient.com/api/search-log` D1 roundtrip verified.

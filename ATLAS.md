@@ -16,21 +16,23 @@ Every number below is recounted at session start.
 ## Built since the last ledger review (listed automatically)
 
 - `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages.
+- `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages
 - changed: Add /api/zeon-send endpoint for Switchboard replies from Zeon <zeon@alerts.zavient.com>
 - changed: Add sendZarlentLeadAlert RPC on AskAiTranscriptEmail (agent@alerts.zarlent.com)
 - changed: Ship Wave 1 /stack/ + CFO pages and clear all 32 legacy SaaS-catalog pages to zero exemptions
 - changed: FinExtractBench citation magnet: ship downloadable 2026 PDF report + Dataset/TechArticle JSON-LD
 - changed: Upgrade Zavient shared v2 template (graceful citations, tabbed playbooks, 6-pillar nav) and strip 73 outbound SaaS pricing links
 - changed: Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs
-- changed: SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages
+- and 1 more: run the card script with `--all`
 
 ## Missing: the only open work
 
 - Not yet recorded. List what is missing against the goals.
 
 
-Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 81 code files no capability names yet).
+Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 82 code files no capability names yet).
 
 Before proposing to build anything: search this card, then `TRUTH.md`.
 

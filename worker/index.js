@@ -10,6 +10,7 @@ import { lead as askLead } from './ask-ai-kit/lead.mjs';
 import { transcripts as askTranscripts } from './ask-ai-kit/transcripts.mjs';
 import { usage as askUsage } from './ask-ai-kit/usage.mjs';
 import { voice as askVoice } from './ask-ai-kit/voice.mjs';
+import { logSiteSearch, querySiteSearch } from './search-log.mjs';
 
 const askRoutes = {
   '/api/ask': { method: 'POST', handler: ask, limit: 'ASK_AI_QUESTION_LIMIT' },
@@ -17,6 +18,8 @@ const askRoutes = {
   '/api/ask-transcripts': { method: 'GET', handler: askTranscripts },
   '/api/ask-usage': { method: 'GET', handler: askUsage },
   '/api/ask-voice': { method: 'POST', handler: askVoice },
+  '/api/search-log': { method: 'POST', handler: logSiteSearch, limit: 'ASK_AI_QUESTION_LIMIT' },
+  '/api/search-queries': { method: 'GET', handler: querySiteSearch },
 };
 
 const LEAD_FIELDS = ['name', 'email', 'company', 'workflow', 'page', 'job'];

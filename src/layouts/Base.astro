@@ -43,6 +43,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
   <link href={fonts} rel="stylesheet" />
   <link rel="stylesheet" href={css} />
   <link rel="stylesheet" href="/assets/ask-ai-widget.css?v=4" />
+  <link rel="stylesheet" href="/assets/site-search.css?v=1" />
   <style is:global>
     .theme-blue {
       --ask-accent: var(--blue);
@@ -75,6 +76,11 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
       <a href="/ai-work.html#tools">Free tools</a>
       <a href="/ai-2026.html" aria-current={currentPath === '/ai-2026.html' ? 'page' : undefined}>AI 2026</a>
       <a href="/ai-index.html" aria-current={currentPath === '/ai-index.html' ? 'page' : undefined}>AI Index</a>
+      <button type="button" class="nav-search-btn" data-site-search-open aria-label="Search Zavient">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="nav-search-label">Search</span>
+        <span class="nav-search-kbd" aria-hidden="true">/</span>
+      </button>
       <a href="#diagnostic" class="nav-cta">Free diagnostic</a>
     </div>
   </nav>
@@ -229,6 +235,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
     };
   </script>
   <script is:inline src="/assets/ask-ai-widget.js?v=5" defer></script>
+  <script is:inline src="/assets/site-search.js?v=1" defer></script>
   <script is:inline defer src="https://go.zavient.com/t/page.js"></script>
   {cfBeacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeacon })}></script>}
 </body>

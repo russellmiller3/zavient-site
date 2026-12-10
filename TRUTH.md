@@ -50,7 +50,7 @@ Each entry says what the capability does and points to its code, its tests and i
 - **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 - **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 
-### Code files no capability names (81)
+### Code files no capability names (82)
 
 Each one is either part of a capability above that does not list it yet, or a capability not yet written up.
 
@@ -100,6 +100,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 - `src/integrations/sitemap.mjs`: Self-updating sitemap and llms.txt generator (26-27 Nov 2026).
 - `src/lib/acronyms.mjs`: Acronym rule (26 Nov 2026). Russell's standing rule: no undefined shorthand; spell out every acronym on first use.
 - `src/lib/answer-first.mjs`: Answer-first rule (Russell, 26 Nov 2026: "MAKE SURE TO ANSWER THE QUESTIONS ... Rule").
+- `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/canonical-sources.mjs`: Canonical sources (round 6, 26 Nov 2026). Russell: "Make it so every fix is structual to templates so it doesnt reoccur".
 - `src/lib/content-quality.mjs`: Human rules for every indexable page (SEO-ARCHITECTURE.md, "Rule #1" and rules H1 to H8, 3 Dec 2026).
 - `src/lib/edgar-hits.mjs`: EDGAR own-data hit lists (round 5, 26 Nov 2026). The build thread found an own-data count ("agentic" in filings)
@@ -143,15 +144,15 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `(top level)` | 13 |  |
 | `.github` | 3 |  |
 | `archive` | 45 |  |
-| `ask-ai-migrations` | 3 |  |
+| `ask-ai-migrations` | 4 |  |
 | `docs` | 360 |  |
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
-| `public` | 20 |  |
+| `public` | 22 |  |
 | `scripts` | 13 |  |
-| `src` | 142 |  |
-| `tests` | 23 |  |
-| `worker` | 13 |  |
+| `src` | 143 |  |
+| `tests` | 24 |  |
+| `worker` | 14 |  |
 
 ### Every code file, its capability and its tests
 
@@ -203,6 +204,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `src/integrations/sitemap.mjs`: Self-updating sitemap and llms.txt generator (26-27 Nov 2026). Capability: none named. Tests: none found by name or import.
 - `src/lib/acronyms.mjs`: Acronym rule (26 Nov 2026). Russell's standing rule: no undefined shorthand; spell out every acronym on first use. Capability: none named. Tests: `tests/check-gaps.test.mjs`, `tests/structural-checks.test.mjs`, `tests/template-fixes.test.mjs`.
 - `src/lib/answer-first.mjs`: Answer-first rule (Russell, 26 Nov 2026: "MAKE SURE TO ANSWER THE QUESTIONS ... Rule"). Capability: none named. Tests: `tests/answer-first.test.mjs`, `tests/answer-rules.test.mjs`, `tests/structural-checks.test.mjs`.
+- `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'; Capability: none named. Tests: none found by name or import.
 - `src/lib/canonical-sources.mjs`: Canonical sources (round 6, 26 Nov 2026). Russell: "Make it so every fix is structual to templates so it doesnt reoccur". Capability: none named. Tests: `tests/fortune-note.test.mjs`, `tests/round6-checks.test.mjs`.
 - `src/lib/content-quality.mjs`: Human rules for every indexable page (SEO-ARCHITECTURE.md, "Rule #1" and rules H1 to H8, 3 Dec 2026). Capability: none named. Tests: `tests/content-quality.test.mjs`.
 - `src/lib/edgar-hits.mjs`: EDGAR own-data hit lists (round 5, 26 Nov 2026). The build thread found an own-data count ("agentic" in filings) Capability: none named. Tests: `tests/round5-checks.test.mjs`.
@@ -232,7 +234,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `worker/ask-ai-kit/lead.mjs`: import { emailConfigured, json, text, uuid } from './common.mjs'; Capability: none named. Tests: `tests/structural-checks.test.mjs`.
 - `worker/ask-ai-kit/prompt.mjs`: Site owners can replace the default answer style with ASK_AI_SYSTEM_PROMPT. Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/reply.mjs`: import { text } from './common.mjs'; Capability: none named. Tests: none found by name or import.
-- `worker/ask-ai-kit/search.mjs`: export const INDEX_PATH = '/_ask-ai-index.json'; Capability: none named. Tests: none found by name or import.
+- `worker/ask-ai-kit/search.mjs`: export const INDEX_PATH = '/_ask-ai-index.json'; Capability: none named. Tests: `tests/site-search.test.mjs`.
 - `worker/ask-ai-kit/transcripts.mjs`: import { json, uuid } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/usage.mjs`: import { json } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/voice.mjs`: import { json, text, uuid } from './common.mjs'; Capability: none named. Tests: `tests/content-quality.test.mjs`.
@@ -540,19 +542,19 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
+| `src/` |  |  | unknown | 143 | unknown | 143 | 2026-12-09 |
+| `worker/` |  |  | unknown | 14 | unknown | 14 | 2026-12-09 |
 | `docs/` |  |  | unknown | 360 | unknown | 360 | 2026-12-04 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
-| `public/` |  |  | unknown | 20 | unknown | 20 | 2026-12-04 |
+| `public/` |  |  | unknown | 22 | unknown | 22 | 2026-12-04 |
 | `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
-| `src/` |  |  | unknown | 142 | unknown | 142 | 2026-12-04 |
-| `tests/` |  |  | unknown | 23 | unknown | 23 | 2026-12-04 |
-| `worker/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
-| `ask-ai-migrations/` |  |  | unknown | 3 | unknown | 3 | 2026-11-28 |
+| `tests/` |  |  | unknown | 24 | unknown | 24 | 2026-12-04 |
+| `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-11-28 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
 | `drafts/` |  |  | unknown | 2 | unknown | 2 | 2026-11-26 |
 
 Data models — the tables each part already defines, so storage is never rebuilt:
-- `ask-ai-migrations/`: `ask_ai_leads`, `ask_ai_transcript_emails`, `ask_ai_transcript_turns`, `ask_ai_turns`, `ask_ai_voice_limits`
+- `ask-ai-migrations/`: `ask_ai_leads`, `ask_ai_transcript_emails`, `ask_ai_transcript_turns`, `ask_ai_turns`, `ask_ai_voice_limits`, `site_search_queries`
 <!-- truth:generated:code-map END -->
 
 ## What is in flight
@@ -563,12 +565,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 41 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 44 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 295 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 61 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 295 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 295 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 42 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 45 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 296 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 62 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 296 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 296 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -583,6 +585,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-09 | feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages |
 | 2026-12-05 | feat: wire page-indexer into npm run deploy and document in TRUTH.md |
 | 2026-12-04 | Newsjack Dec 2 Salesforce agent pricing and registration update |
 | 2026-12-04 | seo: upgrade top 5 Page-1 zero-click titles and meta descriptions |
@@ -602,7 +605,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | AI visibility loop: FAQPage JSON-LD, AI crawler robots.txt, 24-query baseline & buyer FAQs |
 | 2026-12-04 | Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs |
 | 2026-12-04 | SERP CTR overhaul: <=60-char seoTitle guard + stat-led meta descriptions across all 90 pages |
-| 2026-12-03 | H7: a page with no visible byline now fails; bylines added to the readiness check and guides hub |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
