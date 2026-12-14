@@ -12,6 +12,7 @@ import { usage as askUsage } from './ask-ai-kit/usage.mjs';
 import { voice as askVoice } from './ask-ai-kit/voice.mjs';
 import { logSiteSearch, querySiteSearch } from './search-log.mjs';
 import { handleAgentSearch } from './agent-search.mjs';
+import { handleCustomerTwins } from './customer-twins.mjs';
 
 const askRoutes = {
   '/api/ask': { method: 'POST', handler: ask, limit: 'ASK_AI_QUESTION_LIMIT' },
@@ -377,6 +378,7 @@ async function route(request, env, ctx) {
       return handler({ request, env, waitUntil: ctx?.waitUntil?.bind(ctx) });
     }
     if (url.pathname === '/api/lead') return handleLead(request, env);
+    if (url.pathname === '/api/customer-twins') return handleCustomerTwins(request, env);
     if (url.pathname.startsWith('/api/t/o/')) return handleOpenPixel(url, request, env, ctx);
     if (url.pathname.startsWith('/api/t/c/')) return handleClickRedirect(url, request, env, ctx);
     if (url.pathname === '/') {

@@ -152,7 +152,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `scripts` | 13 |  |
 | `src` | 149 |  |
 | `tests` | 26 |  |
-| `worker` | 15 |  |
+| `worker` | 16 |  |
 
 ### Every code file, its capability and its tests
 
@@ -542,11 +542,11 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
+| `public/` |  |  | unknown | 22 | unknown | 22 | 2026-12-14 |
 | `src/` |  |  | unknown | 149 | unknown | 149 | 2026-12-14 |
 | `tests/` |  |  | unknown | 26 | unknown | 26 | 2026-12-14 |
-| `worker/` |  |  | unknown | 15 | unknown | 15 | 2026-12-14 |
+| `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
-| `public/` |  |  | unknown | 22 | unknown | 22 | 2026-12-10 |
 | `docs/` |  |  | unknown | 360 | unknown | 360 | 2026-12-04 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
 | `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
@@ -565,12 +565,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 47 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 50 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 301 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 67 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 301 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 301 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 48 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 51 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 302 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 68 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 302 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 302 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -585,6 +585,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-14 | feat(sales-engine): wire site-wide nav, footer, CTA, and contextual internal links to /sales-eng |
 | 2026-12-14 | feat(sales-engine): add B2B SaaS 4th interactive sample hit-list tab |
 | 2026-12-14 | feat(sales-engine): add flagship B2B & PE Sales, Upsell & Buying-Signal Engine landing page |
 | 2026-12-14 | fix(lead): deliver POST /api/lead via `ASK_AI_EMAIL` when `LEAD_SHEET_URL` is unset |
@@ -604,7 +605,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | FinExtractBench citation magnet: ship downloadable 2026 PDF report + Dataset/TechArticle JSON-LD |
 | 2026-12-04 | Refresh Zavient search-visibility Google Organic domains from breadcrumb parser fix |
 | 2026-12-04 | Refresh Zavient search-visibility summaries with fixed Google Organic/AIO domain parser |
-| 2026-12-04 | Retarget Zavient search-visibility queries to 30 v2 consulting-intent prompts (2026-12-04-1430 b |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

@@ -44,18 +44,19 @@ const fn = (n) => `#fn-${n}`;
         </ul>
       </div>
       <div class="se-hero-actions">
-        <a class="btn-gold" href="#diagnostic">Get your free 10-twin sample &rarr;</a>
+        <a class="btn-gold" href="#live-twins">Try the live 3-twin finder &rarr;</a>
         <a class="btn-outline" href={BOOK} target="_blank" rel="noopener">Book a 15-minute call</a>
       </div>
       <nav class="on-page" aria-label="On this page">
         <div class="label" style="margin-top:18px;">On this page</div>
         <ol>
+          <li><a href="#live-twins">Try it live: find 3 customer twins</a></li>
           <li><a href="#three-engines">The three revenue engines</a></li>
           <li><a href="#sample-output">Sample weekly rep hit list</a></li>
           <li><a href="#offer-ladder">How to start (3-step ladder)</a></li>
           <li><a href="#exit-math">Why PE operators care</a></li>
           <li><a href="#operator-proof">Who builds and runs it</a></li>
-          <li><a href="#diagnostic">Request your free 10-twin sample</a></li>
+          <li><a href="#diagnostic">Request all 10 twins by email</a></li>
         </ol>
       </nav>
     </div>
@@ -63,6 +64,60 @@ const fn = (n) => `#fn-${n}`;
 
   <article class="article-body">
     <div class="wrap">
+      <h2 id="live-twins">Try it live: find 3 customer twins now</h2>
+      <p class="answer">Enter 1 to 3 of your best customer domains to see 3 real lookalikes in seconds.</p>
+      <p>Every result comes from live public web data. Zero signup required to preview.</p>
+
+      <section class="se-tool-card" aria-label="Live customer twin finder">
+        <div class="se-preset-row">
+          <span class="se-preset-label">One-tap examples:</span>
+          <button type="button" class="se-preset-btn" data-twin-preset="servicetrade.com, vantaca.com">Try B2B SaaS example</button>
+          <button type="button" class="se-preset-btn" data-twin-preset="brightview.com, marmicfire.com">Try Field Services example</button>
+          <button type="button" class="se-preset-btn" data-twin-preset="motion.com, applied.com">Try Industrial example</button>
+        </div>
+
+        <form class="se-twin-form" data-twin-form>
+          <label class="diag-field">
+            <span>1 to 3 best customer website domains (comma-separated)</span>
+            <input type="text" name="domains" required maxlength="240" placeholder="servicetrade.com, vantaca.com" autocomplete="off" />
+          </label>
+          <div class="se-twin-actions">
+            <button type="submit" class="btn-gold">Find 3 Free Twins &rarr;</button>
+            <span class="se-twin-note">Returns 3 verified companies in ~4 seconds.</span>
+          </div>
+        </form>
+
+        <p class="se-twin-status" role="status" aria-live="polite" hidden></p>
+
+        <div class="se-twin-results" data-twin-results hidden>
+          <div class="se-kicker">3 Verified Lookalike Twins</div>
+          <div class="se-twin-cards" data-twin-cards></div>
+
+          <div class="se-unlock-box">
+            <h3>Want all 10 twins + verified buyer emails?</h3>
+            <p>Drop your name and work email. Russell will send the full 10-twin list within 24 hours.</p>
+            <form class="se-unlock-form" method="post" action="/api/lead" data-unlock-form>
+              <div class="diag-grid">
+                <label class="diag-field">
+                  <span>Your name</span>
+                  <input type="text" name="name" required maxlength="120" autocomplete="name" placeholder="Jordan Taylor" />
+                </label>
+                <label class="diag-field">
+                  <span>Work email</span>
+                  <input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="jordan@company.com" />
+                </label>
+              </div>
+              <input type="text" name="company_fax" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="diag-actions">
+                <button type="submit" class="btn-gold">Send me all 10 twins &rarr;</button>
+                <a class="btn-outline" href={BOOK} target="_blank" rel="noopener">Or book a 15-minute call</a>
+              </div>
+              <p class="diag-status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <h2 id="three-engines">The three revenue engines</h2>
       <p class="answer">Most B2B teams sit on two years of invoices that already show who buys more.</p>
       <p>Reps waste Monday mornings guessing who to call. Three focused engines score current accounts and new prospects every week.</p>
@@ -395,6 +450,182 @@ const fn = (n) => `#fn-${n}`;
       align-items: center;
       gap: 12px;
       margin-top: 22px;
+    }
+
+    /* Live 3-Twin Mini-Tool */
+    .se-tool-card {
+      border: 1.5px solid var(--blue);
+      border-top: 4px solid #147D8C;
+      border-radius: 12px;
+      background: var(--paper-alt);
+      padding: 20px 22px;
+      margin: 16px 0 28px;
+    }
+
+    .se-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .se-preset-label {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .se-preset-btn {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue-dark);
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 7px 13px;
+      min-height: 38px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .se-preset-btn:hover {
+      background: var(--blue-wash);
+      border-color: var(--blue);
+    }
+
+    .se-twin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .se-twin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .se-twin-actions button.btn-gold {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .se-twin-actions button.btn-gold:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .se-twin-note {
+      font-family: var(--sans);
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .se-twin-status {
+      margin: 14px 0 0;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .se-twin-results {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .se-twin-results[hidden] {
+      display: none;
+    }
+
+    .se-twin-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 10px 0 20px;
+    }
+
+    .se-twin-item {
+      border: 1px solid var(--line-strong);
+      border-left: 4px solid #147D8C;
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 15px 17px;
+    }
+
+    .se-twin-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--sans);
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .se-domain-link {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #1B6B5A;
+      background: #E6F4F4;
+      border: 1px solid #B5DADA;
+      border-radius: 999px;
+      padding: 3px 10px;
+      text-decoration: none;
+    }
+
+    .se-domain-link:hover {
+      background: #147D8C;
+      color: #fff;
+    }
+
+    .se-twin-item p {
+      font-size: 16px;
+      margin: 0 0 6px;
+      line-height: 1.45;
+    }
+
+    .se-twin-item p:last-child {
+      margin-bottom: 0;
+    }
+
+    .se-unlock-box {
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      background: var(--blue-wash);
+      padding: 18px 20px;
+    }
+
+    .se-unlock-box h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .se-unlock-box > p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--ink-soft);
+    }
+
+    .se-unlock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .se-unlock-form button.btn-gold {
+      border: 0;
+      cursor: pointer;
     }
 
     .se-stack {
@@ -775,14 +1006,130 @@ const fn = (n) => `#fn-${n}`;
       }
       .se-card,
       .se-output,
-      .se-lead {
+      .se-lead,
+      .se-tool-card,
+      .se-unlock-box {
         padding: 16px;
+      }
+      .se-preset-btn {
+        width: 100%;
+        text-align: left;
       }
     }
   </style>
 
   <script is:inline>
     (() => {
+      // Live 3-Twin Finder + Unlock Form
+      const twinForm = document.querySelector('form[data-twin-form]');
+      const twinStatus = document.querySelector('.se-twin-status');
+      const twinResults = document.querySelector('[data-twin-results]');
+      const twinCards = document.querySelector('[data-twin-cards]');
+      const unlockForm = document.querySelector('form[data-unlock-form]');
+      const mainExamples = document.querySelector('form[data-se-form] textarea[name="examples"]');
+      let lastTwinSummary = '';
+
+      const escHtml = (s) => String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+      async function runTwinLookup(rawValue) {
+        if (!twinForm || !twinStatus || !twinResults || !twinCards) return;
+        const submitBtn = twinForm.querySelector('button[type="submit"]');
+        const cleaned = String(rawValue || '').trim();
+        if (!cleaned) return;
+        submitBtn.disabled = true;
+        twinStatus.hidden = false;
+        twinStatus.textContent = 'Scanning public web data for 3 verified lookalikes...';
+        twinResults.hidden = true;
+        try {
+          const res = await fetch('/api/customer-twins', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ input: cleaned }),
+          });
+          const data = await res.json().catch(() => ({ ok: false, error: 'Live lookup failed. Request your 10 twins below.' }));
+          if (!res.ok || !data.ok || !Array.isArray(data.twins) || !data.twins.length) {
+            twinStatus.innerHTML = `${escHtml(data.error || 'Could not complete live lookup.')} <a href="#diagnostic">Request your 10 twins by email &rarr;</a>`;
+            submitBtn.disabled = false;
+            return;
+          }
+          twinStatus.hidden = true;
+          twinCards.innerHTML = data.twins.map((t) => `
+            <div class="se-twin-item">
+              <div class="se-twin-item-head">
+                <strong>${escHtml(t.name)}</strong>
+                <a class="se-domain-link" href="${escHtml(t.url)}" target="_blank" rel="noopener nofollow">${escHtml(t.domain)} &nearr;</a>
+              </div>
+              <p><strong>Why they match:</strong> ${escHtml(t.whyMatch)}</p>
+              <p><strong>Suggested opening angle:</strong> ${escHtml(t.openingAngle)}</p>
+            </div>
+          `).join('');
+          twinResults.hidden = false;
+          const twinDomains = data.twins.map((t) => t.domain).join(', ');
+          lastTwinSummary = `Seeds: ${(data.seeds || []).join(', ')} | Preview twins: ${twinDomains}`;
+          if (mainExamples) {
+            mainExamples.value = `Best customer domains: ${(data.seeds || []).join(', ')} (previewed twins: ${twinDomains})`;
+          }
+        } catch {
+          twinStatus.innerHTML = 'Live lookup could not reach the server. <a href="#diagnostic">Request your 10 twins by email &rarr;</a>';
+        }
+        submitBtn.disabled = false;
+      }
+
+      if (twinForm && !twinForm.dataset.bound) {
+        twinForm.dataset.bound = '1';
+        const input = twinForm.querySelector('input[name="domains"]');
+        document.querySelectorAll('[data-twin-preset]').forEach((b) => {
+          b.addEventListener('click', () => {
+            if (input) input.value = b.dataset.twinPreset || '';
+            runTwinLookup(b.dataset.twinPreset || '');
+          });
+        });
+        twinForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          runTwinLookup(input ? input.value : '');
+        });
+      }
+
+      if (unlockForm && !unlockForm.dataset.bound) {
+        unlockForm.dataset.bound = '1';
+        const uStatus = unlockForm.querySelector('.diag-status');
+        const uBtn = unlockForm.querySelector('button[type="submit"]');
+        unlockForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const fd = new FormData(unlockForm);
+          const payload = new FormData();
+          payload.set('name', String(fd.get('name') || '').trim());
+          payload.set('email', String(fd.get('email') || '').trim());
+          payload.set('workflow', `[Unlock All 10 Twins + Buyer Emails] ${lastTwinSummary || 'Requested from live 3-twin tool'}`);
+          payload.set('page', location.pathname);
+          payload.set('job', 'Sales Engine — Unlock 10 Twins');
+          payload.set('source', 'sales-engine-live-twin-tool');
+          payload.set('company_fax', String(fd.get('company_fax') || ''));
+          uBtn.disabled = true;
+          uStatus.hidden = false;
+          uStatus.className = 'diag-status';
+          uStatus.textContent = 'Sending request...';
+          try {
+            const res = await fetch('/api/lead', { method: 'POST', body: payload });
+            const txt = (await res.text()).trim();
+            let ok = txt === 'ok';
+            if (!ok) { try { ok = JSON.parse(txt)?.ok === true; } catch {} }
+            if (res.ok && ok) {
+              uStatus.className = 'diag-status is-ok';
+              uStatus.textContent = 'Request received. Russell will email all 10 twins and verified contacts within 24 hours.';
+              unlockForm.reset();
+              uBtn.disabled = false;
+              return;
+            }
+          } catch {}
+          uStatus.className = 'diag-status is-fallback';
+          uStatus.innerHTML = 'Direct send failed. Email <a href="mailto:hello@zavient.com?subject=Send%20all%2010%20twins">hello@zavient.com</a> with your domains.';
+          uBtn.disabled = false;
+        });
+      }
+
       // Sample vertical switcher
       const tabs = [...document.querySelectorAll('[data-se-tab]')];
       const panels = [...document.querySelectorAll('[data-se-panel]')];

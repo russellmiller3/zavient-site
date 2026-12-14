@@ -2,7 +2,7 @@
 
 The public site for Zavient LLC. Pushing to `master` on GitHub publishes it through Cloudflare (Workers Builds); other branches get a preview URL. Vercel stays connected only as the rollback until zavient.com's DNS points at Cloudflare.
 
-- The home page is `src/pages/index.astro`, the flagship B2B & PE revenue offer page is `src/pages/sales-engine.astro` (canonical `/sales-engine.html`, also served at `/sales-engine` with HTTP 200 by `worker/index.js`, wired site-wide via `Base.astro` nav/footer, `ConsultingCta.astro`, `AiWorkPage.astro` contextual callouts on top PE/Sales/Page-1 pages, `finextractbench.astro`, and `POST /api/lead`, with 4 interactive vertical sample tabs including B2B SaaS), and About is `src/pages/about.astro`, styled by `public/ai-work/ai-work.css`.
+- The home page is `src/pages/index.astro`, the flagship B2B & PE revenue offer page is `src/pages/sales-engine.astro` (canonical `/sales-engine.html`, also served at `/sales-engine` with HTTP 200 by `worker/index.js`, wired site-wide via `Base.astro` nav/footer, `ConsultingCta.astro`, `AiWorkPage.astro` contextual callouts on top PE/Sales/Page-1 pages, `finextractbench.astro`, live `POST /api/customer-twins` grounded Exa + Workers AI 3-twin finder with 5/hr per-IP and 40/day global rate limits, and `POST /api/lead`, with 4 interactive vertical sample tabs including B2B SaaS), and About is `src/pages/about.astro`, styled by `public/ai-work/ai-work.css`.
 - AI-work pages live in `src/content/ai-work/` (one JSON file each), and interactive tool embeds live in `public/tools/embed/`.
   The schema in `src/content/config.ts` refuses a page without sources. Run `npm test` before every commit and
   `node scripts/check-links.mjs` after adding sources.

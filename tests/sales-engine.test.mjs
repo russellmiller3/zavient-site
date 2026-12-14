@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import worker from '../worker/index.js';
+import { handleCustomerTwins, resetCustomerTwinsRateLimitsForTest } from '../worker/customer-twins.mjs';
 import { checkHtml } from '../scripts/check-readability.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -73,4 +74,64 @@ test('sales-engine.html is linked site-wide in nav, footer, ConsultingCta, FinEx
   assert.match(peHtml, /data-sales-engine-callout/, 'private-equity page missing contextual Sales Engine callout');
   const finHtml = readFileSync(join(dist, 'benchmarks/finextractbench.html'), 'utf8');
   assert.match(finHtml, /See the Sales, Upsell &amp; Buying-Signal Engine/, 'FinExtractBench missing contextual Sales Engine link');
+  const seHtml = readFileSync(join(dist, 'sales-engine.html'), 'utf8');
+  assert.match(seHtml, /data-twin-form/, 'sales-engine.html missing live 3-twin finder form');
+  assert.match(seHtml, /data-twin-preset="servicetrade\.com, vantaca\.com"/, 'sales-engine.html missing B2B SaaS preset button');
+  assert.match(seHtml, /data-unlock-form/, 'sales-engine.html missing 10-twin unlock form');
+});
+
+test('POST /api/customer-twins validates inputs strictly and rejects bad domains with 400', async () => {
+  resetCustomerTwinsRateLimitsForTest();
+  const rEmpty = await worker.fetch(new Request('https://zavient.com/api/customer-twins', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ input: '' }),
+  }), {});
+  assert.equal(rEmpty.status, 400);
+
+  const rBad = await worker.fetch(new Request('https://zavient.com/api/customer-twins', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ input: 'http://localhost:8080, 127.0.0.1, <script>alert(1)</script>' }),
+  }), {});
+  assert.equal(rBad.status, 400);
+});
+
+test('POST /api/customer-twins returns 3 grounded Exa twins and enforces per-IP rate limit (5/hr)', async () => {
+  resetCustomerTwinsRateLimitsForTest();
+  const mockFetch = async () => new Response(JSON.stringify({
+    results: [
+      { url: 'https://www.servicetitan.com/features', title: 'ServiceTitan | Field Service Software', text: 'Cloud software for commercial and residential trade contractors managing dispatch and invoicing.' },
+      { url: 'https://linkedin.com/company/noise', title: 'LinkedIn Directory', text: 'Directory should be filtered out.' },
+      { url: 'https://www.buildops.com/', title: 'BuildOps - Commercial Contractor Platform', text: 'All-in-one software built for commercial mechanical, HVAC, and refrigeration contractors.' },
+      { url: 'https://simprogroup.com/', title: 'Simpro | Field Service Management', text: 'End-to-end operations platform for commercial trade and fire protection service businesses.' },
+      { url: 'https://servicetrade.com/about', title: 'ServiceTrade', text: 'Input seed domain must be excluded.' },
+    ],
+  }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+
+  const env = { EXA_API_KEY: 'test-key-only', TWINS_IP_HOURLY_LIMIT: 2, TWINS_GLOBAL_DAILY_LIMIT: 10 };
+  const makeReq = () => new Request('https://zavient.com/api/customer-twins', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.10' },
+    body: JSON.stringify({ input: 'servicetrade.com, vantaca.com' }),
+  });
+
+  const res1 = await handleCustomerTwins(makeReq(), env, { fetchFn: mockFetch });
+  assert.equal(res1.status, 200);
+  const data1 = await res1.json();
+  assert.equal(data1.ok, true);
+  assert.equal(data1.grounded, true);
+  assert.equal(data1.twins.length, 3);
+  const domains = data1.twins.map((t) => t.domain);
+  assert.deepEqual(domains, ['servicetitan.com', 'buildops.com', 'simprogroup.com']);
+  assert.ok(!domains.includes('linkedin.com'));
+  assert.ok(!domains.includes('servicetrade.com'));
+
+  const res2 = await handleCustomerTwins(makeReq(), env, { fetchFn: mockFetch });
+  assert.equal(res2.status, 200);
+
+  const res3 = await handleCustomerTwins(makeReq(), env, { fetchFn: mockFetch });
+  assert.equal(res3.status, 429);
+  const data3 = await res3.json();
+  assert.equal(data3.rateLimited, true);
 });
