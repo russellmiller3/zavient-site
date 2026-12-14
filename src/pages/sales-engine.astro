@@ -1,0 +1,873 @@
+---
+// api-docs-read: static commercial landing page with POST /api/lead form + mailto/copy fallback and calendar booking link.
+// Flagship offer page: Sales, Upsell & Buying-Signal Engine for B2B and private equity portfolio teams.
+import Base from '../layouts/Base.astro';
+
+const BOOK = 'https://calendar.app.google/2xXiMLiamRFtfFKH9';
+const updated = '14 December 2026';
+
+const sources = [
+  {
+    n: 1,
+    name: 'US Census Bureau, The Microstructure of AI Diffusion, working paper CES-WP-26-25 (April 2026)',
+    url: 'https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html',
+    what: '66% of firms using AI use it to help existing staff do more rather than cut roles.',
+  },
+  {
+    n: 2,
+    name: 'Zavient FinExtractBench (November 2026)',
+    url: '/benchmarks/finextractbench.html',
+    what: 'Independent benchmark across 30 private fund reports (781 pages) with answers locked before any model ran.',
+  },
+];
+const fn = (n) => `#fn-${n}`;
+---
+<Base
+  title="B2B & PE Sales, Upsell & Signal Engine | Zavient"
+  description="Turn billing records and live web signals into weekly upsell and lookalike rep hit lists. Start with a free 10-twin sample in 24 hours."
+  canonical="https://zavient.com/sales-engine.html"
+  updated="2026-12-14"
+  searchTask="How do B2B and PE portfolio sales teams find the next 10% in upsell and lookalike revenue without hiring more reps?"
+>
+  <header class="article-hero">
+    <div class="wrap">
+      <div class="label">Zavient &middot; Revenue Engine for B2B &amp; PE Portfolio Teams</div>
+      <h1>Find the next 10% in upsell and lookalike <span class="hl">revenue</span></h1>
+      <p class="dek">How do B2B and PE portfolio sales teams find the next 10% in upsell and lookalike revenue without hiring more reps?</p>
+      <span class="bluf-label">Bottom line</span>
+      <div class="bluf">
+        <ul>
+          <li>We turn billing history and live web signals into a ranked weekly call list for reps.</li>
+          <li>Your team sends a simple spreadsheet export. There is no software install and zero IT work.</li>
+          <li>Three engines run together: upsell gaps, best-customer twins, and live buying signals.</li>
+          <li>Start with a free 10-twin sample in 24 hours before paying a dollar.</li>
+        </ul>
+      </div>
+      <div class="se-hero-actions">
+        <a class="btn-gold" href="#diagnostic">Get your free 10-twin sample &rarr;</a>
+        <a class="btn-outline" href={BOOK} target="_blank" rel="noopener">Book a 15-minute call</a>
+      </div>
+      <nav class="on-page" aria-label="On this page">
+        <div class="label" style="margin-top:18px;">On this page</div>
+        <ol>
+          <li><a href="#three-engines">The three revenue engines</a></li>
+          <li><a href="#sample-output">Sample weekly rep hit list</a></li>
+          <li><a href="#offer-ladder">How to start (3-step ladder)</a></li>
+          <li><a href="#exit-math">Why PE operators care</a></li>
+          <li><a href="#operator-proof">Who builds and runs it</a></li>
+          <li><a href="#diagnostic">Request your free 10-twin sample</a></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <article class="article-body">
+    <div class="wrap">
+      <h2 id="three-engines">The three revenue engines</h2>
+      <p class="answer">Most B2B teams sit on two years of invoices that already show who buys more.</p>
+      <p>Reps waste Monday mornings guessing who to call. Three focused engines score current accounts and new prospects every week.</p>
+
+      <div class="se-stack">
+        <section class="se-card se-e1" aria-labelledby="e1-head">
+          <div class="se-kicker">Engine 1 &middot; Existing Accounts</div>
+          <h3 id="e1-head">Upsell &amp; Cross-Sell Gap Engine</h3>
+          <p>Finds high-margin add-ons missing from current clients using past invoices and service logs.</p>
+          <ul>
+            <li>Compares every current account against your highest-margin peer customers.</li>
+            <li>Flags exact product or service lines each customer buys elsewhere today.</li>
+            <li>Hands reps a plain peer benchmark so they expand accounts without discounting.</li>
+          </ul>
+          <p class="se-example"><strong>Example:</strong> Spots 14-site inspection clients missing high-margin monitoring that peer accounts bundle.</p>
+        </section>
+
+        <section class="se-card se-e2" aria-labelledby="e2-head">
+          <div class="se-kicker">Engine 2 &middot; New Logos</div>
+          <h3 id="e2-head">Customer Twin Lookalikes</h3>
+          <p>Maps the top 100 lookalike prospects matching your highest-margin, fastest-closing wins.</p>
+          <ul>
+            <li>Scores prospects on footprint, site count, equipment mix, and service density.</li>
+            <li>Filters out bad-fit logos that stall in procurement or churn in year one.</li>
+            <li>Pairs each twin with verified decision-makers and direct work contacts.</li>
+          </ul>
+          <p class="se-example"><strong>Example:</strong> Maps nearby warehouses along active truck routes so new wins lift route density.</p>
+        </section>
+
+        <section class="se-card se-e3" aria-labelledby="e3-head">
+          <div class="se-kicker">Engine 3 &middot; Timing Triggers</div>
+          <h3 id="e3-head">Live Buying-Signal Radar</h3>
+          <p>Watches public web triggers every week so reps call when buyers are ready to switch.</p>
+          <ul>
+            <li>Tracks new executives in their first 90 days when vendor reviews happen.</li>
+            <li>Flags hiring spikes, expansion permits, and new multi-year contract awards.</li>
+            <li>Detects public vendor friction in job ads, reviews, and procurement notices.</li>
+          </ul>
+          <div class="se-chips" aria-label="Tracked buying signals">
+            <span class="se-chip">Expansion permits</span>
+            <span class="se-chip">Leadership shifts</span>
+            <span class="se-chip">Hiring spikes</span>
+            <span class="se-chip">Vendor friction</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="se-output">
+        <div class="se-kicker">Weekly Deliverable</div>
+        <h3>Ranked Rep Hit List + 1-Page Proof Packet</h3>
+        <p>Every Monday, reps get ranked accounts, verified buyers, timing reasons, and opening notes.</p>
+        <div class="se-pills">
+          <span class="se-pill">Spreadsheet export only</span>
+          <span class="se-pill">Zero software install</span>
+          <span class="se-pill">Your team keeps every call</span>
+        </div>
+      </div>
+
+      <h2 id="sample-output">Sample weekly rep hit list</h2>
+      <p class="answer">Each row tells the rep who to call, why this week matters, and what to lead with.</p>
+      <p>Switch sectors below to inspect anonymized sample output across three portfolio verticals.</p>
+
+      <div class="se-tabs" role="tablist" aria-label="Sample portfolio vertical">
+        <button type="button" class="se-tab is-active" role="tab" aria-selected="true" data-se-tab="field">Field Services &amp; Routes</button>
+        <button type="button" class="se-tab" role="tab" aria-selected="false" data-se-tab="industrial">Industrial &amp; Distribution</button>
+        <button type="button" class="se-tab" role="tab" aria-selected="false" data-se-tab="commercial">B2B Commercial Services</button>
+      </div>
+
+      <div class="se-panel" data-se-panel="field">
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Metro Commercial Properties (14 Sites)</strong>
+            <span class="se-badge se-badge-navy">Engine 1: Upsell Gap</span>
+          </div>
+          <p><strong>Why now:</strong> Buys quarterly fire inspections at 14 sites, with zero alarm monitoring bundled.</p>
+          <p class="se-action"><strong>Rep action:</strong> Call Facilities Director with peer data to bundle monitoring on existing routes.</p>
+        </div>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Apex Cold Storage Partners</strong>
+            <span class="se-badge se-badge-teal">Engine 2 + 3: Twin + Hiring</span>
+          </div>
+          <p><strong>Why now:</strong> Matches your top multi-site margin tier and posted 3 Facility Manager roles in 18 days.</p>
+          <p class="se-action"><strong>Rep action:</strong> Send VP of Operations a one-page route map covering their 6 regional hubs.</p>
+        </div>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Tri-State Distribution Centers</strong>
+            <span class="se-badge se-badge-plum">Engine 3: Live Signal</span>
+          </div>
+          <p><strong>Why now:</strong> New VP of Operations started 34 days ago. Permit filed for a 120,000 sq ft annex.</p>
+          <p class="se-action"><strong>Rep action:</strong> Pitch single-vendor maintenance consolidation before new building service bids lock in.</p>
+        </div>
+      </div>
+
+      <div class="se-panel" data-se-panel="industrial" hidden>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Great Lakes Fleet &amp; Rigging</strong>
+            <span class="se-badge se-badge-navy">Engine 1: Upsell Gap</span>
+          </div>
+          <p><strong>Why now:</strong> Orders hydraulic hoses monthly, with zero preventative filter kits that peer fleets bundle.</p>
+          <p class="se-action"><strong>Rep action:</strong> Offer quarterly kit auto-ship backed by unplanned-downtime reduction numbers.</p>
+        </div>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Heartland Metal Fabricators</strong>
+            <span class="se-badge se-badge-teal">Engine 2 + 3: Twin + Hiring</span>
+          </div>
+          <p><strong>Why now:</strong> Matches plant footprint of your top account and posted 12 second-shift operator roles.</p>
+          <p class="se-action"><strong>Rep action:</strong> Call Plant Manager with a same-day spare-parts guarantee before their shift ramp.</p>
+        </div>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Canyon Aggregate &amp; Paving</strong>
+            <span class="se-badge se-badge-plum">Engine 3: Live Signal</span>
+          </div>
+          <p><strong>Why now:</strong> New CFO joined 40 days ago right after winning an $18M highway contract.</p>
+          <p class="se-action"><strong>Rep action:</strong> Pitch consolidated parts pricing and fleet uptime coverage to Finance and Fleet leads.</p>
+        </div>
+      </div>
+
+      <div class="se-panel" data-se-panel="commercial" hidden>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Midwest Regional Logistics Group</strong>
+            <span class="se-badge se-badge-navy">Engine 1: Upsell Gap</span>
+          </div>
+          <p><strong>Why now:</strong> Uses managed helpdesk for 180 seats, while handling compliance audits manually.</p>
+          <p class="se-action"><strong>Rep action:</strong> Bring a one-page audit-readiness gap check to next week's quarterly review.</p>
+        </div>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Summit Healthcare Clinics (9 Sites)</strong>
+            <span class="se-badge se-badge-teal">Engine 2 + 3: Twin + Hiring</span>
+          </div>
+          <p><strong>Why now:</strong> Matches your lowest-churn clinic cohort and posted 5 billing roles this month.</p>
+          <p class="se-action"><strong>Rep action:</strong> Send CFO a one-page onboarding speed case from a similar multi-site clinic group.</p>
+        </div>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Vanguard Precision Manufacturing</strong>
+            <span class="se-badge se-badge-plum">Engine 3: Live Signal</span>
+          </div>
+          <p><strong>Why now:</strong> New CIO started 28 days ago. Open job post cites replacing a slow legacy vendor.</p>
+          <p class="se-action"><strong>Rep action:</strong> Offer a low-risk two-week transition plan and verified response-time proof.</p>
+        </div>
+      </div>
+
+      <h2 id="offer-ladder">How to start: clear 3-step ladder</h2>
+      <p class="answer">Test the list quality on your own accounts for free in 24 hours before signing anything.</p>
+      <p>Every step has fixed deliverables, clear numbers, and zero long-term lock-in.</p>
+
+      <div class="se-ladder">
+        <div class="se-step se-step-free">
+          <div class="se-step-tag">Step 1 &middot; 24 Hours</div>
+          <h3>Free 10-Twin Sample</h3>
+          <div class="se-price">$0</div>
+          <ul>
+            <li>Send 3 of your best customer names.</li>
+            <li>Receive 10 scored lookalike accounts in 24 hours.</li>
+            <li>Includes decision-maker titles and live timing signals.</li>
+          </ul>
+          <a class="se-step-link" href="#diagnostic">Request your free 10-twin sample &rarr;</a>
+        </div>
+
+        <div class="se-step se-step-review">
+          <div class="se-step-tag">Step 2 &middot; 1 Week</div>
+          <h3>1-Week Customer Review</h3>
+          <div class="se-price">$5,000 fixed</div>
+          <ul>
+            <li>Full upsell gap map from your billing spreadsheet.</li>
+            <li>Top 100 scored twins plus live buying-signal scan.</li>
+            <li>Credits in full toward Month 1 if you continue.</li>
+          </ul>
+          <a class="se-step-link" href="#diagnostic">Ask about the 1-week review &rarr;</a>
+        </div>
+
+        <div class="se-step se-step-engine">
+          <div class="se-step-tag">Step 3 &middot; Monthly</div>
+          <h3>Monthly Revenue Engine</h3>
+          <div class="se-price">$10,000 / month</div>
+          <ul>
+            <li>Fresh weekly rep hit lists with verified contacts.</li>
+            <li>Continuous signal monitoring across target accounts.</li>
+            <li>Monthly one-page report tying calls to pipeline dollars.</li>
+          </ul>
+          <a class="se-step-link" href={BOOK} target="_blank" rel="noopener">Discuss monthly rollout &rarr;</a>
+        </div>
+      </div>
+
+      <h2 id="exit-math">Why private equity operators care</h2>
+      <p class="answer">Small gains in upsells and close rates multiply straight into exit value.</p>
+      <p>Most AI projects help existing staff do more rather than cut roles<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup>. Better account lists beat hiring two more reps and waiting six months for ramp.</p>
+      <div class="se-math-grid">
+        <div class="se-math-card">
+          <span class="se-kicker">Fast Setup</span>
+          <strong>5 business days</strong>
+          <p>Starts from one CSV invoice export. Zero IT tickets or CRM rebuilds.</p>
+        </div>
+        <div class="se-math-card">
+          <span class="se-kicker">Margin Lift</span>
+          <strong>Existing routes &amp; reps</strong>
+          <p>Upselling current clients drops straight to operating cash profit (EBITDA).</p>
+        </div>
+        <div class="se-math-card se-math-highlight">
+          <span class="se-kicker">Exit Multiple</span>
+          <strong>5x to 8x EBITDA</strong>
+          <p>Every $100K in durable operating profit adds $500K to $800K at exit.</p>
+        </div>
+      </div>
+
+      <h2 id="operator-proof">Who builds and runs it</h2>
+      <p class="answer">You work directly with Russell Miller, not a rotating bench of junior analysts.</p>
+      <div class="founder-card">
+        <img src="/russell-miller.jpg" alt="Russell Miller, founder of Zavient" width="112" height="112" loading="lazy" />
+        <p><strong>Russell Miller, founder:</strong> MIT mathematics and 10+ years building production AI revenue systems. Spent five years as an independent private equity sponsor. <a href="https://www.linkedin.com/in/russellmiller" rel="me noopener" target="_blank">View Russell on LinkedIn</a>.</p>
+      </div>
+      <ul>
+        <li><strong>B2B marketplace pipeline:</strong> Built real-time AI targeting tied to 18% higher click-throughs and $900K+ qualified pipeline.</li>
+        <li><strong>PE-backed industrial and services firms:</strong> Built ML bidding systems credited with $20M+ revenue impact and $8M+ operating profit.</li>
+        <li><strong>Operator seat:</strong> Served as COO leading a privately owned software company through turnaround and sale.</li>
+        <li><strong>Rigorous testing:</strong> Published <a href="/benchmarks/finextractbench.html">FinExtractBench</a> with answers locked before any model ran<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
+      </ul>
+      <p>Read the full operating background on our <a href="/about.html#founder">About page</a>.</p>
+
+      <h2 id="sources">Sources</h2>
+      <ol class="sources">
+        {sources.map((s) => (
+          <li id={`fn-${s.n}`}>
+            <a href={s.url}>{s.name}</a>. {s.what}
+          </li>
+        ))}
+      </ol>
+      <p class="byline">By <a href="/about.html" rel="author">Russell Miller</a>, Zavient &middot; updated {updated}</p>
+    </div>
+  </article>
+
+  <section class="article-cta" id="diagnostic" data-cta="consulting" data-ask-ai-skip>
+    <div class="wrap">
+      <div class="label">Start risk-free</div>
+      <h2>Get your free 10-twin sample in 24 hours</h2>
+      <p>Share 3 of your best customer names, or request a 15-minute review call. Russell reads every request personally.</p>
+
+      <form class="diag-form" method="post" action="/api/lead" data-se-form>
+        <fieldset class="se-mode-group">
+          <legend class="se-mode-legend">What would you like to start with?</legend>
+          <div class="se-mode-options">
+            <label class="se-mode-pill">
+              <input type="radio" name="offer_choice" value="Free 10-Twin Sample (24h)" checked />
+              <span>Free 10-Twin Sample (24h)</span>
+            </label>
+            <label class="se-mode-pill">
+              <input type="radio" name="offer_choice" value="15-Minute Review Call" />
+              <span>15-Minute Review Call</span>
+            </label>
+            <label class="se-mode-pill">
+              <input type="radio" name="offer_choice" value="$5,000 1-Week Review" />
+              <span>$5,000 1-Week Review</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="diag-grid">
+          <label class="diag-field">
+            <span>Your name</span>
+            <input type="text" name="name" required maxlength="120" autocomplete="name" placeholder="Jordan Taylor" />
+          </label>
+          <label class="diag-field">
+            <span>Work email</span>
+            <input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="jordan@company.com" />
+          </label>
+        </div>
+
+        <label class="diag-field">
+          <span>Company and role (optional)</span>
+          <input type="text" name="company" maxlength="160" autocomplete="organization" placeholder="Apex Industrial Services · VP Sales or Operating Partner" />
+        </label>
+
+        <label class="diag-field">
+          <span>3 best customer examples or notes (optional)</span>
+          <textarea name="examples" rows="3" maxlength="1200" placeholder="Example: Acme Logistics, Metro Cold Storage, Heartland Fabrication — or two lines on your sales team."></textarea>
+        </label>
+
+        <input type="text" name="company_fax" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="diag-actions">
+          <button class="btn-gold" type="submit">Send request &rarr;</button>
+          <a class="btn-outline" href={BOOK} target="_blank" rel="noopener">Or book a 15-minute call now</a>
+        </div>
+        <p class="diag-status" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <p class="cta-secondary">Prefer direct email? Write <a href="mailto:hello@zavient.com">hello@zavient.com</a> with 3 customer names. Browse our <a href="/benchmarks/finextractbench.html">FinExtractBench report</a> or <a href="/industries/private-equity.html">Private Equity AI hub</a>.</p>
+    </div>
+  </section>
+
+  <style>
+    .se-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .se-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+
+    .se-card {
+      border: 1px solid var(--line-strong);
+      border-top: 4px solid var(--blue);
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 20px 22px;
+    }
+
+    .se-card.se-e2 { border-top-color: #147D8C; }
+    .se-card.se-e3 { border-top-color: var(--plum); }
+
+    .se-kicker {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .se-e2 .se-kicker { color: #147D8C; }
+    .se-e3 .se-kicker { color: var(--plum); }
+
+    .se-card h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .se-card p {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .se-card ul {
+      margin-bottom: 14px;
+    }
+
+    .se-card ul li {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .se-example {
+      margin: 0;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .se-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .se-chip {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--plum);
+      background: #F5EDF2;
+      border: 1px solid #DFC5D4;
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+
+    .se-output {
+      background: var(--blue-wash);
+      border: 1.5px solid var(--blue);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin: 8px 0 24px;
+    }
+
+    .se-output h3 {
+      margin: 0 0 8px;
+    }
+
+    .se-output p {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .se-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .se-pill {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue-dark);
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    /* Interactive sample hit-list tabs */
+    .se-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .se-tab {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 15px;
+      min-height: 44px;
+      border-radius: 8px;
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .se-tab:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .se-tab.is-active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .se-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .se-panel[hidden] {
+      display: none;
+    }
+
+    .se-lead {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--paper-alt);
+      padding: 16px 18px;
+    }
+
+    .se-lead-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--sans);
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .se-badge {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .se-badge-navy { background: var(--blue-wash); color: var(--blue-dark); border: 1px solid var(--line-strong); }
+    .se-badge-teal { background: #E6F4F4; color: #1B6B5A; border: 1px solid #B5DADA; }
+    .se-badge-plum { background: #F5EDF2; color: var(--plum); border: 1px solid #DFC5D4; }
+
+    .se-lead p {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .se-action {
+      margin: 0;
+      padding: 9px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3px solid #147D8C;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    /* 3-Step Offer Ladder */
+    .se-ladder {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 26px;
+    }
+
+    .se-step {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line-strong);
+      border-top: 4px solid var(--blue);
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 18px 18px 20px;
+      min-width: 0;
+    }
+
+    .se-step-free { border-top-color: #1B6B5A; background: #F4FAFA; }
+    .se-step-review { border-top-color: var(--blue); }
+    .se-step-engine { border-top-color: var(--plum); }
+
+    .se-step-tag {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .se-step h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .se-price {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+
+    .se-step-free .se-price { color: #1B6B5A; }
+    .se-step-engine .se-price { color: var(--plum); }
+
+    .se-step ul {
+      margin: 0 0 16px;
+    }
+
+    .se-step ul li {
+      font-size: 16px;
+      margin-bottom: 8px;
+      padding-left: 20px;
+    }
+
+    .se-step-link {
+      margin-top: auto;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--blue);
+    }
+
+    .se-step-link:hover {
+      text-decoration: underline;
+    }
+
+    /* PE Exit Math */
+    .se-math-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+
+    .se-math-card {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--paper-alt);
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .se-math-card strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 19px;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+    }
+
+    .se-math-card p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .se-math-highlight {
+      background: #E6F4F4;
+      border-color: #147D8C;
+    }
+
+    .se-math-highlight .se-kicker,
+    .se-math-highlight strong {
+      color: #1B6B5A;
+    }
+
+    /* Form radio mode selector */
+    .se-mode-group {
+      border: 0;
+      padding: 0;
+      margin: 0 0 4px;
+    }
+
+    .se-mode-legend {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .se-mode-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .se-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--paper-alt);
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .se-mode-pill:has(input:checked) {
+      border-color: var(--blue);
+      background: var(--blue-wash);
+      color: var(--blue-dark);
+    }
+
+    @media (max-width: 720px) {
+      .se-ladder,
+      .se-math-grid {
+        grid-template-columns: 1fr;
+      }
+      .se-tabs {
+        flex-direction: column;
+      }
+      .se-tab {
+        width: 100%;
+        text-align: left;
+      }
+      .se-mode-options {
+        flex-direction: column;
+      }
+      .se-mode-pill {
+        width: 100%;
+      }
+      .se-card,
+      .se-output,
+      .se-lead {
+        padding: 16px;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      // Sample vertical switcher
+      const tabs = [...document.querySelectorAll('[data-se-tab]')];
+      const panels = [...document.querySelectorAll('[data-se-panel]')];
+      const showTab = (key) => {
+        tabs.forEach((t) => {
+          const active = t.dataset.seTab === key;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.sePanel !== key;
+        });
+      };
+      tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.seTab)));
+
+      // Lead-capture form wired to live POST /api/lead
+      const form = document.querySelector('form[data-se-form]');
+      if (!form || form.dataset.bound) return;
+      form.dataset.bound = '1';
+      const status = form.querySelector('.diag-status');
+      const btn = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const choice = String(fd.get('offer_choice') || 'Free 10-Twin Sample (24h)').trim();
+        const name = String(fd.get('name') || '').trim();
+        const email = String(fd.get('email') || '').trim();
+        const company = String(fd.get('company') || '').trim();
+        const examples = String(fd.get('examples') || '').trim();
+        const workflowText = examples
+          ? `[${choice}] Best customer examples / notes: ${examples}`
+          : `[${choice}] Requested via /sales-engine (no customer examples entered yet).`;
+
+        const payload = new FormData();
+        payload.set('name', name);
+        payload.set('email', email);
+        payload.set('company', company);
+        payload.set('workflow', workflowText);
+        payload.set('page', location.pathname);
+        payload.set('job', `Sales Engine — ${choice}`);
+        payload.set('source', 'sales-engine-landing');
+        payload.set('company_fax', String(fd.get('company_fax') || ''));
+
+        const brief = [
+          `Offer: ${choice}`,
+          `Name: ${name}`,
+          `Email: ${email}`,
+          company ? `Company/Role: ${company}` : '',
+          `Page: ${location.href}`,
+          examples ? `Customer examples / notes: ${examples}` : '',
+        ].filter(Boolean).join('\n');
+
+        btn.disabled = true;
+        status.hidden = false;
+        status.className = 'diag-status';
+        status.textContent = 'Sending request...';
+
+        try {
+          const res = await fetch('/api/lead', { method: 'POST', body: payload });
+          const text = (await res.text()).trim();
+          let isOk = text === 'ok';
+          if (!isOk) {
+            try { isOk = JSON.parse(text)?.ok === true; } catch {}
+          }
+          if (res.ok && isOk) {
+            status.className = 'diag-status is-ok';
+            status.textContent = 'Request received. Russell reads every note and replies within 24 hours.';
+            form.reset();
+            btn.disabled = false;
+            return;
+          }
+        } catch {}
+
+        const mailto = `mailto:hello@zavient.com?subject=${encodeURIComponent(`Sales Engine: ${choice}`)}&body=${encodeURIComponent(brief)}`;
+        status.className = 'diag-status is-fallback';
+        status.innerHTML = '';
+        const msg = document.createElement('span');
+        msg.textContent = 'Direct form delivery is offline right now. Send your brief in one click: ';
+        const a = document.createElement('a');
+        a.href = mailto;
+        a.textContent = 'Open pre-filled email';
+        const sep = document.createTextNode(' · ');
+        const cp = document.createElement('button');
+        cp.type = 'button';
+        cp.className = 'link-btn';
+        cp.textContent = 'Copy brief';
+        cp.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(brief); cp.textContent = 'Copied'; }
+          catch { window.prompt('Copy your request:', brief); }
+        });
+        status.append(msg, a, sep, cp);
+        btn.disabled = false;
+      });
+    })();
+  </script>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Zavient B2B & Private Equity Sales, Upsell & Buying-Signal Engine',
+    url: 'https://zavient.com/sales-engine.html',
+    provider: {
+      '@type': 'Organization',
+      name: 'Zavient',
+      url: 'https://zavient.com/',
+      founder: {
+        '@type': 'Person',
+        name: 'Russell Miller',
+        sameAs: ['https://www.linkedin.com/in/russellmiller'],
+      },
+    },
+    description: 'Turn existing billing records and live public web signals into ranked weekly upsell, lookalike, and buying-signal call lists for B2B and PE portfolio sales teams.',
+    areaServed: 'US',
+  })} />
+</Base>

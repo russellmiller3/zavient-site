@@ -383,6 +383,10 @@ async function route(request, env, ctx) {
       url.pathname = '/index.html';
       return env.ASSETS.fetch(new Request(url, request));
     }
+    if (url.pathname === '/sales-engine' || url.pathname === '/sales-engine/') {
+      url.pathname = '/sales-engine.html';
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     const assetRes = await env.ASSETS.fetch(request);
     return injectPageBeaconIfStaticHtml(url.pathname, assetRes);
 }

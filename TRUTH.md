@@ -150,8 +150,8 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `plans` | 1 |  |
 | `public` | 22 |  |
 | `scripts` | 13 |  |
-| `src` | 148 |  |
-| `tests` | 25 |  |
+| `src` | 149 |  |
+| `tests` | 26 |  |
 | `worker` | 15 |  |
 
 ### Every code file, its capability and its tests
@@ -160,7 +160,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 
 - `archive/site-2026-11-26/api/auth.js`: api-docs-read: GitHub OAuth web-app flow, audited in one pass. Capability: none named. Tests: none found by name or import.
 - `archive/site-2026-11-26/api/callback.js`: api-docs-read: GitHub OAuth web-app flow (steps 3-4), audited in one pass. Capability: none named. Tests: none found by name or import.
-- `archive/site-2026-11-26/public/scripts.js`: (function initIcons() { Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs`, `tests/content-quality.test.mjs` and 3 more.
+- `archive/site-2026-11-26/public/scripts.js`: (function initIcons() { Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs`, `tests/content-quality.test.mjs` and 4 more.
 - `astro.config.mjs`: import { defineConfig } from 'astro/config'; Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/job-data/analyze_sample.py`: Exact-match analysis of one pull of ads (default: the 25 Nov 2026 sample): drops reposts (same company + same title), Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/job-data/count_ads.py`: Free counts from jobspipe's count endpoint (treg jobspipe.jobs.search.count), used to price a full job-ad database Capability: none named. Tests: none found by name or import.
@@ -192,7 +192,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `scripts/check-edgar-hits.mjs`: Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026. Capability: none named. Tests: none found by name or import.
 - `scripts/check-links.mjs`: Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that Capability: none named. Tests: none found by name or import.
 - `scripts/check-page.mjs`: Publish gate for golden-template pages (26 Nov 2026). Run before a page gets index: true. Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs`, `tests/padding.test.mjs` and 2 more.
-- `scripts/check-readability.mjs`: ADHD-friendly writing check for indexed AI-work pages (26 Nov 2026). Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/structural-checks.test.mjs`.
+- `scripts/check-readability.mjs`: ADHD-friendly writing check for indexed AI-work pages (26 Nov 2026). Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/sales-engine.test.mjs`, `tests/structural-checks.test.mjs`.
 - `scripts/check-research.mjs`: Research-file check (26 Nov 2026). The build thread found research notes with findings but no link, so the writer Capability: none named. Tests: `tests/structural-checks.test.mjs`.
 - `scripts/check-source-figures.mjs`: Live source-figure check (26 Nov 2026). The build thread's source-claim check on the 5 PE pages found 78 claims the Capability: none named. Tests: none found by name or import.
 - `scripts/fix-acronyms-2026-11-28.mjs`: One-off content fix (28 Nov 2026) for the fund acronyms added to src/lib/acronyms.mjs: each page gets the term Capability: none named. Tests: none found by name or import.
@@ -238,7 +238,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `worker/ask-ai-kit/transcripts.mjs`: import { json, uuid } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/usage.mjs`: import { json } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/voice.mjs`: import { json, text, uuid } from './common.mjs'; Capability: none named. Tests: `tests/content-quality.test.mjs`.
-- `worker/index.js`: Cloudflare Worker in front of the static site (dist/). Static files are served by Cloudflare directly; this Capability: none named. Tests: `tests/lead-api.test.mjs`, `tests/seo-architecture.test.mjs`, `tests/tracking-alerts.test.mjs` and 1 more.
+- `worker/index.js`: Cloudflare Worker in front of the static site (dist/). Static files are served by Cloudflare directly; this Capability: none named. Tests: `tests/lead-api.test.mjs`, `tests/sales-engine.test.mjs`, `tests/seo-architecture.test.mjs` and 2 more.
 - `worker/tracking-alerts.js`: Recipient details stay in private KV, not in the public site or repository. Capability: none named. Tests: `tests/tracking-alerts.test.mjs`.
 
 ### Branches
@@ -542,11 +542,11 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
+| `src/` |  |  | unknown | 149 | unknown | 149 | 2026-12-14 |
+| `tests/` |  |  | unknown | 26 | unknown | 26 | 2026-12-14 |
+| `worker/` |  |  | unknown | 15 | unknown | 15 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `public/` |  |  | unknown | 22 | unknown | 22 | 2026-12-10 |
-| `src/` |  |  | unknown | 148 | unknown | 148 | 2026-12-10 |
-| `tests/` |  |  | unknown | 25 | unknown | 25 | 2026-12-10 |
-| `worker/` |  |  | unknown | 15 | unknown | 15 | 2026-12-10 |
 | `docs/` |  |  | unknown | 360 | unknown | 360 | 2026-12-04 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
 | `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
@@ -565,12 +565,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 44 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 47 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 298 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 64 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 298 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 298 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 45 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 48 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 299 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 65 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 299 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 299 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -585,6 +585,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-14 | fix(lead): deliver POST /api/lead via `ASK_AI_EMAIL` when `LEAD_SHEET_URL` is unset |
 | 2026-12-10 | Ship 4 demand pages, 5 SEO/Ask-AI upgrades, /for-agents.html, and live /api/search |
 | 2026-12-10 | Add fast site search with autocomplete suggestions and D1 query logging |
 | 2026-12-09 | feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages |
@@ -604,7 +605,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Retarget Zavient search-visibility queries to 30 v2 consulting-intent prompts (2026-12-04-1430 b |
 | 2026-12-04 | Upgrade Zavient shared v2 template (graceful citations, tabbed playbooks, 6-pillar nav) and stri |
 | 2026-12-04 | Add v2 consulting-intent retargeting plan and FinExtractBench magnet map |
-| 2026-12-04 | AI visibility loop: FAQPage JSON-LD, AI crawler robots.txt, 24-query baseline & buyer FAQs |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

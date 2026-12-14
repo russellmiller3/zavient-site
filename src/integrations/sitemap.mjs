@@ -34,7 +34,7 @@ export function pageEntry(html, url) {
 
 function groupFor(loc, site) {
   const path = loc.slice(site.length);
-  if (path === '/' || path === '/about.html' || path === '/ai-work.html' || path === '/for-agents.html' || path === '/privacy.html') return 'Core pages';
+  if (path === '/' || path === '/sales-engine.html' || path === '/about.html' || path === '/ai-work.html' || path === '/for-agents.html' || path === '/privacy.html') return 'Core pages';
   if (path.startsWith('/tools/') || path === '/ai-readiness-assessment.html') return 'Free interactive tools';
   if (path.startsWith('/industries/')) return 'Industry hubs';
   if (path.startsWith('/ai-work/')) return 'Workflow playbooks';
