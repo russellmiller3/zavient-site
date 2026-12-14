@@ -33,6 +33,10 @@ test('sales-engine.html contains required offer blocks, lead form, privacy compl
   assert.match(html, /Upsell &amp; Cross-Sell Gap Engine/);
   assert.match(html, /Customer Twin Lookalikes/);
   assert.match(html, /Live Buying-Signal Radar/);
+  assert.match(html, /data-se-tab="saas"[^>]*>B2B SaaS</);
+  assert.match(html, /data-se-panel="saas"/);
+  assert.match(html, /92% of seat cap/);
+  assert.match(html, /94% match/);
   assert.match(html, /Free 10-Twin Sample/);
   assert.match(html, /\$5,000/);
   assert.match(html, /\$10,000/);

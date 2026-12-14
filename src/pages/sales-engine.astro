@@ -123,12 +123,13 @@ const fn = (n) => `#fn-${n}`;
 
       <h2 id="sample-output">Sample weekly rep hit list</h2>
       <p class="answer">Each row tells the rep who to call, why this week matters, and what to lead with.</p>
-      <p>Switch sectors below to inspect anonymized sample output across three portfolio verticals.</p>
+      <p>Switch sectors below to inspect anonymized sample output across four portfolio verticals.</p>
 
       <div class="se-tabs" role="tablist" aria-label="Sample portfolio vertical">
         <button type="button" class="se-tab is-active" role="tab" aria-selected="true" data-se-tab="field">Field Services &amp; Routes</button>
         <button type="button" class="se-tab" role="tab" aria-selected="false" data-se-tab="industrial">Industrial &amp; Distribution</button>
         <button type="button" class="se-tab" role="tab" aria-selected="false" data-se-tab="commercial">B2B Commercial Services</button>
+        <button type="button" class="se-tab" role="tab" aria-selected="false" data-se-tab="saas">B2B SaaS</button>
       </div>
 
       <div class="se-panel" data-se-panel="field">
@@ -209,6 +210,33 @@ const fn = (n) => `#fn-${n}`;
           </div>
           <p><strong>Why now:</strong> New CIO started 28 days ago. Open job post cites replacing a slow legacy vendor.</p>
           <p class="se-action"><strong>Rep action:</strong> Offer a low-risk two-week transition plan and verified response-time proof.</p>
+        </div>
+      </div>
+
+      <div class="se-panel" data-se-panel="saas" hidden>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Northstar Cloud Logistics (180 Seats)</strong>
+            <span class="se-badge se-badge-navy">Engine 1: Upsell Gap</span>
+          </div>
+          <p><strong>Why now:</strong> Base-tier account hit 92% of seat cap with zero add-on modules. Eight of ten peers bundle both.</p>
+          <p class="se-action"><strong>Rep action:</strong> Call VP of Operations with peer adoption data to upgrade before renewal.</p>
+        </div>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Keystone FinOps Systems</strong>
+            <span class="se-badge se-badge-teal">Engine 2: Customer Twin</span>
+          </div>
+          <p><strong>Why now:</strong> 94% match to your top-retention accounts by headcount, tech stack, and growth pace.</p>
+          <p class="se-action"><strong>Rep action:</strong> Send Head of Revenue a one-page benchmark from two similar software teams.</p>
+        </div>
+        <div class="se-lead">
+          <div class="se-lead-head">
+            <strong>Brightline Compliance Software</strong>
+            <span class="se-badge se-badge-plum">Engine 3: Live Signal</span>
+          </div>
+          <p><strong>Why now:</strong> New VP of Sales started last week. Job post four days ago cites your category integration.</p>
+          <p class="se-action"><strong>Rep action:</strong> Reach out to the new VP and RevOps lead with a two-week rollout plan.</p>
         </div>
       </div>
 

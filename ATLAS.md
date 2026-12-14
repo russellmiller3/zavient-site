@@ -18,14 +18,14 @@ Every number below is recounted at session start.
 - `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages.
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: feat(sales-engine): add flagship B2B & PE Sales, Upsell & Buying-Signal Engine landing page
 - changed: fix(lead): deliver POST /api/lead via ASK_AI_EMAIL when LEAD_SHEET_URL is unset
 - changed: Ship 4 demand pages, 5 SEO/Ask-AI upgrades, /for-agents.html, and live /api/search
 - changed: Add fast site search with autocomplete suggestions and D1 query logging
 - changed: feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages
 - changed: Add /api/zeon-send endpoint for Switchboard replies from Zeon <zeon@alerts.zavient.com>
 - changed: Add sendZarlentLeadAlert RPC on AskAiTranscriptEmail (agent@alerts.zarlent.com)
-- changed: Ship Wave 1 /stack/ + CFO pages and clear all 32 legacy SaaS-catalog pages to zero exemptions
-- and 4 more: run the card script with `--all`
+- and 5 more: run the card script with `--all`
 
 ## Missing: the only open work
 
