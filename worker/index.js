@@ -1,7 +1,7 @@
 // Cloudflare Worker in front of the static site (dist/). Static files are served by Cloudflare directly; this
 // script runs for:
 //   - "/" -> serves "/index.html" while html_handling is "none"
-//   - "/api/lead" -> forwards diagnostic requests to LEAD_SHEET_URL
+//   - "/api/lead" -> delivers diagnostic requests via LEAD_SHEET_URL and/or ASK_AI_EMAIL (rmiller@zavient.com)
 //   - "/api/t/o/<id>.gif" -> 1x1 transparent open-tracking pixel (logs to LEAD_SHEET_URL if set)
 //   - "/api/t/c/<id>?u=<url>" -> safe click-tracking redirect (only zavient.com and calendar.app.google)
 import { notifyTrackingEvent } from './tracking-alerts.js';
@@ -51,30 +51,119 @@ function logTrackEvent(env, ctx, payload) {
   if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(req);
 }
 
+const LEAD_ALERT_TO = 'rmiller@zavient.com';
+
+async function parseLeadPayload(request) {
+  const ct = (request.headers.get('content-type') || '').toLowerCase();
+  if (ct.includes('application/json')) {
+    const body = await request.json();
+    if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('invalid json');
+    return (key) => body[key];
+  }
+  const form = await request.formData();
+  return (key) => form.get(key);
+}
+
+function buildLeadEmail(lead, env) {
+  const { data } = lead;
+  const fromEmail = String(env.ASK_AI_EMAIL_FROM || 'tracking@alerts.zavient.com').trim();
+  const subjectName = data.name || data.email;
+  const subjectSuffix = data.company ? ` (${data.company})` : '';
+  const metaLines = [
+    `Name: ${data.name}`,
+    `Email: ${data.email}`,
+    data.company ? `Company / Role: ${data.company}` : null,
+    data.job ? `Topic / Job: ${data.job}` : null,
+    data.page ? `Page: ${data.page}` : null,
+    data.source ? `Source: ${data.source}` : null,
+    data.industry ? `Industry: ${data.industry}` : null,
+  ].filter(Boolean);
+  const text = [
+    'New lead submitted on zavient.com',
+    '',
+    ...metaLines,
+    '',
+    'Workflow / Message:',
+    data.workflow,
+    '',
+    `Lead ID: ${lead.id}`,
+    `Submitted: ${lead.created_at}`,
+  ].join('\n');
+  return {
+    from: { name: 'Zavient Leads', email: fromEmail },
+    to: LEAD_ALERT_TO,
+    replyTo: data.email,
+    subject: `[Zavient Lead] ${subjectName}${subjectSuffix}`.slice(0, 200),
+    text,
+  };
+}
+
 async function handleLead(request, env) {
   if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
-  let form;
-  try { form = await request.formData(); } catch { return new Response('bad form', { status: 400 }); }
-  if (form.get('company_fax')) return new Response('ok');
+  let getField;
+  try {
+    getField = await parseLeadPayload(request);
+  } catch {
+    return new Response('bad form', { status: 400 });
+  }
+  if (getField('company_fax')) return new Response('ok');
+  const read = (key) => String(getField(key) ?? '').trim().slice(0, 2000);
   const data = {};
-  for (const field of LEAD_FIELDS) data[field] = String(form.get(field) ?? '').trim().slice(0, 2000);
+  for (const field of LEAD_FIELDS) data[field] = read(field);
+  if (!data.workflow) data.workflow = read('message') || read('notes');
+  const source = read('source');
+  const industry = read('industry');
+  if (source) data.source = source;
+  if (industry) data.industry = industry;
+  if (!data.name && source === 'playbook-monthly-alert') data.name = '(Playbook alert subscriber)';
   if (!data.name || !data.workflow || !/^\S+@\S+\.\S+$/.test(data.email)) {
     return new Response('missing a required field', { status: 400 });
   }
-  if (!env.LEAD_SHEET_URL) return new Response('lead receiver not configured', { status: 503 });
+  const hasSheet = Boolean(env.LEAD_SHEET_URL);
+  const hasEmail = Boolean(env.ASK_AI_EMAIL && typeof env.ASK_AI_EMAIL.send === 'function');
+  if (!hasSheet && !hasEmail) return new Response('lead receiver not configured', { status: 503 });
+
   const lead = { form_name: 'zavient-diagnostic', id: crypto.randomUUID(), created_at: new Date().toISOString(), data };
-  try {
-    const saved = await fetch(env.LEAD_SHEET_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(lead),
-    });
-    const answer = (await saved.text()).trim();
-    if (saved.ok && (answer === 'ok' || answer === 'duplicate')) return new Response('ok');
-    return new Response('lead receiver did not confirm', { status: 502 });
-  } catch {
-    return new Response('lead receiver unreachable', { status: 502 });
+  const delivered = [];
+  const errors = [];
+
+  if (hasSheet) {
+    try {
+      const saved = await fetch(env.LEAD_SHEET_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(lead),
+      });
+      const answer = (await saved.text()).trim();
+      if (saved.ok && (answer === 'ok' || answer === 'duplicate')) {
+        delivered.push('sheet');
+      } else {
+        errors.push(`sheet:${saved.status}:${answer.slice(0, 120)}`);
+      }
+    } catch (err) {
+      errors.push(`sheet:${String(err?.message || err || 'unreachable')}`);
+    }
   }
+
+  if (hasEmail) {
+    try {
+      await env.ASK_AI_EMAIL.send(buildLeadEmail(lead, env));
+      delivered.push('email');
+    } catch (err) {
+      errors.push(`email:${String(err?.message || err || 'send failed')}`);
+    }
+  }
+
+  if (delivered.length === 0) {
+    console.error(JSON.stringify({ type: 'zavient_lead_delivery_failed', lead_id: lead.id, errors }));
+    return Response.json({ ok: false, error: 'lead delivery failed', details: errors }, { status: 502 });
+  }
+
+  if (errors.length > 0) {
+    console.error(JSON.stringify({ type: 'zavient_lead_partial_delivery', lead_id: lead.id, delivered, errors }));
+  }
+
+  return Response.json({ ok: true, delivered: delivered.join('+') });
 }
 
 function handleOpenPixel(url, request, env, ctx) {

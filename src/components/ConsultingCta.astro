@@ -76,7 +76,11 @@ const { job = 'this work', heading = '', ask = '', spot = '' } = Astro.props;
         try {
           const res = await fetch('/api/lead', { method: 'POST', body: fd });
           const text = (await res.text()).trim();
-          if (res.ok && text === 'ok') {
+          let isOk = text === 'ok';
+          if (!isOk) {
+            try { isOk = JSON.parse(text)?.ok === true; } catch {}
+          }
+          if (res.ok && isOk) {
             status.className = 'diag-status is-ok';
             status.textContent = 'Request received. A person reads every message and replies within one business day.';
             form.reset();

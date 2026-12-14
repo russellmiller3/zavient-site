@@ -49,6 +49,8 @@ Use [the Ask AI handoff](docs/ask-ai-widget.md) to adjust the system instruction
 
 ## Change log
 
+- 2026-12-14: Fixed production `POST /api/lead` returning `HTTP 503 lead receiver not configured` whenever `LEAD_SHEET_URL` was unset. `worker/index.js` now delivers leads directly via `env.ASK_AI_EMAIL` to `rmiller@zavient.com` (and also forwards to `LEAD_SHEET_URL` when set), accepts both `FormData` and JSON (including `message`/`notes` aliases for `workflow`), and fails loud (`503` if neither channel is configured, `502` if delivery throws). Updated `src/components/ConsultingCta.astro` to accept both `{ ok: true }` JSON and legacy `'ok'` responses. Added unit tests in `tests/lead-api.test.mjs`. Proof: targeted tests pass (`tests/lead-api.test.mjs`, `tests/zeon-send.test.mjs`, `tests/site.test.mjs` — 25/25 green), `npx astro build` built 110 pages, deployed live (`npx wrangler deploy`, version `fa707ce0-2803-4c61-9032-1b4856952b4f`), and live smoke test `POST https://zavient.com/api/lead` returned `HTTP/2 200` `{"ok":true,"delivered":"email"}`.
+
 - 2026-12-10: Shipped 4 high-intent demand pages, 5 SEO/Ask-AI upgrades, and the `/for-agents.html` + `/api/search` agent-discovery layer:
   - New pages: `/compare/ai-workforce-readiness-vs-tool-training.html`, `/ai-work/private-credit-covenant-ai-monitoring.html`, `/industries/pe-field-service-ai.html`, `/ai-work/agentic-ai-private-equity.html`, and `/for-agents.html`.
   - Upgraded pages: `/ai-consulting/ai-training-for-employees.html`, `/ai-consulting/ai-agent-development-services.html`, `/ai-consulting/data-engineering-consulting.html`, `/compare/tvpi-vs-dpi.html` (RVPI+TVPI+DPI + FinExtractBench), and `/ai-consulting/ai-consulting-services.html` (Ask-AI offer FAQ).

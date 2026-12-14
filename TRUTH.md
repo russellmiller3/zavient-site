@@ -151,7 +151,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `public` | 22 |  |
 | `scripts` | 13 |  |
 | `src` | 148 |  |
-| `tests` | 24 |  |
+| `tests` | 25 |  |
 | `worker` | 15 |  |
 
 ### Every code file, its capability and its tests
@@ -238,7 +238,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `worker/ask-ai-kit/transcripts.mjs`: import { json, uuid } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/usage.mjs`: import { json } from './common.mjs'; Capability: none named. Tests: none found by name or import.
 - `worker/ask-ai-kit/voice.mjs`: import { json, text, uuid } from './common.mjs'; Capability: none named. Tests: `tests/content-quality.test.mjs`.
-- `worker/index.js`: Cloudflare Worker in front of the static site (dist/). Static files are served by Cloudflare directly; this Capability: none named. Tests: `tests/seo-architecture.test.mjs`, `tests/tracking-alerts.test.mjs`, `tests/zeon-send.test.mjs`.
+- `worker/index.js`: Cloudflare Worker in front of the static site (dist/). Static files are served by Cloudflare directly; this Capability: none named. Tests: `tests/lead-api.test.mjs`, `tests/seo-architecture.test.mjs`, `tests/tracking-alerts.test.mjs` and 1 more.
 - `worker/tracking-alerts.js`: Recipient details stay in private KV, not in the public site or repository. Capability: none named. Tests: `tests/tracking-alerts.test.mjs`.
 
 ### Branches
@@ -545,7 +545,7 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `public/` |  |  | unknown | 22 | unknown | 22 | 2026-12-10 |
 | `src/` |  |  | unknown | 148 | unknown | 148 | 2026-12-10 |
-| `tests/` |  |  | unknown | 24 | unknown | 24 | 2026-12-10 |
+| `tests/` |  |  | unknown | 25 | unknown | 25 | 2026-12-10 |
 | `worker/` |  |  | unknown | 15 | unknown | 15 | 2026-12-10 |
 | `docs/` |  |  | unknown | 360 | unknown | 360 | 2026-12-04 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
@@ -565,12 +565,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 43 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 46 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 297 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 63 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 297 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 297 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 44 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 47 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 298 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 64 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 298 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 298 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -585,6 +585,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-10 | Ship 4 demand pages, 5 SEO/Ask-AI upgrades, /for-agents.html, and live /api/search |
 | 2026-12-10 | Add fast site search with autocomplete suggestions and D1 query logging |
 | 2026-12-09 | feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages |
 | 2026-12-05 | feat: wire page-indexer into npm run deploy and document in TRUTH.md |
@@ -604,7 +605,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Upgrade Zavient shared v2 template (graceful citations, tabbed playbooks, 6-pillar nav) and stri |
 | 2026-12-04 | Add v2 consulting-intent retargeting plan and FinExtractBench magnet map |
 | 2026-12-04 | AI visibility loop: FAQPage JSON-LD, AI crawler robots.txt, 24-query baseline & buyer FAQs |
-| 2026-12-04 | Add structural Funnel Guard blocking SaaS substitute catalogs and update writer briefs |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
