@@ -565,12 +565,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 46 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 49 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 300 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 66 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 300 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 300 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 47 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 50 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 301 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 67 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 301 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 301 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -585,6 +585,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-14 | feat(sales-engine): add B2B SaaS 4th interactive sample hit-list tab |
 | 2026-12-14 | feat(sales-engine): add flagship B2B & PE Sales, Upsell & Buying-Signal Engine landing page |
 | 2026-12-14 | fix(lead): deliver POST /api/lead via `ASK_AI_EMAIL` when `LEAD_SHEET_URL` is unset |
 | 2026-12-10 | Ship 4 demand pages, 5 SEO/Ask-AI upgrades, /for-agents.html, and live /api/search |
@@ -604,7 +605,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Refresh Zavient search-visibility Google Organic domains from breadcrumb parser fix |
 | 2026-12-04 | Refresh Zavient search-visibility summaries with fixed Google Organic/AIO domain parser |
 | 2026-12-04 | Retarget Zavient search-visibility queries to 30 v2 consulting-intent prompts (2026-12-04-1430 b |
-| 2026-12-04 | Upgrade Zavient shared v2 template (graceful citations, tabbed playbooks, 6-pillar nav) and stri |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

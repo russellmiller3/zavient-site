@@ -50,6 +50,21 @@ const PLAYBOOK_MAP = {
   'supply-chain-logistics': 'mfg-defense',
 };
 const playbookSlug = PLAYBOOK_MAP[page.id] || '';
+const SALES_ENGINE_CALLOUTS = {
+  'private-equity': 'Turn portfolio billing records and live triggers into ranked weekly call lists for sales reps.',
+  'agentic-ai-private-equity': 'Want fast commercial lift across portfolio companies without software integration?',
+  'pe-field-service-ai': 'Spot multi-site upsell gaps and nearby lookalike routes from a simple invoice export.',
+  'ai-value-creation-plan': 'Add measurable top-line growth to your 100-day plan with weekly upsell and lookalike targets.',
+  'sales-analytics': 'Prefer a done-for-you weekly rep hit list built from your existing billing data?',
+  'private-credit-portfolio-monitoring': 'Supporting portfolio companies on commercial growth as well as covenant health?',
+  'accounting-firms': 'Grow advisory and cross-sell revenue across existing clients with ranked weekly call lists.',
+  'holding-companies-roll-ups': 'Roll out one repeatable upsell and lookalike engine across every operating subsidiary.',
+  'family-offices': 'Help newly acquired operating companies find upsells and best-customer twins in week one.',
+  'ai-for-compliance-teams': 'Pair compliance workflows with clean, spreadsheet-based revenue targeting for commercial teams.',
+  'multi-entity-close': 'Use the same clean invoice history to surface high-margin upsells across entities.',
+  'ai-consulting-services': 'Need direct commercial pipeline rather than a slide deck? Start with a free 10-twin sample.',
+};
+const salesEngineNote = SALES_ENGINE_CALLOUTS[page.id] || '';
 ---
 <Base title={d.seoTitle || `${d.title} | Zavient`} description={d.description} noindex={!isIndexed} theme="blue" canonical={`https://zavient.com${url}`} updated={d.updated} searchTask={d.searchTask ?? d.title}>
   <header class="article-hero">
@@ -89,6 +104,11 @@ const playbookSlug = PLAYBOOK_MAP[page.id] || '';
         {id === proofAfter && <aside class="diag-box" data-diag="beside-proof"><p><strong>Free diagnostic:</strong>{' '}{offerLine}</p><a class="btn-gold" href="#diagnostic">Book the 30 minutes &rarr;</a></aside>}
       </>))}
       {playbookSlug && <IndustryPlaybookCard slug={playbookSlug} />}
+      {salesEngineNote && (
+        <aside class="callout" data-sales-engine-callout>
+          <p><strong>Weekly sales &amp; upsell engine:</strong>{' '}{salesEngineNote}{' '}<a href="/sales-engine.html">See the Sales, Upsell &amp; Buying-Signal Engine &rarr;</a></p>
+        </aside>
+      )}
       {page.id !== 'on-prem-vs-isolated-cloud-vs-frontier-apis' && <AiHostingCallout />}
     </div>
     {/* Sticky contents on every long page (Russell, 26 Nov 2026: a TOC "that stays sticky and jumplinks you on

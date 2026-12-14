@@ -50,3 +50,27 @@ test('sales-engine.html contains required offer blocks, lead form, privacy compl
   assert.doesNotMatch(mainBody, /<svg\b/i, 'Sales engine page must not contain inline SVG diagrams');
   assert.deepEqual(checkHtml(html), [], 'sales-engine.html must pass ADHD readability check');
 });
+
+test('sales-engine.html is linked site-wide in nav, footer, ConsultingCta, FinExtractBench, and top PE/Sales pages', { skip: !existsSync(join(dist, 'index.html')) && 'no build' }, () => {
+  const mustLink = [
+    'index.html',
+    'about.html',
+    'benchmarks/finextractbench.html',
+    'industries/private-equity.html',
+    'ai-work/agentic-ai-private-equity.html',
+    'industries/pe-field-service-ai.html',
+    'ai-work/ai-value-creation-plan.html',
+    'ai-work/sales-analytics.html',
+    'ai-work/private-credit-portfolio-monitoring.html',
+    'industries/accounting-firms.html',
+  ];
+  for (const rel of mustLink) {
+    const html = readFileSync(join(dist, rel), 'utf8');
+    const matches = html.match(/href="\/sales-engine\.html"/g) || [];
+    assert.ok(matches.length >= 2, `${rel}: expected >= 2 links to /sales-engine.html (nav + footer/body), found ${matches.length}`);
+  }
+  const peHtml = readFileSync(join(dist, 'industries/private-equity.html'), 'utf8');
+  assert.match(peHtml, /data-sales-engine-callout/, 'private-equity page missing contextual Sales Engine callout');
+  const finHtml = readFileSync(join(dist, 'benchmarks/finextractbench.html'), 'utf8');
+  assert.match(finHtml, /See the Sales, Upsell &amp; Buying-Signal Engine/, 'FinExtractBench missing contextual Sales Engine link');
+});
