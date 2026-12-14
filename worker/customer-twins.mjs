@@ -17,6 +17,18 @@ const BLOCKED_DOMAINS = new Set([
 const IP_HOURLY_LIMIT = 5;
 const GLOBAL_DAILY_LIMIT = 40;
 const ENRICH_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const ALERT_TO = 'rmiller@zavient.com';
+
+const CREATE_TWINS_TABLE_SQL = `CREATE TABLE IF NOT EXISTS twins_lookups (
+  id TEXT PRIMARY KEY,
+  created_at TEXT NOT NULL,
+  seeds_json TEXT NOT NULL,
+  twins_json TEXT NOT NULL,
+  is_preset INTEGER NOT NULL DEFAULT 0,
+  referrer TEXT,
+  country TEXT,
+  city TEXT
+)`;
 
 const memCounters = new Map();
 
@@ -253,7 +265,75 @@ async function synthesizeWithWorkersAi(ai, domains, candidates) {
   return verified.length >= 3 ? verified : null;
 }
 
-export async function handleCustomerTwins(request, env = {}, { fetchFn = fetch } = {}) {
+async function recordTwinLookup(env, entry) {
+  if (!env.ASK_AI_DB || typeof env.ASK_AI_DB.prepare !== 'function') return;
+  try {
+    await env.ASK_AI_DB.prepare(CREATE_TWINS_TABLE_SQL).run();
+    await env.ASK_AI_DB.prepare(
+      `INSERT INTO twins_lookups (id, created_at, seeds_json, twins_json, is_preset, referrer, country, city)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`
+    )
+      .bind(
+        crypto.randomUUID(),
+        entry.createdAt,
+        JSON.stringify(entry.seeds),
+        JSON.stringify(entry.twins),
+        entry.isPreset ? 1 : 0,
+        entry.referrer,
+        entry.country,
+        entry.city
+      )
+      .run();
+  } catch (err) {
+    console.error(JSON.stringify({
+      type: 'zavient_customer_twins_d1_error',
+      error: String(err?.message || err || 'D1 write failed'),
+    }));
+  }
+}
+
+async function sendCustomSearchAlert(env, entry) {
+  if (entry.isPreset) return;
+  if (!env.ASK_AI_EMAIL || typeof env.ASK_AI_EMAIL.send !== 'function') {
+    console.error(JSON.stringify({
+      type: 'zavient_customer_twins_alert_unconfigured',
+      seeds: entry.seeds,
+    }));
+    return;
+  }
+  const fromEmail = String(env.ASK_AI_EMAIL_FROM || 'tracking@alerts.zavient.com').trim();
+  const twinLines = entry.twins.map((t, i) => `${i + 1}. ${t.name} (${t.domain}) — ${t.whyMatch}`);
+  const location = [entry.city, entry.country].filter(Boolean).join(', ') || 'Unknown';
+  const text = [
+    'A live visitor searched custom customer domains on zavient.com/sales-engine.',
+    '',
+    `Searched domains: ${entry.seeds.join(', ')}`,
+    `Location: ${location}`,
+    `Referrer: ${entry.referrer || '(direct / none)'}`,
+    `Timestamp: ${entry.createdAt}`,
+    '',
+    '3 Twins Shown:',
+    ...twinLines,
+  ].join('\n');
+  try {
+    await env.ASK_AI_EMAIL.send({
+      from: { name: 'Zavient Twin Tool', email: fromEmail },
+      to: ALERT_TO,
+      subject: `[Zavient Twin Tool] Custom search: ${entry.seeds.join(', ')}`.slice(0, 200),
+      text,
+    });
+  } catch (err) {
+    console.error(JSON.stringify({
+      type: 'zavient_customer_twins_alert_error',
+      seeds: entry.seeds,
+      error: String(err?.message || err || 'email alert failed'),
+    }));
+  }
+}
+
+export async function handleCustomerTwins(request, env = {}, ctxOrOpts = {}) {
+  const fetchFn = typeof ctxOrOpts?.fetchFn === 'function' ? ctxOrOpts.fetchFn : fetch;
+  const waitUntil = typeof ctxOrOpts?.waitUntil === 'function' ? ctxOrOpts.waitUntil.bind(ctxOrOpts) : null;
   if (request.method !== 'POST') {
     return new Response('method not allowed', { status: 405, headers: { Allow: 'POST' } });
   }
@@ -265,6 +345,7 @@ export async function handleCustomerTwins(request, env = {}, { fetchFn = fetch }
     return Response.json({ ok: false, error: 'Please send valid JSON with 1 to 3 customer domains.' }, { status: 400 });
   }
 
+  const isPreset = body?.isPreset === true;
   const { domains, invalid } = parseInputDomains(body);
   if (domains.length === 0) {
     return Response.json(
@@ -389,10 +470,32 @@ export async function handleCustomerTwins(request, env = {}, { fetchFn = fetch }
     twins = deterministicTwins(list, domains);
   }
 
+  const finalTwins = twins.slice(0, 3);
+  const entry = {
+    createdAt: new Date().toISOString(),
+    seeds: domains,
+    twins: finalTwins,
+    isPreset,
+    referrer: String(request.headers.get('referer') || request.headers.get('referrer') || '').slice(0, 300),
+    country: String(request.cf?.country || '').slice(0, 16),
+    city: String(request.cf?.city || '').slice(0, 80),
+  };
+
+  const sideEffects = Promise.all([
+    recordTwinLookup(env, entry),
+    sendCustomSearchAlert(env, entry),
+  ]);
+  if (waitUntil) {
+    waitUntil(sideEffects);
+  } else {
+    await sideEffects;
+  }
+
   return Response.json({
     ok: true,
     seeds: domains,
-    twins: twins.slice(0, 3),
+    twins: finalTwins,
+    isPreset,
     grounded: true,
     source: 'exa',
     ...(aiDegraded ? { degraded: 'deterministic_summary' } : {}),

@@ -117,6 +117,7 @@ async function handleLead(request, env) {
   if (source) data.source = source;
   if (industry) data.industry = industry;
   if (!data.name && source === 'playbook-monthly-alert') data.name = '(Playbook alert subscriber)';
+  if (!data.name && source === 'sales-engine-live-twin-tool') data.name = '(10-Twin Unlock Lead)';
   if (!data.name || !data.workflow || !/^\S+@\S+\.\S+$/.test(data.email)) {
     return new Response('missing a required field', { status: 400 });
   }
@@ -378,7 +379,7 @@ async function route(request, env, ctx) {
       return handler({ request, env, waitUntil: ctx?.waitUntil?.bind(ctx) });
     }
     if (url.pathname === '/api/lead') return handleLead(request, env);
-    if (url.pathname === '/api/customer-twins') return handleCustomerTwins(request, env);
+    if (url.pathname === '/api/customer-twins') return handleCustomerTwins(request, env, ctx);
     if (url.pathname.startsWith('/api/t/o/')) return handleOpenPixel(url, request, env, ctx);
     if (url.pathname.startsWith('/api/t/c/')) return handleClickRedirect(url, request, env, ctx);
     if (url.pathname === '/') {

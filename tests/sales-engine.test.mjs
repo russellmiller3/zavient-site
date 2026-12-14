@@ -77,7 +77,11 @@ test('sales-engine.html is linked site-wide in nav, footer, ConsultingCta, FinEx
   const seHtml = readFileSync(join(dist, 'sales-engine.html'), 'utf8');
   assert.match(seHtml, /data-twin-form/, 'sales-engine.html missing live 3-twin finder form');
   assert.match(seHtml, /data-twin-preset="servicetrade\.com, vantaca\.com"/, 'sales-engine.html missing B2B SaaS preset button');
+  assert.match(seHtml, /data-locked-twins-preview/, 'sales-engine.html missing blurred #4-#10 locked preview');
+  assert.match(seHtml, /Verified lookalike \+ VP Sales email/, 'sales-engine.html missing #4 locked teaser');
+  assert.match(seHtml, /Verified lookalike \+ CRO email/, 'sales-engine.html missing #5 locked teaser');
   assert.match(seHtml, /data-unlock-form/, 'sales-engine.html missing 10-twin unlock form');
+  assert.match(seHtml, /Unlock all 10 twins/, 'sales-engine.html missing 1-field unlock button');
 });
 
 test('POST /api/customer-twins validates inputs strictly and rejects bad domains with 400', async () => {
@@ -134,4 +138,73 @@ test('POST /api/customer-twins returns 3 grounded Exa twins and enforces per-IP 
   assert.equal(res3.status, 429);
   const data3 = await res3.json();
   assert.equal(data3.rateLimited, true);
+});
+
+test('POST /api/customer-twins logs lookups to D1 and emails rmiller@zavient.com ONLY for custom searches (not presets)', async () => {
+  resetCustomerTwinsRateLimitsForTest();
+  const mockFetch = async () => new Response(JSON.stringify({
+    results: [
+      { url: 'https://www.servicetitan.com/', title: 'ServiceTitan', text: 'Field service software for commercial contractors.' },
+      { url: 'https://www.buildops.com/', title: 'BuildOps', text: 'Commercial mechanical contractor platform.' },
+      { url: 'https://simprogroup.com/', title: 'Simpro', text: 'Operations software for commercial trade teams.' },
+    ],
+  }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+
+  const sqlCalls = [];
+  const sentEmails = [];
+  const env = {
+    EXA_API_KEY: 'test-key-only',
+    ASK_AI_EMAIL_FROM: 'tracking@alerts.zavient.com',
+    ASK_AI_DB: {
+      prepare: (sql) => ({
+        bind: (...args) => ({
+          run: async () => { sqlCalls.push({ sql, args }); return { success: true }; },
+        }),
+        run: async () => { sqlCalls.push({ sql, args: [] }); return { success: true }; },
+      }),
+    },
+    ASK_AI_EMAIL: {
+      send: async (msg) => { sentEmails.push(msg); return { messageId: '<twin-alert-1>' }; },
+    },
+  };
+
+  // 1) Preset lookup: logged to D1 (is_preset=1), ZERO inbox alert email.
+  const presetReq = new Request('https://zavient.com/api/customer-twins', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.1', referer: 'https://zavient.com/sales-engine' },
+    body: JSON.stringify({ input: 'servicetrade.com, vantaca.com', isPreset: true }),
+  });
+  const presetRes = await handleCustomerTwins(presetReq, env, { fetchFn: mockFetch });
+  assert.equal(presetRes.status, 200);
+  assert.equal(sentEmails.length, 0, 'Preset demo clicks must NOT email Russell');
+  assert.ok(sqlCalls.some((c) => /CREATE TABLE IF NOT EXISTS twins_lookups/i.test(c.sql)));
+  const presetInsert = sqlCalls.find((c) => /INSERT INTO twins_lookups/i.test(c.sql));
+  assert.ok(presetInsert, 'Preset lookup must be logged to D1');
+  assert.equal(presetInsert.args[4], 1, 'Preset lookup must record is_preset = 1');
+
+  // 2) Custom lookup (isPreset: false): logged to D1 (is_preset=0) AND fires inbox alert email.
+  const customReq = new Request('https://zavient.com/api/customer-twins', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '198.51.100.2', referer: 'https://linkedin.com/' },
+    body: JSON.stringify({ input: 'acme-hvac.com', isPreset: false }),
+  });
+  Object.defineProperty(customReq, 'cf', { value: { country: 'US', city: 'Chicago' } });
+  const customRes = await handleCustomerTwins(customReq, env, { fetchFn: mockFetch });
+  assert.equal(customRes.status, 200);
+  assert.equal(sentEmails.length, 1, 'Custom search must email rmiller@zavient.com');
+  assert.equal(sentEmails[0].to, 'rmiller@zavient.com');
+  assert.equal(sentEmails[0].subject, '[Zavient Twin Tool] Custom search: acme-hvac.com');
+  assert.match(sentEmails[0].text, /Chicago, US/);
+  assert.match(sentEmails[0].text, /https:\/\/linkedin\.com\//);
+  assert.match(sentEmails[0].text, /buildops\.com/);
+
+  // 3) 1-field work-email unlock bar posts to /api/lead without requiring a name field.
+  const unlockFd = new FormData();
+  unlockFd.set('email', 'vp@acme-hvac.com');
+  unlockFd.set('workflow', '[Unlock All 10 Twins + Buyer Emails] Seeds: acme-hvac.com');
+  unlockFd.set('source', 'sales-engine-live-twin-tool');
+  const unlockRes = await worker.fetch(new Request('https://zavient.com/api/lead', { method: 'POST', body: unlockFd }), env);
+  assert.equal(unlockRes.status, 200);
+  assert.equal(sentEmails.length, 2);
+  assert.equal(sentEmails[1].replyTo, 'vp@acme-hvac.com');
 });

@@ -93,27 +93,46 @@ const fn = (n) => `#fn-${n}`;
           <div class="se-kicker">3 Verified Lookalike Twins</div>
           <div class="se-twin-cards" data-twin-cards></div>
 
-          <div class="se-unlock-box">
-            <h3>Want all 10 twins + verified buyer emails?</h3>
-            <p>Drop your name and work email. Russell will send the full 10-twin list within 24 hours.</p>
-            <form class="se-unlock-form" method="post" action="/api/lead" data-unlock-form>
-              <div class="diag-grid">
-                <label class="diag-field">
-                  <span>Your name</span>
-                  <input type="text" name="name" required maxlength="120" autocomplete="name" placeholder="Jordan Taylor" />
-                </label>
-                <label class="diag-field">
-                  <span>Work email</span>
-                  <input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="jordan@company.com" />
-                </label>
+          <div class="se-locked-wrap" data-locked-twins-preview>
+            <div class="se-locked-head">
+              <span class="se-kicker">Twins #4&ndash;#10 Locked</span>
+              <span class="se-locked-tag">Includes verified decision-maker emails</span>
+            </div>
+
+            <div class="se-locked-rows" aria-hidden="true">
+              <div class="se-locked-row">
+                <span class="se-locked-rank">#4</span>
+                <span class="se-locked-label">Verified lookalike + VP Sales email</span>
+                <span class="se-blurred-sample">northbridge-ops.com &middot; vp.sales@northbridge-ops.com</span>
               </div>
-              <input type="text" name="company_fax" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <div class="diag-actions">
-                <button type="submit" class="btn-gold">Send me all 10 twins &rarr;</button>
-                <a class="btn-outline" href={BOOK} target="_blank" rel="noopener">Or book a 15-minute call</a>
+              <div class="se-locked-row">
+                <span class="se-locked-rank">#5</span>
+                <span class="se-locked-label">Verified lookalike + CRO email</span>
+                <span class="se-blurred-sample">meridian-systems.io &middot; cro@meridian-systems.io</span>
               </div>
-              <p class="diag-status" role="status" aria-live="polite" hidden></p>
-            </form>
+              <div class="se-locked-row">
+                <span class="se-locked-rank">#6</span>
+                <span class="se-locked-label">Verified lookalike + Head of Ops email</span>
+                <span class="se-blurred-sample">crestline-field.com &middot; ops@crestline-field.com</span>
+              </div>
+              <div class="se-locked-more">+ 4 more scored lookalikes (#7&ndash;#10) with live hiring &amp; leadership triggers</div>
+            </div>
+
+            <div class="se-unlock-box">
+              <h3>Unlock all 10 twins + verified buyer emails</h3>
+              <p>Drop your work email. Russell will send the full 10-twin list within 24 hours.</p>
+              <form class="se-unlock-form" method="post" action="/api/lead" data-unlock-form>
+                <div class="se-unlock-bar">
+                  <label class="se-unlock-input-wrap">
+                    <span class="sr-only">Enter your work email</span>
+                    <input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="Enter your work email" />
+                  </label>
+                  <button type="submit" class="btn-gold">Unlock all 10 twins &rarr;</button>
+                </div>
+                <input type="text" name="company_fax" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <p class="diag-status" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
           </div>
         </div>
       </section>
@@ -599,20 +618,103 @@ const fn = (n) => `#fn-${n}`;
       margin-bottom: 0;
     }
 
-    .se-unlock-box {
-      border: 1px solid var(--blue);
-      border-radius: 10px;
+    .se-locked-wrap {
+      border: 1.5px solid var(--blue);
+      border-radius: 12px;
       background: var(--blue-wash);
       padding: 18px 20px;
     }
 
+    .se-locked-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .se-locked-head .se-kicker {
+      margin-bottom: 0;
+    }
+
+    .se-locked-tag {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #1B6B5A;
+      background: #E6F4F4;
+      border: 1px solid #B5DADA;
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .se-locked-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .se-locked-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--paper);
+      padding: 11px 14px;
+      font-family: var(--sans);
+      font-size: 15px;
+    }
+
+    .se-locked-rank {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-wash);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+
+    .se-locked-label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .se-blurred-sample {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      filter: blur(4px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .se-locked-more {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-soft);
+      padding: 4px 2px 0;
+    }
+
+    .se-unlock-box {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 16px 18px;
+    }
+
     .se-unlock-box h3 {
       margin: 0 0 6px;
-      font-size: 20px;
+      font-size: 19px;
     }
 
     .se-unlock-box > p {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-size: 16px;
       color: var(--ink-soft);
     }
@@ -620,12 +722,43 @@ const fn = (n) => `#fn-${n}`;
     .se-unlock-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .se-unlock-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .se-unlock-input-wrap {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .se-unlock-bar input[type="email"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-family: var(--sans);
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--paper-alt);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 8px;
+    }
+
+    .se-unlock-bar input[type="email"]:focus {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+      border-color: var(--blue);
     }
 
     .se-unlock-form button.btn-gold {
       border: 0;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .se-stack {
@@ -1008,8 +1141,18 @@ const fn = (n) => `#fn-${n}`;
       .se-output,
       .se-lead,
       .se-tool-card,
+      .se-locked-wrap,
       .se-unlock-box {
         padding: 16px;
+      }
+      .se-blurred-sample {
+        margin-left: 0;
+      }
+      .se-unlock-bar {
+        flex-direction: column;
+      }
+      .se-unlock-form button.btn-gold {
+        width: 100%;
       }
       .se-preset-btn {
         width: 100%;
@@ -1033,7 +1176,7 @@ const fn = (n) => `#fn-${n}`;
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-      async function runTwinLookup(rawValue) {
+      async function runTwinLookup(rawValue, isPreset) {
         if (!twinForm || !twinStatus || !twinResults || !twinCards) return;
         const submitBtn = twinForm.querySelector('button[type="submit"]');
         const cleaned = String(rawValue || '').trim();
@@ -1046,7 +1189,7 @@ const fn = (n) => `#fn-${n}`;
           const res = await fetch('/api/customer-twins', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ input: cleaned }),
+            body: JSON.stringify({ input: cleaned, isPreset: Boolean(isPreset) }),
           });
           const data = await res.json().catch(() => ({ ok: false, error: 'Live lookup failed. Request your 10 twins below.' }));
           if (!res.ok || !data.ok || !Array.isArray(data.twins) || !data.twins.length) {
@@ -1083,12 +1226,12 @@ const fn = (n) => `#fn-${n}`;
         document.querySelectorAll('[data-twin-preset]').forEach((b) => {
           b.addEventListener('click', () => {
             if (input) input.value = b.dataset.twinPreset || '';
-            runTwinLookup(b.dataset.twinPreset || '');
+            runTwinLookup(b.dataset.twinPreset || '', true);
           });
         });
         twinForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          runTwinLookup(input ? input.value : '');
+          runTwinLookup(input ? input.value : '', false);
         });
       }
 
@@ -1099,12 +1242,12 @@ const fn = (n) => `#fn-${n}`;
         unlockForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const fd = new FormData(unlockForm);
+          const email = String(fd.get('email') || '').trim();
           const payload = new FormData();
-          payload.set('name', String(fd.get('name') || '').trim());
-          payload.set('email', String(fd.get('email') || '').trim());
+          payload.set('email', email);
           payload.set('workflow', `[Unlock All 10 Twins + Buyer Emails] ${lastTwinSummary || 'Requested from live 3-twin tool'}`);
           payload.set('page', location.pathname);
-          payload.set('job', 'Sales Engine — Unlock 10 Twins');
+          payload.set('job', 'Sales Engine — Unlock All 10 Twins');
           payload.set('source', 'sales-engine-live-twin-tool');
           payload.set('company_fax', String(fd.get('company_fax') || ''));
           uBtn.disabled = true;

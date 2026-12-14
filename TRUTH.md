@@ -554,6 +554,7 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | `drafts/` |  |  | unknown | 2 | unknown | 2 | 2026-11-26 |
 
 Data models — the tables each part already defines, so storage is never rebuilt:
+- `worker/`: `twins_lookups`
 - `ask-ai-migrations/`: `ask_ai_leads`, `ask_ai_transcript_emails`, `ask_ai_transcript_turns`, `ask_ai_turns`, `ask_ai_voice_limits`, `site_search_queries`
 <!-- truth:generated:code-map END -->
 
@@ -565,12 +566,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 48 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 51 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 302 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 68 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 302 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 302 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 49 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 52 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 303 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 69 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 303 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 303 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -585,6 +586,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-14 | feat(sales-engine): add live grounded 3-twin finder (POST /api/customer-twins) with rate limits |
 | 2026-12-14 | feat(sales-engine): wire site-wide nav, footer, CTA, and contextual internal links to /sales-eng |
 | 2026-12-14 | feat(sales-engine): add B2B SaaS 4th interactive sample hit-list tab |
 | 2026-12-14 | feat(sales-engine): add flagship B2B & PE Sales, Upsell & Buying-Signal Engine landing page |
@@ -604,7 +606,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Update Zavient search-visibility to 36 volume-verified v3 + /stack/ queries with hydrated Google |
 | 2026-12-04 | FinExtractBench citation magnet: ship downloadable 2026 PDF report + Dataset/TechArticle JSON-LD |
 | 2026-12-04 | Refresh Zavient search-visibility Google Organic domains from breadcrumb parser fix |
-| 2026-12-04 | Refresh Zavient search-visibility summaries with fixed Google Organic/AIO domain parser |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
