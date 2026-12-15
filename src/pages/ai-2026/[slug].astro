@@ -1,0 +1,772 @@
+---
+import Base from '../../layouts/Base.astro';
+import ConsultingCta from '../../components/ConsultingCta.astro';
+import data from '../../data/ai-2026-industries.json';
+
+export async function getStaticPaths() {
+  return data.industries.map((ind) => ({
+    params: { slug: ind.slug },
+    props: {
+      ind,
+      allIndustries: data.industries,
+      updated: data.updatedLabel,
+      updatedIso: data.updated,
+      baseline: data.nationalBaseline,
+    },
+  }));
+}
+
+const { ind, allIndustries, updated, updatedIso, baseline } = Astro.props;
+
+const safeSvgText = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const shortLabel = (name, max = 30) => {
+  const s = String(name || '');
+  return s.length > max ? `${s.slice(0, max - 1)}...` : s;
+};
+
+// Chart 1 scales (Top 5 project streams)
+const maxProjPct = Math.max(10, ...ind.chart1_projects.map((p) => p.pct));
+
+// Chart 2 rows (Closed vs Open + Custom Toolkits vs Suites)
+const closedPct = ind.stats.n ? Number(((ind.chart2_tech.closedAds * 100) / ind.stats.n).toFixed(1)) : 0;
+const openPct = ind.stats.n ? Number(((ind.chart2_tech.openAds * 100) / ind.stats.n).toFixed(1)) : 0;
+const customPct = ind.stats.n ? Number(((ind.chart2_tech.customAds * 100) / ind.stats.n).toFixed(1)) : 0;
+const suitePct = ind.stats.n ? Number(((ind.chart2_tech.suiteAds * 100) / ind.stats.n).toFixed(1)) : 0;
+const stackBars = [
+  { label: 'Closed AI models (Claude, OpenAI, Copilot, Gemini)', ads: ind.chart2_tech.closedAds, pct: closedPct, tone: '#1d4ed8' },
+  { label: 'Open-weight models (Llama, Mistral, DeepSeek)', ads: ind.chart2_tech.openAds, pct: openPct, tone: '#0284c7' },
+  { label: 'Custom toolkits (LangChain, MCP, LlamaIndex, CrewAI)', ads: ind.chart2_tech.customAds, pct: customPct, tone: '#059669' },
+  { label: 'Packaged vendor suites (Copilot Studio, ServiceNow, Salesforce)', ads: ind.chart2_tech.suiteAds, pct: suitePct, tone: '#d97706' },
+];
+const maxStackPct = Math.max(10, ...stackBars.map((b) => b.pct));
+
+// Chart 3 scales
+const maxDeptPct = Math.max(10, ...ind.chart3_depts.map((d) => d.pct));
+const maxPlumbPct = Math.max(10, ...(ind.chart2_tech.plumbing || []).map((p) => p.pct));
+
+// Chart 4 data preparation (SIC multi-year series OR tracked company 2022 -> 2024 -> 2026 series)
+const isSicChart = ind.tenKChartKind === 'sic' && ind.tenKSics && ind.tenKSics.length > 0;
+const sicSeries = isSicChart ? ind.tenKSics[0].data : [];
+const sicSeries2 = isSicChart && ind.tenKSics.length > 1 ? ind.tenKSics[1].data : null;
+const maxSicVal = isSicChart
+  ? Math.max(10, ...sicSeries.map((d) => d.filings), ...(sicSeries2 ? sicSeries2.map((d) => d.filings) : [0]))
+  : 10;
+const companySeries = !isSicChart && ind.tenKCompanies ? ind.tenKCompanies : [];
+const maxCoVal = companySeries.length
+  ? Math.max(5, ...companySeries.flatMap((c) => [c.mentions_2022 || 0, c.mentions_2024 || 0, c.mentions_latest || 0]))
+  : 10;
+
+// CSV payloads baked safely into data-csv attributes
+const csvProjects = [
+  'project_type,open_jobs,share_pct,median_pay_k',
+  ...ind.chart1_projects.map((p) => `"${p.name.replace(/"/g, '""')}",${p.ads},${p.pct},${p.payK || ''}`),
+].join('\n');
+
+const csvStack = [
+  'group,mentions,share_of_sector_pct',
+  ...stackBars.map((b) => `"${b.label.replace(/"/g, '""')}",${b.ads},${b.pct}`),
+  '',
+  'individual_model_or_tool,category,mentions,share_pct',
+  ...ind.chart2_tech.models.map((m) => `"${m.name}","model_${m.type}",${m.ads},${m.pct}`),
+  ...ind.chart2_tech.customTools.map((t) => `"${t.name}","custom_toolkit",${t.ads},${t.pct}`),
+  ...ind.chart2_tech.suiteTools.map((t) => `"${t.name}","packaged_suite",${t.ads},${t.pct}`),
+].join('\n');
+
+const csvDepts = [
+  'category,name,open_jobs,share_pct',
+  ...ind.chart3_depts.map((d) => `"department","${d.name}",${d.ads},${d.pct}`),
+  ...(ind.chart2_tech.plumbing || []).map((p) => `"cloud_or_ml_tool","${p.name}",${p.ads},${p.pct}`),
+].join('\n');
+
+const csvTenK = isSicChart
+  ? [
+      `year,${ind.tenKSics.map((s) => `"${s.label.replace(/"/g, '""')}"`).join(',')}`,
+      ...sicSeries.map((pt, i) => `${pt.year},${pt.filings}${sicSeries2 ? `,${sicSeries2[i]?.filings ?? ''}` : ''}`),
+    ].join('\n')
+  : [
+      'company,ticker,mentions_2022,mentions_2024,mentions_2026,nov_2026_jobs,max_pay_k',
+      ...companySeries.map((c) => `"${c.company}","${c.ticker || ''}",${c.mentions_2022 || 0},${c.mentions_2024 || 0},${c.mentions_latest || 0},${c.nov_2026_jobs || 0},${c.max_pay_k || ''}`),
+    ].join('\n');
+
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `${ind.name}: AI in 2026 Executive Report`,
+  description: ind.description,
+  url: `https://zavient.com/ai-2026/${ind.slug}.html`,
+  dateModified: updatedIso,
+  creator: {
+    '@type': 'Person',
+    name: 'Russell Miller',
+    url: 'https://zavient.com/about.html',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Zavient',
+    url: 'https://zavient.com',
+  },
+  measurementTechnique: `Industry slice of ${baseline.totalJobs} deduplicated US AI job ads (Nov 2026) and ${baseline.total10Ks} SEC Form 10-K filings (2021-2026).`,
+};
+---
+
+<Base
+  title={ind.title}
+  description={ind.description}
+  canonical={`https://zavient.com/ai-2026/${ind.slug}.html`}
+  updated={updatedIso}
+  searchTask={ind.searchTask}
+  ogImage="https://zavient.com/assets/ai-2026-chart.png"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(datasetSchema)} />
+
+  <main class="i26-wrap">
+    <nav class="i26-tabs" aria-label="Switch between AI 2026 Report and Live AI Index">
+      <a class="i26-tab" href="/ai-2026.html">AI 2026: All Industries</a>
+      <a class="i26-tab is-active" href={`/ai-2026/${ind.slug}.html`} aria-current="page">{ind.shortName} 2026</a>
+      <a class="i26-tab" href="/ai-index.html">Live AI Index Explorer</a>
+    </nav>
+
+    <nav class="i26-industries" aria-label="Industry AI 2026 Editions">
+      <span class="i26-ind-label">7 Industry Editions:</span>
+      {allIndustries.map((item) => (
+        <a
+          class={`i26-pill ${item.slug === ind.slug ? 'is-active' : ''}`}
+          href={`/ai-2026/${item.slug}.html`}
+          aria-current={item.slug === ind.slug ? 'page' : undefined}
+        >
+          {item.shortName}
+        </a>
+      ))}
+    </nav>
+
+    <div class="i26-jump" aria-label="Jump to section">
+      <a href="#chart-projects">1. Projects &amp; Pay</a>
+      <a href="#chart-stack">2. Models &amp; Kits</a>
+      <a href="#chart-depts">3. Clouds &amp; Teams</a>
+      <a href="#chart-tenk">4. SEC 10-Ks</a>
+      <a href="#wins">Playbook of Wins</a>
+      <a href="#lessons-mda">SEC Filing Lessons</a>
+      <a href="#takeaways">Key Takeaways</a>
+    </div>
+
+    <header class="i26-hero">
+      <div class="label">{ind.badge}</div>
+      <h1>{ind.heroHeadline}</h1>
+      <p class="byline">By <a href="/about.html">Russell Miller</a> · Zavient AI Index · Updated {updated}</p>
+      <p class="i26-sub">{ind.heroSub}</p>
+
+      <span class="bluf-label">Bottom line for {ind.shortName}</span>
+      <div class="bluf">
+        <ul>
+          {ind.bluf.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="i26-kpis">
+        {ind.kpis.map((k) => (
+          <div class="i26-kpi">
+            <div class="i26-kpi-val">{k.value}</div>
+            <div class="i26-kpi-lab">{k.label}</div>
+            <div class="i26-kpi-sub">{k.sub}</div>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <section class="i26-sec i26-chart-card" id="chart-projects">
+      <div class="i26-chart-head">
+        <div>
+          <h2>1. What {ind.shortName} Teams Built &amp; Paid</h2>
+          <p class="i26-intro">Top project streams across {ind.stats.n} verified roles (median pay ${ind.stats.medPayK}K).</p>
+        </div>
+        <div class="i26-actions">
+          <button class="i26-btn" type="button" data-dl-png="svg-projects" data-filename={`zavient-ai-2026-${ind.slug}-projects.png`}>Download PNG</button>
+          <button class="i26-btn" type="button" data-dl-csv={csvProjects} data-filename={`zavient-ai-2026-${ind.slug}-projects.csv`}>Download CSV</button>
+        </div>
+      </div>
+
+      <div class="i26-desk">
+        <svg id="svg-projects" viewBox="0 0 820 280" role="img" aria-label={`Top AI project types in ${ind.shortName} in 2026`}>
+          <rect width="820" height="280" rx="12" fill="#ffffff" />
+          <text x="20" y="28" font-size="14" font-weight="700" fill="#0b1220">{safeSvgText(ind.shortName)}: Share of Open AI Roles &amp; Median Pay (Nov 2026)</text>
+          {ind.chart1_projects.map((p, idx) => {
+            const y = 52 + idx * 43;
+            const barW = Math.round((p.pct / maxProjPct) * 320);
+            const label = shortLabel(p.name, 34);
+            const payTxt = p.payK ? ` · $${p.payK}K med` : '';
+            return (
+              <g>
+                <text x="20" y={y + 20} font-size="13" font-weight="600" fill="#1e293b">{safeSvgText(label)}</text>
+                <rect x="285" y={y + 6} width="320" height="20" rx="5" fill="#eff6ff" />
+                <rect x="285" y={y + 6} width={Math.max(8, barW)} height="20" rx="5" fill={idx === 0 ? '#1d4ed8' : '#3b82f6'} />
+                <text x="615" y={y + 21} font-size="13" font-weight="700" fill="#0b1220">{p.pct}% ({p.ads} jobs{payTxt})</text>
+              </g>
+            );
+          })}
+          <text x="20" y="268" font-size="13" fill="#64748b">Source: Zavient AI Index · {ind.stats.n} verified roles (from 2,046 US AI job ads, Nov 2026)</text>
+        </svg>
+      </div>
+
+      <div class="i26-mob">
+        {ind.chart1_projects.map((p) => (
+          <div class="i26-mob-row">
+            <div class="i26-mob-top">
+              <strong>{p.name}</strong>
+              <span>{p.pct}% · {p.ads} jobs{p.payK ? ` · $${p.payK}K` : ''}</span>
+            </div>
+            <div class="i26-bar-bg">
+              <div class="i26-bar-fill" style={`width:${Math.max(4, Math.round((p.pct / maxProjPct) * 100))}%`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="i26-examples">
+        <h3>Sample Live Hiring Builds</h3>
+        <div class="i26-ex-grid">
+          {ind.chart1_projects.filter((p) => p.examples.length > 0).slice(0, 3).map((p) => (
+            <div class="i26-ex-card">
+              <div class="i26-ex-tag">{p.name} ({p.pct}%)</div>
+              <ul>
+                {p.examples.slice(0, 2).map((ex) => (
+                  <li>{ex}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="i26-sec i26-chart-card" id="chart-stack">
+      <div class="i26-chart-head">
+        <div>
+          <h2>2. Closed vs. Open-Weight Models &amp; Toolkits vs. Suites</h2>
+          <p class="i26-intro">
+            Paid closed models lead open-weight models {ind.chart2_tech.closedVsOpenText}; custom code toolkits beat packaged suites {ind.chart2_tech.customVsSuitesText}.
+          </p>
+        </div>
+        <div class="i26-actions">
+          <button class="i26-btn" type="button" data-dl-png="svg-stack" data-filename={`zavient-ai-2026-${ind.slug}-stack.png`}>Download PNG</button>
+          <button class="i26-btn" type="button" data-dl-csv={csvStack} data-filename={`zavient-ai-2026-${ind.slug}-stack.csv`}>Download CSV</button>
+        </div>
+      </div>
+
+      <div class="i26-desk">
+        <svg id="svg-stack" viewBox="0 0 820 250" role="img" aria-label={`Model and toolkit preferences in ${ind.shortName} in 2026`}>
+          <rect width="820" height="250" rx="12" fill="#ffffff" />
+          <text x="20" y="28" font-size="14" font-weight="700" fill="#0b1220">{safeSvgText(ind.shortName)}: Model Policy &amp; Build Approach (% of {ind.stats.n} Roles)</text>
+          {stackBars.map((b, idx) => {
+            const y = 52 + idx * 44;
+            const barW = Math.round((b.pct / maxStackPct) * 280);
+            return (
+              <g>
+                <text x="20" y={y + 20} font-size="13.5" font-weight="600" fill="#1e293b">{safeSvgText(shortLabel(b.label, 38))}</text>
+                <rect x="355" y={y + 6} width="280" height="20" rx="5" fill="#f1f5f9" />
+                <rect x="355" y={y + 6} width={b.ads > 0 ? Math.max(8, barW) : 0} height="20" rx="5" fill={b.tone} />
+                <text x="646" y={y + 21} font-size="13" font-weight="700" fill="#0b1220">{b.ads} ads ({b.pct}%)</text>
+              </g>
+            );
+          })}
+          <text x="20" y="236" font-size="13" fill="#64748b">Source: Zavient AI Index · Sum of explicit tool/model mentions across {ind.stats.n} job ads</text>
+        </svg>
+      </div>
+
+      <div class="i26-mob">
+        {stackBars.map((b) => (
+          <div class="i26-mob-row">
+            <div class="i26-mob-top">
+              <strong>{b.label}</strong>
+              <span>{b.ads} ads ({b.pct}%)</span>
+            </div>
+            <div class="i26-bar-bg">
+              <div class="i26-bar-fill" style={`width:${b.ads > 0 ? Math.max(4, Math.round((b.pct / maxStackPct) * 100)) : 0}%;background:${b.tone}`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="i26-chips-wrap">
+        <div class="i26-chip-col">
+          <h3>Top AI Models Named</h3>
+          <div class="i26-chips">
+            {ind.chart2_tech.models.map((m) => (
+              <span class="i26-chip">{m.name}: <strong>{m.ads}</strong> ({m.pct}%)</span>
+            ))}
+          </div>
+        </div>
+        <div class="i26-chip-col">
+          <h3>Frameworks, Coding Tools &amp; Suites</h3>
+          <div class="i26-chips">
+            {[...ind.chart2_tech.customTools, ...ind.chart2_tech.codingTools, ...ind.chart2_tech.suiteTools]
+              .filter((t) => t.ads > 0)
+              .slice(0, 6)
+              .map((t) => (
+                <span class="i26-chip">{t.name}: <strong>{t.ads}</strong> ({t.pct}%)</span>
+              ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="i26-sec i26-chart-card" id="chart-depts">
+      <div class="i26-chart-head">
+        <div>
+          <h2>3. Hiring Departments &amp; Cloud Plumbing</h2>
+          <p class="i26-intro">Who owns AI budgets in {ind.shortName}, plus the top cloud and ML tools required.</p>
+        </div>
+        <div class="i26-actions">
+          <button class="i26-btn" type="button" data-dl-png="svg-depts" data-filename={`zavient-ai-2026-${ind.slug}-teams-cloud.png`}>Download PNG</button>
+          <button class="i26-btn" type="button" data-dl-csv={csvDepts} data-filename={`zavient-ai-2026-${ind.slug}-teams-cloud.csv`}>Download CSV</button>
+        </div>
+      </div>
+
+      <div class="i26-desk">
+        <svg id="svg-depts" viewBox="0 0 820 285" role="img" aria-label={`Departments hiring and cloud stacks in ${ind.shortName}`}>
+          <rect width="820" height="285" rx="12" fill="#ffffff" />
+          <text x="20" y="28" font-size="14" font-weight="700" fill="#0b1220">Hiring Teams (% of {ind.stats.n} Roles)</text>
+          <text x="425" y="28" font-size="14" font-weight="700" fill="#0b1220">Top Cloud, Data &amp; ML Stack</text>
+          {ind.chart3_depts.slice(0, 5).map((d, idx) => {
+            const y = 52 + idx * 41;
+            const w = Math.round((d.pct / maxDeptPct) * 145);
+            return (
+              <g>
+                <text x="20" y={y + 18} font-size="13" font-weight="600" fill="#1e293b">{safeSvgText(shortLabel(d.name, 19))}</text>
+                <rect x="175" y={y + 5} width="145" height="18" rx="4" fill="#eff6ff" />
+                <rect x="175" y={y + 5} width={Math.max(6, w)} height="18" rx="4" fill="#1d4ed8" />
+                <text x="328" y={y + 18} font-size="13" font-weight="700" fill="#0b1220">{d.pct}% ({d.ads})</text>
+              </g>
+            );
+          })}
+          {(ind.chart2_tech.plumbing || []).slice(0, 5).map((p, idx) => {
+            const y = 52 + idx * 41;
+            const w = Math.round((p.pct / maxPlumbPct) * 145);
+            return (
+              <g>
+                <text x="425" y={y + 18} font-size="13" font-weight="600" fill="#1e293b">{safeSvgText(shortLabel(p.name, 19))}</text>
+                <rect x="575" y={y + 5} width="145" height="18" rx="4" fill="#ecfdf5" />
+                <rect x="575" y={y + 5} width={p.ads > 0 ? Math.max(6, w) : 0} height="18" rx="4" fill="#059669" />
+                <text x="728" y={y + 18} font-size="13" font-weight="700" fill="#0b1220">{p.pct}% ({p.ads})</text>
+              </g>
+            );
+          })}
+          <text x="20" y="272" font-size="13" fill="#64748b">Source: Zavient AI Index · Hiring department &amp; required stack tags ({ind.stats.n} ads)</text>
+        </svg>
+      </div>
+
+      <div class="i26-mob">
+        <h3>Hiring Teams</h3>
+        {ind.chart3_depts.slice(0, 5).map((d) => (
+          <div class="i26-mob-row">
+            <div class="i26-mob-top">
+              <strong>{d.name}</strong>
+              <span>{d.pct}% ({d.ads})</span>
+            </div>
+            <div class="i26-bar-bg">
+              <div class="i26-bar-fill" style={`width:${Math.max(4, Math.round((d.pct / maxDeptPct) * 100))}%`}></div>
+            </div>
+          </div>
+        ))}
+        <h3 style="margin-top:14px;">Top Cloud &amp; ML Tools</h3>
+        {(ind.chart2_tech.plumbing || []).slice(0, 5).map((p) => (
+          <div class="i26-mob-row">
+            <div class="i26-mob-top">
+              <strong>{p.name}</strong>
+              <span>{p.pct}% ({p.ads})</span>
+            </div>
+            <div class="i26-bar-bg">
+              <div class="i26-bar-fill" style={`width:${p.ads > 0 ? Math.max(4, Math.round((p.pct / maxPlumbPct) * 100)) : 0}%;background:#059669`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="i26-sec i26-chart-card" id="chart-tenk">
+      <div class="i26-chart-head">
+        <div>
+          <h2>{ind.tenKTitle}</h2>
+          <p class="i26-intro">{ind.tenKSub}</p>
+        </div>
+        <div class="i26-actions">
+          <button class="i26-btn" type="button" data-dl-png="svg-tenk" data-filename={`zavient-ai-2026-${ind.slug}-10k.png`}>Download PNG</button>
+          <button class="i26-btn" type="button" data-dl-csv={csvTenK} data-filename={`zavient-ai-2026-${ind.slug}-10k.csv`}>Download CSV</button>
+        </div>
+      </div>
+
+      {isSicChart ? (
+        <>
+          <div class="i26-desk">
+            <svg id="svg-tenk" viewBox="0 0 820 265" role="img" aria-label={ind.tenKTitle}>
+              <rect width="820" height="265" rx="12" fill="#ffffff" />
+              <text x="20" y="28" font-size="14" font-weight="700" fill="#0b1220">{safeSvgText(ind.tenKSics[0].label)}{sicSeries2 ? ` vs. ${safeSvgText(ind.tenKSics[1].label)}` : ''}</text>
+              {sicSeries.map((pt, i) => {
+                const xBase = 55 + i * 124;
+                const h1 = Math.max(4, Math.round((pt.filings / maxSicVal) * 145));
+                const v2 = sicSeries2 ? sicSeries2[i]?.filings || 0 : 0;
+                const h2 = sicSeries2 ? Math.max(4, Math.round((v2 / maxSicVal) * 145)) : 0;
+                return (
+                  <g>
+                    <rect x={xBase} y={205 - h1} width={sicSeries2 ? 34 : 58} height={h1} rx="4" fill="#1d4ed8" />
+                    <text x={xBase + (sicSeries2 ? 17 : 29)} y={198 - h1} text-anchor="middle" font-size="13" font-weight="700" fill="#0b1220">{pt.filings}</text>
+                    {sicSeries2 && (
+                      <>
+                        <rect x={xBase + 38} y={205 - h2} width="34" height={h2} rx="4" fill="#0ea5e9" />
+                        <text x={xBase + 55} y={198 - h2} text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">{v2}</text>
+                      </>
+                    )}
+                    <text x={xBase + (sicSeries2 ? 36 : 29)} y="226" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">{pt.year}</text>
+                  </g>
+                );
+              })}
+              <text x="20" y="252" font-size="13" fill="#64748b">Source: SEC EDGAR full-text 10-K search · Dark blue: primary SIC{sicSeries2 ? ' · Light blue: comparison SIC' : ''}</text>
+            </svg>
+          </div>
+          <div class="i26-mob">
+            <div class="i26-year-grid">
+              {sicSeries.map((pt, i) => (
+                <div class="i26-year-card">
+                  <strong>{pt.year}</strong>
+                  <span>{pt.filings} filings</span>
+                  {sicSeries2 && <small>{ind.tenKSics[1].label.split(' ')[0]}: {sicSeries2[i]?.filings}</small>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div class="i26-desk">
+            <svg id="svg-tenk" viewBox="0 0 820 265" role="img" aria-label={ind.tenKTitle}>
+              <rect width="820" height="265" rx="12" fill="#ffffff" />
+              <text x="20" y="28" font-size="14" font-weight="700" fill="#0b1220">Tracked Leaders: 10-K AI Mentions (2022, 2024, 2026) &amp; Open Roles</text>
+              {companySeries.map((c, idx) => {
+                const y = 55 + idx * 60;
+                const w22 = Math.round(((c.mentions_2022 || 0) / maxCoVal) * 280);
+                const w24 = Math.round(((c.mentions_2024 || 0) / maxCoVal) * 280);
+                const w26 = Math.round(((c.mentions_latest || 0) / maxCoVal) * 280);
+                return (
+                  <g>
+                    <text x="20" y={y + 20} font-size="13" font-weight="700" fill="#0b1220">{safeSvgText(c.company)} ({c.ticker || ''})</text>
+                    <text x="20" y={y + 38} font-size="13" fill="#475569">{c.nov_2026_jobs} open roles{c.max_pay_k ? ` · up to $${c.max_pay_k}K` : ''}</text>
+                    <rect x="255" y={y + 3} width={Math.max(4, w22)} height="11" rx="3" fill="#cbd5e1" />
+                    <rect x="255" y={y + 17} width={Math.max(4, w24)} height="11" rx="3" fill="#60a5fa" />
+                    <rect x="255" y={y + 31} width={Math.max(4, w26)} height="11" rx="3" fill="#1d4ed8" />
+                    <text x={265 + Math.max(w22, w24, w26)} y={y + 26} font-size="13" font-weight="700" fill="#0b1220">
+                      2022: {c.mentions_2022} -&gt; 2024: {c.mentions_2024} -&gt; 2026: {c.mentions_latest}
+                    </text>
+                  </g>
+                );
+              })}
+              <text x="20" y="250" font-size="13" fill="#64748b">Source: SEC Form 10-K filings (2022, 2024, 2026) · Gray=2022 · Sky=2024 · Blue=2026</text>
+            </svg>
+          </div>
+          <div class="i26-mob">
+            {companySeries.map((c) => (
+              <div class="i26-mob-row">
+                <div class="i26-mob-top">
+                  <strong>{c.company} ({c.ticker})</strong>
+                  <span>2022: {c.mentions_2022} -&gt; 2026: {c.mentions_latest} 10-K mentions</span>
+                </div>
+                <div class="i26-bar-bg">
+                  <div class="i26-bar-fill" style={`width:${Math.max(5, Math.round(((c.mentions_latest || 0) / maxCoVal) * 100))}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      <div class="i26-arc">
+        <div class="i26-arc-head">2022 to 2026 shift</div>
+        <ul>
+          {String(ind.evolutionArc || '').split(/(?<=[.!?])\s+/).filter(Boolean).map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+        <div class="i26-arc-head" style="margin-top:10px;">Mid-market takeaway</div>
+        <ul>
+          {String(ind.evolutionMidMarketNote || '').split(/(?<=[.!?])\s+/).filter(Boolean).map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="i26-sec" id="wins">
+      <h2>Playbook of {ind.shortName} Wins</h2>
+      <p class="i26-intro">Proven patterns delivering measurable speed, savings, or quality across this sector.</p>
+      <div class="i26-cards">
+        {ind.wins.map((w) => (
+          <article class="i26-card">
+            <div class="i26-card-top">
+              <span class="i26-tag">{w.tag}</span>
+              <span class="i26-metric">{w.metric}</span>
+            </div>
+            <h3>{w.company}</h3>
+            <p><strong>What worked:</strong> {w.what}</p>
+            <p><strong>Why it held up:</strong> {w.why}</p>
+            <p class="i26-steal"><strong>Steal this:</strong> {w.steal}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="i26-sec" id="lessons-mda">
+      <h2>What SEC Results &amp; Rollouts Teach Us</h2>
+      <p class="i26-intro">Constructive lessons from Item 7 Management's Discussion and Analysis (MD&amp;A) disclosures and 2026 hiring trade-offs.</p>
+      <div class="i26-lessons">
+        {ind.mdaLessons.map((l) => (
+          <article class="i26-lesson">
+            <h3>{l.title}</h3>
+            <p><strong>What teams tested:</strong> {l.tried}</p>
+            <p><strong>What results showed:</strong> {l.showed}</p>
+            <p class="i26-fix"><strong>What to do instead:</strong> {l.fix}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="i26-sec" id="takeaways">
+      <h2>Key Takeaways from Russell Miller</h2>
+      <p class="i26-intro">Executive conclusions for {ind.shortName} leaders based on verified 2026 hiring and SEC filing data.</p>
+      <div class="i26-quotes">
+        {ind.quotes.map((q) => (
+          <article class="i26-quote">
+            <div class="i26-q-head">
+              <span class="i26-tag">{q.beat.replace(/\s+Beat$/i, '')}</span>
+            </div>
+            <p class="i26-takeaway-txt">{q.quote}</p>
+            <div class="i26-q-attr">— Russell Miller, Founder, Zavient</div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="i26-sec i26-method">
+      <h2>Method &amp; Primary Sources</h2>
+      <p>
+        These figures track {ind.stats.n} roles in {ind.shortName} out of {baseline.totalJobs} deduplicated US AI job ads.
+      </p>
+      <p>
+        We paired those roles with {baseline.total10Ks} SEC Form 10-K filings and benchmarks like <a href="/benchmarks/finextractbench.html">FinExtractBench</a>.
+      </p>
+      <p>
+        Open the <a href="/ai-index.html">Live AI Index Explorer</a> or browse the <a href="/ai-2026.html">AI 2026 Hub</a>.
+      </p>
+    </section>
+
+    <details class="i26-press-drawer" id="press-kit">
+      <summary class="i26-press-summary">
+        <span>Citing this report? (For Journalists &amp; Researchers)</span>
+        <span class="i26-press-badge" id="press-active-pill" hidden>Press view active</span>
+      </summary>
+      <div class="i26-press-body">
+        <p class="i26-press-contact">
+          On deadline? Email <a href={`mailto:hello@zavient.com?subject=${encodeURIComponent(`PRESS: AI 2026 ${ind.shortName} Data`)}`}>hello@zavient.com</a> for interviews or custom sector cuts, or open the <a href="/press.html">Zavient press kit</a>.
+        </p>
+        <h3>On-the-Record Quotes</h3>
+        <p class="i26-intro">Free to quote directly on deadline. Attributable to Russell Miller, Founder of Zavient.</p>
+        <div class="i26-quotes">
+          {ind.quotes.map((q) => (
+            <div class="i26-quote">
+              <div class="i26-q-head">
+                <span class="i26-tag">{q.beat}</span>
+                <button class="i26-btn" type="button" data-copy-quote={q.quote}>Copy quote</button>
+              </div>
+              <blockquote>"{q.quote}"</blockquote>
+              <div class="i26-q-attr">— Russell Miller, Founder, Zavient</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </details>
+
+    <ConsultingCta job={ind.cta.job} heading={ind.cta.heading} ask={ind.cta.ask} spot={`ai-2026-${ind.slug}`} />
+  </main>
+
+  <script is:inline>
+    (() => {
+      const downloadBlob = (blob, filename) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+
+      document.querySelectorAll('[data-dl-csv]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const csv = btn.getAttribute('data-dl-csv') || '';
+          const name = btn.getAttribute('data-filename') || 'zavient-ai-2026.csv';
+          downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), name);
+        });
+      });
+
+      document.querySelectorAll('[data-dl-png]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const svgId = btn.getAttribute('data-dl-png');
+          const svgEl = svgId ? document.getElementById(svgId) : null;
+          if (!svgEl) return;
+          const filename = btn.getAttribute('data-filename') || 'zavient-ai-2026-chart.png';
+          const serializer = new XMLSerializer();
+          let svgStr = serializer.serializeToString(svgEl);
+          if (!svgStr.includes('xmlns=')) {
+            svgStr = svgStr.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+          }
+          const vb = (svgEl.getAttribute('viewBox') || '0 0 820 280').split(/\s+/).map(Number);
+          const w = vb[2] || 820;
+          const h = vb[3] || 280;
+          const img = new Image();
+          const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(svgBlob);
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = w * 2;
+            canvas.height = h * 2;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              canvas.toBlob((png) => {
+                if (png) downloadBlob(png, filename);
+                URL.revokeObjectURL(url);
+              }, 'image/png');
+            }
+          };
+          img.src = url;
+        });
+      });
+
+      document.querySelectorAll('[data-copy-quote]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const quote = btn.getAttribute('data-copy-quote') || '';
+          const text = `"${quote}" — Russell Miller, Founder, Zavient`;
+          try {
+            await navigator.clipboard.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = orig; }, 1600);
+          } catch {
+            btn.textContent = 'Select text to copy';
+          }
+        });
+      });
+
+      // Auto-open Press & Citations drawer when visited with ?press=1 (or #press=1 after SEO redirect)
+      try {
+        const qPress = new URLSearchParams(window.location.search).get('press') === '1';
+        const hRaw = window.location.hash.replace(/^#/, '');
+        const hPress = new URLSearchParams(hRaw).get('press') === '1' || hRaw === 'press-kit';
+        if (qPress || hPress) {
+          const drawer = document.getElementById('press-kit');
+          const pill = document.getElementById('press-active-pill');
+          if (drawer) drawer.open = true;
+          if (pill) pill.hidden = false;
+        }
+      } catch {}
+    })();
+  </script>
+
+  <style>
+    .i26-wrap { max-width: 1020px; margin: 0 auto; padding: 24px 20px 64px; box-sizing: border-box; }
+    .i26-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .i26-tab { padding: 8px 14px; border-radius: 999px; border: 1px solid #cbd5e1; color: #1e293b; text-decoration: none; font-size: 0.95rem; font-weight: 600; background: #fff; }
+    .i26-tab.is-active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .i26-industries { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .i26-ind-label { font-size: 0.9rem; font-weight: 700; color: #475569; margin-right: 4px; }
+    .i26-pill { padding: 5px 11px; border-radius: 999px; border: 1px solid #cbd5e1; font-size: 0.88rem; font-weight: 600; color: #1e293b; background: #fff; text-decoration: none; }
+    .i26-pill:hover { border-color: #1d4ed8; color: #1d4ed8; }
+    .i26-pill.is-active { background: #0b1220; border-color: #0b1220; color: #fff; }
+    .i26-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .i26-jump a { font-size: 0.88rem; color: #1d4ed8; text-decoration: none; padding: 5px 11px; border-radius: 6px; background: #eff6ff; font-weight: 600; }
+    .i26-hero h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.18; margin: 8px 0 10px; color: #0b1220; }
+    .i26-sub { font-size: 1.06rem; line-height: 1.55; color: #334155; max-width: 72ch; margin-bottom: 18px; }
+    .i26-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .i26-kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; }
+    .i26-kpi-val { font-size: 1.55rem; font-weight: 800; color: #1d4ed8; line-height: 1.15; }
+    .i26-kpi-lab { font-size: 0.94rem; font-weight: 700; color: #0b1220; margin-top: 4px; }
+    .i26-kpi-sub { font-size: 0.86rem; color: #475569; margin-top: 4px; }
+    .i26-sec { margin-top: 34px; }
+    .i26-sec h2 { font-size: 1.38rem; color: #0b1220; margin: 0 0 6px; }
+    .i26-intro { color: #475569; margin: 0 0 16px; font-size: 0.98rem; }
+    .i26-chart-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
+    .i26-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .i26-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .i26-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #0b1220; padding: 7px 12px; border-radius: 8px; font-size: 0.94rem; font-weight: 600; cursor: pointer; }
+    .i26-btn:hover { border-color: #1d4ed8; color: #1d4ed8; background: #eff6ff; }
+    .i26-desk svg { width: 100%; height: auto; display: block; border: 1px solid #f1f5f9; border-radius: 10px; }
+    .i26-mob { display: none; }
+    .i26-mob-row { margin-bottom: 12px; }
+    .i26-mob-top { display: flex; justify-content: space-between; gap: 8px; font-size: 0.94rem; margin-bottom: 4px; flex-wrap: wrap; }
+    .i26-bar-bg { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .i26-bar-fill { height: 100%; background: #1d4ed8; border-radius: 999px; }
+    .i26-year-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .i26-year-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 2px; font-size: 0.94rem; }
+    .i26-examples { margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 14px; }
+    .i26-examples h3 { font-size: 1rem; margin: 0 0 10px; color: #0b1220; }
+    .i26-ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .i26-ex-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .i26-ex-tag { font-size: 0.88rem; font-weight: 700; color: #1d4ed8; margin-bottom: 6px; }
+    .i26-ex-card ul { margin: 0; padding-left: 18px; font-size: 0.94rem; color: #334155; }
+    .i26-chips-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+    .i26-chip-col h3 { font-size: 0.98rem; margin: 0 0 8px; color: #0b1220; }
+    .i26-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .i26-chip { font-size: 0.86rem; background: #f1f5f9; color: #0f172a; padding: 5px 10px; border-radius: 6px; }
+    .i26-arc { margin-top: 14px; padding: 12px 16px; background: #eff6ff; border-left: 4px solid #1d4ed8; border-radius: 8px; }
+    .i26-arc-head { font-size: 0.94rem; font-weight: 700; color: #1e40af; margin-bottom: 4px; }
+    .i26-arc ul { margin: 0; padding-left: 18px; color: #0b1220; font-size: 0.96rem; }
+    .i26-arc li { margin: 3px 0; }
+    .i26-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .i26-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; }
+    .i26-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .i26-tag { font-size: 0.84rem; font-weight: 700; background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 999px; }
+    .i26-metric { font-size: 0.88rem; font-weight: 700; color: #059669; }
+    .i26-card h3 { font-size: 1.08rem; margin: 0 0 8px; color: #0b1220; }
+    .i26-card p { font-size: 0.96rem; margin: 0 0 8px; color: #334155; line-height: 1.48; }
+    .i26-steal { color: #0f172a; background: #fff; padding: 8px 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .i26-lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .i26-lesson { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 16px; }
+    .i26-lesson h3 { font-size: 1.06rem; margin: 0 0 8px; color: #0b1220; }
+    .i26-lesson p { font-size: 0.96rem; margin: 0 0 8px; color: #334155; line-height: 1.48; }
+    .i26-fix { background: #fff; padding: 8px 10px; border-radius: 8px; border: 1px solid #fcd34d; color: #0b1220; }
+    .i26-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .i26-quote { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; }
+    .i26-q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .i26-quote blockquote { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; color: #0b1220; }
+    .i26-takeaway-txt { margin: 0 0 10px; font-size: 1rem; line-height: 1.52; color: #0b1220; }
+    .i26-q-attr { font-size: 0.88rem; color: #475569; font-weight: 600; }
+    .i26-method { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; }
+    .i26-method p { margin: 6px 0; color: #334155; font-size: 0.96rem; }
+    .i26-press-drawer { margin-top: 26px; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
+    .i26-press-summary {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+      min-height: 44px; padding: 14px 18px; cursor: pointer; list-style: none;
+      font-size: 0.96rem; font-weight: 700; color: #0b1220; background: #f8fafc;
+    }
+    .i26-press-summary::-webkit-details-marker { display: none; }
+    .i26-press-summary::after { content: '+'; font-size: 1.15rem; font-weight: 700; color: #1d4ed8; margin-left: auto; }
+    .i26-press-drawer[open] .i26-press-summary::after { content: '\2212'; }
+    .i26-press-summary:hover { color: #1d4ed8; }
+    .i26-press-badge {
+      font-size: 0.82rem; font-weight: 700; color: #047857;
+      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 999px; padding: 3px 10px;
+    }
+    .i26-press-body { padding: 16px 18px 20px; border-top: 1px solid #e2e8f0; }
+    .i26-press-body h3 { font-size: 1.12rem; margin: 0 0 6px; color: #0b1220; }
+    .i26-press-contact { margin: 0 0 16px; font-size: 0.96rem; line-height: 1.5; color: #334155; }
+
+    @media (max-width: 680px) {
+      .i26-wrap { padding: 16px 14px 48px; }
+      .i26-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .i26-desk { display: none; }
+      .i26-mob { display: block; }
+    }
+  </style>
+</Base>

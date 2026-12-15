@@ -1,0 +1,951 @@
+---
+// api-docs-read: static AI 2026 report page — renders precomputed JSON aggregates (zero external runtime calls),
+// 5 interactive visual trend charts (desktop SVG + 390px mobile bars), PNG/CSV exports, 12 verified wins,
+// executive takeaways, collapsible ?press=1 citation drawer, and Dataset JSON-LD.
+import Base from '../layouts/Base.astro';
+import ConsultingCta from '../components/ConsultingCta.astro';
+import year26 from '../data/year-in-ai-work-2026.json';
+
+const updated = '8 December 2026';
+---
+<Base
+  title="AI 2026: Real Trends & Wins Behind the Spend | Zavient"
+  description="What companies actually built with AI in 2026: $118M+ hiring budgets, 89x agent growth, top models, classic ML wins and practical playbooks."
+  canonical="https://zavient.com/ai-2026.html"
+  updated="2026-12-08"
+  searchTask="What did companies actually build with AI in 2026, and what paid off?"
+  ogImage="https://zavient.com/assets/ai-2026-chart.png"
+>
+  <style is:inline>
+    .a26-wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    .a26-tabs {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+      margin: 22px 0 14px; padding: 8px;
+      background: var(--paper-alt); border: 1px solid var(--line); border-radius: 12px;
+    }
+    .a26-tab {
+      display: inline-flex; align-items: center; justify-content: center; text-align: center;
+      min-height: 44px; padding: 8px 14px;
+      border-radius: 8px; font-family: var(--sans); font-size: 15px; font-weight: 700;
+      text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong);
+    }
+    .a26-tab:hover { border-color: var(--blue); color: var(--blue); }
+    .a26-tab.is-active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .a26-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+    .a26-jump a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 6px 13px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--paper);
+      font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink-soft); text-decoration: none;
+    }
+    .a26-jump a:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-wash); }
+    .a26-card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 20px 0; scroll-margin-top: 84px; }
+    .a26-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .a26-eyebrow { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+    .a26-card h2 { font-family: var(--sans); font-weight: 800; font-size: clamp(21px, 3vw, 26px); line-height: 1.2; margin: 0 0 6px; color: var(--ink); }
+    .a26-sub { font-size: 16px; color: var(--ink-soft); margin: 0; max-width: 66ch; line-height: 1.5; }
+    .a26-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .a26-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+    .a26-btn {
+      font-family: var(--sans); font-size: 13.5px; font-weight: 700; min-height: 44px; padding: 8px 14px;
+      border-radius: 8px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+    }
+    .a26-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .a26-btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .a26-btn.primary:hover { background: var(--blue-dark); color: #fff; }
+    .a26-btn.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .a26-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 14px 0 20px; }
+    .a26-kpi { background: var(--paper); border: 1px solid var(--line-strong); border-top: 4px solid var(--blue); border-radius: 12px; padding: 14px 16px; }
+    .a26-kpi:nth-child(2) { border-top-color: var(--plum); }
+    .a26-kpi:nth-child(3) { border-top-color: #059669; }
+    .a26-kpi:nth-child(4) { border-top-color: #0891b2; }
+    .a26-kpi-num { font-family: var(--sans); font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .a26-kpi-lbl { font-family: var(--sans); font-size: 14px; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; }
+    .a26-chart-box { background: var(--paper-alt); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .a26-svg { width: 100%; max-width: 100%; height: auto; display: block; }
+    .a26-desk { display: block; }
+    .a26-mob { display: none; }
+    @media (max-width: 679px) {
+      .a26-desk { display: none; }
+      .a26-mob { display: block; }
+    }
+    .a26-mob-grp { font-family: var(--mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--blue); margin: 12px 0 8px; }
+    .a26-mob-grp:first-child { margin-top: 2px; }
+    .a26-mob-row { margin-bottom: 12px; }
+    .a26-mob-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-family: var(--sans); font-size: 14.5px; line-height: 1.35; margin-bottom: 4px; }
+    .a26-mob-lbl { font-weight: 700; color: var(--ink); }
+    .a26-mob-val { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .a26-mob-track { width: 100%; height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+    .a26-mob-fill { height: 100%; border-radius: 6px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .a26-mob-note { font-family: var(--sans); font-size: 13px; color: var(--ink-soft); margin-top: 3px; line-height: 1.35; }
+    .a26-detail { margin-top: 10px; padding: 10px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; font-family: var(--sans); font-size: 14px; color: var(--ink); }
+    .a26-takeaway { margin-top: 12px; padding: 12px 16px; background: var(--blue-wash); border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; font-size: 16px; color: var(--ink); }
+    .a26-chart-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-family: var(--sans); font-size: 13.5px; color: var(--ink-soft); }
+    .a26-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 14px; }
+    .a26-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-top: 14px; }
+    .a26-win { background: var(--paper-alt); border: 1px solid var(--line); border-left: 4px solid #059669; border-radius: 0 10px 10px 0; padding: 14px 16px; }
+    .a26-win[hidden] { display: none; }
+    .a26-win h3 { font-family: var(--sans); font-size: 16.5px; font-weight: 800; margin: 0 0 6px; color: var(--ink); line-height: 1.3; }
+    .a26-win p { font-size: 15px; line-height: 1.48; margin: 0; color: var(--ink-soft); }
+    .a26-habit { background: var(--paper-alt); border: 1px solid var(--line); border-top: 3px solid var(--plum); border-radius: 10px; padding: 16px; }
+    .a26-habit-tag { font-family: var(--mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--plum); margin-bottom: 6px; }
+    .a26-habit h3 { font-family: var(--sans); font-size: 17px; font-weight: 800; line-height: 1.3; margin: 0 0 8px; color: var(--ink); }
+    .a26-habit p { font-size: 15px; line-height: 1.5; margin: 0; color: var(--ink-soft); }
+    .a26-lesson { background: var(--paper-alt); border: 1px solid var(--line); border-left: 4px solid #b45309; border-radius: 0 10px 10px 0; padding: 15px 16px; }
+    .a26-lesson-tag { font-family: var(--mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #92400e; margin-bottom: 6px; }
+    .a26-lesson h3 { font-family: var(--sans); font-size: 16.5px; font-weight: 800; line-height: 1.3; margin: 0 0 8px; color: var(--ink); }
+    .a26-lesson p { font-size: 15px; line-height: 1.5; margin: 0; color: var(--ink-soft); }
+    .a26-lesson-act { margin-top: 8px !important; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--ink) !important; font-size: 14.5px !important; }
+    .a26-beat-panel { background: var(--blue-wash); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+    .a26-beat-panel h4 { font-family: var(--sans); font-size: 18px; font-weight: 800; margin: 0 0 10px; color: var(--ink); }
+    .a26-beat-panel ul { margin: 0; padding-left: 20px; }
+    .a26-beat-panel li { font-size: 15.5px; line-height: 1.5; margin-bottom: 6px; color: var(--ink); }
+    .a26-quote-card { background: var(--paper-alt); border: 1px solid var(--line); border-left: 4px solid var(--plum); border-radius: 0 10px 10px 0; padding: 14px 16px; margin-bottom: 12px; }
+    .a26-quote-card:last-child { margin-bottom: 0; }
+    .a26-quote-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    .a26-quote-lbl { font-family: var(--mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--plum); }
+    .a26-quote-txt { font-size: 16px; line-height: 1.52; font-style: italic; color: var(--ink); margin: 0; }
+    .a26-quote-txt::before { content: '\201C'; }
+    .a26-quote-txt::after { content: '\201D'; }
+    .a26-takeaway-txt { font-size: 16px; line-height: 1.52; color: var(--ink); margin: 0; }
+    .a26-press-drawer { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 14px; margin: 22px 0; overflow: hidden; }
+    .a26-press-summary {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+      min-height: 44px; padding: 14px 18px; cursor: pointer; list-style: none;
+      font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--ink); background: var(--paper-alt);
+    }
+    .a26-press-summary::-webkit-details-marker { display: none; }
+    .a26-press-summary::after { content: '+'; font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--blue); margin-left: auto; }
+    .a26-press-drawer[open] .a26-press-summary::after { content: '\2212'; }
+    .a26-press-summary:hover { color: var(--blue); }
+    .a26-press-badge {
+      font-family: var(--mono); font-size: 13px; font-weight: 700; color: #047857;
+      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 999px; padding: 3px 10px;
+    }
+    .a26-press-body { padding: 18px 22px 22px; border-top: 1px solid var(--line); }
+    .a26-press-contact { margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+    .a26-press-sub { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .a26-press-sub h3 { font-family: var(--sans); font-size: 19px; font-weight: 800; margin: 0 0 6px; color: var(--ink); }
+    .a26-bar-hit { cursor: pointer; }
+    .a26-bar-hit:hover rect.bar-main { opacity: 0.82; }
+    @media (prefers-reduced-motion: reduce) { .a26-mob-fill { transition: none; } }
+  </style>
+
+  <header class="article-hero"><div class="wrap">
+    <div class="label">AI in 2026 &middot; Zavient Research &middot; Updated {updated}</div>
+    <h1>AI 2026: what companies <span class="hl">built</span> and what paid off</h1>
+    <span class="bluf-label">Bottom line</span>
+    <div class="bluf">
+      <ul>
+        <li>Companies named AI agents in 355 annual reports (up 89x from 2024), while 2,123 filings already run classic machine learning.</li>
+        <li>US AI hiring nearly tripled to 7.60% of all postings, led by custom toolkits (9.3 to 1) over software suites.</li>
+        <li>Closed models (Claude, OpenAI) lead job ads 8.5 to 1 over open-weight models, while classic ML drives 44.9% of internal payoff work.</li>
+        <li>Explore five interactive trend charts, twelve verified 2026 company wins, and four SEC filing lessons below.</li>
+      </ul>
+    </div>
+  </div></header>
+
+  <main class="a26-wrap">
+    <nav class="a26-tabs" aria-label="Switch between AI 2026 Report and Live AI Index">
+      <a class="a26-tab is-active" href="/ai-2026.html" aria-current="page">AI 2026 Report</a>
+      <a class="a26-tab" href="/ai-index.html">Live AI Index</a>
+    </nav>
+
+    <nav class="a26-industries" aria-label="Industry AI 2026 Editions" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+      <span style="font-size:13.5px;font-weight:700;color:#475569;">By Industry:</span>
+      <a href="/ai-2026/banking.html" style="padding:5px 11px;border-radius:999px;border:1px solid #cbd5e1;font-size:13.5px;font-weight:600;color:#1e293b;background:#fff;text-decoration:none;">Banking &amp; Finance</a>
+      <a href="/ai-2026/healthcare.html" style="padding:5px 11px;border-radius:999px;border:1px solid #cbd5e1;font-size:13.5px;font-weight:600;color:#1e293b;background:#fff;text-decoration:none;">Healthcare &amp; Pharma</a>
+      <a href="/ai-2026/retail.html" style="padding:5px 11px;border-radius:999px;border:1px solid #cbd5e1;font-size:13.5px;font-weight:600;color:#1e293b;background:#fff;text-decoration:none;">Retail &amp; E-Commerce</a>
+      <a href="/ai-2026/tech.html" style="padding:5px 11px;border-radius:999px;border:1px solid #cbd5e1;font-size:13.5px;font-weight:600;color:#1e293b;background:#fff;text-decoration:none;">Software &amp; Tech</a>
+      <a href="/ai-2026/legal-consulting.html" style="padding:5px 11px;border-radius:999px;border:1px solid #cbd5e1;font-size:13.5px;font-weight:600;color:#1e293b;background:#fff;text-decoration:none;">Legal &amp; Consulting</a>
+      <a href="/ai-2026/defense.html" style="padding:5px 11px;border-radius:999px;border:1px solid #cbd5e1;font-size:13.5px;font-weight:600;color:#1e293b;background:#fff;text-decoration:none;">Defense &amp; Aerospace</a>
+      <a href="/ai-2026/manufacturing-auto.html" style="padding:5px 11px;border-radius:999px;border:1px solid #cbd5e1;font-size:13.5px;font-weight:600;color:#1e293b;background:#fff;text-decoration:none;">Mfg, Hardware &amp; Auto</a>
+    </nav>
+
+    <div class="a26-jump" aria-label="Jump to section">
+      <a href="#chart-spend">1. Spend &amp; Hiring</a>
+      <a href="#chart-models">2. Closed vs. Open</a>
+      <a href="#chart-vendors">3. Vendors &amp; Cloud</a>
+      <a href="#chart-work">4. Work Done</a>
+      <a href="#chart-depts">5. Departments</a>
+      <a href="#wins">12 Company Wins</a>
+      <a href="#lessons-mda">SEC Filing Lessons</a>
+      <a href="#takeaways">Key Takeaways</a>
+    </div>
+
+    <div class="a26-kpis" aria-label="Four headline trends for 2026">
+      {year26.kpis.map((k) => (
+        <div class="a26-kpi">
+          <div class="a26-kpi-num">{k.value}</div>
+          <div class="a26-kpi-lbl">{k.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- CHART 1: SPEND & HIRING BUDGETS -->
+    <section class="a26-card" id="chart-spend">
+      <div class="a26-head">
+        <div>
+          <div class="a26-eyebrow">Trend 1 &middot; Spend &amp; Hiring Budgets</div>
+          <h2 id="c1-title">Tech ($118M) and finance ($33.3M) lead AI payroll as mid-size pay hits $181.5K</h2>
+          <p class="a26-sub" id="c1-sub">Annualized open job budgets across 2,046 US AI roles, Indeed's hiring curve, and 5 years of Form 10-K filings.</p>
+        </div>
+        <div class="a26-actions">
+          <button type="button" class="a26-btn primary" id="c1-png-btn">Download PNG</button>
+          <button type="button" class="a26-btn" id="c1-csv-btn">CSV</button>
+        </div>
+      </div>
+      <div class="a26-pills" role="tablist" aria-label="Spend and hiring views">
+        <button type="button" class="a26-btn active" data-c1="payroll" role="tab" aria-selected="true">Industry Payroll ($M)</button>
+        <button type="button" class="a26-btn" data-c1="indeed" role="tab" aria-selected="false">US AI Job Share (2021–26)</button>
+        <button type="button" class="a26-btn" data-c1="filings" role="tab" aria-selected="false">10-K Filings (2021–26)</button>
+      </div>
+      <div class="a26-chart-box">
+        <div class="a26-desk"><svg id="c1-svg" class="a26-svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-label="AI spend, US hiring share, and annual Form 10-K growth chart"></svg></div>
+        <div class="a26-mob" id="c1-mob"></div>
+      </div>
+      <div class="a26-takeaway" id="c1-note">
+        <p style="margin:0;"><strong>What stands out:</strong> Mid-size firms (50 to 499 staff) offer $181.5K median pay, 92% of Fortune 500 pay ($198K). Drugmakers passed software firms in 2026 AI filings (315 vs. 203).</p>
+      </div>
+      <div class="a26-chart-foot">
+        <span>Source: Zavient 2,046-ad snapshot (Nov 2026), Indeed Hiring Lab (CC BY 4.0), and SEC EDGAR Form 10-Ks.</span>
+      </div>
+    </section>
+
+    <!-- CHART 2: CLOSED VS OPEN & BUILD ARCHITECTURE -->
+    <section class="a26-card" id="chart-models">
+      <div class="a26-head">
+        <div>
+          <div class="a26-eyebrow">Trend 2 &middot; Closed vs. Open Models &amp; Custom Stacks</div>
+          <h2 id="c2-title">Closed models lead hiring 8.5 to 1, and custom stacks beat suites 9.3 to 1</h2>
+          <p class="a26-sub" id="c2-sub">Thirty-day US job counts show teams building on paid closed models and custom orchestration tools instead of locked software suites.</p>
+        </div>
+        <div class="a26-actions">
+          <button type="button" class="a26-btn primary" id="c2-png-btn">Download PNG</button>
+          <button type="button" class="a26-btn" id="c2-csv-btn">CSV</button>
+        </div>
+      </div>
+      <div class="a26-pills" role="tablist" aria-label="Model openness and stack views">
+        <button type="button" class="a26-btn active" data-c2="openness" role="tab" aria-selected="true">Closed vs. Open Models (30d)</button>
+        <button type="button" class="a26-btn" data-c2="arch" role="tab" aria-selected="false">Custom Stacks vs. Suites</button>
+      </div>
+      <div class="a26-chart-box">
+        <div class="a26-desk"><svg id="c2-svg" class="a26-svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-label="Closed versus open-weight AI models and custom stacks versus suites chart"></svg></div>
+        <div class="a26-mob" id="c2-mob"></div>
+      </div>
+      <div class="a26-takeaway" id="c2-note">
+        <p style="margin:0;"><strong>How firms build:</strong> Employers named paid Claude (2,619) 8.5x more often than open-weight Llama (309) in 30-day job ads. Custom toolkits like LangChain and MCP beat packaged suites 417 ads to 45.</p>
+      </div>
+    </section>
+
+    <!-- CHART 3: TOP MODEL VENDORS, CODING TOOLS & CLOUD -->
+    <section class="a26-card" id="chart-vendors">
+      <div class="a26-head">
+        <div>
+          <div class="a26-eyebrow">Trend 3 &middot; Top Model Vendors, Coding Tools &amp; Cloud</div>
+          <h2 id="c3-title">Claude leads model ads and pay ($188.4K), while AWS leads cloud (29.3%)</h2>
+          <p class="a26-sub" id="c3-sub">Model counts and median salaries exclude Anthropic and OpenAI's own openings so buyer demand stays clear.</p>
+        </div>
+        <div class="a26-actions">
+          <button type="button" class="a26-btn primary" id="c3-png-btn">Download PNG</button>
+          <button type="button" class="a26-btn" id="c3-csv-btn">CSV</button>
+        </div>
+      </div>
+      <div class="a26-pills" role="tablist" aria-label="Vendor, coding, and cloud views">
+        <button type="button" class="a26-btn active" data-c3="vendors" role="tab" aria-selected="true">Model Vendors &amp; Pay (2,046 Ads)</button>
+        <button type="button" class="a26-btn" data-c3="coding" role="tab" aria-selected="false">AI Coding Tools (30d)</button>
+        <button type="button" class="a26-btn" data-c3="cloud" role="tab" aria-selected="false">Cloud &amp; Data Stack</button>
+      </div>
+      <div class="a26-chart-box">
+        <div class="a26-desk"><svg id="c3-svg" class="a26-svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="Top AI model vendors, coding assistants, and cloud platforms chart"></svg></div>
+        <div class="a26-mob" id="c3-mob"></div>
+      </div>
+      <div class="a26-takeaway" id="c3-note">
+        <p style="margin:0;"><strong>Coding and cloud leaders:</strong> Claude roles pay $188.4K median vs. $171.3K for OpenAI roles. In coding tools, Claude Code (1,887) leads Cursor (1,232) and GitHub Copilot (621).</p>
+      </div>
+    </section>
+
+    <!-- CHART 4: TYPE OF WORK BEING DONE -->
+    <section class="a26-card" id="chart-work">
+      <div class="a26-head">
+        <div>
+          <div class="a26-eyebrow">Trend 4 &middot; Type of Work Being Done</div>
+          <h2 id="c4-title">Data pipelines (39.2%) and multi-agent tools (13.8%) lead, while classic ML drives P&amp;L work</h2>
+          <p class="a26-sub" id="c4-sub">Click any work row to see what teams build across 2,046 US AI roles and 2,123 machine-learning Form 10-K filings.</p>
+        </div>
+        <div class="a26-actions">
+          <button type="button" class="a26-btn primary" id="c4-png-btn">Download PNG</button>
+          <button type="button" class="a26-btn" id="c4-csv-btn">CSV</button>
+        </div>
+      </div>
+      <div class="a26-pills" role="tablist" aria-label="AI work type views">
+        <button type="button" class="a26-btn active" data-c4="workloads" role="tab" aria-selected="true">10 Workloads Shipped (2,046 Ads)</button>
+        <button type="button" class="a26-btn" data-c4="classic" role="tab" aria-selected="false">Classic ML vs. GenAI (10-Ks &amp; Payoff)</button>
+      </div>
+      <div class="a26-chart-box">
+        <div class="a26-desk"><svg id="c4-svg" class="a26-svg" viewBox="0 0 900 370" width="900" height="370" role="img" aria-label="Ten types of AI work shipped and classic ML versus GenAI share"></svg></div>
+        <div class="a26-mob" id="c4-mob"></div>
+      </div>
+      <div class="a26-detail" id="c4-detail">Click any workload bar above to see what teams build in that group.</div>
+      <div class="a26-takeaway" id="c4-note">
+        <p style="margin:0;"><strong>Where classic math rules:</strong> Across 2026 annual reports, 2,123 filings cite classic machine learning vs. 1,237 generative AI. Classic ML roles target internal P&amp;L work 2.5x more often (44.9% vs. 18.1%).</p>
+      </div>
+    </section>
+
+    <!-- CHART 5: WHICH DEPARTMENTS ARE DOING THE WORK -->
+    <section class="a26-card" id="chart-depts">
+      <div class="a26-head">
+        <div>
+          <div class="a26-eyebrow">Trend 5 &middot; Which Departments Are Doing the Work</div>
+          <h2 id="c5-title">Engineering holds 58.8% of hires, yet builds serve finance, ops, and clinical R&amp;D</h2>
+          <p class="a26-sub" id="c5-sub">Switch views to compare which business team the AI serves, who holds the hiring budget, and cross-team collaboration.</p>
+        </div>
+        <div class="a26-actions">
+          <button type="button" class="a26-btn primary" id="c5-png-btn">Download PNG</button>
+          <button type="button" class="a26-btn" id="c5-csv-btn">CSV</button>
+        </div>
+      </div>
+      <div class="a26-pills" role="tablist" aria-label="Department views">
+        <button type="button" class="a26-btn active" data-c5="served" role="tab" aria-selected="true">Business Dept Served</button>
+        <button type="button" class="a26-btn" data-c5="hiring" role="tab" aria-selected="false">Hiring Dept Budget</button>
+        <button type="button" class="a26-btn" data-c5="cross" role="tab" aria-selected="false">Cross-Team Mentions</button>
+      </div>
+      <div class="a26-chart-box">
+        <div class="a26-desk"><svg id="c5-svg" class="a26-svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-label="Departments building and served by enterprise AI across 2,046 US job ads"></svg></div>
+        <div class="a26-mob" id="c5-mob"></div>
+      </div>
+      <div class="a26-takeaway" id="c5-note">
+        <p style="margin:0;"><strong>How teams pair up:</strong> Engineering (58.8%) and Data &amp; Analytics (25.8%) hold most requisitions, while 45.8% of jobs partner with Operations and 37.5% with Finance.</p>
+      </div>
+    </section>
+
+    <!-- PLAYBOOK OF 2026 WINS -->
+    <section class="a26-card" id="wins">
+      <div class="a26-eyebrow">Playbook of 2026 Wins</div>
+      <h2>Twelve verified accomplishments from filings, job ads, and benchmarks</h2>
+      <p class="a26-sub">These companies put engineering behind specific tasks that return measurable time, margin, or accuracy.</p>
+      <div class="a26-pills" style="margin-top:12px;" id="win-filters">
+        <button type="button" class="a26-btn active" data-win="all">All 12 Wins</button>
+        <button type="button" class="a26-btn" data-win="finance">Finance &amp; Credit</button>
+        <button type="button" class="a26-btn" data-win="ops">Supply Chain &amp; Ops</button>
+        <button type="button" class="a26-btn" data-win="tech">Tech &amp; Healthcare</button>
+        <button type="button" class="a26-btn" data-win="benchmarks">ML &amp; Benchmark Proof</button>
+      </div>
+      <div class="a26-grid-3" id="wins-grid">
+        {year26.wins.map((w) => (
+          <div class="a26-win" data-wgroup={w.group}>
+            <div class="a26-eyebrow" style="color:#047857;margin-bottom:4px;">{w.tag}</div>
+            <h3>{w.company}: {w.headline}</h3>
+            <p>{w.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- WHY SOME SUCCEED WHILE OTHERS STALL -->
+    <section class="a26-card" id="contrast">
+      <div class="a26-eyebrow">Why Some Succeed While Others Stall</div>
+      <h2>Three habits that turn early rollouts into bottom-line wins</h2>
+      <p class="a26-sub">Sixty of 99 agentic Form 10-K filings describe early rollouts, while TaskUs showed the clearest standalone AI revenue growth. Three practical habits set the winners apart.</p>
+      <div class="a26-grid-3">
+        {year26.contrast_habits.map((h) => (
+          <div class="a26-habit">
+            <div class="a26-habit-tag">{h.tag}</div>
+            <h3>{h.title}</h3>
+            <p>{h.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- WHAT STALLED PROJECTS TEACH (ITEM 7 MD&A) -->
+    <section class="a26-card" id="lessons-mda">
+      <div class="a26-eyebrow">What Stalled Projects Teach</div>
+      <h2>What SEC Management's Discussion and Analysis (MD&amp;A) shows</h2>
+      <p class="a26-sub">Company reports are clearest in Item 7 Management's Discussion and Analysis (MD&amp;A), where executives explain real costs and margins. Four patterns show where budgets stalled and what to do instead.</p>
+      <div class="a26-grid-2">
+        {year26.stalled_lessons.map((l) => (
+          <div class="a26-lesson">
+            <div class="a26-lesson-tag">{l.tag}</div>
+            <h3>{l.title}</h3>
+            <p>{l.detail}</p>
+            <p class="a26-lesson-act"><strong>What to do differently:</strong> {l.action}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- KEY TAKEAWAYS FROM RUSSELL MILLER -->
+    <section class="a26-card" id="takeaways">
+      <div class="a26-eyebrow">Executive Perspective</div>
+      <h2>Key Takeaways from Russell Miller</h2>
+      <p class="a26-sub">Five conclusions from auditing 4,030 annual filings, 2,046 US AI job ads, and 19 model benchmarks.</p>
+      <div style="margin-top:14px;">
+        {year26.quotes.map((q) => (
+          <article class="a26-quote-card">
+            <div class="a26-quote-head">
+              <span class="a26-quote-lbl">{q.label}</span>
+            </div>
+            <p class="a26-takeaway-txt">{q.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- METHOD & SOURCES -->
+    <article class="article-body" style="padding-top:8px;">
+      <h2 id="method">How Zavient checked these numbers</h2>
+      <ul>
+        <li><strong>Annual company reports:</strong> I scanned 4,030 AI filings and 2,123 machine-learning Form 10-Ks through November 30, 2026. That set includes 99 agentic filings.</li>
+        <li><strong>US job-ad data:</strong> I classified 2,046 deduped US AI postings from November 21 to 25, 2026. I also checked 400 ads by hand.</li>
+        <li><strong>30-day model counts:</strong> Approximate counts of US AI postings naming each model, framework, or coding tool over 30 days (pulled November 30, 2026).</li>
+        <li><strong>US hiring trend:</strong> Macro US AI job share tracks Indeed Hiring Lab data from January 2019 through October 2026 (Creative Commons BY 4.0).</li>
+        <li><strong>Zavient benchmarks:</strong> <a href="/benchmarks/finextractbench.html">FinExtractBench</a> tested 19 AI models on 30 fund PDFs totaling 781 pages. My <a href="/ai-work/ai-demand-forecasting.html">forecasting benchmark</a> scored 2,524 items.</li>
+        <li><strong>Explore more:</strong> Filter every industry and read 21 company timelines in the <a href="/ai-index.html">Live AI Index</a>.</li>
+        <li><strong>Revenue systems:</strong> Turn billing history and live web signals into weekly rep call lists with the <a href="/sales-engine.html">Sales, Upsell &amp; Buying-Signal Engine</a>.</li>
+      </ul>
+      <p class="byline">By <a href="/about.html" rel="author">Russell Miller</a>, Zavient &middot; updated {updated}</p>
+    </article>
+
+    <!-- COLLAPSED PRESS & CITATIONS DRAWER (auto-opens on ?press=1) -->
+    <details class="a26-press-drawer" id="press-kit">
+      <summary class="a26-press-summary">
+        <span>Citing this report? (For Journalists &amp; Researchers)</span>
+        <span class="a26-press-badge" id="press-active-pill" hidden>Press view active</span>
+      </summary>
+      <div class="a26-press-body">
+        <p class="a26-press-contact">
+          On deadline? Email <a href="mailto:hello@zavient.com?subject=PRESS%3A%20AI%202026%20Data">hello@zavient.com</a> for interviews or custom cuts, open the <a href="/press.html">Zavient press kit</a>, or <a href="/assets/ai-2026-chart.png" download="zavient-ai-2026-chart.png">download the summary chart (PNG)</a>.
+        </p>
+
+        <section class="a26-press-sub" id="story-angles">
+          <div class="a26-eyebrow">Story Finder</div>
+          <h3>Pick your beat for three fast 2026 facts</h3>
+          <p class="a26-sub">Choose a coverage area below for quick story angles ready to cite.</p>
+          <div class="a26-pills" style="margin-top:12px;" id="beat-buttons">
+            {year26.beats.map((b, i) => (
+              <button type="button" class={`a26-btn ${i === 0 ? 'active' : ''}`} data-beat={b.id}>{b.label}</button>
+            ))}
+          </div>
+          <div class="a26-beat-panel" id="beat-panel">
+            <h4 id="beat-headline">{year26.beats[0].headline}</h4>
+            <ul id="beat-bullets">
+              {year26.beats[0].bullets.map((line) => <li>{line}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section class="a26-press-sub" id="quotes">
+          <div class="a26-eyebrow">On-the-Record Quotes</div>
+          <h3>Ready-to-quote commentary from founder Russell Miller</h3>
+          <p class="a26-sub">Journalists and researchers may quote any line below with credit to Russell Miller, CEO of Zavient.</p>
+          <div style="margin-top:14px;">
+            {year26.quotes.map((q, idx) => (
+              <div class="a26-quote-card">
+                <div class="a26-quote-head">
+                  <span class="a26-quote-lbl">{q.label}</span>
+                  <button type="button" class="a26-btn copy-q-btn" data-qidx={idx} style="min-height:44px;padding:6px 14px;">Copy quote</button>
+                </div>
+                <p class="a26-quote-txt" id={`quote-txt-${idx}`}>{q.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </details>
+  </main>
+
+  <ConsultingCta job="picking an AI project that pays back" heading="Start with a free 30-minute diagnostic" />
+
+  <script id="ai-2026-data" type="application/json" set:html={JSON.stringify(year26)} />
+  <script is:inline>
+  (() => {
+    const D = JSON.parse(document.getElementById('ai-2026-data').textContent);
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const dl = (blob, name) => {
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 2000);
+    };
+    const dlCSV = (rows, name) => dl(new Blob([rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }), name);
+    const dlPNG = (svgEl, title, sub, credit, name) => {
+      const W = 1800, H = 1040, clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const ser = new XMLSerializer().serializeToString(clone);
+      const img = new Image();
+      const url = URL.createObjectURL(new Blob([ser], { type: 'image/svg+xml;charset=utf-8' }));
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#1F4E70'; ctx.font = '700 22px Figtree, sans-serif'; ctx.fillText('ZAVIENT AI 2026 · DATA BRIEF', 64, 58);
+        ctx.fillStyle = '#15202E'; ctx.font = '800 34px Figtree, sans-serif'; ctx.fillText(title.slice(0, 74), 64, 106);
+        ctx.fillStyle = '#2C3A4B'; ctx.font = '400 20px Figtree, sans-serif'; ctx.fillText(sub.slice(0, 114), 64, 142);
+        ctx.drawImage(img, 48, 170, W - 96, H - 242);
+        ctx.strokeStyle = '#D5E2EC'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(64, H - 56); ctx.lineTo(W - 64, H - 56); ctx.stroke();
+        ctx.fillStyle = '#536D80'; ctx.font = '500 18px Figtree, sans-serif'; ctx.fillText(credit, 64, H - 24);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => dl(b, name), 'image/png');
+      };
+      img.src = url;
+    };
+
+    const drawBars = (svgId, mobId, { eyebrow, sub, source, rows, maxV, height = 350, leftX = 248, trackW = 410, onRowClick = null }) => {
+      const svg = document.getElementById(svgId);
+      const mob = document.getElementById(mobId);
+      if (svg) {
+        const h = Math.max(height, 92 + rows.length * 34 + 34);
+        svg.setAttribute('viewBox', `0 0 900 ${h}`);
+        svg.setAttribute('height', String(h));
+        const parts = [`<rect x="0" y="0" width="900" height="${h}" fill="#ffffff" rx="8"/>`];
+        parts.push(`<text x="24" y="28" font-family="Figtree,sans-serif" font-size="14" font-weight="800" fill="#1F4E70">${esc(eyebrow)}</text>`);
+        parts.push(`<text x="24" y="48" font-family="Figtree,sans-serif" font-size="13" fill="#536D80">${esc(sub)}</text>`);
+        parts.push(`<line x1="24" y1="62" x2="876" y2="62" stroke="#E2E8F0"/>`);
+        rows.forEach((r, i) => {
+          const y = 78 + i * 34;
+          const w = r.val === 0 ? 4 : Math.max(8, (r.val / maxV) * trackW);
+          parts.push(`<g class="${onRowClick ? 'a26-bar-hit' : ''}" data-ridx="${i}">`);
+          parts.push(`<text x="${leftX - 12}" y="${y + 16}" text-anchor="end" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#15202E">${esc(r.label)}</text>`);
+          parts.push(`<rect x="${leftX}" y="${y + 2}" width="${trackW}" height="18" rx="4" fill="#F1F5F9"/>`);
+          parts.push(`<rect class="bar-main" x="${leftX}" y="${y + 2}" width="${w.toFixed(1)}" height="18" rx="4" fill="${esc(r.color)}"/>`);
+          parts.push(`<text x="${leftX + trackW + 12}" y="${y + 16}" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="700" fill="#15202E">${esc(r.valText)}</text>`);
+          parts.push(`</g>`);
+        });
+        parts.push(`<text x="24" y="${h - 14}" font-family="Figtree,sans-serif" font-size="13" fill="#536D80">${esc(source)}</text>`);
+        svg.innerHTML = parts.join('');
+        if (onRowClick) {
+          svg.querySelectorAll('[data-ridx]').forEach(g => g.addEventListener('click', () => onRowClick(Number(g.dataset.ridx))));
+        }
+      }
+      if (mob) {
+        mob.innerHTML = `<div class="a26-mob-grp">${esc(eyebrow)}</div>` + rows.map((r, i) => `
+          <div class="a26-mob-row" ${onRowClick ? `data-mridx="${i}" style="cursor:pointer;"` : ''}>
+            <div class="a26-mob-head">
+              <span class="a26-mob-lbl">${esc(r.label)}</span>
+              <span class="a26-mob-val">${esc(r.valText)}</span>
+            </div>
+            <div class="a26-mob-track"><div class="a26-mob-fill" style="width:${Math.max(2, (r.val / maxV) * 100).toFixed(1)}%;background:${esc(r.color)};"></div></div>
+            ${r.note ? `<div class="a26-mob-note">${esc(r.note)}</div>` : ''}
+          </div>
+        `).join('');
+        if (onRowClick) {
+          mob.querySelectorAll('[data-mridx]').forEach(el => el.addEventListener('click', () => onRowClick(Number(el.dataset.mridx))));
+        }
+      }
+    };
+
+    // CHART 1: Spend & Hiring
+    let c1Mode = 'payroll';
+    const renderC1 = (mode) => {
+      c1Mode = mode;
+      if (mode === 'payroll') {
+        document.getElementById('c1-title').textContent = 'Tech ($118M) and finance ($33.3M) lead AI payroll as mid-size pay hits $181.5K';
+        document.getElementById('c1-sub').textContent = 'Estimated annual payroll across open US AI job postings by industry (Nov 2026 direct employers).';
+        const rows = D.spend_industries.map((s, i) => ({
+          label: s.name,
+          val: s.spendM,
+          valText: `$${s.spendM.toFixed(1)}M (${s.ads} ads · $${s.payK}K)`,
+          color: i === 0 ? '#1F4E70' : (i === 1 ? '#0891b2' : '#059669'),
+          note: `${s.ads} open roles at $${s.payK}K median base`
+        }));
+        drawBars('c1-svg', 'c1-mob', {
+          eyebrow: 'ANNUALIZED OPEN AI PAYROLL BY INDUSTRY (NOV 2026)',
+          sub: 'Open roles multiplied by industry median base pay (direct employers)',
+          source: 'Source: Zavient 2,046-ad snapshot (Nov 21–25, 2026)',
+          rows, maxV: 125, leftX: 252, trackW: 365
+        });
+      } else if (mode === 'indeed') {
+        document.getElementById('c1-title').textContent = 'US job postings naming AI nearly tripled from 2.74% (Jan 2025) to 7.60% (Oct 2026)';
+        document.getElementById('c1-sub').textContent = 'Share of all US job postings mentioning AI on Indeed from January 2021 to October 2026.';
+        const pts = D.indeed_us_milestones;
+        const svg = document.getElementById('c1-svg');
+        const mob = document.getElementById('c1-mob');
+        if (svg) {
+          const H = 340, lx = 68, rx = 830, ty = 78, by = 290;
+          svg.setAttribute('viewBox', `0 0 900 ${H}`);
+          svg.setAttribute('height', String(H));
+          const x = i => lx + (i / (pts.length - 1)) * (rx - lx);
+          const y = v => by - (v / 8.5) * (by - ty);
+          const parts = [`<rect x="0" y="0" width="900" height="${H}" fill="#ffffff" rx="8"/>`];
+          parts.push(`<text x="24" y="28" font-family="Figtree,sans-serif" font-size="14" font-weight="800" fill="#1F4E70">US JOB POSTINGS MENTIONING AI (2021–OCT 2026)</text>`);
+          parts.push(`<text x="24" y="48" font-family="Figtree,sans-serif" font-size="13" fill="#536D80">Indeed Hiring Lab AI Tracker share of total US postings</text>`);
+          [0, 2, 4, 6, 8].forEach(v => {
+            parts.push(`<line x1="${lx}" y1="${y(v)}" x2="${rx}" y2="${y(v)}" stroke="#E2E8F0" stroke-dasharray="3 3"/>`);
+            parts.push(`<text x="${lx - 10}" y="${y(v) + 4}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="13" fill="#536D80">${v}%</text>`);
+          });
+          const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+          parts.push(`<path d="${path} L${rx},${by} L${lx},${by} Z" fill="#1F4E70" opacity="0.1"/>`);
+          parts.push(`<path d="${path}" fill="none" stroke="#1F4E70" stroke-width="3.5" stroke-linecap="round"/>`);
+          pts.forEach((p, i) => {
+            parts.push(`<circle cx="${x(i)}" cy="${y(p[1])}" r="${i === pts.length - 1 ? 6 : 4}" fill="${i === pts.length - 1 ? '#74345B' : '#1F4E70'}"/>`);
+            parts.push(`<text x="${x(i)}" y="${by + 20}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#2C3A4B">${p[0].slice(2)}</text>`);
+          });
+          const last = pts[pts.length - 1];
+          parts.push(`<text x="${x(pts.length - 1) - 8}" y="${y(last[1]) - 14}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="13.5" font-weight="700" fill="#74345B">Oct 26: ${last[1].toFixed(2)}%</text>`);
+          parts.push(`<text x="24" y="${H - 12}" font-family="Figtree,sans-serif" font-size="13" fill="#536D80">Source: Indeed Hiring Lab AI Tracker (CC BY 4.0)</text>`);
+          svg.innerHTML = parts.join('');
+        }
+        if (mob) {
+          mob.innerHTML = `<div class="a26-mob-grp">US AI Job Share Milestones</div>` + pts.map(p => `
+            <div class="a26-mob-row">
+              <div class="a26-mob-head"><span class="a26-mob-lbl">${p[0]}</span><span class="a26-mob-val">${p[1].toFixed(2)}%</span></div>
+              <div class="a26-mob-track"><div class="a26-mob-fill" style="width:${(p[1] / 8.5 * 100).toFixed(1)}%;background:#1F4E70;"></div></div>
+            </div>
+          `).join('');
+        }
+      } else {
+        document.getElementById('c1-title').textContent = 'Annual 10-K AI mentions grew from 848 to 4,030, led by Pharma (315)';
+        document.getElementById('c1-sub').textContent = 'Public US annual filings mentioning artificial intelligence (2021–Nov 2026) and agentic AI growth (4 to 355).';
+        const rows = D.filing_trend.map(r => ({
+          label: `${r.year} Form 10-K Filings`,
+          val: r.ai,
+          valText: `${r.ai.toLocaleString()} AI (${r.agentic} agents)`,
+          color: r.year === 2026 ? '#74345B' : '#1F4E70',
+          note: `${r.genAI.toLocaleString()} named generative AI`
+        }));
+        drawBars('c1-svg', 'c1-mob', {
+          eyebrow: 'ANNUAL SEC FORM 10-K FILINGS NAMING AI (2021–2026)',
+          sub: 'Pharma (315) passed Software (203) in 2026; agent mentions jumped 89x since 2024',
+          source: 'Source: SEC EDGAR Form 10-K full-text search through Nov 30, 2026',
+          rows, maxV: 4200, leftX: 210, trackW: 410
+        });
+      }
+    };
+    document.querySelectorAll('[data-c1]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-c1]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-selected', 'true');
+      renderC1(b.dataset.c1);
+    }));
+    document.getElementById('c1-png-btn').addEventListener('click', () => dlPNG(
+      document.getElementById('c1-svg'),
+      document.getElementById('c1-title').textContent,
+      document.getElementById('c1-sub').textContent,
+      'Source: Zavient AI 2026 (zavient.com/ai-2026.html)',
+      `zavient-ai-2026-${c1Mode}.png`
+    ));
+    document.getElementById('c1-csv-btn').addEventListener('click', () => {
+      if (c1Mode === 'payroll') dlCSV([['Industry', 'Est_Payroll_M', 'Open_Ads', 'Median_Pay_K'], ...D.spend_industries.map(s => [s.name, s.spendM, s.ads, s.payK])], 'zavient-ai-2026-industry-payroll.csv');
+      else if (c1Mode === 'indeed') dlCSV([['Month', 'US_AI_Share_Pct'], ...D.indeed_us_milestones], 'zavient-ai-2026-indeed-share.csv');
+      else dlCSV([['Year', 'AI_10Ks', 'GenAI_10Ks', 'Agent_10Ks'], ...D.filing_trend.map(r => [r.year, r.ai, r.genAI, r.agentic])], 'zavient-ai-2026-10k-growth.csv');
+    });
+
+    // CHART 2: Closed vs Open & Custom vs Suites
+    let c2Mode = 'openness';
+    const renderC2 = (mode) => {
+      c2Mode = mode;
+      if (mode === 'openness') {
+        document.getElementById('c2-title').textContent = 'Closed frontier models lead hiring 8.5 to 1 over open-weight models';
+        document.getElementById('c2-sub').textContent = '30-day US AI job mentions comparing closed frontier models (blue) and open-weight models (green).';
+        const rows = D.closed_vs_open_30d.map(m => ({
+          label: `${m.name} (${m.group})`,
+          val: m.ads,
+          valText: `${m.ads.toLocaleString()} ads`,
+          color: m.color,
+          note: m.group
+        }));
+        drawBars('c2-svg', 'c2-mob', {
+          eyebrow: 'CLOSED FRONTIER VS. OPEN-WEIGHT MODELS (30-DAY US ADS)',
+          sub: 'Top 4 closed models total 7,207 mentions vs. 498 for top 4 open-weight models',
+          source: 'Source: Zavient 30-day US AI job mention snapshot (Nov 30, 2026)',
+          rows, maxV: 2750, leftX: 275, trackW: 410
+        });
+      } else {
+        document.getElementById('c2-title').textContent = 'Custom agent stacks beat packaged software suites 9.3 to 1 (417 vs. 45)';
+        document.getElementById('c2-sub').textContent = 'Employers favor custom building blocks (LangChain, MCP, LlamaIndex) over turnkey vendor agent suites.';
+        const rows = D.custom_vs_suites.tools_30d.map(t => ({
+          label: t.name,
+          val: t.ads,
+          valText: `${t.ads.toLocaleString()} ads (30d)`,
+          color: t.color,
+          note: t.type === 'custom' ? 'Custom agent stack (417 of 2,046 ads)' : 'Packaged suite (45 of 2,046 ads)'
+        }));
+        drawBars('c2-svg', 'c2-mob', {
+          eyebrow: 'CUSTOM AGENT FRAMEWORKS VS. PACKAGED SUITES (30-DAY ADS)',
+          sub: 'In the 2,046-ad sample, custom toolkits led 417 ads to 45 for packaged suites',
+          source: 'Source: Zavient 30-day job counts & 2,046-ad sample (Nov 2026)',
+          rows, maxV: 2250, leftX: 265, trackW: 400
+        });
+      }
+    };
+    document.querySelectorAll('[data-c2]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-c2]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-selected', 'true');
+      renderC2(b.dataset.c2);
+    }));
+    document.getElementById('c2-png-btn').addEventListener('click', () => dlPNG(
+      document.getElementById('c2-svg'),
+      document.getElementById('c2-title').textContent,
+      document.getElementById('c2-sub').textContent,
+      'Source: Zavient AI 2026 (zavient.com/ai-2026.html)',
+      `zavient-ai-2026-${c2Mode}.png`
+    ));
+    document.getElementById('c2-csv-btn').addEventListener('click', () => {
+      if (c2Mode === 'openness') dlCSV([['Model', 'Group', 'Ads_30d'], ...D.closed_vs_open_30d.map(m => [m.name, m.group, m.ads])], 'zavient-ai-2026-closed-vs-open.csv');
+      else dlCSV([['Tool', 'Type', 'Ads_30d'], ...D.custom_vs_suites.tools_30d.map(t => [t.name, t.type, t.ads])], 'zavient-ai-2026-custom-vs-suites.csv');
+    });
+
+    // CHART 3: Vendors, Coding Tools & Cloud
+    let c3Mode = 'vendors';
+    const renderC3 = (mode) => {
+      c3Mode = mode;
+      if (mode === 'vendors') {
+        document.getElementById('c3-title').textContent = 'Claude leads model ads (268) and pay ($188.4K), ahead of OpenAI (237 · $171.3K)';
+        document.getElementById('c3-sub').textContent = 'Share and median base pay across 2,046 US AI roles (excluding Anthropic and OpenAI own ads).';
+        const rows = D.vendor_models_2046.map(v => ({
+          label: `${v.name} (${v.type})`,
+          val: v.ads,
+          valText: `${v.ads} ads · $${v.medPayK.toFixed(1)}K med`,
+          color: v.color,
+          note: `${v.pct}% of 2,046 roles`
+        }));
+        drawBars('c3-svg', 'c3-mob', {
+          eyebrow: 'TOP MODEL VENDORS IN 2,046 US AI ROLES (WITH MEDIAN PAY)',
+          sub: 'Direct Claude roles pay $17.1K more median base than OpenAI roles',
+          source: 'Source: Zavient 2,046-ad sample excluding AI labs (Nov 2026)',
+          rows, maxV: 290, leftX: 255, trackW: 390
+        });
+      } else if (mode === 'coding') {
+        document.getElementById('c3-title').textContent = 'Claude Code (1,887 ads) leads Cursor (1,232) and GitHub Copilot (621)';
+        document.getElementById('c3-sub').textContent = '30-day US AI job postings requiring or naming each AI software coding assistant.';
+        const rows = D.coding_tools_30d.map(c => ({
+          label: c.name,
+          val: c.ads,
+          valText: `${c.ads.toLocaleString()} ads (30d)`,
+          color: c.color
+        }));
+        drawBars('c3-svg', 'c3-mob', {
+          eyebrow: 'AI CODING ASSISTANTS IN 30-DAY US JOB ADS',
+          sub: 'Companies now list coding agents directly inside engineering and PM job specs',
+          source: 'Source: Zavient 30-day US job mention counts (Nov 30, 2026)',
+          rows, maxV: 2000, leftX: 210, trackW: 430
+        });
+      } else {
+        document.getElementById('c3-title').textContent = 'AWS (29.3%), Azure (24.4%), and GCP (18.6%) anchor enterprise AI stacks';
+        document.getElementById('c3-sub').textContent = 'Share of 2,046 US AI postings naming each cloud provider, model framework, or data warehouse.';
+        const rows = D.cloud_stack_2046.map(c => ({
+          label: c.name,
+          val: c.pct,
+          valText: `${c.pct.toFixed(1)}% (${c.ads} ads)`,
+          color: c.color
+        }));
+        drawBars('c3-svg', 'c3-mob', {
+          eyebrow: 'CLOUD PROVIDERS & CORE STACK (2,046 US AI ADS)',
+          sub: 'Major cloud suites host the majority of custom production AI builds',
+          source: 'Source: Zavient 2,046-ad sample (Nov 21–25, 2026)',
+          rows, maxV: 33, leftX: 210, trackW: 430
+        });
+      }
+    };
+    document.querySelectorAll('[data-c3]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-c3]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-selected', 'true');
+      renderC3(b.dataset.c3);
+    }));
+    document.getElementById('c3-png-btn').addEventListener('click', () => dlPNG(
+      document.getElementById('c3-svg'),
+      document.getElementById('c3-title').textContent,
+      document.getElementById('c3-sub').textContent,
+      'Source: Zavient AI 2026 (zavient.com/ai-2026.html)',
+      `zavient-ai-2026-${c3Mode}.png`
+    ));
+    document.getElementById('c3-csv-btn').addEventListener('click', () => {
+      if (c3Mode === 'vendors') dlCSV([['Model', 'Type', 'Ads_2046', 'Pct', 'Median_Pay_K'], ...D.vendor_models_2046.map(v => [v.name, v.type, v.ads, v.pct, v.medPayK])], 'zavient-ai-2026-vendors.csv');
+      else if (c3Mode === 'coding') dlCSV([['Coding_Tool', 'Ads_30d'], ...D.coding_tools_30d.map(c => [c.name, c.ads])], 'zavient-ai-2026-coding-tools.csv');
+      else dlCSV([['Stack', 'Ads_2046', 'Pct'], ...D.cloud_stack_2046.map(c => [c.name, c.ads, c.pct])], 'zavient-ai-2026-cloud-stack.csv');
+    });
+
+    // CHART 4: Type of Work
+    let c4Mode = 'workloads';
+    const renderC4 = (mode) => {
+      c4Mode = mode;
+      const detail = document.getElementById('c4-detail');
+      if (mode === 'workloads') {
+        document.getElementById('c4-title').textContent = 'Data pipelines (39.2%) and multi-agent tools (13.8%) lead 2,046 US AI roles';
+        document.getElementById('c4-sub').textContent = 'Click any work row to see what teams build across core pipelines, workflows, risk, and forecasting.';
+        const rows = D.work_types_10.map(w => ({
+          label: w.name,
+          val: w.pct,
+          valText: `${w.pct.toFixed(1)}% (${w.ads} ads)`,
+          color: w.color,
+          note: w.note
+        }));
+        const showW = (idx) => {
+          const w = D.work_types_10[idx];
+          if (w && detail) detail.innerHTML = `<strong>${esc(w.name)} (${w.pct.toFixed(1)}% · ${w.ads} ads):</strong> ${esc(w.note)}`;
+        };
+        drawBars('c4-svg', 'c4-mob', {
+          eyebrow: 'TEN TYPES OF AI WORK BEING SHIPPED (2,046 US ROLES)',
+          sub: 'Core pipelines lead, while operational workflows dwarf customer support bots (1.3%)',
+          source: 'Source: Zavient ML classification of 2,046 US AI job ads (Nov 2026)',
+          rows, maxV: 44, leftX: 235, trackW: 415, onRowClick: showW
+        });
+        showW(0);
+      } else {
+        document.getElementById('c4-title').textContent = 'Classic ML leads 2,123 annual filings and targets internal payoff 2.5x more often';
+        document.getElementById('c4-sub').textContent = 'Comparison of 2026 Form 10-K filings (4,030 AI filings) and 400 manually audited job ads.';
+        const rows = D.ml_vs_genai_split.map(m => ({
+          label: m.label,
+          val: m.pct,
+          valText: m.value,
+          color: m.color,
+          note: m.note
+        }));
+        if (detail) detail.innerHTML = '<strong>Key difference:</strong> 44.9% of classic ML job ads build internal pricing, credit, or forecasting tools vs. 18.1% for GenAI (where 49.0% are vendors selling software).';
+        drawBars('c4-svg', 'c4-mob', {
+          eyebrow: 'CLASSIC MACHINE LEARNING VS. GENERATIVE AI (10-Ks & JOB AUDIT)',
+          sub: 'Proven prediction math still powers the majority of internal P&L deployments',
+          source: 'Source: SEC EDGAR 2026 Form 10-Ks & Zavient 400-ad audit',
+          rows, maxV: 60, leftX: 330, trackW: 325
+        });
+      }
+    };
+    document.querySelectorAll('[data-c4]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-c4]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-selected', 'true');
+      renderC4(b.dataset.c4);
+    }));
+    document.getElementById('c4-png-btn').addEventListener('click', () => dlPNG(
+      document.getElementById('c4-svg'),
+      document.getElementById('c4-title').textContent,
+      document.getElementById('c4-sub').textContent,
+      'Source: Zavient AI 2026 (zavient.com/ai-2026.html)',
+      `zavient-ai-2026-${c4Mode}.png`
+    ));
+    document.getElementById('c4-csv-btn').addEventListener('click', () => {
+      if (c4Mode === 'workloads') dlCSV([['Workload', 'Pct', 'Ads', 'Description'], ...D.work_types_10.map(w => [w.name, w.pct, w.ads, w.note])], 'zavient-ai-2026-work-types.csv');
+      else dlCSV([['Metric', 'Value', 'Pct', 'Note'], ...D.ml_vs_genai_split.map(m => [m.label, m.value, m.pct, m.note])], 'zavient-ai-2026-classic-ml-vs-genai.csv');
+    });
+
+    // CHART 5: Departments
+    let c5Mode = 'served';
+    const renderC5 = (mode) => {
+      c5Mode = mode;
+      if (mode === 'served') {
+        document.getElementById('c5-title').textContent = 'Business departments served: Platform (39.2%), Finance (10.3%), Ops (10.0%), Pharma (9.5%)';
+        document.getElementById('c5-sub').textContent = 'Which internal business team each of the 2,046 US AI job postings actually serves.';
+        const rows = D.departments_served.map(d => ({
+          label: d.name,
+          val: d.pct,
+          valText: `${d.pct.toFixed(1)}% (${d.ads} ads)`,
+          color: d.color
+        }));
+        drawBars('c5-svg', 'c5-mob', {
+          eyebrow: 'WHICH BUSINESS DEPARTMENT THE AI SERVES (2,046 ROLES)',
+          sub: 'Finance, supply chain operations, clinical R&D, and sales lead functional deployments',
+          source: 'Source: Zavient 2,046-ad dataset (Nov 2026)',
+          rows, maxV: 44, leftX: 245, trackW: 410
+        });
+      } else if (mode === 'hiring') {
+        document.getElementById('c5-title').textContent = 'Engineering (58.8%) and Data (25.8%) hold 84.6% of AI hiring budgets';
+        document.getElementById('c5-sub').textContent = 'Job function that owns the headcount requisition across all 2,046 deduped US AI roles.';
+        const rows = D.departments_hiring.map(d => ({
+          label: d.name,
+          val: d.pct,
+          valText: `${d.pct.toFixed(1)}% (${d.ads} ads)`,
+          color: d.color
+        }));
+        drawBars('c5-svg', 'c5-mob', {
+          eyebrow: 'WHICH TEAM HOLDS THE HIRING REQUISITION (2,046 ROLES)',
+          sub: 'Engineering and Data Science hire builders on behalf of operating business units',
+          source: 'Source: Zavient 2,046-ad dataset matched to raw job functions (Nov 2026)',
+          rows, maxV: 65, leftX: 260, trackW: 400
+        });
+      } else {
+        document.getElementById('c5-title').textContent = 'Half of AI job ads name Legal/Compliance (51%) or Operations (45.8%)';
+        document.getElementById('c5-sub').textContent = 'Share of 2,046 job descriptions naming cross-functional partner teams (categories can overlap).';
+        const rows = D.cross_functional_mentions.map(d => ({
+          label: d.name,
+          val: d.pct,
+          valText: `${d.pct.toFixed(1)}% (${d.ads} ads)`,
+          color: d.color
+        }));
+        drawBars('c5-svg', 'c5-mob', {
+          eyebrow: 'CROSS-FUNCTIONAL DEPARTMENTS NAMED IN JOB DESCRIPTIONS',
+          sub: 'AI engineers rarely work in isolation: half coordinate with legal, ops, clinical, or finance',
+          source: 'Source: Deterministic text scan across 2,046 raw US AI job descriptions',
+          rows, maxV: 85, leftX: 270, trackW: 390
+        });
+      }
+    };
+    document.querySelectorAll('[data-c5]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-c5]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+      b.classList.add('active'); b.setAttribute('aria-selected', 'true');
+      renderC5(b.dataset.c5);
+    }));
+    document.getElementById('c5-png-btn').addEventListener('click', () => dlPNG(
+      document.getElementById('c5-svg'),
+      document.getElementById('c5-title').textContent,
+      document.getElementById('c5-sub').textContent,
+      'Source: Zavient AI 2026 (zavient.com/ai-2026.html)',
+      `zavient-ai-2026-depts-${c5Mode}.png`
+    ));
+    document.getElementById('c5-csv-btn').addEventListener('click', () => {
+      const arr = c5Mode === 'served' ? D.departments_served : (c5Mode === 'hiring' ? D.departments_hiring : D.cross_functional_mentions);
+      dlCSV([['Department', 'Ads', 'Pct'], ...arr.map(d => [d.name, d.ads, d.pct])], `zavient-ai-2026-depts-${c5Mode}.csv`);
+    });
+
+    // Wins filter
+    const winBtns = document.querySelectorAll('#win-filters [data-win]');
+    const winCards = document.querySelectorAll('#wins-grid [data-wgroup]');
+    winBtns.forEach(btn => btn.addEventListener('click', () => {
+      const g = btn.dataset.win;
+      winBtns.forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      winCards.forEach(c => { c.hidden = g !== 'all' && c.dataset.wgroup !== g; });
+    }));
+
+    // Beat switcher
+    const beatBtns = document.querySelectorAll('#beat-buttons [data-beat]');
+    beatBtns.forEach(btn => btn.addEventListener('click', () => {
+      const beat = D.beats.find(b => b.id === btn.dataset.beat);
+      if (!beat) return;
+      beatBtns.forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('beat-headline').textContent = beat.headline;
+      document.getElementById('beat-bullets').innerHTML = beat.bullets.map(x => `<li>${esc(x)}</li>`).join('');
+    }));
+
+    // Quote copy buttons
+    document.querySelectorAll('.copy-q-btn').forEach(btn => btn.addEventListener('click', async () => {
+      const el = document.getElementById(`quote-txt-${btn.dataset.qidx}`);
+      if (!el) return;
+      const txt = `"${el.textContent.trim()}" — Russell Miller, CEO of Zavient (https://zavient.com/ai-2026.html)`;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy quote'; }, 1800);
+    }));
+
+    renderC1('payroll');
+    renderC2('openness');
+    renderC3('vendors');
+    renderC4('workloads');
+    renderC5('served');
+
+    // Auto-open Press & Citations drawer when visited with ?press=1 (or #press=1 after SEO redirect)
+    try {
+      const qPress = new URLSearchParams(window.location.search).get('press') === '1';
+      const hRaw = window.location.hash.replace(/^#/, '');
+      const hPress = new URLSearchParams(hRaw).get('press') === '1' || hRaw === 'press-kit';
+      if (qPress || hPress) {
+        const drawer = document.getElementById('press-kit');
+        const pill = document.getElementById('press-active-pill');
+        if (drawer) drawer.open = true;
+        if (pill) pill.hidden = false;
+      }
+    } catch {}
+  })();
+  </script>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Zavient AI 2026: Real Trends & Wins Behind the Spend',
+    description: '2026 corporate AI spending, closed vs. open models, vendor rankings, workloads, departments, and 12 verified wins across 4,030 annual filings, 2,046 US job ads, and 19 AI accuracy tests.',
+    url: 'https://zavient.com/ai-2026.html',
+    creator: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+    author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
+    dateModified: '2026-12-08',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+  })} />
+</Base>

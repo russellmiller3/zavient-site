@@ -148,9 +148,9 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `docs` | 379 |  |
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
-| `public` | 22 |  |
+| `public` | 23 |  |
 | `scripts` | 13 |  |
-| `src` | 149 |  |
+| `src` | 153 |  |
 | `tests` | 26 |  |
 | `worker` | 16 |  |
 
@@ -542,12 +542,12 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
-| `public/` |  |  | unknown | 22 | unknown | 22 | 2026-12-14 |
-| `src/` |  |  | unknown | 149 | unknown | 149 | 2026-12-14 |
+| `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-14 |
+| `public/` |  |  | unknown | 23 | unknown | 23 | 2026-12-14 |
+| `src/` |  |  | unknown | 153 | unknown | 153 | 2026-12-14 |
 | `tests/` |  |  | unknown | 26 | unknown | 26 | 2026-12-14 |
 | `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
-| `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-04 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
 | `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
@@ -566,12 +566,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 51 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 54 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 305 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 71 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 305 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 305 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 52 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 55 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 306 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 72 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 306 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 306 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -586,6 +586,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-14 | seo: upgrade 17 Zavient SERP titles and metas from Dec 14 GSC audit |
 | 2026-12-14 | feat(sales-engine): add visible Buyer FAQ, FAQPage/SoftwareApplication/BreadcrumbList schemas, a |
 | 2026-12-14 | feat(sales-engine): add blurred #4-#10 email unlock, D1 `twins_lookups` logging, and custom-search |
 | 2026-12-14 | feat(sales-engine): add live grounded 3-twin finder (POST /api/customer-twins) with rate limits |
@@ -605,7 +606,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Add PE and mid-market CFO AI reading list page |
 | 2026-12-04 | Winner-note optimizations: add 2026 blind-test FAQs & FinExtractBench PDF links across 4 consult |
 | 2026-12-04 | Ship Wave 1 /stack/ + CFO pages and clear all 32 legacy SaaS-catalog pages to zero exemptions |
-| 2026-12-04 | Update Zavient search-visibility to 36 volume-verified v3 + /stack/ queries with hydrated Google |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
@@ -626,3 +626,8 @@ before committing.
 
 - **What shipped:** Pulled fresh GSC data (`docs/search-visibility/gsc-audit.json`: avg position improved `43.55 -> 14.32`, `+29.23` spots post-Dec 4; `6,986` impressions, `14` clicks) and benchmarked 18 live Google SERPs (`docs/seo-serp-audit-2026-12-14/`). Upgraded `seoTitle` (`<=60` chars) and `description` (`120-160` chars, proof-number upfront) across `src/pages/sales-engine.astro` plus 16 `src/content/ai-work/*.json` pages (`on-prem-vs-isolated-cloud-vs-frontier-apis`, `private-credit-portfolio-monitoring`, `accounting-firms`, `private-equity`, `account-reconciliation-automation`, `ai-ediscovery-document-review`, `law-firms`, `ai-underwriting`, `ai-consulting-services`, `tvpi-vs-dpi`, `ai-production-scheduling`, `llm-fine-tuning`, `ai-roi-calculator`, `ai-use-case-finder`, `insurance`, `agentic-ai-private-equity`).
 - **Verification:** `npm run build` (`91` indexed pages + `240/240` tests pass), `npx wrangler deploy` (version `fd7b6e07-37ac-4b56-b113-a486cf6cf8ad`), live `workers.dev` curl verified updated `<title>` and `<meta name="description">`, and `node scripts/indexnow.mjs` submitted `110` URLs (`HTTP 200`).
+
+### 2026-12-14 — Sync Live `ai-2026` Pages & Dec 8 Edits to Fix GitHub Actions IndexNow Sitemap Parity
+
+- **Root cause:** GitHub Actions `IndexNow` (`.github/workflows/indexnow.yml`) runs `node scripts/indexnow.mjs --new dist --old ../dist-old --wait`, which polls `https://zavient.com/sitemap.xml` until it matches the CI-built `dist/sitemap.xml` byte-for-byte (`15` min timeout). Commit `ad13b2a` failed after `15m50s` because `8` live `/ai-2026*` pages (`src/pages/ai-2026.astro`, `src/pages/ai-2026/[slug].astro`, `src/data/year-in-ai-work-2026.json`, `src/data/ai-2026-industries.json`, `public/assets/ai-2026-chart.png`) plus Dec 8 live edits (`src/pages/ai-index.astro` with `updated="2026-12-08"`, `src/pages/press.astro`, `src/content/ai-work/ai-for-netsuite.json`, `src/content/ai-work/ai-for-salesforce.json`) were deployed via local `wrangler deploy` (`110` live sitemap URLs) without being committed to `master` (`102` CI sitemap URLs).
+- **Fix & rule:** Committed all live-deployed `ai-2026` pages, data/assets, and Dec 8 page updates to `master` so CI and live `https://zavient.com/sitemap.xml` match at `110` indexable pages. Always commit live-deployed pages before pushing to `master` or CI IndexNow will time out waiting for sitemap parity.
