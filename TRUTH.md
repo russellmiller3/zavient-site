@@ -566,12 +566,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 49 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 52 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 303 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 69 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 303 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 303 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 50 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 53 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 304 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 70 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 304 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 304 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -586,6 +586,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-14 | feat(sales-engine): add blurred #4-#10 email unlock, D1 `twins_lookups` logging, and custom-search |
 | 2026-12-14 | feat(sales-engine): add live grounded 3-twin finder (POST /api/customer-twins) with rate limits |
 | 2026-12-14 | feat(sales-engine): wire site-wide nav, footer, CTA, and contextual internal links to /sales-eng |
 | 2026-12-14 | feat(sales-engine): add B2B SaaS 4th interactive sample hit-list tab |
@@ -605,7 +606,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Ship Wave 1 /stack/ + CFO pages and clear all 32 legacy SaaS-catalog pages to zero exemptions |
 | 2026-12-04 | Update Zavient search-visibility to 36 volume-verified v3 + /stack/ queries with hydrated Google |
 | 2026-12-04 | FinExtractBench citation magnet: ship downloadable 2026 PDF report + Dataset/TechArticle JSON-LD |
-| 2026-12-04 | Refresh Zavient search-visibility Google Organic domains from breadcrumb parser fix |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

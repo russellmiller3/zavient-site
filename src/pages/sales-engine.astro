@@ -21,6 +21,95 @@ const sources = [
   },
 ];
 const fn = (n) => `#fn-${n}`;
+
+const buyerFaqs = [
+  {
+    q: 'What data do you need to start?',
+    a: 'Send 1 to 3 of your best customer website domains to test lookalikes. For the 1-week review, export one CSV of customers, products bought, and annual revenue. There is no software install, no API setup, and zero IT work.',
+  },
+  {
+    q: 'How long does it take to see usable call lists?',
+    a: 'The live 3-twin finder on this page returns 3 lookalikes in about 4 seconds. Your free 10-twin sample with verified contacts arrives within 24 hours. The 1-Week Customer Review takes 5 business days, and monthly lists arrive every Monday.',
+  },
+  {
+    q: 'How does pricing work, and how fast does it pay back?',
+    a: 'Start with a free 10-twin sample ($0), then a $5,000 1-Week Review credited toward Month 1. The ongoing Monthly Revenue Engine runs $10,000 per month with fresh weekly lists. One extra mid-market account typically pays back months of fees and compounds at exit.',
+  },
+  {
+    q: 'How is this different from buying another sales intelligence tool?',
+    a: 'Sales software gives reps another login, a raw contact database, and more admin work. Zavient runs the scoring, live signal monitoring, and contact verification for your team. Reps receive one short weekly list of ranked accounts with plain reasons to call today.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Zavient B2B & Private Equity Sales, Upsell & Buying-Signal Engine',
+    url: 'https://zavient.com/sales-engine.html',
+    provider: {
+      '@type': 'Organization',
+      name: 'Zavient',
+      url: 'https://zavient.com/',
+      founder: {
+        '@type': 'Person',
+        name: 'Russell Miller',
+        sameAs: ['https://www.linkedin.com/in/russellmiller'],
+      },
+    },
+    description: 'Turn existing billing records and live public web signals into ranked weekly upsell, lookalike, and buying-signal call lists for B2B and PE portfolio sales teams.',
+    areaServed: 'US',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: buyerFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Zavient Live Customer Twin Finder',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: 'https://zavient.com/sales-engine.html#live-twins',
+    description: 'Free web tool that takes 1 to 3 best B2B customer domains and returns 3 verified lookalike accounts from live public web data in seconds.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    provider: {
+      '@type': 'Organization',
+      name: 'Zavient',
+      url: 'https://zavient.com/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://zavient.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Sales, Upsell & Buying-Signal Engine',
+        item: 'https://zavient.com/sales-engine.html',
+      },
+    ],
+  },
+];
 ---
 <Base
   title="B2B & PE Sales, Upsell & Signal Engine | Zavient"
@@ -56,6 +145,7 @@ const fn = (n) => `#fn-${n}`;
           <li><a href="#offer-ladder">How to start (3-step ladder)</a></li>
           <li><a href="#exit-math">Why PE operators care</a></li>
           <li><a href="#operator-proof">Who builds and runs it</a></li>
+          <li><a href="#faq">Common buyer questions</a></li>
           <li><a href="#diagnostic">Request all 10 twins by email</a></li>
         </ol>
       </nav>
@@ -390,6 +480,17 @@ const fn = (n) => `#fn-${n}`;
         <li><strong>Rigorous testing:</strong> Published <a href="/benchmarks/finextractbench.html">FinExtractBench</a> with answers locked before any model ran<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
       </ul>
       <p>Read the full operating background on our <a href="/about.html#founder">About page</a>.</p>
+
+      <h2 id="faq">Common buyer questions</h2>
+      <p class="answer">Plain answers on data inputs, setup speed, pricing, and how this compares to buying another software seat.</p>
+      <div class="faq">
+        {buyerFaqs.map((item) => (
+          <details class="faq-item" open>
+            <summary><h3>{item.q}</h3></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
 
       <h2 id="sources">Sources</h2>
       <ol class="sources">
@@ -1370,22 +1471,5 @@ const fn = (n) => `#fn-${n}`;
     })();
   </script>
 
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Zavient B2B & Private Equity Sales, Upsell & Buying-Signal Engine',
-    url: 'https://zavient.com/sales-engine.html',
-    provider: {
-      '@type': 'Organization',
-      name: 'Zavient',
-      url: 'https://zavient.com/',
-      founder: {
-        '@type': 'Person',
-        name: 'Russell Miller',
-        sameAs: ['https://www.linkedin.com/in/russellmiller'],
-      },
-    },
-    description: 'Turn existing billing records and live public web signals into ranked weekly upsell, lookalike, and buying-signal call lists for B2B and PE portfolio sales teams.',
-    areaServed: 'US',
-  })} />
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </Base>

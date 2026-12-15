@@ -82,6 +82,19 @@ test('sales-engine.html is linked site-wide in nav, footer, ConsultingCta, FinEx
   assert.match(seHtml, /Verified lookalike \+ CRO email/, 'sales-engine.html missing #5 locked teaser');
   assert.match(seHtml, /data-unlock-form/, 'sales-engine.html missing 10-twin unlock form');
   assert.match(seHtml, /Unlock all 10 twins/, 'sales-engine.html missing 1-field unlock button');
+  assert.match(seHtml, /id="faq"/, 'sales-engine.html missing visible Buyer FAQ section');
+  const ldMatch = seHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'sales-engine.html missing JSON-LD script');
+  const schemas = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(schemas), 'sales-engine.html JSON-LD must be an array of schema objects');
+  assert.ok(schemas.some((s) => s['@type'] === 'Service'), 'sales-engine.html missing Service JSON-LD');
+  const faqSchema = schemas.find((s) => s['@type'] === 'FAQPage');
+  assert.ok(faqSchema && faqSchema.mainEntity?.length === 4, 'sales-engine.html missing 4-item FAQPage JSON-LD');
+  assert.ok(schemas.some((s) => s['@type'] === 'SoftwareApplication'), 'sales-engine.html missing SoftwareApplication JSON-LD');
+  assert.ok(schemas.some((s) => s['@type'] === 'BreadcrumbList' && s.itemListElement?.length === 2), 'sales-engine.html missing BreadcrumbList JSON-LD');
+  const forAgentsHtml = readFileSync(join(dist, 'for-agents.html'), 'utf8');
+  const forAgentsArticle = forAgentsHtml.slice(forAgentsHtml.indexOf('<article'), forAgentsHtml.indexOf('</article>'));
+  assert.match(forAgentsArticle, /href="\/sales-engine\.html"/, 'for-agents.html body must list /sales-engine.html');
 });
 
 test('POST /api/customer-twins validates inputs strictly and rejects bad domains with 400', async () => {
