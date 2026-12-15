@@ -145,7 +145,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `.github` | 3 |  |
 | `archive` | 45 |  |
 | `ask-ai-migrations` | 4 |  |
-| `docs` | 360 |  |
+| `docs` | 379 |  |
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
 | `public` | 22 |  |
@@ -547,7 +547,7 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | `tests/` |  |  | unknown | 26 | unknown | 26 | 2026-12-14 |
 | `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
-| `docs/` |  |  | unknown | 360 | unknown | 360 | 2026-12-04 |
+| `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-04 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
 | `scripts/` |  |  | unknown | 13 | unknown | 13 | 2026-12-04 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
@@ -566,12 +566,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 50 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 53 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 304 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 70 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 304 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 304 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 51 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 54 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 305 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 71 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 305 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 305 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -586,6 +586,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-14 | feat(sales-engine): add visible Buyer FAQ, FAQPage/SoftwareApplication/BreadcrumbList schemas, a |
 | 2026-12-14 | feat(sales-engine): add blurred #4-#10 email unlock, D1 `twins_lookups` logging, and custom-search |
 | 2026-12-14 | feat(sales-engine): add live grounded 3-twin finder (POST /api/customer-twins) with rate limits |
 | 2026-12-14 | feat(sales-engine): wire site-wide nav, footer, CTA, and contextual internal links to /sales-eng |
@@ -605,7 +606,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Winner-note optimizations: add 2026 blind-test FAQs & FinExtractBench PDF links across 4 consult |
 | 2026-12-04 | Ship Wave 1 /stack/ + CFO pages and clear all 32 legacy SaaS-catalog pages to zero exemptions |
 | 2026-12-04 | Update Zavient search-visibility to 36 volume-verified v3 + /stack/ queries with hydrated Google |
-| 2026-12-04 | FinExtractBench citation magnet: ship downloadable 2026 PDF report + Dataset/TechArticle JSON-LD |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
@@ -621,3 +621,8 @@ before committing.
 - **What shipped:** Added `<script defer src="https://go.zavient.com/t/page.js"></script>` across all Astro pages via `src/layouts/Base.astro` and across static `public/` HTML files (`/ai-readiness-assessment.html` and `/tools/embed/*.html`) via `worker/index.js` `HTMLRewriter` (`injectPageBeaconIfStaticHtml`).
 - **Why & SEO guardrail:** Lets Beacon (`https://go.zavient.com`) measure active reading seconds and per-viewer (`Viewer 1`, `Viewer 2`) breakdowns on any Zavient link emailed by Russell. Visit tickets travel in the `#_bt=<ticket>` hash fragment (never `?` query params, preserving SEO Rule 1 canonical URLs) and are stripped immediately via `history.replaceState`.
 - **Verification:** `npm run build` (`225/225` tests pass), `node --test tests/seo-architecture.test.mjs tests/tracking-alerts.test.mjs tests/zeon-send.test.mjs` (`35/35` pass), deployed live (`npx wrangler deploy`), and `curl` verified `1` script tag each on `/`, `/ai-2026.html`, `/benchmarks/finextractbench.html`, `/ai-readiness-assessment.html`, and `/tools/embed/ai-roi-calculator.html`.
+
+### 2026-12-14 — Dec 14 GSC & Live SERP Title/Meta CTR Upgrades on `zavient.com`
+
+- **What shipped:** Pulled fresh GSC data (`docs/search-visibility/gsc-audit.json`: avg position improved `43.55 -> 14.32`, `+29.23` spots post-Dec 4; `6,986` impressions, `14` clicks) and benchmarked 18 live Google SERPs (`docs/seo-serp-audit-2026-12-14/`). Upgraded `seoTitle` (`<=60` chars) and `description` (`120-160` chars, proof-number upfront) across `src/pages/sales-engine.astro` plus 16 `src/content/ai-work/*.json` pages (`on-prem-vs-isolated-cloud-vs-frontier-apis`, `private-credit-portfolio-monitoring`, `accounting-firms`, `private-equity`, `account-reconciliation-automation`, `ai-ediscovery-document-review`, `law-firms`, `ai-underwriting`, `ai-consulting-services`, `tvpi-vs-dpi`, `ai-production-scheduling`, `llm-fine-tuning`, `ai-roi-calculator`, `ai-use-case-finder`, `insurance`, `agentic-ai-private-equity`).
+- **Verification:** `npm run build` (`91` indexed pages + `240/240` tests pass), `npx wrangler deploy` (version `fd7b6e07-37ac-4b56-b113-a486cf6cf8ad`), live `workers.dev` curl verified updated `<title>` and `<meta name="description">`, and `node scripts/indexnow.mjs` submitted `110` URLs (`HTTP 200`).
