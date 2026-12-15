@@ -16,6 +16,7 @@ The public site for Zavient LLC. Pushing to `master` on GitHub publishes it thro
   soon as it builds, and `npm test` fails if any indexable page is missing.
 - On every push to `master`, `.github/workflows/indexnow.yml` sends IndexNow (Bing and others) the URLs that are new
   or changed, after the live site serves the new sitemap. Google reads the sitemap from `robots.txt` and Search Console.
+- **Automatic Search Radar site-change logging (2026-12-15):** Every website commit (`.git/hooks/post-commit`, installed via `search-radar`'s `npm run install:hooks`), every `npm run deploy` (`package.json`), and `~/.claude/scripts/web-page-indexer.py` automatically logs changed public URLs and commit hashes into `/Users/russellmiller/Desktop/code/search-radar/data/zavient/changelog.jsonl` via `engine/auto_log_change.py` (deduplicated by commit SHA; logs loudly to stderr + `~/.claude/state/search-radar-autolog-errors.log` on failure).
 - [SEO-ARCHITECTURE.md](SEO-ARCHITECTURE.md) lists the 11 rules that keep each page at one address (no `?` links,
   one canonical, clean sitemap, no orphans, previews noindex). Each rule has a check in
   `tests/seo-architecture.test.mjs`, so a build that breaks one fails and does not deploy.
