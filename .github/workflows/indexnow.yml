@@ -1,5 +1,5 @@
 # After each push to master (each publish), build this version and the one before it, and send IndexNow the URLs
-# whose pages are new or changed. It waits until Vercel serves the new sitemap first. See scripts/indexnow.mjs.
+# whose pages are new or changed. It waits until Cloudflare Workers serves the new sitemap first. See scripts/indexnow.mjs.
 name: IndexNow
 on:
   push:

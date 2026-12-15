@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "node scripts/check-page.mjs --indexed && astro build && node --test tests/*.mjs",
     "preview": "astro preview",
-    "deploy": "npm run build && npx wrangler deploy && python3 ~/.claude/scripts/web-page-indexer.py --domain zavient.com --sitemap https://zavient.com/sitemap.xml --limit 50",
+    "deploy": "node scripts/check-deploy-clean.mjs && npm run build && npx wrangler deploy && python3 ~/.claude/scripts/web-page-indexer.py --domain zavient.com --sitemap https://zavient.com/sitemap.xml --limit 50",
+    "deploy:preview": "node scripts/check-deploy-clean.mjs --preview && npm run build && npx wrangler preview",
     "test": "npm run build"
   },
   "dependencies": {

@@ -2,14 +2,19 @@
 
 # Tools
 
-Every tool in this repository (14), with the first line of its own description.
+Every tool in this repository (19), with the first line of its own description.
 To change a line, change the tool's opening docstring or comment, then run `node ~/.claude/scripts/tools-index.mjs .`.
 
-## `scripts/` (14)
+## `scripts/` (19)
 
 - [`apply-canonical-sources.mjs`](scripts/apply-canonical-sources.mjs) — Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note.
-- [`atlas.py`](scripts/atlas.py) — the Atlas card: what a new session must know before it does anything.
+- [`atlas_guide.py`](scripts/atlas_guide.py) — Catalog and repo-guide rendering for Atlas (split from atlas.py to stay under 5,000 tokens).
+- [`atlas_runs.py`](scripts/atlas_runs.py) — Automatic discovery of finished experiment summaries across any project repo.
+- [`atlas_tree.py`](scripts/atlas_tree.py) — Time-fading expandable memory tree and locked archive generator for Atlas.
+- [`atlas.py`](scripts/atlas.py) — Atlas card generator: turns docs/built-ledger.json + live project records into ATLAS.md.
+- [`build-ai-2026-industries.mjs`](scripts/build-ai-2026-industries.mjs) — Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages.
 - [`check-answers.mjs`](scripts/check-answers.mjs) — Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the
+- [`check-deploy-clean.mjs`](scripts/check-deploy-clean.mjs) — Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state.
 - [`check-edgar-hits.mjs`](scripts/check-edgar-hits.mjs) — Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026.
 - [`check-links.mjs`](scripts/check-links.mjs) — Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that
 - [`check-page.mjs`](scripts/check-page.mjs) — Publish gate for golden-template pages (26 Nov 2026). Run before a page gets index: true.

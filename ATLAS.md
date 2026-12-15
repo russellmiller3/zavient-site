@@ -16,6 +16,7 @@ Every number below is recounted at session start.
 ## Built since the last ledger review (listed automatically)
 
 - `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages.
+- `scripts/check-deploy-clean.mjs`: Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state.
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
 - changed: feat(sales-engine): add visible Buyer FAQ, FAQPage/SoftwareApplication/BreadcrumbList schemas, and for-agents listing
@@ -24,15 +25,14 @@ Every number below is recounted at session start.
 - changed: feat(sales-engine): wire site-wide nav, footer, CTA, and contextual internal links to /sales-engine.html
 - changed: feat(sales-engine): add B2B SaaS 4th interactive sample hit-list tab
 - changed: feat(sales-engine): add flagship B2B & PE Sales, Upsell & Buying-Signal Engine landing page
-- changed: fix(lead): deliver POST /api/lead via ASK_AI_EMAIL when LEAD_SHEET_URL is unset
-- and 10 more: run the card script with `--all`
+- and 11 more: run the card script with `--all`
 
 ## Missing: the only open work
 
 - Not yet recorded. List what is missing against the goals.
 
 
-Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 82 code files no capability names yet).
+Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 83 code files no capability names yet).
 
 Before proposing to build anything: search this card, then `TRUTH.md`.
 
