@@ -20,15 +20,17 @@ const CONTENT_DIR = join(ROOT, 'src/content/ai-work');
 const BASELINE_FILE = join(HERE, 'cog-load-baseline.json');
 
 const SHARED_ENGINE_PATH = join(homedir(), '.claude/hooks/lib/sentence-cog-load.mjs');
-if (!existsSync(SHARED_ENGINE_PATH)) {
-  throw new Error(`Shared sentence-cog-load engine not found at ${SHARED_ENGINE_PATH}`);
+const VENDOR_ENGINE_PATH = join(ROOT, 'src/lib/vendor/cog-load/sentence-cog-load.mjs');
+const ENGINE_PATH = existsSync(SHARED_ENGINE_PATH) ? SHARED_ENGINE_PATH : VENDOR_ENGINE_PATH;
+if (!existsSync(ENGINE_PATH)) {
+  throw new Error(`Shared sentence-cog-load engine not found at ${SHARED_ENGINE_PATH} or ${VENDOR_ENGINE_PATH}`);
 }
 const {
   scoreSentenceComplexity,
   splitSentences,
   countTokens,
   SENTENCE_LIMITS,
-} = await import(pathToFileURL(SHARED_ENGINE_PATH).href);
+} = await import(pathToFileURL(ENGINE_PATH).href);
 
 export const ZAVIENT_COG_LIMITS = Object.freeze({
   ...SENTENCE_LIMITS,

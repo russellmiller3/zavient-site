@@ -50,7 +50,7 @@ Each entry says what the capability does and points to its code, its tests and i
 - **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 - **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 
-### Code files no capability names (84)
+### Code files no capability names (85)
 
 Each one is either part of a capability above that does not list it yet, or a capability not yet written up.
 
@@ -96,6 +96,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 - `scripts/fix-acronyms-2026-11-28.mjs`: One-off content fix (28 Nov 2026) for the fund acronyms added to src/lib/acronyms.mjs: each page gets the term
 - `scripts/indexnow.mjs`: Tells IndexNow (Bing, Yandex, Seznam, Naver and others) which pages are new or changed after a deploy.
 - `scripts/new-page.mjs`: Start a new page from its golden template (26 Nov 2026).
+- `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo,
 - `scripts/sync-voice-checker.mjs`: Copies Russell's "sounds human" checker (the longform-article skill) into this repo, so the site build can run it
 - `scripts/templates-doc.mjs`: Writes docs/golden-templates.md from src/lib/page-types.mjs, so the readable spec never drifts from the code.
 - `src/integrations/footnotes.mjs`: Build step (28 Nov 2026): put every rendered footnote after its punctuation, on every built page, hand-written ones
@@ -151,8 +152,8 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
 | `public` | 23 |  |
-| `scripts` | 16 |  |
-| `src` | 153 |  |
+| `scripts` | 17 |  |
+| `src` | 155 |  |
 | `tests` | 28 |  |
 | `worker` | 16 |  |
 
@@ -202,6 +203,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `scripts/fix-acronyms-2026-11-28.mjs`: One-off content fix (28 Nov 2026) for the fund acronyms added to src/lib/acronyms.mjs: each page gets the term Capability: none named. Tests: none found by name or import.
 - `scripts/indexnow.mjs`: Tells IndexNow (Bing, Yandex, Seznam, Naver and others) which pages are new or changed after a deploy. Capability: none named. Tests: `tests/check-deploy-clean.test.mjs`.
 - `scripts/new-page.mjs`: Start a new page from its golden template (26 Nov 2026). Capability: none named. Tests: none found by name or import.
+- `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo, Capability: none named. Tests: `tests/cog-load-gate.test.mjs`.
 - `scripts/sync-voice-checker.mjs`: Copies Russell's "sounds human" checker (the longform-article skill) into this repo, so the site build can run it Capability: none named. Tests: `tests/content-quality.test.mjs`.
 - `scripts/templates-doc.mjs`: Writes docs/golden-templates.md from src/lib/page-types.mjs, so the readable spec never drifts from the code. Capability: none named. Tests: none found by name or import.
 - `src/integrations/footnotes.mjs`: Build step (28 Nov 2026): put every rendered footnote after its punctuation, on every built page, hand-written ones Capability: none named. Tests: `tests/check-gaps.test.mjs`.
@@ -546,11 +548,11 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
+| `scripts/` |  |  | unknown | 17 | unknown | 17 | 2026-12-18 |
+| `src/` |  |  | unknown | 155 | unknown | 155 | 2026-12-18 |
+| `tests/` |  |  | unknown | 28 | unknown | 28 | 2026-12-18 |
 | `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-14 |
 | `public/` |  |  | unknown | 23 | unknown | 23 | 2026-12-14 |
-| `scripts/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
-| `src/` |  |  | unknown | 153 | unknown | 153 | 2026-12-14 |
-| `tests/` |  |  | unknown | 28 | unknown | 28 | 2026-12-14 |
 | `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
@@ -570,12 +572,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 55 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 58 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 309 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 75 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 309 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 309 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 56 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 59 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 310 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 76 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 310 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 310 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -590,6 +592,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-18 | feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries |
 | 2026-12-15 | chore(deploy): auto-log Zavient site deploys into Search Radar changelog |
 | 2026-12-14 | chore(deploy): enforce fail-closed pre-deploy git clean guard and IndexNow sitemap diff diagnost |
 | 2026-12-14 | fix(ci): commit live AI 2026 pages and Dec 8 updates for IndexNow sitemap parity |
@@ -609,7 +612,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | seo: upgrade top 5 Page-1 zero-click titles and meta descriptions |
 | 2026-12-04 | Page-1 CTR polish: add verified proof numbers to homepage, compliance, and loan-review meta desc |
 | 2026-12-04 | Add /api/zeon-send endpoint for Switchboard replies from Zeon <zeon@alerts.zavient.com> |
-| 2026-12-04 | Add sendZarlentLeadAlert RPC on AskAiTranscriptEmail (agent@alerts.zarlent.com) |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

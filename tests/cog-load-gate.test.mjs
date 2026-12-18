@@ -1,6 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { checkZavientPageCogLoad } from '../scripts/check-cog-load.mjs';
+import { SOURCE_DIR, VENDOR_DIR, FILES } from '../scripts/sync-cog-load-checker.mjs';
+
+test('CI vendor copy stays byte-identical to local ~/.claude/hooks/lib when present', () => {
+  for (const name of FILES) {
+    const vendored = join(VENDOR_DIR, name);
+    assert.ok(existsSync(vendored), `missing vendored CI fallback: ${vendored}`);
+    const local = join(SOURCE_DIR, name);
+    if (existsSync(local)) {
+      assert.equal(readFileSync(vendored, 'utf8'), readFileSync(local, 'utf8'), `run node scripts/sync-cog-load-checker.mjs to sync ${name}`);
+    }
+  }
+});
 
 test('RED: dense multi-clause verdict and summary fail Zavient cog-load gate', () => {
   const dense = {
