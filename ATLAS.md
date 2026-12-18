@@ -16,16 +16,16 @@ Every number below is recounted at session start.
 ## Built since the last ledger review (listed automatically)
 
 - `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages.
+- `scripts/check-above-fold-gate.mjs`: Shared Above-the-Fold Search-Intent, ICP/JTBD/HOW, Readability, and SERP-Benchmark Gate for Zavient.
 - `scripts/check-cog-load.mjs`: Shared low-cognitive-load copy review gate for Zavient pages.
 - `scripts/check-deploy-clean.mjs`: Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state.
 - `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo,
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: feat(customer-cube): soften Revenue Bridge & ARR Waterfall into sample-first guides and clear Readability Gate
 - changed: feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold
 - changed: chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds
-- changed: feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries
-- changed: chore(deploy): enforce fail-closed pre-deploy git clean guard and IndexNow sitemap diff diagnostics
-- and 17 more: run the card script with `--all`
+- and 19 more: run the card script with `--all`
 
 ## Missing: the only open work
 
@@ -33,7 +33,7 @@ Every number below is recounted at session start.
 
 Current task (from HANDOFF.md): see the top of HANDOFF.md
 
-Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 85 code files no capability names yet).
+Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 86 code files no capability names yet).
 
 Before proposing to build anything: search this card, then `TRUTH.md`.
 

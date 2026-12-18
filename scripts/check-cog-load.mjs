@@ -8,8 +8,8 @@
 //   node scripts/check-cog-load.mjs --top-report       (prints pages with top verdict/summary cog-load issues)
 //   node scripts/check-cog-load.mjs --strict <slug>    (enforces 0 violations on specific slug)
 //   node scripts/check-cog-load.mjs --write-baseline   (writes scripts/cog-load-baseline.json from current pages)
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { homedir } from 'node:os';
 import { HTML_PAGES } from './check-readability.mjs';
@@ -147,11 +147,25 @@ function runCli() {
   }
 
   const distDir = join(ROOT, 'dist');
+  const walkAllHtml = (dir) => {
+    const out = [];
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) out.push(...walkAllHtml(full));
+      else if (name.endsWith('.html')) out.push(full);
+    }
+    return out.sort();
+  };
   if (!slugsArg.length && existsSync(distDir)) {
-    for (const rel of HTML_PAGES) {
-      const full = join(distDir, rel);
-      if (!existsSync(full)) continue;
-      const issues = checkZavientHtmlCogLoad(readFileSync(full, 'utf8'));
+    const coveredByJson = new Set(slugs);
+    for (const full of walkAllHtml(distDir)) {
+      const rel = relative(distDir, full).replace(/\\/g, '/');
+      if (rel === '404.html' || rel.startsWith('tools/embed/') || rel.startsWith('demos/')) continue;
+      const html = readFileSync(full, 'utf8');
+      if (/<meta name="robots" content="[^"]*noindex/i.test(html)) continue;
+      const baseSlug = rel.split('/').pop()?.replace(/\.html$/, '') || '';
+      if (coveredByJson.has(baseSlug) && !HTML_PAGES.includes(rel)) continue;
+      const issues = checkZavientHtmlCogLoad(html);
       results.push({ key: `html/${rel}`, top: 0, body: issues.length, topIssues: [], bodyIssues: issues, totalIssues: issues.length });
     }
   }

@@ -50,7 +50,7 @@ Each entry says what the capability does and points to its code, its tests and i
 - **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 - **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 
-### Code files no capability names (85)
+### Code files no capability names (86)
 
 Each one is either part of a capability above that does not list it yet, or a capability not yet written up.
 
@@ -84,6 +84,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 - `docs/ai-work-site/site-mock/build.py`: Builds the Zavient site mock book: injects the shared style and the offer block into each sample page,
 - `scripts/apply-canonical-sources.mjs`: Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note.
 - `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages.
+- `scripts/check-above-fold-gate.mjs`: Shared Above-the-Fold Search-Intent, ICP/JTBD/HOW, Readability, and SERP-Benchmark Gate for Zavient.
 - `scripts/check-answers.mjs`: Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the
 - `scripts/check-cog-load.mjs`: Shared low-cognitive-load copy review gate for Zavient pages.
 - `scripts/check-deploy-clean.mjs`: Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state.
@@ -152,9 +153,9 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
 | `public` | 24 |  |
-| `scripts` | 17 |  |
-| `src` | 158 |  |
-| `tests` | 29 |  |
+| `scripts` | 20 |  |
+| `src` | 159 |  |
+| `tests` | 30 |  |
 | `worker` | 16 |  |
 
 ### Every code file, its capability and its tests
@@ -163,7 +164,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 
 - `archive/site-2026-11-26/api/auth.js`: api-docs-read: GitHub OAuth web-app flow, audited in one pass. Capability: none named. Tests: none found by name or import.
 - `archive/site-2026-11-26/api/callback.js`: api-docs-read: GitHub OAuth web-app flow (steps 3-4), audited in one pass. Capability: none named. Tests: none found by name or import.
-- `archive/site-2026-11-26/public/scripts.js`: (function initIcons() { Capability: none named. Tests: `tests/check-deploy-clean.test.mjs`, `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs` and 6 more.
+- `archive/site-2026-11-26/public/scripts.js`: (function initIcons() { Capability: none named. Tests: `tests/above-fold-gate.test.mjs`, `tests/check-deploy-clean.test.mjs`, `tests/check-gaps-2.test.mjs` and 7 more.
 - `astro.config.mjs`: import { defineConfig } from 'astro/config'; Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/job-data/analyze_sample.py`: Exact-match analysis of one pull of ads (default: the 25 Nov 2026 sample): drops reposts (same company + same title), Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/job-data/count_ads.py`: Free counts from jobspipe's count endpoint (treg jobspipe.jobs.search.count), used to price a full job-ad database Capability: none named. Tests: none found by name or import.
@@ -191,6 +192,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `docs/ai-work-site/site-mock/build.py`: Builds the Zavient site mock book: injects the shared style and the offer block into each sample page, Capability: none named. Tests: none found by name or import.
 - `scripts/apply-canonical-sources.mjs`: Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note. Capability: none named. Tests: none found by name or import.
 - `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages. Capability: none named. Tests: none found by name or import.
+- `scripts/check-above-fold-gate.mjs`: Shared Above-the-Fold Search-Intent, ICP/JTBD/HOW, Readability, and SERP-Benchmark Gate for Zavient. Capability: none named. Tests: `tests/above-fold-gate.test.mjs`.
 - `scripts/check-answers.mjs`: Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the Capability: none named. Tests: none found by name or import.
 - `scripts/check-cog-load.mjs`: Shared low-cognitive-load copy review gate for Zavient pages. Capability: none named. Tests: `tests/cog-load-gate.test.mjs`.
 - `scripts/check-deploy-clean.mjs`: Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state. Capability: none named. Tests: none found by name or import.
@@ -550,9 +552,9 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
 | `public/` |  |  | unknown | 24 | unknown | 24 | 2026-12-18 |
-| `scripts/` |  |  | unknown | 17 | unknown | 17 | 2026-12-18 |
-| `src/` |  |  | unknown | 158 | unknown | 158 | 2026-12-18 |
-| `tests/` |  |  | unknown | 29 | unknown | 29 | 2026-12-18 |
+| `scripts/` |  |  | unknown | 20 | unknown | 20 | 2026-12-18 |
+| `src/` |  |  | unknown | 159 | unknown | 159 | 2026-12-18 |
+| `tests/` |  |  | unknown | 30 | unknown | 30 | 2026-12-18 |
 | `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-14 |
 | `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
@@ -573,12 +575,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 58 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 61 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 312 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 78 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 312 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 312 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 59 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 62 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 313 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 79 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 313 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 313 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -593,6 +595,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-18 | feat(customer-cube): soften Revenue Bridge & ARR Waterfall into sample-first guides and clear Re |
 | 2026-12-18 | feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold |
 | 2026-12-18 | chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds |
 | 2026-12-18 | feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries |
@@ -612,7 +615,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-09 | feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages |
 | 2026-12-05 | feat: wire page-indexer into npm run deploy and document in TRUTH.md |
 | 2026-12-04 | Newsjack Dec 2 Salesforce agent pricing and registration update |
-| 2026-12-04 | seo: upgrade top 5 Page-1 zero-click titles and meta descriptions |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-page.mjs --indexed && astro build && node scripts/check-cog-load.mjs && node --test tests/*.mjs",
+    "build": "node scripts/check-page.mjs --indexed && astro build && node scripts/check-cog-load.mjs && node scripts/check-above-fold-gate.mjs && node --test tests/*.mjs",
     "preview": "astro preview",
     "deploy": "node scripts/check-deploy-clean.mjs && npm run build && npx wrangler deploy && python3 ~/.claude/scripts/web-page-indexer.py --domain zavient.com --sitemap https://zavient.com/sitemap.xml --limit 50 && python3 /Users/russellmiller/Desktop/code/search-radar/engine/auto_log_change.py commit --site zavient --repo . --commit HEAD --source deploy",
     "deploy:preview": "node scripts/check-deploy-clean.mjs --preview && npm run build && npx wrangler preview",
