@@ -22,10 +22,10 @@ Every number below is recounted at session start.
 - `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo,
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: feat(gates): add Above-the-Fold SERP Gate and full-site Readability Gate across all built pages
 - changed: feat(customer-cube): soften Revenue Bridge & ARR Waterfall into sample-first guides and clear Readability Gate
 - changed: feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold
-- changed: chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds
-- and 19 more: run the card script with `--all`
+- and 20 more: run the card script with `--all`
 
 ## Missing: the only open work
 

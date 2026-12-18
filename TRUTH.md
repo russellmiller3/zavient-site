@@ -575,12 +575,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 59 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 62 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 313 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 79 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 313 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 313 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 60 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 63 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 314 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 80 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 314 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 314 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -595,6 +595,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-18 | feat(gates): add Above-the-Fold SERP Gate and full-site Readability Gate across all built pages |
 | 2026-12-18 | feat(customer-cube): soften Revenue Bridge & ARR Waterfall into sample-first guides and clear Re |
 | 2026-12-18 | feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold |
 | 2026-12-18 | chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds |
@@ -614,7 +615,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-10 | Add fast site search with autocomplete suggestions and D1 query logging |
 | 2026-12-09 | feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages |
 | 2026-12-05 | feat: wire page-indexer into npm run deploy and document in TRUTH.md |
-| 2026-12-04 | Newsjack Dec 2 Salesforce agent pricing and registration update |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
