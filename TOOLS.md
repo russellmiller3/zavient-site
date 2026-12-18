@@ -2,10 +2,10 @@
 
 # Tools
 
-Every tool in this repository (22), with the first line of its own description.
+Every tool in this repository (23), with the first line of its own description.
 To change a line, change the tool's opening docstring or comment, then run `node ~/.claude/scripts/tools-index.mjs .`.
 
-## `scripts/` (22)
+## `scripts/` (23)
 
 - [`apply-canonical-sources.mjs`](scripts/apply-canonical-sources.mjs) — Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note.
 - [`atlas_guide.py`](scripts/atlas_guide.py) — Catalog and repo-guide rendering for Atlas (split from atlas.py to stay under 5,000 tokens).
@@ -19,6 +19,7 @@ To change a line, change the tool's opening docstring or comment, then run `node
 - [`check-deploy-clean.mjs`](scripts/check-deploy-clean.mjs) — Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state.
 - [`check-edgar-hits.mjs`](scripts/check-edgar-hits.mjs) — Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026.
 - [`check-links.mjs`](scripts/check-links.mjs) — Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that
+- [`check-mobile-ux.mjs`](scripts/check-mobile-ux.mjs) — Mobile UX Gate for zavient.com — enforces NN/G + web.dev + Apple HIG mobile standards
 - [`check-page.mjs`](scripts/check-page.mjs) — Publish gate for golden-template pages (26 Nov 2026). Run before a page gets index: true.
 - [`check-readability.mjs`](scripts/check-readability.mjs) — ADHD-friendly writing check for indexed AI-work pages (26 Nov 2026).
 - [`check-research.mjs`](scripts/check-research.mjs) — Research-file check (26 Nov 2026). The build thread found research notes with findings but no link, so the writer

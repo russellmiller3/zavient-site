@@ -305,7 +305,7 @@ export function analyzeTextCognitiveLoad(input, opts = {}) {
  * Remove collapsed <details>...</details> blocks (unless explicitly marked open)
  * so deep reference details tucked behind accordions don't penalize visible scan load.
  */
-function stripCollapsedDetails(html) {
+export function stripCollapsedDetails(html) {
   return String(html || '').replace(/<details\b(?![^>]*\bopen\b)[\s\S]*?<\/details>/gi, ' ');
 }
 
@@ -426,67 +426,4 @@ export function checkHtmlBriefCogLoad(html, opts = {}) {
   };
 }
 
-/**
- * General copy cognitive-load check for ANY human-readable copy file
- * (web pages, .astro pages, proposals, 1-pagers, memos, articles, posts, Artifacts).
- *
- * Calibrated for general business/web copy (slightly roomier than live call briefs/slides,
- * while still catching multi-clause bloat, stacked parentheticals/dashes, and corporate jargon):
- *   - maxSentenceWords: 22 (hard cap)
- *   - multiClauseWordThreshold: 18 (flags > 18w with stacked clauses)
- *   - maxAvgWords: 17, maxP90Words: 22 (when >= 4 sentences)
- *   - zero heavy corporate/academic word bloat (utilize/facilitate/leverage/methodology/etc.)
- */
-export function checkGeneralCopyCogLoad(content, { isHtml = false, filePath = '' } = {}) {
-  const limits = {
-    maxSentenceWords: 24,
-    multiClauseWordThreshold: 20,
-    maxAvgWords: 18,
-    maxP90Words: 24,
-    minSentencesForStats: 4,
-  };
-
-  let sentences = [];
-  if (isHtml) {
-    // Strip Astro frontmatter (`--- ... ---`), scripts, styles, SVGs, collapsed <details>
-    const stripped = stripCollapsedDetails(
-      String(content || '').replace(/^---[\s\S]*?---\s*/m, ''),
-    )
-      .replace(/<!--[\s\S]*?-->/g, ' ')
-      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
-      .replace(/<pre\b[\s\S]*?<\/pre>/gi, ' ')
-      .replace(/<code\b[\s\S]*?<\/code>/gi, ' ');
-
-    const blockRe = /<(p|li|td)\b[^>]*>([\s\S]*?)<\/\1>/gi;
-    let m;
-    while ((m = blockRe.exec(stripped)) !== null) {
-      const tag = m[1].toLowerCase();
-      const txt = stripHtmlToText(m[2]);
-      if (!txt) continue;
-      if (tag === 'td' && (/^=|^["'“‘]/.test(txt) || countTokens(txt).length < 4)) continue;
-      sentences.push(...splitSentences(txt));
-    }
-  } else {
-    const cleaned = String(content || '')
-      .replace(/^---[\s\S]*?---\s*/m, '')
-      .replace(/```[\s\S]*?(?:```|$)/g, '\n')
-      .replace(/^[ \t]*>.*$/gm, '\n')
-      .replace(/^[ \t]*\|.*$/gm, '\n')
-      .replace(/^[ \t]*#{1,6}\s+.*$/gm, '\n')
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-      .replace(/https?:\/\/\S+/g, '')
-      .replace(/`[^`]*`/g, (m) => m.slice(1, -1));
-    for (const line of cleaned.split(/\r?\n/)) {
-      const trimmed = line.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '').trim();
-      if (trimmed) sentences.push(...splitSentences(trimmed));
-    }
-  }
-
-  const stats = analyzeTextCognitiveLoad(sentences, limits);
-  return {
-    ...stats,
-    filePath,
-  };
-}
+export { checkReadabilityAdhd, checkGeneralCopyCogLoad } from './readability-adhd.mjs';

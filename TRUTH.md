@@ -50,7 +50,7 @@ Each entry says what the capability does and points to its code, its tests and i
 - **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 - **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 
-### Code files no capability names (86)
+### Code files no capability names (87)
 
 Each one is either part of a capability above that does not list it yet, or a capability not yet written up.
 
@@ -90,6 +90,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 - `scripts/check-deploy-clean.mjs`: Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state.
 - `scripts/check-edgar-hits.mjs`: Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026.
 - `scripts/check-links.mjs`: Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that
+- `scripts/check-mobile-ux.mjs`: Mobile UX Gate for zavient.com — enforces NN/G + web.dev + Apple HIG mobile standards
 - `scripts/check-page.mjs`: Publish gate for golden-template pages (26 Nov 2026). Run before a page gets index: true.
 - `scripts/check-readability.mjs`: ADHD-friendly writing check for indexed AI-work pages (26 Nov 2026).
 - `scripts/check-research.mjs`: Research-file check (26 Nov 2026). The build thread found research notes with findings but no link, so the writer
@@ -152,9 +153,9 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `docs` | 379 |  |
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
-| `public` | 24 |  |
-| `scripts` | 20 |  |
-| `src` | 159 |  |
+| `public` | 25 |  |
+| `scripts` | 21 |  |
+| `src` | 160 |  |
 | `tests` | 30 |  |
 | `worker` | 16 |  |
 
@@ -198,6 +199,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `scripts/check-deploy-clean.mjs`: Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state. Capability: none named. Tests: none found by name or import.
 - `scripts/check-edgar-hits.mjs`: Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026. Capability: none named. Tests: none found by name or import.
 - `scripts/check-links.mjs`: Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that Capability: none named. Tests: none found by name or import.
+- `scripts/check-mobile-ux.mjs`: Mobile UX Gate for zavient.com — enforces NN/G + web.dev + Apple HIG mobile standards Capability: none named. Tests: none found by name or import.
 - `scripts/check-page.mjs`: Publish gate for golden-template pages (26 Nov 2026). Run before a page gets index: true. Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs`, `tests/padding.test.mjs` and 2 more.
 - `scripts/check-readability.mjs`: ADHD-friendly writing check for indexed AI-work pages (26 Nov 2026). Capability: none named. Tests: `tests/check-gaps-2.test.mjs`, `tests/sales-engine.test.mjs`, `tests/structural-checks.test.mjs`.
 - `scripts/check-research.mjs`: Research-file check (26 Nov 2026). The build thread found research notes with findings but no link, so the writer Capability: none named. Tests: `tests/structural-checks.test.mjs`.
@@ -551,9 +553,9 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
-| `public/` |  |  | unknown | 24 | unknown | 24 | 2026-12-18 |
-| `scripts/` |  |  | unknown | 20 | unknown | 20 | 2026-12-18 |
-| `src/` |  |  | unknown | 159 | unknown | 159 | 2026-12-18 |
+| `public/` |  |  | unknown | 25 | unknown | 25 | 2026-12-18 |
+| `scripts/` |  |  | unknown | 21 | unknown | 21 | 2026-12-18 |
+| `src/` |  |  | unknown | 160 | unknown | 160 | 2026-12-18 |
 | `tests/` |  |  | unknown | 30 | unknown | 30 | 2026-12-18 |
 | `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-14 |
 | `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
@@ -575,12 +577,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 60 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 63 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 314 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 80 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 314 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 314 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 61 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 64 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 315 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 81 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 315 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 315 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -595,6 +597,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-18 | docs(tools): regenerate TOOLS.md index for Readability and Above-the-Fold gates |
 | 2026-12-18 | feat(gates): add Above-the-Fold SERP Gate and full-site Readability Gate across all built pages |
 | 2026-12-18 | feat(customer-cube): soften Revenue Bridge & ARR Waterfall into sample-first guides and clear Re |
 | 2026-12-18 | feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold |
@@ -614,7 +617,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-10 | Ship 4 demand pages, 5 SEO/Ask-AI upgrades, /for-agents.html, and live /api/search |
 | 2026-12-10 | Add fast site search with autocomplete suggestions and D1 query logging |
 | 2026-12-09 | feat(beacon): load go.zavient.com/t/page.js across Astro and static HTML pages |
-| 2026-12-05 | feat: wire page-indexer into npm run deploy and document in TRUTH.md |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

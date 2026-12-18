@@ -8,6 +8,13 @@ The public site for Zavient LLC. Pushing to `master` on GitHub publishes it thro
   `node scripts/check-links.mjs` after adding sources.
 - The brand line "Moneyball for revenue systems" is frozen. Do not change it.
 
+## Mobile Navigation & 390px Mobile UX Gate (2026-12-18)
+
+- **What changed & why:** Replaced the two-row wrapping mobile header with a single-row sticky mobile bar (`61px` height at `390x844`) and an accessible hamburger drawer (`data-mobile-nav-toggle`, `44x44px` tap target) so the hero `<h1>` stays visible above the fold on phones.
+- **Files:** `src/layouts/Base.astro`, `public/ai-work/mobile-nav.css` (kept separate from legacy `public/ai-work/ai-work.css` to respect the 5,000-token file cap), `public/assets/ask-ai-widget.css`, `scripts/check-mobile-ux.mjs`, and `src/lib/vendor/cog-load/mobile-ux-gate.mjs`.
+- **Command & build gate:** Wired into `npm run build` (`package.json`) via `node scripts/check-mobile-ux.mjs`. Sync vendor checker copies with `node scripts/sync-cog-load-checker.mjs` whenever `~/.claude/hooks/lib/` updates.
+- **Verified proof:** `107` pages static OK, `0px` horizontal overflow across `/`, `/customer-cube.html`, `/revenue-bridge.html`, and `/ai-work.html` at `390x844` (`hdr=61px`, `drawer=OK`), and `260/260` tests passing.
+
 ## Sitemap and IndexNow (automatic)
 
 - `dist/sitemap.xml` is built on every build by `src/integrations/sitemap.mjs` from the pages that shipped. Indexable

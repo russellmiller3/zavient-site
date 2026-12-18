@@ -42,6 +42,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href={fonts} rel="stylesheet" />
   <link rel="stylesheet" href={css} />
+  <link rel="stylesheet" href="/ai-work/mobile-nav.css?v=1" />
   <link rel="stylesheet" href="/assets/ask-ai-widget.css?v=4" />
   <link rel="stylesheet" href="/assets/site-search.css?v=1" />
   <style is:global>
@@ -67,7 +68,8 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
 <body class={theme === 'blue' ? 'theme-blue' : undefined}>
   <nav>
     <a href="/" class="logo">Zavient<em>.</em></a>
-    <div class="nav-links">
+    <div class="nav-links" id="mobile-nav-drawer" data-mobile-nav-drawer>
+      <a href="/customer-cube.html" aria-current={currentPath === '/customer-cube.html' ? 'page' : undefined}>Customer Cube</a>
       <a href="/ai-work.html#workflows">Tasks</a>
       <a href="/ai-work.html#roles">By role</a>
       <a href="/ai-work.html#industries">Industries</a>
@@ -77,12 +79,17 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
       <a href="/sales-engine.html" aria-current={currentPath === '/sales-engine.html' ? 'page' : undefined}>Sales Engine</a>
       <a href="/ai-2026.html" aria-current={currentPath === '/ai-2026.html' ? 'page' : undefined}>AI 2026</a>
       <a href="/ai-index.html" aria-current={currentPath === '/ai-index.html' ? 'page' : undefined}>AI Index</a>
+    </div>
+    <div class="nav-actions">
       <button type="button" class="nav-search-btn" data-site-search-open aria-label="Search Zavient">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <span class="nav-search-label">Search</span>
         <span class="nav-search-kbd" aria-hidden="true">/</span>
       </button>
       <a href="#diagnostic" class="nav-cta">Free diagnostic</a>
+      <button type="button" class="nav-toggle" data-mobile-nav-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -194,20 +201,35 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
     })();
   </script>
   <script is:inline>
-    // Phones (720px and narrower): the two-row top menu slides away while you scroll down and comes back as soon
-    // as you scroll up, so it never sits on the text you're reading (NN/g sticky headers; Chrome's sticky-UI
-    // guidance; fix of 26 Nov 2026). It stays put near the top of the page, while it has keyboard focus, and
-    // for people who ask for reduced motion.
+    // Mobile hamburger drawer + scroll-aware compact header (NN/g mobile nav & sticky-header best practices).
     (() => {
       const nav = document.querySelector('body > nav');
-      const phone = matchMedia('(max-width: 720px)');
+      const toggle = document.querySelector('[data-mobile-nav-toggle]');
+      const drawer = document.querySelector('[data-mobile-nav-drawer]');
+      if (toggle && drawer) {
+        const setOpen = (open) => {
+          toggle.setAttribute('aria-expanded', String(open));
+          drawer.classList.toggle('is-open', open);
+          if (nav) nav.classList.toggle('nav-menu-open', open);
+        };
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('click', (e) => {
+          if (toggle.getAttribute('aria-expanded') === 'true' && !drawer.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      }
+      const phone = matchMedia('(max-width: 1120px)');
       const still = matchMedia('(prefers-reduced-motion: reduce)');
       if (!nav) return;
       let last = scrollY, turn = scrollY, down = false, ticking = false;
       const update = () => {
         ticking = false;
         const y = Math.max(0, scrollY);
-        if (!phone.matches || still.matches || y <= nav.offsetHeight + 8) { nav.classList.remove('nav-away'); last = turn = y; return; }
+        if (!phone.matches || still.matches || nav.classList.contains('nav-menu-open') || y <= nav.offsetHeight + 8) { nav.classList.remove('nav-away'); last = turn = y; return; }
         const goingDown = y > last;
         if (goingDown !== down) { down = goingDown; turn = last; }
         if (down && y - turn > 8) nav.classList.add('nav-away');

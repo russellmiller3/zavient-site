@@ -1,0 +1,52 @@
+/* Mobile single-row header & accessible hamburger drawer (loaded after ai-work.css). */
+.nav-links { display: flex; gap: 16px; align-items: center; }
+.nav-links a { font-size: 13.5px; white-space: nowrap; }
+.nav-actions { display: flex; gap: 10px; align-items: center; flex: none; }
+nav:not(.on-page) a.nav-cta {
+  background: var(--plum); color: #fff; padding: 8px 14px; border-radius: 6px;
+  font-family: var(--sans); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;
+}
+nav:not(.on-page) a.nav-cta:hover { background: var(--plum-dark); color: #fff; }
+.nav-toggle {
+  display: none; appearance: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  width: 44px; height: 44px; border-radius: 8px; cursor: pointer; align-items: center; justify-content: center; padding: 0; flex: none;
+}
+.nav-toggle:hover, .nav-toggle[aria-expanded="true"] { border-color: var(--blue); color: var(--blue); background: var(--blue-wash); }
+
+@media (max-width: 1120px) {
+  nav:not(.on-page) {
+    position: sticky; top: 0; z-index: 80;
+    padding: 8px 14px; min-height: 60px; flex-wrap: nowrap; row-gap: 0; gap: 8px;
+    transition: transform .25s ease;
+  }
+  nav:not(.on-page)::after { content: none; display: none; }
+  nav:not(.on-page).nav-away:not(:focus-within) { transform: translateY(-100%); }
+  nav:not(.on-page).nav-menu-open { transform: none; }
+  .nav-toggle { display: inline-flex; }
+  nav:not(.on-page) a.nav-cta {
+    order: 0; margin-left: 0; padding: 9px 12px; font-size: 14px; min-height: 40px;
+    display: inline-flex; align-items: center;
+  }
+  nav:not(.on-page) .nav-links {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 85;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    box-shadow: 0 14px 32px -12px rgba(15, 23, 42, .18);
+    padding: 6px 14px 12px;
+  }
+  nav:not(.on-page) .nav-links.is-open { display: flex; }
+  nav:not(.on-page) .nav-links a,
+  nav:not(.on-page) .nav-links a:not(.nav-cta) {
+    order: 0; margin-right: 0;
+    display: flex; align-items: center; min-height: 44px; padding: 8px 6px;
+    border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink);
+  }
+  nav:not(.on-page) .nav-links a:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 18px; }
+  .article-body h2 { scroll-margin-top: 76px; }
+  .article-hero { padding: 20px 0 24px; }
+}
