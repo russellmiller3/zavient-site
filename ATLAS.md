@@ -21,11 +21,11 @@ Every number below is recounted at session start.
 - `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo,
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold
 - changed: chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds
 - changed: feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries
 - changed: chore(deploy): enforce fail-closed pre-deploy git clean guard and IndexNow sitemap diff diagnostics
-- changed: feat(sales-engine): add visible Buyer FAQ, FAQPage/SoftwareApplication/BreadcrumbList schemas, and for-agents listing
-- and 16 more: run the card script with `--all`
+- and 17 more: run the card script with `--all`
 
 ## Missing: the only open work
 

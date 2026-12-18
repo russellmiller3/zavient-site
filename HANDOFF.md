@@ -3,8 +3,8 @@
 ## What Changed & Why
 - Rewrote all three Customer Cube pages to lead **above the `800px` fold** with explicit **ICP** (fractional CFO & advisory firms), **JTBD / Offer Goal** (white-label 5-day 9-tab Excel Customer Cubes), and **HOW** (deterministic Python runs every calculation so zero AI model errors touch the books):
   - `src/pages/customer-cube.astro` -> `dist/customer-cube.html` (56-char title, 3-bullet Who/What/How hero, 3-stat strip, 2-button CTA row above the fold, 3 interactive role tabs, ApexCare Cloud worked sample, 4-step deterministic Python pipeline, 4 collapsible FAQ drawers).
-  - `src/pages/revenue-bridge.astro` -> `dist/revenue-bridge.html` (59-char title, matching ICP/JTBD/HOW hero + 2-button CTA above the fold).
-  - `src/pages/arr-waterfall.astro` -> `dist/arr-waterfall.html` (52-char title, matching ICP/JTBD/HOW hero + 2-button CTA above the fold).
+  - `src/pages/revenue-bridge.astro` -> `dist/revenue-bridge.html` (50-char sample-first guide title, Who/What/How hero leading with the free 9-tab Excel sample + optional 5-day Zavient build above the fold).
+  - `src/pages/arr-waterfall.astro` -> `dist/arr-waterfall.html` (49-char sample-first guide title, Who/What/How hero leading with the free 9-tab Excel sample + optional 5-day Zavient build above the fold).
 - Added sanitized downloadable workbook `public/samples/Zavient-Sample-Customer-Cube-Databook.xlsx` (`466,617` bytes, 0 confidential client/partner strings).
 - Linked `/customer-cube.html` from `src/pages/benchmarks/finextractbench.astro` so no sitemap page is orphaned, and updated `scripts/check-readability.mjs`.
 - Added automated regression guard `tests/customer-cube-pages.test.mjs` enforcing zero leaks, non-truncated source labels (`<= 28` chars), and above-the-fold ICP + JTBD + deterministic Python HOW copy on all three pages.

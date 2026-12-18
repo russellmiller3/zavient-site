@@ -549,11 +549,11 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
+| `public/` |  |  | unknown | 24 | unknown | 24 | 2026-12-18 |
 | `scripts/` |  |  | unknown | 17 | unknown | 17 | 2026-12-18 |
 | `src/` |  |  | unknown | 158 | unknown | 158 | 2026-12-18 |
 | `tests/` |  |  | unknown | 29 | unknown | 29 | 2026-12-18 |
 | `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-14 |
-| `public/` |  |  | unknown | 24 | unknown | 24 | 2026-12-14 |
 | `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
@@ -573,12 +573,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 57 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 60 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 311 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 77 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 311 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 311 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 58 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 61 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 312 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 78 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 312 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 312 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -593,6 +593,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-18 | feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold |
 | 2026-12-18 | chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds |
 | 2026-12-18 | feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries |
 | 2026-12-15 | chore(deploy): auto-log Zavient site deploys into Search Radar changelog |
@@ -612,7 +613,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-05 | feat: wire page-indexer into npm run deploy and document in TRUTH.md |
 | 2026-12-04 | Newsjack Dec 2 Salesforce agent pricing and registration update |
 | 2026-12-04 | seo: upgrade top 5 Page-1 zero-click titles and meta descriptions |
-| 2026-12-04 | Page-1 CTR polish: add verified proof numbers to homepage, compliance, and loan-review meta desc |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
