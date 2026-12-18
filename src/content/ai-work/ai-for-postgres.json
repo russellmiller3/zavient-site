@@ -55,7 +55,7 @@
     "buy-or-build": "Use standard BI dashboards for fixed weekly KPI (key performance indicator) tracking, and build a governed semantic SQL layer when teams ask ad-hoc cross-table questions.[^5][^8]",
     "something-else": "Pick another route when recurring BI dashboards already cover executive reporting, or when underlying Postgres tables lack clean primary keys.[^8][^9]"
   },
-  "summary": "Safe AI on Postgres lets finance, ops, and product teams query live metrics in plain English without locking production or leaking tenant rows.[^2][^3] Because Postgres already powers core apps in 3.7% of AI job ads, safety comes from read replicas, Row-Level Security, and timeouts—not prompt instructions.[^2][^3][^7]",
+  "summary": "Safe Postgres AI lets teams query metrics in plain English without locking production.[^2][^3] Postgres appears in 3.7% of AI job ads.[^7] Safety comes from read replicas, Row-Level Security and timeouts, not prompts.[^2][^3]",
   "humanRole": [
     "Chief technology officer (CTO) or database admin: isolates AI workloads on a dedicated read replica with default_transaction_read_only enabled and strict statement_timeout caps.[^2][^4]",
     "Data or finance owner: signs off the SQL definitions inside semantic views (such as recognized revenue or active churn) before exposing them to AI.[^5][^10]",

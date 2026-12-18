@@ -50,7 +50,7 @@ Each entry says what the capability does and points to its code, its tests and i
 - **Human rules H1 to H8 (Russell's rule #1): every page names its searcher's question and answers it on the first screen, passes Russell's sounds-human checker, has 500+ words, a <=60-char title and 120-160 character description, clear links and alt text, a named author and date, and fits a 390 px phone; 214 tests pass, 20 break a rule on purpose (4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 - **SERP-backed CTR titles and proof-led meta descriptions across all 90 indexable pages (seoTitle <=60 chars, verified stats upfront, 26 live Google SERP benchmarks saved in docs/seo-serp-audit-2026-12-04/, 4 Dec 2026)**. Evidence: `SEO-ARCHITECTURE.md`.
 
-### Code files no capability names (83)
+### Code files no capability names (84)
 
 Each one is either part of a capability above that does not list it yet, or a capability not yet written up.
 
@@ -85,6 +85,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 - `scripts/apply-canonical-sources.mjs`: Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note.
 - `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages.
 - `scripts/check-answers.mjs`: Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the
+- `scripts/check-cog-load.mjs`: Shared low-cognitive-load copy review gate for Zavient pages.
 - `scripts/check-deploy-clean.mjs`: Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state.
 - `scripts/check-edgar-hits.mjs`: Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026.
 - `scripts/check-links.mjs`: Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that
@@ -150,9 +151,9 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
 | `public` | 23 |  |
-| `scripts` | 14 |  |
+| `scripts` | 16 |  |
 | `src` | 153 |  |
-| `tests` | 27 |  |
+| `tests` | 28 |  |
 | `worker` | 16 |  |
 
 ### Every code file, its capability and its tests
@@ -161,7 +162,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 
 - `archive/site-2026-11-26/api/auth.js`: api-docs-read: GitHub OAuth web-app flow, audited in one pass. Capability: none named. Tests: none found by name or import.
 - `archive/site-2026-11-26/api/callback.js`: api-docs-read: GitHub OAuth web-app flow (steps 3-4), audited in one pass. Capability: none named. Tests: none found by name or import.
-- `archive/site-2026-11-26/public/scripts.js`: (function initIcons() { Capability: none named. Tests: `tests/check-deploy-clean.test.mjs`, `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs` and 5 more.
+- `archive/site-2026-11-26/public/scripts.js`: (function initIcons() { Capability: none named. Tests: `tests/check-deploy-clean.test.mjs`, `tests/check-gaps-2.test.mjs`, `tests/check-gaps.test.mjs` and 6 more.
 - `astro.config.mjs`: import { defineConfig } from 'astro/config'; Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/job-data/analyze_sample.py`: Exact-match analysis of one pull of ads (default: the 25 Nov 2026 sample): drops reposts (same company + same title), Capability: none named. Tests: none found by name or import.
 - `docs/ai-work-site/job-data/count_ads.py`: Free counts from jobspipe's count endpoint (treg jobspipe.jobs.search.count), used to price a full job-ad database Capability: none named. Tests: none found by name or import.
@@ -190,6 +191,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `scripts/apply-canonical-sources.mjs`: Sets every page's copy of a canonical source (src/lib/canonical-sources.mjs) to its one URL, name and note. Capability: none named. Tests: none found by name or import.
 - `scripts/build-ai-2026-industries.mjs`: Generates src/data/ai-2026-industries.json for all 7 executive /ai-2026/<slug>.html industry pages. Capability: none named. Tests: none found by name or import.
 - `scripts/check-answers.mjs`: Answer-first check on page JSON, no build needed (Russell, 26 Nov 2026: every question heading is answered in the Capability: none named. Tests: none found by name or import.
+- `scripts/check-cog-load.mjs`: Shared low-cognitive-load copy review gate for Zavient pages. Capability: none named. Tests: `tests/cog-load-gate.test.mjs`.
 - `scripts/check-deploy-clean.mjs`: Fail-closed pre-deploy guard ensuring production deploys only ship committed, pushed git state. Capability: none named. Tests: none found by name or import.
 - `scripts/check-edgar-hits.mjs`: Check an EDGAR own-data hit list against its page's method (src/lib/edgar-hits.mjs). Round 5, 26 Nov 2026. Capability: none named. Tests: none found by name or import.
 - `scripts/check-links.mjs`: Opens every source and resource URL cited in src/content (AI-work pages and data stories) and reports any that Capability: none named. Tests: none found by name or import.
@@ -546,9 +548,9 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 |---|---|---|---|---|---|---|---|
 | `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-14 |
 | `public/` |  |  | unknown | 23 | unknown | 23 | 2026-12-14 |
-| `scripts/` |  |  | unknown | 14 | unknown | 14 | 2026-12-14 |
+| `scripts/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `src/` |  |  | unknown | 153 | unknown | 153 | 2026-12-14 |
-| `tests/` |  |  | unknown | 27 | unknown | 27 | 2026-12-14 |
+| `tests/` |  |  | unknown | 28 | unknown | 28 | 2026-12-14 |
 | `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
@@ -568,12 +570,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 54 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 57 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 308 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 74 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 308 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 308 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 55 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 58 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 309 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 75 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 309 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 309 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -588,6 +590,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-15 | chore(deploy): auto-log Zavient site deploys into Search Radar changelog |
 | 2026-12-14 | chore(deploy): enforce fail-closed pre-deploy git clean guard and IndexNow sitemap diff diagnost |
 | 2026-12-14 | fix(ci): commit live AI 2026 pages and Dec 8 updates for IndexNow sitemap parity |
 | 2026-12-14 | seo: upgrade 17 Zavient SERP titles and metas from Dec 14 GSC audit |
@@ -607,7 +610,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Page-1 CTR polish: add verified proof numbers to homepage, compliance, and loan-review meta desc |
 | 2026-12-04 | Add /api/zeon-send endpoint for Switchboard replies from Zeon <zeon@alerts.zavient.com> |
 | 2026-12-04 | Add sendZarlentLeadAlert RPC on AskAiTranscriptEmail (agent@alerts.zarlent.com) |
-| 2026-12-04 | Add PE and mid-market CFO AI reading list page |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
