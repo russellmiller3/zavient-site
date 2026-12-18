@@ -21,16 +21,17 @@ Every number below is recounted at session start.
 - `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo,
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds
 - changed: feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries
 - changed: chore(deploy): enforce fail-closed pre-deploy git clean guard and IndexNow sitemap diff diagnostics
 - changed: feat(sales-engine): add visible Buyer FAQ, FAQPage/SoftwareApplication/BreadcrumbList schemas, and for-agents listing
-- changed: feat(sales-engine): add blurred #4-#10 email unlock, D1 twins_lookups logging, and custom-search inbox alerts
-- and 15 more: run the card script with `--all`
+- and 16 more: run the card script with `--all`
 
 ## Missing: the only open work
 
 - Not yet recorded. List what is missing against the goals.
 
+Current task (from HANDOFF.md): see the top of HANDOFF.md
 
 Everything else, always current: every capability with what it does, its code, tests and evidence, the folders, every code file with its tests, and the branches: `TRUTH.md`, section `What Zavient can do, and where everything lives` (0 from the capability list, 3 ledger rows, 85 code files no capability names yet).
 

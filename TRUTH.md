@@ -144,17 +144,17 @@ Each one is either part of a capability above that does not list it yet, or a ca
 
 | Folder | Tracked files | What it holds |
 |---|---|---|
-| `(top level)` | 13 |  |
+| `(top level)` | 14 |  |
 | `.github` | 3 |  |
 | `archive` | 45 |  |
 | `ask-ai-migrations` | 4 |  |
 | `docs` | 379 |  |
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
-| `public` | 23 |  |
+| `public` | 24 |  |
 | `scripts` | 17 |  |
-| `src` | 155 |  |
-| `tests` | 28 |  |
+| `src` | 158 |  |
+| `tests` | 29 |  |
 | `worker` | 16 |  |
 
 ### Every code file, its capability and its tests
@@ -531,6 +531,7 @@ question, the one named here wins.
 | file | what it owns |
 |---|---|
 | `TRUTH.md` | THIS FILE. Read first: what this project is, what it can do, and where everything else lives. |
+| `HANDOFF.md` | The live work queue ONLY - what to do next. Not history. |
 | `README.md` | The public front door: what it is, install, use. |
 | `CLAUDE.md` | Project rules that override defaults for agents working here. |
 | `TOOLS.md` | Every tool, with the first line of its own description (generated). Search it before building one. |
@@ -549,10 +550,10 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
 | `scripts/` |  |  | unknown | 17 | unknown | 17 | 2026-12-18 |
-| `src/` |  |  | unknown | 155 | unknown | 155 | 2026-12-18 |
-| `tests/` |  |  | unknown | 28 | unknown | 28 | 2026-12-18 |
+| `src/` |  |  | unknown | 158 | unknown | 158 | 2026-12-18 |
+| `tests/` |  |  | unknown | 29 | unknown | 29 | 2026-12-18 |
 | `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-14 |
-| `public/` |  |  | unknown | 23 | unknown | 23 | 2026-12-14 |
+| `public/` |  |  | unknown | 24 | unknown | 24 | 2026-12-14 |
 | `worker/` |  |  | unknown | 16 | unknown | 16 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
@@ -572,12 +573,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 56 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 59 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 310 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 76 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 310 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 310 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 57 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 60 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 311 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 77 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 311 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 311 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -592,6 +593,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-18 | chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds |
 | 2026-12-18 | feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries |
 | 2026-12-15 | chore(deploy): auto-log Zavient site deploys into Search Radar changelog |
 | 2026-12-14 | chore(deploy): enforce fail-closed pre-deploy git clean guard and IndexNow sitemap diff diagnost |
@@ -611,7 +613,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-04 | Newsjack Dec 2 Salesforce agent pricing and registration update |
 | 2026-12-04 | seo: upgrade top 5 Page-1 zero-click titles and meta descriptions |
 | 2026-12-04 | Page-1 CTR polish: add verified proof numbers to homepage, compliance, and loan-review meta desc |
-| 2026-12-04 | Add /api/zeon-send endpoint for Switchboard replies from Zeon <zeon@alerts.zavient.com> |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

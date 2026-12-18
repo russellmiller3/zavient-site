@@ -1,0 +1,140 @@
+---
+// api-docs-read: static guide page — links to sample Excel workbook, internal pages, and cited research.
+// Revenue Bridge guide built on the 9-tab ApexCare Cloud synthetic sample workbook.
+import Base from '../layouts/Base.astro';
+import ConsultingCta from '../components/ConsultingCta.astro';
+
+const sources = [
+  { n: 1, name: 'Kadenwood Survey 2026', url: 'https://zavient.com/revenue-bridge.html#sources', what: 'June 2026 survey reporting that 21.3% of failed lower-middle-market deals broke down on numbers gaps.' },
+  { n: 2, name: 'FinExtractBench 2026', url: '/benchmarks/finextractbench.html', what: 'Blind-scored test of 19 AI tools across 30 fund reports and 781 pages. Gemini 4 Hydrogen scored zero wrong numbers across 90 reads.' },
+  { n: 3, name: 'ApexCare Sample 2026', url: '/samples/Zavient-Sample-Customer-Cube-Databook.xlsx', what: 'Synthetic 9-tab Excel workbook bridging $12.77M starting to $14.05M ending recurring revenue. Every monthly total shows a $0.00 gap.' },
+];
+const fn = (n) => `#fn-${n}`;
+const updated = '18 December 2026';
+---
+<Base
+  title="Zero-Gap Revenue Bridges for Fractional CFO Firms | Zavient"
+  description="For fractional CFO firms prepping client exits: zero-gap revenue bridges built in 5 days with deterministic Python so AI model errors never touch your books."
+  canonical="https://zavient.com/revenue-bridge.html"
+  updated="2026-12-18"
+  searchTask="How can fractional CFO firms build zero-gap revenue bridges in five days with zero AI math errors?"
+>
+  <header class="article-hero"><div class="wrap">
+    <div class="label">For fractional CFO and advisory firms &middot; Customer Cube schedule</div>
+    <h1>Zero-gap revenue bridges in 5 days using <span class="hl">deterministic Python, zero AI math errors</span></h1>
+    <span class="bluf-label">Who it is for &middot; what you get &middot; how it works</span>
+    <div class="bluf">
+      <ul>
+        <li><strong>Who it is for:</strong> Fractional CFO firms and exit advisors defending client growth numbers to private equity buyers.</li>
+        <li><strong>What Zavient delivers:</strong> A white-label 9-tab Excel Customer Cube with an audit-ready revenue bridge in five days.</li>
+        <li><strong>How we prevent model errors:</strong> Deterministic Python calculates every line from billing exports, keeping all 36 months tied at $0.00.<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup></li>
+      </ul>
+    </div>
+    <p class="bench-downloads" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="#diagnostic" style="display:inline-block;padding:9px 16px;border-radius:6px;background:#74345B;color:#FFFFFF;font-weight:600;text-decoration:none;">Book 15-min partner walkthrough</a>
+      <a href="/samples/Zavient-Sample-Customer-Cube-Databook.xlsx" download style="display:inline-block;padding:8px 14px;border-radius:6px;border:1.5px solid #1F4E70;color:#1F4E70;font-weight:600;text-decoration:none;background:#FFFFFF;">Download 9-tab Excel sample</a>
+    </p>
+    <nav class="on-page" aria-label="On this page"><div class="label" style="margin-top:18px;">On this page</div><ol>
+      <li><a href="#formula">The five-part revenue bridge formula</a></li>
+      <li><a href="#worked">Worked example: $12.77M to $14.05M</a></li>
+      <li><a href="#ratios">Retention and gross margin math</a></li>
+      <li><a href="#segments">Why segment bridges beat company totals</a></li>
+      <li><a href="#traps">Three bridge traps that stall deals</a></li>
+      <li><a href="#tieout">Tying invoices and contracts with zero errors</a></li>
+      <li><a href="#related">Related diligence guides</a></li>
+    </ol></nav>
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <h2 id="formula">The five-part revenue bridge formula</h2>
+    <p>A revenue bridge turns two snapshots into a clear business story. It shows whether growth came from new logos or existing customer upgrades.</p>
+    <p>Start with prior-period annual recurring revenue. Add new accounts and expansion, then subtract contraction and lost accounts.</p>
+    <ul>
+      <li><strong>New accounts.</strong> Revenue from brand-new buyers who had zero billing in the prior period.</li>
+      <li><strong>Expansion.</strong> Added seats, higher tiers, or price increases on existing active accounts.</li>
+      <li><strong>Contraction.</strong> Downgrades or seat reductions on accounts that stay active.</li>
+      <li><strong>Lost accounts.</strong> Full recurring revenue lost when an account cancels completely.</li>
+    </ul>
+    <p>The ending total must match your <a href="/customer-cube.html">monthly customer cube</a> and accounting books to the penny.</p>
+
+    <h2 id="worked">Worked example: ApexCare Cloud from $12.77M to $14.05M</h2>
+    <p>Our synthetic ApexCare Cloud model tracks 64 accounts across 36 months.<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup> In December 2026, 55 accounts remain active.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr><th>Bridge Component</th><th>Amount</th><th>Share of Starting Base</th></tr></thead>
+      <tbody>
+        <tr><td>Starting annual recurring revenue</td><td class="num">$12.77M</td><td class="num">100.0%</td></tr>
+        <tr><td>New accounts added</td><td class="num">+$0.99M</td><td class="num">+7.8%</td></tr>
+        <tr><td>Expansion from existing accounts</td><td class="num">+$0.85M</td><td class="num">+6.7%</td></tr>
+        <tr><td>Contraction from downgrades</td><td class="num">-$7K</td><td class="num">-0.1%</td></tr>
+        <tr><td>Lost accounts</td><td class="num">-$0.55M</td><td class="num">-4.3%</td></tr>
+        <tr><td>Ending annual recurring revenue</td><td class="num">$14.05M</td><td class="num">110.0%</td></tr>
+        <tr><td>Monthly gap versus accounting books</td><td class="num">$0.00</td><td class="num">0.0%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">Figures are rounded to two decimals for display. Full exact formulas sit inside the 9-tab sample Excel workbook.</p>
+    <p><a href="/samples/Zavient-Sample-Customer-Cube-Databook.xlsx" download>Download the 9-tab sample Excel workbook</a> to trace every bridge cell back to monthly invoice rows.</p>
+
+    <h2 id="ratios">Retention and gross margin ratios built from the bridge</h2>
+    <p>Three core diligence ratios come straight out of the five bridge lines. Never calculate retention from separate billing software reports that ignore credit memos.</p>
+    <ul>
+      <li><strong>Net dollar retention at 102.2%.</strong> Existing accounts grew 2.2% net after expansion, contraction, and lost accounts.</li>
+      <li><strong>Gross dollar retention at 95.6%.</strong> The business kept 95.6% of starting dollars before counting upsells.</li>
+      <li><strong>Gross margin at 77.8%.</strong> Software delivery stays strong once setup costs are tracked separately.</li>
+    </ul>
+
+    <h2 id="segments">Why segment bridges beat company totals</h2>
+    <p>A single company bridge hides fragile pockets of revenue. Splitting the ApexCare Cloud bridge into three customer segments reveals two distinct businesses.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr><th>Segment</th><th>Ending Revenue</th><th>Net Dollar Retention</th><th>Bridge Takeaway</th></tr></thead>
+      <tbody>
+        <tr><td>Roll-Ups</td><td class="num">$7.08M</td><td class="num">107.8%</td><td>Expansion outpaces cancellations across multi-site clinics</td></tr>
+        <tr><td>Health Systems</td><td class="num">$5.87M</td><td class="num">106.1%</td><td>High retention across hospital networks</td></tr>
+        <tr><td>Independent Practices</td><td class="num">$1.10M</td><td class="num">62.9%</td><td>Promo signups lost 32% versus 7% partner referrals</td></tr>
+      </tbody>
+    </table></div>
+    <p>Independent Practices represent only $1.10M of ending revenue. Yet that small segment accounts for most of the company's lost accounts.</p>
+    <p>Track those losses month by month inside an <a href="/arr-waterfall.html">annual recurring revenue waterfall</a> to see exact cohort decay.</p>
+
+    <h2 id="traps">Three bridge traps that stall deals</h2>
+    <p>Kadenwood reported in June 2026 that 21.3% of failed lower-middle-market deals broke on numbers gaps.<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup> Three bridge mistakes cause most late re-trades.</p>
+    <ul>
+      <li><strong>Revenue timing mismatches.</strong> ApexCare Cloud flags a $410K fourth-quarter revenue timing gap between invoice dates and delivery schedules.</li>
+      <li><strong>Customer concentration exposure.</strong> Meridian Health Network pays $2.15M, or 15.3% of revenue. That sits above the 10% customer concentration rule.</li>
+      <li><strong>Misclassified onboarding costs.</strong> Moving $280K of onboarding labor out of software costs clarifies true gross margin.</li>
+    </ul>
+
+    <h2 id="tieout">Tying invoices and PDF contracts with zero wrong numbers</h2>
+    <p>Clean bridges require reconciling billing software exports against signed contract PDFs. Manual retyping slows close timelines, while untested AI tools slip on look-alike tables.</p>
+    <p>In <a href="/benchmarks/finextractbench.html">FinExtractBench</a>, we tested 19 AI tools across 30 private-fund reports spanning 781 pages.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup> Two look-alike tables fooled 7 of 10 tools.</p>
+    <p>Only Gemini 4 Hydrogen scored zero wrong numbers across 90 reads at 12 cents per report.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup> Pairing verified extraction with strict accounting tie-outs protects every bridge cell.</p>
+    <p>All client billing files stay under a non-disclosure agreement with full human sign-off on flagged gaps. Read <a href="/about.html">how Zavient structures diligence sprints</a> for finance leaders.</p>
+
+    <h2 id="related">Related diligence guides</h2>
+    <ul>
+      <li><strong>Customer Cube Guide.</strong> Build the full <a href="/customer-cube.html">36-month customer cube with $0.00 accounting gap</a> behind this bridge.</li>
+      <li><strong>Waterfall Guide.</strong> Track monthly inflows and <a href="/arr-waterfall.html">cohort churn in an annual recurring revenue waterfall</a>.</li>
+      <li><strong>PDF Extraction Benchmark.</strong> Review <a href="/benchmarks/finextractbench.html">FinExtractBench rankings across 19 AI tools</a> before automating contract checks.</li>
+    </ul>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      {sources.map((s) => <li id={`fn-${s.n}`}><a href={s.url}>{s.name}</a>. {s.what}</li>)}
+    </ol>
+    <p class="byline">By Russell Miller, Zavient &middot; updated {updated}</p>
+  </div></article>
+
+  <ConsultingCta job="building a zero-gap revenue bridge" heading="Tie your revenue bridge to your accounting books" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Revenue Bridge: Zero-Gap Model and Sample Excel',
+    description: 'Build a revenue bridge from starting to ending annual recurring revenue with zero monthly gap. See the worked 64-account model and 9-tab sample Excel.',
+    url: 'https://zavient.com/revenue-bridge.html',
+    mainEntityOfPage: 'https://zavient.com/revenue-bridge.html',
+    datePublished: '2026-12-18',
+    dateModified: '2026-12-18',
+    author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
+    publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+  })} />
+</Base>

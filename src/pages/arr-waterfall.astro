@@ -1,0 +1,138 @@
+---
+// api-docs-read: static guide page — links to sample Excel workbook, internal pages, and cited research.
+// Annual Recurring Revenue Waterfall guide built on the 9-tab ApexCare Cloud synthetic sample workbook.
+import Base from '../layouts/Base.astro';
+import ConsultingCta from '../components/ConsultingCta.astro';
+
+const sources = [
+  { n: 1, name: 'Kadenwood Survey 2026', url: 'https://zavient.com/arr-waterfall.html#sources', what: 'June 2026 survey reporting that 21.3% of failed lower-middle-market deals broke down on numbers gaps.' },
+  { n: 2, name: 'FinExtractBench 2026', url: '/benchmarks/finextractbench.html', what: 'Blind-scored test of 19 AI tools across 30 fund reports and 781 pages. Gemini 4 Hydrogen scored zero wrong numbers across 90 reads.' },
+  { n: 3, name: 'ApexCare Sample 2026', url: '/samples/Zavient-Sample-Customer-Cube-Databook.xlsx', what: 'Synthetic 9-tab Excel workbook tracking 64 accounts across 36 months. Ending annual recurring revenue is $14.05M with $0.00 monthly gap.' },
+];
+const fn = (n) => `#fn-${n}`;
+const updated = '18 December 2026';
+---
+<Base
+  title="Cohort Waterfalls for Fractional CFO Firms | Zavient"
+  description="For fractional CFO firms prepping exits: monthly customer waterfalls built in 5 days with deterministic Python so AI model errors never reach your books."
+  canonical="https://zavient.com/arr-waterfall.html"
+  updated="2026-12-18"
+  searchTask="How can fractional CFO firms build zero-gap customer waterfalls in five days with deterministic Python?"
+>
+  <header class="article-hero"><div class="wrap">
+    <div class="label">For fractional CFO and advisory firms &middot; Customer Cube schedule</div>
+    <h1>Cohort waterfalls buyers trust in 5 days using <span class="hl">deterministic Python, zero AI errors</span></h1>
+    <span class="bluf-label">Who it is for &middot; what you get &middot; how it works</span>
+    <div class="bluf">
+      <ul>
+        <li><strong>Who it is for:</strong> Fractional CFO firms and exit advisors proving customer retention during buyer diligence.</li>
+        <li><strong>What Zavient delivers:</strong> A white-label 9-tab Excel Customer Cube with monthly waterfalls and cohorts in five days.</li>
+        <li><strong>How we prevent model errors:</strong> Deterministic Python tracks every account change from billing exports, keeping all 36 months tied at $0.00.<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup></li>
+      </ul>
+    </div>
+    <p class="bench-downloads" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="#diagnostic" style="display:inline-block;padding:9px 16px;border-radius:6px;background:#74345B;color:#FFFFFF;font-weight:600;text-decoration:none;">Book 15-min partner walkthrough</a>
+      <a href="/samples/Zavient-Sample-Customer-Cube-Databook.xlsx" download style="display:inline-block;padding:8px 14px;border-radius:6px;border:1.5px solid #1F4E70;color:#1F4E70;font-weight:600;text-decoration:none;background:#FFFFFF;">Download 9-tab Excel sample</a>
+    </p>
+    <nav class="on-page" aria-label="On this page"><div class="label" style="margin-top:18px;">On this page</div><ol>
+      <li><a href="#why">Why a monthly waterfall beats annual totals</a></li>
+      <li><a href="#numbers">ApexCare Cloud waterfall across 36 months</a></li>
+      <li><a href="#cohorts">Segment and channel churn breakdown</a></li>
+      <li><a href="#flags">Concentration and accounting flags</a></li>
+      <li><a href="#contracts">Checking contract PDFs without wrong numbers</a></li>
+      <li><a href="#steps">Five steps to build your waterfall</a></li>
+      <li><a href="#related">Related diligence guides</a></li>
+    </ol></nav>
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <h2 id="why">Why a monthly waterfall beats annual totals</h2>
+    <p>Annual revenue totals hide mid-year cancellations and late-year price spikes. Private equity buyers inspect monthly waterfalls to see steady growth versus fragile spikes.</p>
+    <p>A monthly waterfall classifies every dollar change on every customer row. Nothing gets lumped into a mystery adjustment line.</p>
+    <p>Clean waterfalls also protect deals from collapsing in diligence. In June 2026, Kadenwood found 21.3% of failed lower-middle-market deals broke on numbers gaps.<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup></p>
+
+    <h2 id="numbers">ApexCare Cloud waterfall across 36 months</h2>
+    <p>Our synthetic ApexCare Cloud workbook tracks 64 accounts across 36 consecutive months.<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup> By December 2026, 55 accounts remain active.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr><th>Waterfall Line</th><th>Value</th><th>Diligence Check</th></tr></thead>
+      <tbody>
+        <tr><td>Starting annual recurring revenue</td><td class="num">$12.77M</td><td>Ties to prior-period customer cube</td></tr>
+        <tr><td>New customer logos</td><td class="num">+$0.99M</td><td>First-time billed accounts only</td></tr>
+        <tr><td>Existing account expansion</td><td class="num">+$0.85M</td><td>Seat upgrades and tier lifts</td></tr>
+        <tr><td>Account contraction</td><td class="num">-$7K</td><td>Partial downgrades on active accounts</td></tr>
+        <tr><td>Lost accounts</td><td class="num">-$0.55M</td><td>Full cancellations across the period</td></tr>
+        <tr><td>Ending annual recurring revenue</td><td class="num">$14.05M</td><td>Active run rate across 55 live accounts</td></tr>
+        <tr><td>Net dollar retention</td><td class="num">102.2%</td><td>Net growth from existing customer base</td></tr>
+        <tr><td>Gross dollar retention</td><td class="num">95.6%</td><td>Dollar retention before expansion</td></tr>
+        <tr><td>Gross margin</td><td class="num">77.8%</td><td>Software margin after cost review</td></tr>
+        <tr><td>Monthly accounting books gap</td><td class="num">$0.00</td><td>Zero gap in all 36 months</td></tr>
+      </tbody>
+    </table></div>
+    <p><a href="/samples/Zavient-Sample-Customer-Cube-Databook.xlsx" download>Download the 9-tab sample Excel workbook</a> to review the exact monthly formulas.</p>
+
+    <h2 id="cohorts">Segment and acquisition channel churn breakdown</h2>
+    <p>Blended retention of 102.2% looks calm at the top level. Cutting the waterfall by segment and signup channel tells a much sharper story.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr><th>Segment</th><th>Ending Revenue</th><th>Net Dollar Retention</th><th>Cohort Finding</th></tr></thead>
+      <tbody>
+        <tr><td>Roll-Ups</td><td class="num">$7.08M</td><td class="num">107.8%</td><td>Steady Year 1 and Year 2 seat expansion</td></tr>
+        <tr><td>Health Systems</td><td class="num">$5.87M</td><td class="num">106.1%</td><td>Low cancellations across enterprise buyers</td></tr>
+        <tr><td>Independent Practices</td><td class="num">$1.10M</td><td class="num">62.9%</td><td>Promo signups lost 32% versus 7% partner referrals</td></tr>
+      </tbody>
+    </table></div>
+    <p>Promo signups inside Independent Practices lost 32% of accounts. Partner referrals inside the same business lost only 7%.</p>
+    <p>A buyer seeing that waterfall knows where to shift sales spend on day one. Combine this view with our <a href="/revenue-bridge.html">zero-gap revenue bridge guide</a> for full context.</p>
+
+    <h2 id="flags">Concentration and accounting flags inside the waterfall</h2>
+    <p>A real diligence waterfall checks accounting quality right beside retention. ApexCare Cloud flags three items before a buyer asks.</p>
+    <ul>
+      <li><strong>Single-account concentration.</strong> Meridian Health Network contributes $2.15M, or 15.3% of ending revenue. That exceeds the 10% customer concentration rule.</li>
+      <li><strong>Fourth-quarter revenue timing gap.</strong> One $410K fourth-quarter revenue timing gap needs clean period cutoffs before close.</li>
+      <li><strong>Onboarding labor inside software costs.</strong> Separating $280K of setup labor from hosting clarifies true 77.8% software gross margin.</li>
+    </ul>
+
+    <h2 id="contracts">Checking contract PDFs without wrong numbers</h2>
+    <p>Annual recurring revenue rules depend on contract start dates, renewal notice windows, and price escalators. Those terms live inside signed PDF agreements, not just billing software tables.</p>
+    <p>In <a href="/benchmarks/finextractbench.html">FinExtractBench</a>, we tested 19 AI tools on 30 real private-fund reports spanning 781 pages.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup> Two look-alike tables fooled 7 of 10 tools.</p>
+    <p>Only Gemini 4 Hydrogen scored zero wrong numbers across 90 reads at 12 cents per report.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup> Use verified extraction for contract terms and human review for every blank.</p>
+
+    <h2 id="steps">Five steps to build your own waterfall</h2>
+    <p>Build your waterfall directly on top of a clean <a href="/customer-cube.html">36-month customer cube</a>. Keep every client file under a non-disclosure agreement from day one.</p>
+    <ul>
+      <li><strong>Export invoice lines cleanly.</strong> Pull 36 months of customer invoices directly from your billing software.</li>
+      <li><strong>Standardize account names.</strong> Group parent firms and local clinics under one stable customer key.</li>
+      <li><strong>Normalize monthly recurring values.</strong> Spread annual prepayments evenly across the exact service months.</li>
+      <li><strong>Classify every monthly change.</strong> Tag every dollar shift as new, expansion, contraction, or lost.</li>
+      <li><strong>Prove zero accounting gap.</strong> Confirm every monthly waterfall total matches the accounting books at $0.00 gap.</li>
+    </ul>
+    <p>Want to see how Zavient runs finance data reviews? Read <a href="/about.html">about Zavient and our team</a> or try our <a href="/ai-readiness-assessment.html">free readiness check</a>.</p>
+
+    <h2 id="related">Related diligence guides</h2>
+    <ul>
+      <li><strong>Customer Cube Guide.</strong> Inspect the full <a href="/customer-cube.html">9-tab customer cube and zero-gap tie-out</a> structure.</li>
+      <li><strong>Revenue Bridge Guide.</strong> Walk through the <a href="/revenue-bridge.html">$12.77M to $14.05M revenue bridge model</a> line by line.</li>
+      <li><strong>PDF Extraction Benchmark.</strong> See <a href="/benchmarks/finextractbench.html">FinExtractBench results across 19 AI tools</a> on 781 financial pages.</li>
+    </ul>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      {sources.map((s) => <li id={`fn-${s.n}`}><a href={s.url}>{s.name}</a>. {s.what}</li>)}
+    </ol>
+    <p class="byline">By Russell Miller, Zavient &middot; updated {updated}</p>
+  </div></article>
+
+  <ConsultingCta job="building an annual recurring revenue waterfall" heading="Build an audit-ready waterfall from your billing data" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Annual Recurring Revenue Waterfall: Sample Model',
+    description: 'Track new logos, expansion, contraction, and lost accounts in one annual recurring revenue waterfall. Download the 9-tab zero-gap sample Excel workbook.',
+    url: 'https://zavient.com/arr-waterfall.html',
+    mainEntityOfPage: 'https://zavient.com/arr-waterfall.html',
+    datePublished: '2026-12-18',
+    dateModified: '2026-12-18',
+    author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
+    publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+  })} />
+</Base>

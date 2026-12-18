@@ -1,0 +1,343 @@
+---
+// api-docs-read: static guide page — links to sample Excel workbook, internal pages, and cited research.
+// Customer Cube guide and downloadable 9-tab ApexCare Cloud synthetic sample workbook.
+import Base from '../layouts/Base.astro';
+import ConsultingCta from '../components/ConsultingCta.astro';
+
+const sources = [
+  { n: 1, name: 'Kadenwood Survey 2026', url: 'https://zavient.com/customer-cube.html#sources', what: 'June 2026 survey reporting that 21.3% of failed lower-middle-market deals broke down on numbers gaps.' },
+  { n: 2, name: 'FinExtractBench 2026', url: '/benchmarks/finextractbench.html', what: 'Blind-scored test of 19 AI tools across 30 fund reports and 781 pages. Gemini 4 Hydrogen scored zero wrong numbers across 90 reads.' },
+  { n: 3, name: 'ApexCare Sample 2026', url: '/samples/Zavient-Sample-Customer-Cube-Databook.xlsx', what: 'Synthetic 9-tab Excel workbook covering 64 accounts across 36 months. Ending annual recurring revenue is $14.05M with $0.00 monthly gap.' },
+];
+const fn = (n) => `#fn-${n}`;
+const updated = '18 December 2026';
+---
+<Base
+  title="White-Label Customer Cubes for Fractional CFOs | Zavient"
+  description="For fractional CFO firms prepping client exits: white-label 9-tab Excel Customer Cubes in 5 days. Deterministic Python runs the math with zero AI errors."
+  canonical="https://zavient.com/customer-cube.html"
+  updated="2026-12-18"
+  searchTask="How can fractional CFO firms deliver white-label Customer Cubes in five days with zero model errors?"
+>
+  <header class="article-hero"><div class="wrap">
+    <div class="label">For fractional CFO and advisory firms &middot; white-label diligence</div>
+    <h1>White-label Customer Cubes in 5 days using <span class="hl">deterministic Python, zero AI math errors</span></h1>
+    <span class="bluf-label">Who it is for &middot; what you get &middot; how it works</span>
+    <div class="bluf">
+      <ul>
+        <li><strong>Who it is for:</strong> Fractional CFO firms and exit advisors prepping recurring-revenue clients for a sale.</li>
+        <li><strong>What Zavient delivers:</strong> A white-label 9-tab live Excel Customer Cube in five days with zero staff training.</li>
+        <li><strong>How we prevent model errors:</strong> Deterministic Python runs every calculation from billing exports, keeping all 36 months tied at $0.00.<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup></li>
+      </ul>
+    </div>
+    <div class="cube-stat-strip" aria-label="Delivery summary">
+      <div class="cube-stat">
+        <span class="cube-stat-num">5 days</span>
+        <span class="cube-stat-label">Exports to white-label Excel</span>
+      </div>
+      <div class="cube-stat">
+        <span class="cube-stat-num">$0.00 gap</span>
+        <span class="cube-stat-label">Deterministic Python, zero AI math</span>
+      </div>
+      <div class="cube-stat">
+        <span class="cube-stat-num">9 live tabs</span>
+        <span class="cube-stat-label">Every formula traces to invoices</span>
+      </div>
+    </div>
+    <p class="bench-downloads" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="#diagnostic" style="display:inline-block;padding:9px 16px;border-radius:6px;background:#74345B;color:#FFFFFF;font-weight:600;text-decoration:none;">Book 15-min partner walkthrough</a>
+      <a href="/samples/Zavient-Sample-Customer-Cube-Databook.xlsx" download style="display:inline-block;padding:8px 14px;border-radius:6px;border:1.5px solid #1F4E70;color:#1F4E70;font-weight:600;text-decoration:none;background:#FFFFFF;">Download 9-tab Excel sample</a>
+    </p>
+    <nav class="on-page" aria-label="On this page"><div class="label" style="margin-top:18px;">On this page</div><ol>
+      <li><a href="#roles">Pick your situation</a></li>
+      <li><a href="#what">What a customer cube is</a></li>
+      <li><a href="#apexcare">Worked example: ApexCare Cloud</a></li>
+      <li><a href="#tabs">Inside the 9-tab Excel workbook</a></li>
+      <li><a href="#segments">Segment splits behind the average</a></li>
+      <li><a href="#flags">Three pre-diligence flags it catches</a></li>
+      <li><a href="#extraction">Preventing wrong numbers in PDF extraction</a></li>
+      <li><a href="#how">How to build one on your exports</a></li>
+      <li><a href="#faq">Common buyer questions</a></li>
+      <li><a href="#related">Related diligence guides</a></li>
+    </ol></nav>
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <h2 id="roles">Pick your situation</h2>
+    <p>Choose your role to see what breaks first and how a books-tied workbook helps.</p>
+    <div class="role-tabs" role="tablist" aria-label="Buyer situations">
+      <button type="button" class="role-tab is-active" role="tab" aria-selected="true" aria-controls="panel-cfo" id="tab-cfo" data-role="cfo">Finance chief prepping a sale</button>
+      <button type="button" class="role-tab" role="tab" aria-selected="false" aria-controls="panel-pe" id="tab-pe" data-role="pe">Buyout or family office partner</button>
+      <button type="button" class="role-tab" role="tab" aria-selected="false" aria-controls="panel-partner" id="tab-partner" data-role="partner">Advisory firm white-label</button>
+    </div>
+    <div class="role-panel" id="panel-cfo" role="tabpanel" aria-labelledby="tab-cfo">
+      <p><strong>What slows you down.</strong> Buyers ask for 36-month customer retention while your team closes the monthly books.</p>
+      <p><strong>What you get.</strong> Standard billing exports become a 9-tab live Excel workbook in five days.</p>
+      <p><strong>First step.</strong> Share anonymized exports under a non-disclosure agreement with zero live system logins.</p>
+    </div>
+    <div class="role-panel" id="panel-pe" role="tabpanel" aria-labelledby="tab-pe" hidden>
+      <p><strong>What slows you down.</strong> Portfolio companies report headline growth while hiding churn inside blended retention numbers.</p>
+      <p><strong>What you get.</strong> Segment and cohort views reveal which customer groups expand and which groups shrink.</p>
+      <p><strong>First step.</strong> Run one portfolio company before a sale or add-on review.</p>
+    </div>
+    <div class="role-panel" id="panel-partner" role="tabpanel" aria-labelledby="tab-partner" hidden>
+      <p><strong>What slows you down.</strong> Building manual diligence databooks burns senior consultant hours across every exit engagement.</p>
+      <p><strong>What you get.</strong> Deliver a books-tied workbook under your own brand with zero extra staff training.</p>
+      <p><strong>First step.</strong> Test one client export first to verify every formula and tie-out check.</p>
+    </div>
+
+    <h2 id="what">What a customer cube is and why private equity buyers demand one</h2>
+    <p>A customer cube is one monthly table showing every account's billed and recognized revenue. Each row holds one customer across 36 consecutive months.</p>
+    <p>Summary income statements hide customer churn behind fresh sales. A private equity buyer cannot price growth without seeing which accounts expanded or left.</p>
+    <p>Numbers gaps destroy buyer trust during diligence. Kadenwood reported in June 2026 that 21.3% of failed lower-middle-market deals broke on numbers gaps.<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup></p>
+    <p>A clean cube stops that fight before exclusivity starts. Every monthly total matches the accounting books down to $0.00.</p>
+
+    <h2 id="apexcare">Worked example: ApexCare Cloud across 36 months</h2>
+    <p>We built a synthetic software company called ApexCare Cloud to show the finished structure.<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup></p>
+    <p>The workbook tracks 64 total accounts across three full years of monthly invoices. In December 2026, 55 accounts remain active at $14.05M ending annual recurring revenue.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr><th>Metric</th><th>ApexCare Cloud Result</th><th>Why Buyers Check It</th></tr></thead>
+      <tbody>
+        <tr><td>Total accounts tracked</td><td class="num">64 accounts</td><td>The ledger tracks all active and lost buyers across 36 months</td></tr>
+        <tr><td>Active accounts in December 2026</td><td class="num">55 active</td><td>This count verifies the live customer base at close</td></tr>
+        <tr><td>Starting annual recurring revenue</td><td class="num">$12.77M</td><td>This figure sets the prior-period baseline</td></tr>
+        <tr><td>Ending annual recurring revenue</td><td class="num">$14.05M</td><td>This total matches the December 2026 run rate</td></tr>
+        <tr><td>Monthly tie-out to accounting books</td><td class="num">$0.00 gap</td><td>Every monthly check proves zero missing invoices across 36 months</td></tr>
+        <tr><td>Net dollar retention</td><td class="num">102.2%</td><td>This ratio tracks growth from existing accounts after losses</td></tr>
+        <tr><td>Gross dollar retention</td><td class="num">95.6%</td><td>This ratio tracks revenue kept before upsells</td></tr>
+        <tr><td>Gross margin</td><td class="num">77.8%</td><td>The margin tab spots onboarding labor buried in software costs</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">All figures come from the synthetic ApexCare Cloud 9-tab sample Excel workbook.</p>
+
+    <h2 id="tabs">Inside the 9-tab sample Excel workbook</h2>
+    <p>Buyers reject static PDF slides because analysts cannot trace formulas. Every cell in our sample workbook links directly back to the monthly invoice ledger.</p>
+    <p><a href="/samples/Zavient-Sample-Customer-Cube-Databook.xlsx" download>Download the 9-tab sample Excel workbook</a> to inspect every formula and check tab.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr><th>Tab Group</th><th>What It Contains</th><th>Audit Check</th></tr></thead>
+      <tbody>
+        <tr><td>Executive summary</td><td>Headline retention, growth, and margin cards</td><td>Each summary card links straight to the bridge and tie-out tabs</td></tr>
+        <tr><td>Revenue bridge</td><td>Starting, new, expansion, contraction, and lost totals</td><td>The bridge sum matches ending annual recurring revenue</td></tr>
+        <tr><td>Annual recurring revenue waterfall</td><td>Month-by-month dollar movements by account</td><td>The waterfall shows zero unexplained monthly movement</td></tr>
+        <tr><td>Segment view</td><td>Roll-Ups, Health Systems, and Independent Practices</td><td>All segment sums equal the full company total</td></tr>
+        <tr><td>Cohort retention</td><td>Year 1 and Year 2 survival by signup channel</td><td>The cohort tab splits promo signups from partner referrals</td></tr>
+        <tr><td>Top accounts</td><td>Largest accounts ranked by share of revenue</td><td>The account table marks buyers above the 10% disclosure rule</td></tr>
+        <tr><td>Gross margin bridge</td><td>Hosting, support, and onboarding cost lines</td><td>The cost bridge separates software delivery from setup labor</td></tr>
+        <tr><td>Accounting tie-out</td><td>Cube monthly totals versus accounting books</td><td>Every column requires a $0.00 gap across all 36 months</td></tr>
+        <tr><td>Customer invoice ledger</td><td>Clean 64-account monthly source table</td><td>This ledger is the single source of truth for all formulas</td></tr>
+      </tbody>
+    </table></div>
+    <p>For the exact bridge math, read our <a href="/revenue-bridge.html">zero-gap revenue bridge guide</a>. For cohort retention math, read our <a href="/arr-waterfall.html">annual recurring revenue waterfall guide</a>.</p>
+
+    <h2 id="segments">Segment splits behind the blended average</h2>
+    <p>ApexCare Cloud posts 102.2% blended net dollar retention across all 64 accounts. That headline looks steady until you split the three buyer segments.</p>
+    <div class="table-scroll"><table class="sources-table">
+      <thead><tr><th>Customer Segment</th><th>Ending Annual Recurring Revenue</th><th>Net Dollar Retention</th><th>Key Signal</th></tr></thead>
+      <tbody>
+        <tr><td>Roll-Ups</td><td class="num">$7.08M</td><td class="num">107.8%</td><td>Strong seat expansion after clinic add-ons</td></tr>
+        <tr><td>Health Systems</td><td class="num">$5.87M</td><td class="num">106.1%</td><td>Sticky multi-year enterprise contracts</td></tr>
+        <tr><td>Independent Practices</td><td class="num">$1.10M</td><td class="num">62.9%</td><td>Promo signups lost 32% versus 7% partner referrals</td></tr>
+      </tbody>
+    </table></div>
+    <p>Roll-Ups and Health Systems drive $12.95M of the $14.05M total with healthy expansion. Independent Practices shrink fast at 62.9% net dollar retention.</p>
+    <p>Channel tags show why that segment leaks cash. Promo signups lost 32% of accounts compared with 7% for partner referrals.</p>
+
+    <h2 id="flags">Three pre-diligence flags the cube catches early</h2>
+    <p>Fixing accounting issues before opening a data room protects valuation. The ApexCare Cloud cube surfaces three flags buyers always test first.</p>
+    <ul>
+      <li><strong>Top-account concentration.</strong> Meridian Health Network pays $2.15M in annual recurring revenue. That equals 15.3% concentration, above the 10% customer concentration rule.</li>
+      <li><strong>Fourth-quarter timing gap.</strong> One $410K fourth-quarter revenue timing gap sits between billing dates and recognized periods. Moving it early prevents a working-capital dispute.</li>
+      <li><strong>Misclassified setup labor.</strong> Exactly $280K of onboarding labor sits inside software costs. Reclassifying that line lifts reported software gross margin cleanly.</li>
+    </ul>
+
+    <h2 id="extraction">Preventing wrong numbers when pulling figures from contracts and reports</h2>
+    <p>Billing software exports rarely tell the whole story. Teams still pull renewal dates, caps, and credit clauses from signed PDF contracts.</p>
+    <p>Unverified AI readers make silent mistakes on financial tables. On our <a href="/benchmarks/finextractbench.html">FinExtractBench financial PDF test</a>, we tested 19 AI tools on 30 private-fund reports.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup></p>
+    <p>Those 30 reports spanned 781 pages of real financial tables. Two look-alike tables fooled 7 of 10 tools in an earlier test round.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup></p>
+    <p>Only Gemini 4 Hydrogen scored zero wrong numbers across 90 reads. It ran at 12 cents per report and left uncertain cells blank for review.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup></p>
+
+    <h2 id="how">How deterministic Python builds every workbook with zero model errors</h2>
+    <p>Chat models guess financial math and drift across runs. Zavient isolates artificial intelligence strictly to flagging unusual invoice memos while deterministic Python executes every calculation.</p>
+    <ul>
+      <li><strong>Step 1: Standard exports in.</strong> Send raw invoice lines and monthly trial balances under a non-disclosure agreement with zero system logins.</li>
+      <li><strong>Step 2: Deterministic Python mapping.</strong> Rules merge parent and subsidiary names and spread upfront annual bills evenly across service months.</li>
+      <li><strong>Step 3: Automated zero-gap tie-out.</strong> Python checks every monthly cube sum against the accounting books and halts on any one-cent difference.</li>
+      <li><strong>Step 4: Live Excel formulas out.</strong> You receive a white-label 9-tab workbook with live formulas and human sign-off on every exception.</li>
+    </ul>
+    <p>Want to see how Zavient runs finance data engagements? Read <a href="/about.html">how Zavient works with finance teams</a> or take our <a href="/ai-readiness-assessment.html">free readiness check</a>.</p>
+
+    <h2 id="faq">Common buyer questions</h2>
+    <div class="cube-faq-list">
+      <details class="cube-faq">
+        <summary>How are upfront annual invoices handled?</summary>
+        <p>Annual prepayments are flagged and spread evenly across the covered service months. That keeps monthly recurring revenue separate from upfront cash collections.</p>
+      </details>
+      <details class="cube-faq">
+        <summary>What if billing exports differ across accounting systems?</summary>
+        <p>Deterministic Python rules map standard export columns into one clean schema. Unusual invoice memos escalate for human review before any total locks.</p>
+      </details>
+      <details class="cube-faq">
+        <summary>How is client financial data stored and protected?</summary>
+        <p>Client exports stay in an encrypted single-client folder under a mutual non-disclosure agreement. Raw files never train external models and delete after delivery.</p>
+      </details>
+      <details class="cube-faq">
+        <summary>Who stands behind the numbers before a buyer sees them?</summary>
+        <p>Python runs every calculation, and a senior human reviewer signs off on every tie-out. Every workbook ships with live Excel formulas that buyers can trace directly.</p>
+      </details>
+    </div>
+
+    <h2 id="related">Related diligence guides</h2>
+    <ul>
+      <li><strong>Revenue Bridge Guide.</strong> See how <a href="/revenue-bridge.html">starting revenue bridges to $14.05M ending revenue</a> with zero monthly gap.</li>
+      <li><strong>Waterfall Guide.</strong> See how an <a href="/arr-waterfall.html">annual recurring revenue waterfall exposes cohort churn</a> across segments.</li>
+      <li><strong>PDF Extraction Benchmark.</strong> Read <a href="/benchmarks/finextractbench.html">FinExtractBench across 19 AI tools and 781 pages</a> before automating contract checks.</li>
+    </ul>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      {sources.map((s) => <li id={`fn-${s.n}`}><a href={s.url}>{s.name}</a>. {s.what}</li>)}
+    </ol>
+    <p class="byline">By Russell Miller, Zavient &middot; updated {updated}</p>
+  </div></article>
+
+  <ConsultingCta job="white-label Customer Cubes for fractional CFO firms" heading="Test a white-label Customer Cube on one client export" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'Customer Cube: Zero-Gap Diligence Workbook',
+    description: 'Build a monthly customer cube tied to accounting books with zero gap. Download a 9-tab sample Excel workbook for 64 accounts across 36 months.',
+    url: 'https://zavient.com/customer-cube.html',
+    mainEntityOfPage: 'https://zavient.com/customer-cube.html',
+    datePublished: '2026-12-18',
+    dateModified: '2026-12-18',
+    author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
+    publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+  })} />
+
+  <style>
+    .article-hero {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+    .article-hero h1 {
+      margin-bottom: 14px;
+      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+      line-height: 1.12;
+    }
+    .article-hero .bluf {
+      padding: 12px 18px;
+    }
+    .article-hero .bluf li {
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    .cube-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cube-stat {
+      background: #E8F2F8;
+      border: 1px solid #C8DCEA;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .cube-stat-num {
+      display: block;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1F4E70;
+      line-height: 1.2;
+    }
+    .cube-stat-label {
+      display: block;
+      font-size: 0.85rem;
+      color: #2B455C;
+      margin-top: 3px;
+    }
+    .role-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+    .role-tab {
+      appearance: none;
+      border: 1px solid #C8DCEA;
+      background: #FFFFFF;
+      color: #1F4E70;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .role-tab.is-active {
+      background: #1F4E70;
+      border-color: #1F4E70;
+      color: #FFFFFF;
+    }
+    .role-panel {
+      background: #F4F9FC;
+      border: 1px solid #C8DCEA;
+      border-left: 4px solid #1F4E70;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .role-panel p {
+      margin: 0 0 8px;
+    }
+    .role-panel p:last-child {
+      margin-bottom: 0;
+    }
+    .cube-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+    .cube-faq {
+      background: #FFFFFF;
+      border: 1px solid #D5DEE6;
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .cube-faq summary {
+      font-weight: 700;
+      color: #1F2330;
+      cursor: pointer;
+    }
+    .cube-faq p {
+      margin: 10px 0 0;
+    }
+    @media (max-width: 640px) {
+      .cube-stat-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const tabs = document.querySelectorAll('.role-tab');
+      const panels = document.querySelectorAll('.role-panel');
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('aria-controls');
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach((p) => {
+            p.hidden = p.id !== targetId;
+          });
+        });
+      });
+    })();
+  </script>
+</Base>
