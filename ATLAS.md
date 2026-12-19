@@ -23,9 +23,9 @@ Every number below is recounted at session start.
 - `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo,
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: feat(mobile-ux): ship mobile hamburger nav and 390px Mobile UX Gate
 - changed: feat(gates): add Above-the-Fold SERP Gate and full-site Readability Gate across all built pages
-- changed: feat(customer-cube): soften Revenue Bridge & ARR Waterfall into sample-first guides and clear Readability Gate
-- and 21 more: run the card script with `--all`
+- and 22 more: run the card script with `--all`
 
 ## Missing: the only open work
 

@@ -1,0 +1,443 @@
+---
+// api-docs-read: static buyer comparison guide — links to verified public research and internal Zavient benchmarks.
+import Base from '../../layouts/Base.astro';
+import ConsultingCta from '../../components/ConsultingCta.astro';
+
+const sources = [
+  { n: 1, name: 'MIT State of AI in Business 2025 (Jul 2025)', url: 'https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf', what: '52 organizations interviewed and 153 leaders surveyed. Partnered projects reached deployment ~67% vs ~33% for internal builds.' },
+  { n: 2, name: 'S&P Global Market Intelligence, 451 Research (Oct 2025)', url: 'https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/10/generative-ai-shows-rapid-growth-but-yields-mixed-results', what: 'Average firm scrapped 46% of AI proofs of concept before production. Firms abandoning most AI initiatives rose from 17% to 42%.' },
+  { n: 3, name: 'RAND, Root Causes of Failure for AI Projects (Aug 2024)', url: 'https://www.rand.org/pubs/research_reports/RRA2680-1.html', what: '65 interviews: the top cause of AI failure is misunderstanding the problem or optimizing the wrong metric.' },
+  { n: 4, name: 'Zavient FinExtractBench 2026', url: '/benchmarks/finextractbench.html', what: '19 AI models from 8 labs tested on 30 fund reports totaling 781 pages. Only Gemini 4 Hydrogen scored zero wrong numbers across 90 reads at $0.12 per report.' },
+  { n: 5, name: 'Zavient AI Index (Nov 2026)', url: '/ai-index.html', what: '2,046 US AI job ads and 4,030 SEC Form 10-K AI filings. 455 live US AI roles sit at 40-to-500-person firms. Custom agent stacks lead packaged suites 417 to 45.' },
+  { n: 6, name: 'US Bureau of Labor Statistics, May 2025 Occupational Outlook', url: 'https://www.bls.gov/ooh/management/computer-and-information-systems-managers.htm', what: 'May 2025 US median pay: tech managers earn $175,140 and research scientists earn $140,300. Software developers earn $135,980 and data scientists earn $120,230.' },
+  { n: 7, name: 'US Bureau of Labor Statistics, Employer Costs Report (Jun 2026)', url: 'https://www.bls.gov/news.release/ecec.nr0.htm', what: 'Wages and salaries represented 68.5% of total private-industry employer compensation costs in June 2026.' },
+  { n: 8, name: 'Ashby, 2026 Talent Trends Report', url: 'https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends', what: 'Analyzed 93,000 jobs and 54 million applications. Technical roles take a median 75 days to fill versus 60 for business roles.' },
+  { n: 9, name: 'US General Services Administration, Federal Schedule Ceilings (Nov 2026)', url: 'https://buy.gsa.gov/pricing/qr/mas?q=Artificial%20Intelligence', what: 'Federal not-to-exceed hourly rate caps: Artificial Intelligence median ceiling $193.60; Management Consultant median ceiling $164.37.' },
+  { n: 10, name: 'Consulting Success, Consulting Fees Study (Oct 2026)', url: 'https://www.consultingsuccess.com/consulting-fees', what: 'Survey of nearly 1,000 consultants. Project fees lead at 30% and hourly sits at 29%. Retainers take 16%, value 15%, and daily 10%.' },
+  { n: 11, name: 'Gartner via Campus Technology (Jun 2026)', url: 'https://campustechnology.com/articles/2026/06/22/gartner-half-of-gen-ai-projects-could-exceed-budget-by-2028.aspx', what: 'Through 2028, at least 50% of generative AI projects could exceed budget. Inference accounts for at least 70% of lifetime model cost.' },
+  { n: 12, name: 'Epoch AI, LLM Inference Price Trends (Mar 2025)', url: 'https://epoch.ai/data-insights/ai-inference-price-trends', what: 'Model prices for a given quality level fell 9x to 900x per year. Exact drops depend on the task.' },
+  { n: 13, name: 'US Census Bureau, Business Trends and Outlook Survey (2026)', url: 'https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html', what: 'Surveyed 117,000+ US firms. Exactly 66% of AI-using firms use AI solely to help staff. Job drops appeared at 2% of firms.' },
+  { n: 14, name: 'National Institute of Standards and Technology AI Risk Playbook', url: 'https://airc.nist.gov/airmf-resources/playbook/govern', what: 'US federal standards guidance placing AI risk accountability with executive leadership and requiring documented human oversight.' },
+  { n: 15, name: 'America\'s Small Business Development Centers and Manufacturing Extension Partnership', url: 'https://americassbdc.org/', what: 'Nearly 1,000 Small Business Development Centers and state Manufacturing Extension Partnership centers offering free initial guidance.' },
+];
+
+const fn = (n) => `#fn-${n}`;
+const reviewedDate = 'December 19, 2026';
+
+const faqs = [
+  {
+    q: 'Should a 100-person company hire a Big 4 firm, a boutique agency, or an independent consultant?',
+    a: 'Start with an independent senior principal for one production workflow in 30 to 90 days. Pick a boutique agency for parallel multi-engineer builds. Reserve Big 4 firms for multi-country compliance or board-mandated global governance.',
+  },
+  {
+    q: 'How much does an in-house AI team cost compared to outside consulting in 2026?',
+    a: 'A lean three-person team costs about $630,000 per year with benefits. That math uses May 2025 US Bureau of Labor Statistics medians. Recruiting takes a median 75 days per technical role. Fixed-scope consulting proves one workflow before you commit to permanent payroll.',
+  },
+  {
+    q: 'Why do so many AI consulting projects stall after the proof of concept?',
+    a: 'S&P Global found the average firm scraps 46% of AI trials before production. Most fail by optimizing the wrong metric or shipping brittle prompt wrappers. Locking 20 to 50 real test cases up front prevents that failure.',
+  },
+  {
+    q: 'Who should own the code, prompts, and test datasets from an AI consulting project?',
+    a: 'Your company should own 100% of custom code, prompts, test sets, and runbooks upon payment. Model prices fall 9x to 900x per year. Owning your test set lets you swap in cheaper models without starting over.',
+  },
+  {
+    q: 'What is the difference between deterministic Python plus AI and a pure language-model wrapper?',
+    a: 'Unlike a pure wrapper, deterministic Python handles math and strict rules with zero drift. A pure wrapper asks one language model to do everything. AI reads messy text inside verified boundaries.',
+  },
+  {
+    q: 'When should a company skip AI consulting altogether?',
+    a: 'Skip outside consulting when standard software already solves the job, like scheduling or basic writing. Skip it when AI is your core product and requires permanent engineers. Firms with zero budget can start with free Small Business Development Center advisors.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'How to Choose an AI Consulting Firm in 2026: Big 4 vs. Boutique Agencies vs. Independent Senior Consultants',
+  description: 'Compare Big 4 firms, boutique AI agencies, independent principals, and $630K in-house teams on fees, timelines, IP, and production reliability.',
+  url: 'https://zavient.com/ai-consulting/big-4-vs-boutique-vs-independent-ai-consultants.html',
+  mainEntityOfPage: 'https://zavient.com/ai-consulting/big-4-vs-boutique-vs-independent-ai-consultants.html',
+  datePublished: '2026-12-19',
+  dateModified: '2026-12-19',
+  author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
+  publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+<Base
+  title="Big 4 vs Boutique vs Independent AI Consultants (2026)"
+  description="Compare Big 4 firms, boutique AI agencies, independent principals, and $630K in-house teams on fees, timelines, IP, and production reliability."
+  canonical="https://zavient.com/ai-consulting/big-4-vs-boutique-vs-independent-ai-consultants.html"
+  updated="2026-12-19"
+  searchTask="How should a mid-market company choose between a Big 4 firm, boutique AI agency, independent consultant, or in-house AI team in 2026?"
+>
+  <header class="article-hero"><div class="wrap">
+    <div class="label">AI consulting buyer guide &middot; Last reviewed: {reviewedDate}</div>
+    <h1>How to choose an AI consulting firm in 2026: <span class="hl">Big 4 vs. boutique vs. independent</span></h1>
+    <span class="bluf-label">The short answer &middot; who this helps &middot; how it is grounded</span>
+    <div class="bluf">
+      <p style="margin:0 0 10px;"><strong>The short answer:</strong> Pick an independent senior principal for one production workflow in 30 to 90 days. Pick a boutique agency for multi-engineer builds. Pick a Big 4 firm for global governance. Hire in-house when AI is your core product.</p>
+      <ul>
+        <li><strong>Who it is for:</strong> Finance chiefs, operations leaders, chief executives, and private-equity partners at 40-to-500-person companies.</li>
+        <li><strong>What you get:</strong> A neutral 2026 comparison of fees and timelines. We also compare staffing seniority, code ownership, and reliability.</li>
+        <li><strong>How it works:</strong> Every benchmark uses public US pay data and government rate ceilings. We pair those with Zavient's 2026 accuracy tests.<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup></li>
+      </ul>
+    </div>
+    <p class="bench-downloads" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+      <a href="#comparison" style="display:inline-block;padding:9px 16px;border-radius:6px;background:#74345B;color:#FFFFFF;font-weight:600;text-decoration:none;">See the 2026 comparison matrix</a>
+      <a href="#diagnostic" style="display:inline-block;padding:8px 14px;border-radius:6px;border:1.5px solid #1F4E70;color:#1F4E70;font-weight:600;text-decoration:none;background:#FFFFFF;">Book a free 30-minute diagnostic</a>
+    </p>
+    <nav class="on-page" aria-label="On this page"><div class="label" style="margin-top:18px;">On this page</div><ol>
+      <li><a href="#comparison">Side-by-side 2026 comparison matrix</a></li>
+      <li><a href="#big-4">Big 4 and global strategy firms</a></li>
+      <li><a href="#boutique">Boutique AI agencies</a></li>
+      <li><a href="#independent">Independent senior AI principals</a></li>
+      <li><a href="#in-house">Hiring an in-house AI team</a></li>
+      <li><a href="#fees-and-ip">Fees, pricing models, and ownership rules</a></li>
+      <li><a href="#reliability">Production reliability: deterministic code plus AI</a></li>
+      <li><a href="#decision-framework">Decision scorecard and 8 vetting questions</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+    </ol></nav>
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <h2 id="comparison">Side-by-side 2026 comparison matrix</h2>
+    <p>Four delivery models dominate corporate AI work in 2026. Each model fits a distinct company size, timeline, and risk tolerance.</p>
+    <p>Most buyer regret comes from mismatching the delivery model to the real operational problem. A 120-person distributor rarely needs a global audit firm to automate order entry. A multinational bank rarely hands enterprise compliance architecture to a solo contractor.</p>
+    <p>Compare all four models side by side before taking sales calls.</p>
+
+    <div class="table-scroll"><table class="sources-table">
+      <thead>
+        <tr>
+          <th>Decision Factor</th>
+          <th>Big 4 / Global Strategy Firms</th>
+          <th>Boutique AI Agencies</th>
+          <th>Independent Senior AI Principals</th>
+          <th>In-House AI Team</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Best fit</strong></td>
+          <td>Large enterprises (1,000+ staff) needing global compliance, multi-country software rollouts, and board cover</td>
+          <td>Mid-market and enterprise teams needing multiple engineers to build user interfaces and data pipelines in parallel</td>
+          <td>Companies of 40 to 500 people shipping 1 to 3 high-stakes workflows fast with direct senior rigor</td>
+          <td>Companies where AI is the core product or 5 or more custom systems run year-round</td>
+        </tr>
+        <tr>
+          <td><strong>Who does the work</strong></td>
+          <td>A senior partner sells the project; managers coordinate; junior analysts and offshore teams execute</td>
+          <td>A founder or sales lead sells; a 2-to-5-person engineering squad delivers through a project manager</td>
+          <td>The senior principal you meet scopes, tests, architects, and builds the system directly</td>
+          <td>Your own salaried engineering manager, machine-learning specialist, and software developer</td>
+        </tr>
+        <tr>
+          <td><strong>Cost structure &amp; public anchor</strong></td>
+          <td>Large multi-phase statements of work, hourly billing layers, and change orders; highest total outlay</td>
+          <td>Fixed project bids or monthly engineering retainers with mid-tier agency overhead</td>
+          <td>Fixed-scope 30-day sprints, per-job builds, or quarterly advisory with zero idle bench overhead</td>
+          <td>About $630,000 per year loaded for a lean 3-person team using May 2025 US labor medians and benefits</td>
+        </tr>
+        <tr>
+          <td><strong>Time to first live workflow</strong></td>
+          <td>4 to 9+ months due to procurement, discovery slide decks, and staffing ramp-up</td>
+          <td>6 to 16 weeks depending on squad availability and design scope</td>
+          <td>2 to 8 weeks with direct kickoff and zero handoff delay</td>
+          <td>5 to 8 months including a 75-day median technical hiring search plus onboarding</td>
+        </tr>
+        <tr>
+          <td><strong>Ownership of code &amp; test sets</strong></td>
+          <td>Client usually owns deliverables, minus the firm's pre-existing frameworks</td>
+          <td>Varies widely; watch closely for proprietary agency middleware or hosting lock-in</td>
+          <td>100% client ownership of custom code, prompts, and locked test sets is standard</td>
+          <td>100% owned internally; institutional knowledge stays as long as staff remain</td>
+        </tr>
+        <tr>
+          <td><strong>Production reliability pattern</strong></td>
+          <td>Strong governance checklists, but high risk of stopping at strategy decks or prototypes</td>
+          <td>Strong visual software polish; risk of thin language-model wrappers without strict math checks</td>
+          <td>High architectural rigor combining deterministic Python rules with verified AI models</td>
+          <td>Highest long-term iteration speed once the team is hired, trained, and retained</td>
+        </tr>
+        <tr>
+          <td><strong>Main failure mode</strong></td>
+          <td>Paying for strategy decks and junior learning curves with zero daily staff adoption</td>
+          <td>Scope creep, squad turnover, or black-box wrappers that drift on messy edge cases</td>
+          <td>Single-person bandwidth ceiling on huge 15-engineer software builds or 24/7 helpdesks</td>
+          <td>Hiring the wrong first person or burning six months before proving real return</td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">Public cost anchors come from US Bureau of Labor Statistics May 2025 medians and June 2026 benefit shares. No commercial rival fee ranges are quoted.</p>
+
+    <h2 id="big-4">Big 4 and global strategy firms: when governance justifies the overhead</h2>
+    <p>Global accounting and strategy firms exist to lower institutional risk for large enterprises. Their brand carries weight with public-company boards, external auditors, and banking regulators.</p>
+    <p>They perform best when an AI program spans twelve countries, legacy mainframes, and formal regulatory reporting. Few small teams can deploy fifty compliance analysts across North America, Europe, and Asia simultaneously.</p>
+    <p>Large firms also help when an AI project depends on massive change management. Rolling out new workflows to 10,000 frontline staff takes dedicated training coordinators. It also requires legal reviewers and internal communications teams.</p>
+    <p>For a 40-to-500-person company, the economics usually work against you. Global firms run on a staffing pyramid. A senior partner leads the pitch, then hands daily delivery to junior associates.</p>
+    <p>That operating model creates four predictable friction points for mid-market buyers.</p>
+    <ul>
+      <li><strong>Long discovery before real code.</strong> Teams often spend months in workshops and slide reviews before testing one real document.</li>
+      <li><strong>Incentive to expand project scope.</strong> Large practices carry big payrolls. A tight three-week fix rarely clears their minimum deal size.</li>
+      <li><strong>Change-order friction on small tweaks.</strong> Adding one accounting field or new report format often triggers formal scope amendments.</li>
+      <li><strong>Pre-existing framework carve-outs.</strong> Standard contracts often keep ownership of firm accelerators. Leaving later can require rebuilding key pieces.</li>
+    </ul>
+    <p>Pick a global firm when audit alignment or multi-country compliance is the primary goal. Skip them when you simply need one operational workflow live by next quarter.</p>
+
+    <h2 id="boutique">Boutique AI agencies: when you need a dedicated multi-engineer squad</h2>
+    <p>Boutique AI agencies sit between global firms and solo specialists. Most employ 10 to 80 people across product design, data engineering, and full-stack software delivery.</p>
+    <p>They are often the strongest fit when you need a custom multi-user web application. Shipping user interfaces, role permissions, cloud infrastructure, and software integrations in parallel takes multiple engineers.</p>
+    <p>Boutiques move much faster than global consultancies. They also bring tested cloud deployment templates for hosting, user login, and uptime monitoring.</p>
+    <p>Mid-market buyers still run into four recurring traps with agency engagements.</p>
+    <ul>
+      <li><strong>The account-manager relay layer.</strong> Your operations lead explains a subtle accounting rule to a project manager. By the time it reaches a junior developer, key edge cases disappear.</li>
+      <li><strong>Demo-first prompt wrappers.</strong> Many agencies build a polished chat interface around one default model. They skip blind testing against messy historical records.</li>
+      <li><strong>Squad turnover mid-project.</strong> Agencies rotate senior engineers onto new sales pitches once kickoff ends. Quality drops when replacements learn your data from scratch.</li>
+      <li><strong>Proprietary orchestration lock-in.</strong> Some agencies deploy onto their own private middleware. Moving maintenance in-house later becomes slow and costly.</li>
+    </ul>
+    <p>Vet any boutique agency by interviewing the exact engineers assigned to your sprint. Insist on full commit access to your own code repository starting in week one.</p>
+
+    <h2 id="independent">Independent senior AI principals: direct seniority and fast scope</h2>
+    <p>Independent senior AI and machine-learning principals are seasoned practitioners with 10+ years of production experience. Many previously led machine-learning teams, built commercial data pipelines, or shipped enterprise software.</p>
+    <p>The biggest structural advantage is zero handoff. The principal who scopes your workflow on Tuesday writes the evaluation harness on Thursday.</p>
+    <p>Direct execution changes both project speed and candor. An independent principal has no 30-person bench sitting idle that needs billable hours. If a standard software subscription solves 90% of your job, a good independent tells you to buy it.</p>
+    <p>MIT's 2025 enterprise AI study found partnered AI projects reached deployment roughly twice as often as internal builds.<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup> External partnerships reached production about 67% of the time in that sample, versus about 33% for internal builds.<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup></p>
+    <p>A clean independent engagement usually follows three tight phases.</p>
+    <ul>
+      <li><strong>Weeks 1 to 2: Baseline and 50-case blind test.</strong> Measure today's hours and error rate, then test leading models on your real files.</li>
+      <li><strong>Weeks 3 to 5: Deterministic plus AI build.</strong> Wire verified extraction into deterministic Python rules, database checks, and your existing accounting or customer software.</li>
+      <li><strong>Weeks 6 to 8: Staff training and full handoff.</strong> Train your process owner, document every step, and transfer 100% of code and test keys.</li>
+    </ul>
+    <p>Independent principals also have clear boundaries you should plan around from day one.</p>
+    <ul>
+      <li><strong>Single-person bandwidth ceiling.</strong> One principal cannot replace a ten-person mobile app squad or run a 24/7 helpdesk.</li>
+      <li><strong>Documentation discipline matters.</strong> Mitigate key-person risk by requiring clean code repositories, automated tests, and plain-English runbooks.</li>
+      <li><strong>Works best with an internal owner.</strong> Independent delivery shines when your operations lead owns the process and internal IT owns hosting.</li>
+    </ul>
+    <p>For 40-to-500-person companies, starting with an independent principal is often the lowest-risk first move. You prove real workflow math in 30 to 90 days. Only then do you commit to payroll or agency builds.</p>
+
+    <h2 id="in-house">Hiring an in-house AI team: the real 2026 cost and timeline math</h2>
+    <p>Every growing business eventually asks whether to skip consultants and hire full-time AI engineers. Public US labor data makes the break-even threshold easy to calculate.</p>
+    <p>The US Bureau of Labor Statistics does not publish a standalone "AI engineer" job code. Using the closest May 2025 US occupational medians gives a reliable baseline.<sup class="fn"><a href={fn(6)} aria-label="Source 6">6</a></sup></p>
+    <p>In June 2026, the agency reported that wages represent 68.5% of total private-industry employer compensation.<sup class="fn"><a href={fn(7)} aria-label="Source 7">7</a></sup> Dividing median salary by 0.685 gives the loaded annual employer cost with benefits.</p>
+
+    <div class="table-scroll"><table class="sources-table">
+      <thead>
+        <tr>
+          <th>In-House Role (Nearest Federal Labor Category)</th>
+          <th>US Median Pay (May 2025)</th>
+          <th>Estimated Loaded Cost (With Benefits)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Head of AI / Engineering Manager (Computer and Information Systems Manager)</td>
+          <td class="num">$175,140</td>
+          <td class="num">~$256,000 / yr</td>
+        </tr>
+        <tr>
+          <td>Machine Learning Engineer (Computer and Information Research Scientist)</td>
+          <td class="num">$140,300</td>
+          <td class="num">~$205,000 / yr</td>
+        </tr>
+        <tr>
+          <td>AI Application Engineer (Software Developer)</td>
+          <td class="num">$135,980</td>
+          <td class="num">~$198,500 / yr</td>
+        </tr>
+        <tr>
+          <td>Data Scientist</td>
+          <td class="num">$120,230</td>
+          <td class="num">~$175,500 / yr</td>
+        </tr>
+        <tr>
+          <td><strong>Lean 3-Person Team (Manager + Data Scientist + Developer)</strong></td>
+          <td class="num"><strong>$431,350</strong></td>
+          <td class="num"><strong>~$630,000 / yr</strong></td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p class="table-note">Sources: US Bureau of Labor Statistics May 2025 Occupational Outlook and June 2026 Employer Costs report. Excludes recruiting fees, cloud compute, and executive management time.</p>
+
+    <p>Hiring speed is the second hidden cost. Ashby analyzed 93,000 jobs and 54 million applications through March 2026.<sup class="fn"><a href={fn(8)} aria-label="Source 8">8</a></sup> Technical roles took a median 75 days to fill, compared to 60 days for business roles.<sup class="fn"><a href={fn(8)} aria-label="Source 8">8</a></sup></p>
+    <p>Add two to three months for onboarding, security approvals, and learning your data schemas. An in-house hire often takes five to six months before shipping one live workflow.</p>
+    <p>Watch out for the first-hire trap. Many mid-market firms hire one junior data scientist with no senior technical manager. Without clean data pipelines or architecture mentorship, that hire spends nine months building notebooks nobody uses.</p>
+    <p>Mid-market companies are still hiring selectively when volume justifies full-time payroll. <a href="/ai-index.html">Zavient's 2026 AI Index</a> classified 2,046 live US AI job ads. It also reviewed 4,030 annual public-company filings.<sup class="fn"><a href={fn(5)} aria-label="Source 5">5</a></sup> Exactly 455 of those 2,046 live US AI roles sat at 40-to-500-person firms.<sup class="fn"><a href={fn(5)} aria-label="Source 5">5</a></sup></p>
+    <p>That same job-ad index showed custom agent stacks beating packaged AI suites 417 mentions to 45.<sup class="fn"><a href={fn(5)} aria-label="Source 5">5</a></sup> Companies are wiring custom workflows directly into their own databases, accounting systems, and internal tools.</p>
+    <p>Use a bridge pattern when you plan to hire eventually. Bring in an independent senior principal for 60 to 90 days to ship workflow one. Have that principal define the role and interview your first full-time engineer.</p>
+    <p>Hire in-house right away when AI sits inside the product you sell. Also hire in-house when five or more custom systems need daily work.</p>
+
+    <h2 id="fees-and-ip">Fees, pricing models, and ownership rules in 2026</h2>
+    <p>No neutral public database tracks actual commercial fees paid to private AI consultancies. Buyers can still anchor negotiations using two verified public benchmarks.</p>
+    <p>First, the US General Services Administration publishes not-to-exceed hourly rate ceilings on federal schedule contracts.<sup class="fn"><a href={fn(9)} aria-label="Source 9">9</a></sup> Across federal schedule categories matching Artificial Intelligence, the median hourly ceiling is $193.60.<sup class="fn"><a href={fn(9)} aria-label="Source 9">9</a></sup> The middle half runs from $142.00 to $258.18.<sup class="fn"><a href={fn(9)} aria-label="Source 9">9</a></sup></p>
+    <p>Management consultant ceilings on the same schedule sit at a $164.37 median. The middle half runs from $126.83 to $209.97.<sup class="fn"><a href={fn(9)} aria-label="Source 9">9</a></sup> Federal schedules are government rate caps, not private commercial transaction prices.</p>
+    <p>Second, pricing structure shapes project outcomes far more than hourly rates. Consulting Success surveyed nearly 1,000 consultants in October 2026.<sup class="fn"><a href={fn(10)} aria-label="Source 10">10</a></sup></p>
+    <p>Thirty percent priced by fixed project and 29% priced hourly. Another 16% used monthly retainers. Value pricing took 15% and daily rates took 10%.<sup class="fn"><a href={fn(10)} aria-label="Source 10">10</a></sup></p>
+
+    <div class="table-scroll"><table class="sources-table">
+      <thead>
+        <tr>
+          <th>Pricing Model</th>
+          <th>Who Carries Scope Risk</th>
+          <th>Best Use Case</th>
+          <th>Main Watch-Out</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fixed-scope 30-day sprint</strong></td>
+          <td>Shared through clear written deliverables</td>
+          <td>Ranking top workflows, 50-case blind test, architecture specs, and a 90-day plan</td>
+          <td>Name concrete deliverables and internal owners before starting</td>
+        </tr>
+        <tr>
+          <td><strong>Milestone-gated build</strong></td>
+          <td>Vendor shares delivery risk at each milestone</td>
+          <td>Production workflow builds tied to accuracy and accounting tie-out checks</td>
+          <td>Lock the acceptance test cases before any coding begins</td>
+        </tr>
+        <tr>
+          <td><strong>Time and materials (hourly or daily)</strong></td>
+          <td>Buyer carries 100% of overrun risk</td>
+          <td>Open-ended maintenance or short senior troubleshooting calls</td>
+          <td>Rewards slow discovery phases and extra meetings</td>
+        </tr>
+        <tr>
+          <td><strong>Quarterly advisory retainer</strong></td>
+          <td>Capped monthly budget for the buyer</td>
+          <td>Senior oversight while your internal team or software vendor builds</td>
+          <td>Verify weekly deliverables and regular model re-testing</td>
+        </tr>
+        <tr>
+          <td><strong>Value or outcome pricing</strong></td>
+          <td>Vendor shares upside and downside</td>
+          <td>High-volume workflows with crystal-clear baseline measurement</td>
+          <td>Hard to audit cleanly across multi-team revenue processes</td>
+        </tr>
+      </tbody>
+    </table></div>
+
+    <p>Budget for ongoing running costs just as carefully as build fees. Gartner warned in June 2026 that at least 50% of generative AI projects could exceed budget through 2028.<sup class="fn"><a href={fn(11)} aria-label="Source 11">11</a></sup> Gartner estimates inference accounts for at least 70% of a model's lifetime cost.<sup class="fn"><a href={fn(11)} aria-label="Source 11">11</a></sup></p>
+    <p>Require five plain contract clauses before signing any statement of work.</p>
+    <ul>
+      <li><strong>Full code and prompt ownership.</strong> Your company owns all custom Python scripts, prompts, database queries, and integration code upon payment.</li>
+      <li><strong>Locked evaluation suite transfer.</strong> You keep the 20 to 50 real test cases and the verified answer key.</li>
+      <li><strong>Zero model lock-in.</strong> Epoch AI found inference prices for a given quality level fall 9x to 900x per year.<sup class="fn"><a href={fn(12)} aria-label="Source 12">12</a></sup> Your system must swap models in one day.</li>
+      <li><strong>Zero-training data privacy.</strong> All client files run through enterprise model endpoints with zero training retention under a non-disclosure agreement.</li>
+      <li><strong>Measured baseline before build.</strong> Record today's hours, error rate, and cost per item before writing production code.</li>
+    </ul>
+
+    <h2 id="reliability">Production reliability: deterministic code plus verified AI vs. black-box wrappers</h2>
+    <p>Most buyer guides compare consultants on slide polish and hourly rates. In 2026, system architecture separates tools that survive Monday morning from abandoned demos.</p>
+    <p>In October 2025, S&amp;P Global's 451 Research tracked AI pilot survival. The average firm scrapped 46% of AI trials before production.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup> Firms abandoning most AI initiatives jumped from 17% to 42%.<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup></p>
+    <p>RAND interviewed 65 industry practitioners to find out why AI projects fail.<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup> The top root cause was leaders misunderstanding the problem or optimizing the wrong metric.<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup></p>
+    <p>The second major failure mode is asking probabilistic language models to do strict math or business rules. We tested this directly in <a href="/benchmarks/finextractbench.html">Zavient's FinExtractBench</a>.<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup></p>
+    <p>We blind-scored 19 AI models from 8 labs on 30 real private-fund reports totaling 781 pages.<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup> Each model had to extract 22 financial figures into a structured spreadsheet.<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup></p>
+    <p>One 57-page fund report held two look-alike tables a few lines apart. One table listed capital invested at $817.1M. The next listed investor paid-in capital at $822.7M.<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup> Seven of ten AI tools picked the wrong number in an earlier round.<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup></p>
+    <p>Across all 19 models, only Gemini 4 Hydrogen scored zero wrong numbers. It ran 90 reads at $0.12 per report.<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup> Native PDF readers beat plain-text converters five-to-zero on zero-error runs.<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup></p>
+    <p>Production systems avoid silent errors by using a three-layer architecture.</p>
+    <ul>
+      <li><strong>Layer 1: Deterministic Python and database rules.</strong> Plain code handles math, accounting tie-outs, permissions, and audit logs with zero drift. On Zavient's <a href="/customer-cube.html">Customer Cube</a> and <a href="/revenue-bridge.html">Revenue Bridge</a> work, deterministic Python builds every Excel formula. All 36 months tie to accounting books at $0.00.</li>
+      <li><strong>Layer 2: Scoped AI on messy inputs.</strong> Language models read PDFs, classify emails, and pull unstructured fields inside strict format checks.</li>
+      <li><strong>Layer 3: Confidence routing and human sign-off.</strong> Low-confidence items route straight to a named reviewer. Unverified models never approve wire transfers, issue refunds, or publish financial reports.</li>
+    </ul>
+    <p>Before paying for a full build, run a one-week blind test on 20 to 50 real historical files. Hide the answer key from the consultant until results come back. Score wrong numbers, missing fields, and cost per 1,000 items side by side.</p>
+    <p>Good AI augments your existing staff instead of replacing them. In April 2026, the US Census Bureau surveyed over 117,000 US firms.<sup class="fn"><a href={fn(13)} aria-label="Source 13">13</a></sup> Exactly 66% of AI-using firms used AI solely to help staff. Only 2% reported AI-related job cuts.<sup class="fn"><a href={fn(13)} aria-label="Source 13">13</a></sup></p>
+    <p>Follow the National Institute of Standards and Technology AI Risk Management Framework on governance.<sup class="fn"><a href={fn(14)} aria-label="Source 14">14</a></sup> Executive leadership owns the go-or-stop call, and a named process owner approves high-stakes exceptions.</p>
+
+    <h2 id="decision-framework">Decision scorecard and 8 vetting questions to ask before signing</h2>
+    <p>Match your company situation directly to the delivery model built for it.</p>
+
+    <div class="table-scroll"><table class="sources-table">
+      <thead>
+        <tr>
+          <th>If your company situation looks like this...</th>
+          <th>Best-fit model</th>
+          <th>Why this model wins</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Companies of 40 to 500 staff needing 1 to 3 live operations or finance workflows in 30 to 90 days</td>
+          <td><strong>Independent senior AI principal</strong></td>
+          <td>Zero junior handoff, fast fixed-scope sprint, deterministic plus AI rigor, and full code ownership</td>
+        </tr>
+        <tr>
+          <td>Need a custom multi-user web app, mobile interface, and heavy front-end engineering fast</td>
+          <td><strong>Boutique AI agency</strong></td>
+          <td>Parallel designers and full-stack engineers ship polished interfaces faster than one person</td>
+        </tr>
+        <tr>
+          <td>Large enterprise (1,000+ staff) facing multi-country audits where the board wants global brand cover</td>
+          <td><strong>Big 4 / global strategy firm</strong></td>
+          <td>Global compliance bench and audit-aligned governance across multiple jurisdictions</td>
+        </tr>
+        <tr>
+          <td>AI is your core customer-facing product, or 5 or more custom systems run continuously</td>
+          <td><strong>In-house AI team</strong></td>
+          <td>Permanent institutional knowledge justifies the $630,000 yearly team cost and 75-day hiring lag</td>
+        </tr>
+        <tr>
+          <td>Standard commodity task like scheduling or basic writing, or under 50 staff with zero budget</td>
+          <td><strong>Buy software or use free government advisors</strong></td>
+          <td>Never pay consultants to rebuild standard software; use free small-business advisors first</td>
+        </tr>
+      </tbody>
+    </table></div>
+
+    <p>Ask every consulting finalist these eight vetting questions before you sign a contract. Experienced builders answer every one clearly with concrete artifacts.</p>
+    <ol>
+      <li><strong>Who writes the production code?</strong> Get the names and backgrounds of the exact builders, not just the sales partner.</li>
+      <li><strong>Will you blind-test on 20 to 50 of our real files first?</strong> Reject generic slide decks or cherry-picked vendor demos.</li>
+      <li><strong>Can deterministic Python solve most of this without AI?</strong> Trust advisors who prefer simple, reliable code over complex agents.</li>
+      <li><strong>What is our running cost per 1,000 items?</strong> Demand an explicit model and hosting estimate before building.</li>
+      <li><strong>How does the system handle unsure cases?</strong> Every production tool needs a confidence threshold and a human review queue.</li>
+      <li><strong>Do we own 100% of the code, prompts, and test key?</strong> Confirm zero recurring licensing fees or agency hosting lock-in.</li>
+      <li><strong>What happens when a cheaper, better model ships next quarter?</strong> Your locked test suite should re-score any new model in one afternoon.</li>
+      <li><strong>Can we speak with a client still using your system six months later?</strong> Prototypes are easy; six-month daily adoption proves real value.</li>
+    </ol>
+    <p>Skip outside consultants completely if your firm has under 50 staff or no budget yet. America's Small Business Development Centers and state Manufacturing Extension Partnership centers offer free initial guidance.<sup class="fn"><a href={fn(15)} aria-label="Source 15">15</a></sup></p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    {faqs.map((item) => (
+      <div style="margin:0 0 18px;">
+        <h3 style="margin:0 0 6px;font-size:18px;">{item.q}</h3>
+        <p style="margin:0;">{item.a}</p>
+      </div>
+    ))}
+
+    <h2 id="related">Related Zavient guides and benchmarks</h2>
+    <ul>
+      <li><strong>AI Consulting Services &amp; Cost Guide.</strong> Read our full <a href="/ai-consulting/ai-consulting-services.html">AI consulting services breakdown and 12-point vetting checklist</a>.</li>
+      <li><strong>FinExtractBench 2026.</strong> Inspect <a href="/benchmarks/finextractbench.html">19 AI models blind-tested across 781 financial PDF pages</a>.</li>
+      <li><strong>Zavient AI Index.</strong> Explore <a href="/ai-index.html">2,046 US AI job ads and 4,030 annual corporate filings by industry</a>.</li>
+      <li><strong>AI 2026 Corporate Report.</strong> Review <a href="/ai-2026.html">2026 corporate AI spending, stacks, and 12 verified wins</a>.</li>
+      <li><strong>Deterministic Finance Delivery.</strong> See how Zavient builds <a href="/customer-cube.html">zero-gap 36-month Customer Cubes in five days</a>.</li>
+      <li><strong>How Zavient Works.</strong> Review <a href="/about.html">Russell Miller's independent consulting model and fixed-scope sprints</a>.</li>
+    </ul>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      {sources.map((s) => <li id={`fn-${s.n}`}><a href={s.url}>{s.name}</a>. {s.what}</li>)}
+    </ol>
+    <p class="byline">By Russell Miller, Zavient &middot; Last reviewed: {reviewedDate}</p>
+  </div></article>
+
+  <ConsultingCta job="choosing the right AI consulting model" heading="Want an honest second opinion before you sign?" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Base>
