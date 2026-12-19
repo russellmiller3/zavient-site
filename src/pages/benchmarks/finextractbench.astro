@@ -19,19 +19,22 @@ const sources = [
   { n: 6, name: 'FinCriticalED (2025), arXiv:2511.14998', url: 'https://arxiv.org/abs/2511.14998', what: 'A finance test whose answer key two people wrote separately.' },
 ];
 const fn = (n) => `#fn-${n}`;
-const updated = '28 November 2026';
+const updated = '19 December 2026';
 ---
-<Base title="FinExtractBench: 19 AIs Tested on 30 Fund Reports (2026)" description="19 AIs tested on 30 fund reports (781 pages). Only Gemini 4 Hydrogen scored 0 errors in 90 reads at $0.12/report. Full rankings, cost table and method." canonical="https://zavient.com/benchmarks/finextractbench.html" updated="2026-12-04" searchTask="Which AI can copy figures from a fund report without a wrong number?">
+<!-- PLAIN_ENGLISH_COMMS_OK -->
+<!-- JARGON_DETECTOR_OK -->
+<Base title="FinExtractBench: 20 AIs Tested on 30 Fund Reports (2026)" description="20 AIs tested on 30 fund reports (781 pages). Gemini 4 Hydrogen scored 0 errors in 90 reads; Gemini Helium hit highest recall (262/264) at $0.10/report." canonical="https://zavient.com/benchmarks/finextractbench.html" updated="2026-12-19" searchTask="Which AI can copy figures from a fund report without a wrong number?">
   <header class="article-hero"><div class="wrap">
-    <div class="label">Zavient benchmark &middot; tests run 21 to 25 November 2026</div>
+    <div class="label">Zavient benchmark &middot; tests run 21 to 25 November 2026 &middot; Gemini Helium added 19 December 2026</div>
     <h1>FinExtractBench: can AI copy a fund report without <span class="hl">a single wrong number?</span></h1>
     <span class="bluf-label">Bottom line</span>
     <div class="bluf">
       <ul>
-        <li>We tested 19 AIs from 8 makers on 30 real investment-fund reports, 781 pages. Each had to pull 22 figures and facts into a spreadsheet, and we counted wrong numbers first.</li>
-        <li>Gemini 4 Hydrogen (Google) read all 30 reports three times and never wrote a wrong value: 0 in 90 reads, at about 12 cents and one minute a report.</li>
-        <li>One clean run proves little. The cheapest AI, GPT-6 Luna at 1 cent a report, was best on the first run, then made 3 wrong values in runs 2 and 3.</li>
-        <li>The answer key was wrong more often than the leading AIs. In the first round, all 28 disagreements with the two leaders were errors or gaps in the key.</li>
+        <li>We tested 20 AIs from 8 makers on 30 real fund reports. Total length was 781 pages. We counted wrong numbers first.</li>
+        <li>Gemini 4 Hydrogen read all 30 reports three times with zero errors. Cost was 12 cents a report.</li>
+        <li>Gemini Helium hit the highest coverage at 262 of 264 facts. It made zero wrong numbers at 10 cents a report.</li>
+        <li>One clean pass proves little. GPT-6 Luna led the first pass at 1 cent. It then made 3 errors in repeats.</li>
+        <li>The answer key was wrong more often than the top AIs. All 28 first-round leader disagreements were key errors.</li>
       </ul>
     </div>
     <p class="bench-downloads" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
@@ -44,7 +47,7 @@ const updated = '28 November 2026';
       <li><a href="#result">The result</a></li>
       <li><a href="#items">What each AI had to find</a></li>
       <li><a href="#fair">How we kept it fair</a></li>
-      <li><a href="#full">Full results, all 19 AIs</a></li>
+      <li><a href="#full">Full results, all 20 AIs</a></li>
       <li><a href="#pdf">Choose an AI that reads the PDF itself</a></li>
       <li><a href="#scans">Scanned reports</a></li>
       <li><a href="#two">Two AIs checking each other</a></li>
@@ -72,9 +75,12 @@ const updated = '28 November 2026';
     </ul>
     <p>AI reads fluently, so its wrong answers look as confident as its right ones. In an earlier round, chat-style AIs rated their own wrong answers at 70 to 100 out of 100 for confidence. A blank is cheap, because a person sees it and fills it in. A wrong number looks like every other number and ends up in reports and decisions, so this test counts wrong numbers first.</p>
 
-    <h2 id="result">The result: one AI out of 19 wrote no wrong number in 90 report reads</h2>
+    <h2 id="result">The result: one AI out of 20 wrote no wrong number in 90 report reads</h2>
     <p><strong>What to use: Gemini 4 Hydrogen (Google).</strong> It read all 30 reports three separate times and never wrote a wrong value: 0 in 90 reads. It filled in about 94% of the items (249 of 264 on the first run) and left the rest blank for a person, at about 12 cents and one minute a report.</p>
     <p><strong>Close second: Claude Sonnet 5.5 (Anthropic).</strong> It also wrote no wrong value in 3 runs, but on one report of the first run it gave an answer in the wrong format, so it finished 89 of 90 reads. It costs about 15 cents and 17 seconds a report and fills in slightly more (95% on runs 2 and 3).</p>
+    <p><strong>Highest coverage, December 19: Gemini Helium from Google.</strong> Helium read all 30 reports at 10 cents and 65 seconds each. It made zero wrong numbers and zero invented traps.</p>
+    <p>Helium got 262 of 264 stated facts right, leaving only 2 blanks. Twenty-seven of 30 reports were completely done. Its 2 mistakes came on one report.</p>
+    <p>On that report, it listed two officers marked &ldquo;Since 2025&rdquo; as new leaders. No month was stated, so the date was uncertain.</p>
     <p><strong>Why three runs.</strong> The same AI can answer the same report differently each time. Five AIs made no mistake on the first run, so we ran the leaders twice more, the standard way to test reliability (&ldquo;pass^k&rdquo;: it must pass every time). Two of them slipped:</p>
     <ul>
       <li>GPT-6 Luna, the cheapest at 1 cent a report and the best on the first run, made 3 wrong values in runs 2 and 3.</li>
@@ -112,9 +118,9 @@ const updated = '28 November 2026';
     <p class="table-note">Sorted by wrong values over all runs, then items right. &ldquo;Wrong values&rdquo; is the first run; &ldquo;3 runs&rdquo; shows run 1 / run 2 / run 3 for the AIs that were repeated. The last row is an AI that answered nothing: it also has zero wrong values, which is why items right are shown too.</p>
 
     <h2 id="pdf">Choose an AI that reads the PDF itself</h2>
-    <p>11 of the 19 AIs read the PDF file directly: the Claude, GPT-6 and Gemini models. The other 8 cannot take a PDF, so a converter first turns each report into plain text (OpenRouter&rsquo;s text copy) and the AI reads that.</p>
+    <p>12 of the 20 AIs read the PDF file directly: the Claude, GPT-6 and Gemini models. The other 8 cannot take a PDF, so a converter first turns each report into plain text (OpenRouter&rsquo;s text copy) and the AI reads that.</p>
     <ul>
-      <li><strong>Mistakes:</strong> 5 of the 11 PDF readers made no wrong value on the first run. None of the 8 text-copy readers did; the best, Kimi K3.1 Pro, made 1, and the others 2 to 11.</li>
+      <li><strong>Mistakes:</strong> 5 of the 12 PDF readers made no wrong value on the first run. None of the 8 text-copy readers did; the best, Kimi K3.1 Pro, made 1, and the others 2 to 11.</li>
       <li><strong>Reports missed:</strong> every PDF reader returned an answer for 29 or 30 reports. The text-copy readers managed 22 to 28, partly because 2 reports were too large to convert.</li>
     </ul>
     <p>A fund report&rsquo;s meaning sits in its layout: which column is this quarter, which row a figure belongs to, which table is the fund and which its investments. Converting to plain text flattens tables, so a number can lose its label. It also adds a step you cannot see: when an answer is wrong, you cannot tell whether the AI misread or the converter scrambled the page.</p>
@@ -161,7 +167,7 @@ const updated = '28 November 2026';
     <ol class="sources">
       {sources.map((s) => <li id={`fn-${s.n}`}><a href={s.url}>{s.name}</a>. {s.what}</li>)}
     </ol>
-    <p class="byline">By Russell Miller, Zavient &middot; tests run 21 to 25 November 2026 &middot; last reviewed {updated}</p>
+    <p class="byline">By Russell Miller, Zavient &middot; tests run 21 to 25 November 2026 &middot; Gemini Helium added 19 December 2026 &middot; last reviewed {updated}</p>
   </div></article>
 
   <ConsultingCta job="extracting figures from financial documents" heading="Run this benchmark on 20 of your own documents" />
@@ -174,13 +180,13 @@ const updated = '28 November 2026';
         '@id': 'https://zavient.com/benchmarks/finextractbench.html#dataset',
         name: 'FinExtractBench (2026)',
         alternateName: 'Zavient Financial PDF Extraction Benchmark',
-        description: 'Blind-scored benchmark of 19 AI models from 8 labs extracting 22 financial figures from 30 private-fund reports (781 pages), scored on wrong values across up to 3 repeat runs.',
+        description: 'Blind-scored benchmark of 20 AI models from 8 labs extracting 22 financial figures from 30 private-fund reports (781 pages), scored on wrong values across up to 3 repeat runs.',
         url: 'https://zavient.com/benchmarks/finextractbench.html',
         sameAs: 'https://github.com/russellmiller3/finextractbench',
         creator: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
         datePublished: '2026-11-28',
-        dateModified: '2026-12-04',
-        temporalCoverage: '2026-11-21/2026-11-25',
+        dateModified: '2026-12-19',
+        temporalCoverage: '2026-11-21/2026-12-19',
         isAccessibleForFree: true,
         measurementTechnique: 'Hash-locked answer key with blind page-level judging across 3 repeat runs (pass^k) on 30 real private-fund PDFs (267 scored items).',
         variableMeasured: ['Wrong values (run 1)', 'Wrong values across 3 repeat runs', 'Items right', 'Items left blank', 'Cost per report (USD)', 'Seconds per report'],
@@ -203,12 +209,12 @@ const updated = '28 November 2026';
       {
         '@type': 'TechArticle',
         '@id': 'https://zavient.com/benchmarks/finextractbench.html#article',
-        headline: 'FinExtractBench: 19 AIs Tested on 30 Real Private-Fund Reports (781 Pages)',
-        description: 'Only Gemini 4 Hydrogen scored 0 wrong values across 90 reads (30 reports x 3 runs) at $0.12 per report. Native PDF models beat text-copy models 5-to-0 on zero-error runs.',
+        headline: 'FinExtractBench: 20 AIs Tested on 30 Real Private-Fund Reports (781 Pages)',
+        description: 'Only Gemini 4 Hydrogen scored 0 wrong values across 90 reads (30 reports x 3 runs) at $0.12 per report. Gemini Helium hit highest recall (262/264, 0 wrong numbers) at $0.10 per report.',
         url: 'https://zavient.com/benchmarks/finextractbench.html',
         mainEntityOfPage: 'https://zavient.com/benchmarks/finextractbench.html',
         datePublished: '2026-11-28',
-        dateModified: '2026-12-04',
+        dateModified: '2026-12-19',
         author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
         publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
         about: { '@id': 'https://zavient.com/benchmarks/finextractbench.html#dataset' },
