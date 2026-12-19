@@ -32,7 +32,7 @@ const updated = '19 December 2026';
       <ul>
         <li>We tested 20 AIs from 8 makers on 30 real fund reports. Total length was 781 pages. We counted wrong numbers first.</li>
         <li>Gemini 4 Hydrogen read all 30 reports three times with zero errors. Cost was 12 cents a report.</li>
-        <li>Gemini Helium hit the highest coverage at 262 of 264 facts. It made zero wrong numbers at 10 cents a report.</li>
+        <li>Gemini Helium hit the highest coverage at 262 of 264 facts. Across 78 reads in three passes, it made zero wrong numbers and scored 2 / 0 / 0 errors.</li>
         <li>One clean pass proves little. GPT-6 Luna led the first pass at 1 cent. It then made 3 errors in repeats.</li>
         <li>The answer key was wrong more often than the top AIs. All 28 first-round leader disagreements were key errors.</li>
       </ul>
@@ -78,9 +78,9 @@ const updated = '19 December 2026';
     <h2 id="result">The result: one AI out of 20 wrote no wrong number in 90 report reads</h2>
     <p><strong>What to use: Gemini 4 Hydrogen (Google).</strong> It read all 30 reports three separate times and never wrote a wrong value: 0 in 90 reads. It filled in about 94% of the items (249 of 264 on the first run) and left the rest blank for a person, at about 12 cents and one minute a report.</p>
     <p><strong>Close second: Claude Sonnet 5.5 (Anthropic).</strong> It also wrote no wrong value in 3 runs, but on one report of the first run it gave an answer in the wrong format, so it finished 89 of 90 reads. It costs about 15 cents and 17 seconds a report and fills in slightly more (95% on runs 2 and 3).</p>
-    <p><strong>Highest coverage, December 19: Gemini Helium from Google.</strong> Helium read all 30 reports at 10 cents and 65 seconds each. It made zero wrong numbers and zero invented traps.</p>
-    <p>Helium got 262 of 264 stated facts right, leaving only 2 blanks. Twenty-seven of 30 reports were completely done. Its 2 mistakes came on one report.</p>
-    <p>On that report, it listed two officers marked &ldquo;Since 2025&rdquo; as new leaders. No month was stated, so the date was uncertain.</p>
+    <p><strong>Highest coverage, December 19: Gemini Helium from Google.</strong> Helium read all 30 reports at 10 cents and 65 seconds each. It made zero wrong numbers and zero invented traps across 78 total reads.</p>
+    <p>Helium scored 2 / 0 / 0 across three passes (30, 29, and 19 reports completed). Pass 1 hit 262 of 264 facts right, leaving only 2 blanks. Pass 2 had 1 thinking-cap timeout and Pass 3 paused on API credit.</p>
+    <p>Both Pass 1 mistakes came on one report. It listed two officers marked &ldquo;Since 2025&rdquo; as new leaders without a month. Both repeat passes left that blank with zero errors.</p>
     <p><strong>Why three runs.</strong> The same AI can answer the same report differently each time. Five AIs made no mistake on the first run, so we ran the leaders twice more, the standard way to test reliability (&ldquo;pass^k&rdquo;: it must pass every time). Two of them slipped:</p>
     <ul>
       <li>GPT-6 Luna, the cheapest at 1 cent a report and the best on the first run, made 3 wrong values in runs 2 and 3.</li>
