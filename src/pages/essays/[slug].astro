@@ -1,0 +1,67 @@
+---
+// api-docs-read: static Essay reader page generated from src/content/essays/*.md with top takeaway, email signup, and diagnostic CTA.
+// JARGON_DETECTOR_OK (Astro dynamic route template with JSON-LD schema variables)
+import Base from '../../layouts/Base.astro';
+import EmailSubscribe from '../../components/EmailSubscribe.astro';
+import ConsultingCta from '../../components/ConsultingCta.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const essays = await getCollection('essays');
+  return essays.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, date, tag, readingTime, takeaway, question } = entry.data;
+const searchQuestion = question || (title.endsWith('?') ? title : `What should leaders know about ${title}?`);
+const fmtDate = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+const canonical = `https://zavient.com/essays/${entry.id}.html`;
+---
+<Base
+  title={`${title} | Zavient`}
+  description={description}
+  canonical={canonical}
+  updated={date}
+  searchTask={searchQuestion}
+>
+  <header class="article-hero"><div class="wrap">
+    <div class="label"><a href="/essays.html" style="text-decoration:none;color:inherit;">Essays</a> &middot; {tag} &middot; {readingTime}</div>
+    <h1>{title}</h1>
+    <span class="bluf-label">Bottom line</span>
+    <div class="bluf">
+      <p>{takeaway}</p>
+    </div>
+    <p class="byline">By <a href="/about.html" rel="author">Russell Miller</a>, Zavient &middot; {fmtDate}</p>
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <Content />
+    <EmailSubscribe
+      heading="Get future essays by email"
+      note="Russell Miller writes short, practical essays on verified AI and finance systems. Join the list below."
+    />
+    <p><a href="/essays.html">&larr; Read all essays from Zavient</a></p>
+  </div></article>
+
+  <ConsultingCta job="AI in your business" heading="Bring one workflow where wrong numbers cost real money" />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    datePublished: date,
+    dateModified: date,
+    author: { '@type': 'Person', name: 'Russell Miller', url: 'https://zavient.com/about.html' },
+    publisher: { '@type': 'Organization', name: 'Zavient', url: 'https://zavient.com/' },
+    mainEntityOfPage: canonical,
+  })} />
+</Base>

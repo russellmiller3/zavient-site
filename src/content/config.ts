@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { pageSchema } from '../lib/page-schema.mjs';
 
@@ -11,4 +11,18 @@ const aiwork = defineCollection({
   schema: pageSchema,
 });
 
-export const collections = { aiwork };
+// Thought pieces & essays by Russell Miller live in src/content/essays/*.md.
+const essays = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/essays' }),
+  schema: z.object({
+    title: z.string().min(5),
+    description: z.string().min(20),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    tag: z.string().min(2),
+    readingTime: z.string().min(3),
+    takeaway: z.string().min(15),
+    question: z.string().min(10).optional(),
+  }),
+});
+
+export const collections = { aiwork, essays };

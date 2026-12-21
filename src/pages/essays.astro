@@ -1,0 +1,139 @@
+---
+// api-docs-read: static Essays hub listing all essays in src/content/essays with 1-field email signup and RSS link.
+import Base from '../layouts/Base.astro';
+import EmailSubscribe from '../components/EmailSubscribe.astro';
+import ConsultingCta from '../components/ConsultingCta.astro';
+import { getCollection } from 'astro:content';
+
+const essays = (await getCollection('essays')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+const latestDate = essays[0]?.data.date || '2026-12-20';
+const fmtDate = (iso) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+---
+<Base
+  title="Essays on Practical AI & Finance Math | Zavient"
+  description="Short essays by Russell Miller on deterministic AI engineering, financial accuracy, and revenue systems for private equity and mid-market leaders."
+  canonical="https://zavient.com/essays.html"
+  updated={latestDate}
+  searchTask="Where can I read Russell Miller's essays on practical AI and finance systems?"
+>
+  <header class="article-hero"><div class="wrap">
+    <div class="label">Essays by Russell Miller &middot; Zavient</div>
+    <h1>Notes on practical AI and <span class="hl">verified numbers</span></h1>
+    <span class="bluf-label">What you will read here</span>
+    <div class="bluf">
+      <ul>
+        <li><strong>Who it is for:</strong> Private equity partners, finance chiefs, and mid-market operating leaders.</li>
+        <li><strong>What it covers:</strong> Why AI handles reading while deterministic Python handles financial math.</li>
+        <li><strong>How to follow:</strong> Join the email list below or grab the <a href="/rss.xml">RSS feed</a>.</li>
+      </ul>
+    </div>
+    <EmailSubscribe
+      heading="Get new essays in your inbox"
+      note="One short piece when there is real data or a concrete build lesson worth sharing."
+    />
+  </div></header>
+
+  <article class="article-body"><div class="wrap">
+    <h2 id="latest">Latest essays</h2>
+    <div class="essay-list">
+      {essays.map((entry) => (
+        <a class="essay-row" href={`/essays/${entry.id}.html`}>
+          <div class="essay-meta">
+            <span>{entry.data.tag}</span>
+            <span>&middot;</span>
+            <span>{fmtDate(entry.data.date)}</span>
+            <span>&middot;</span>
+            <span>{entry.data.readingTime}</span>
+          </div>
+          <h3>{entry.data.title}</h3>
+          <p>{entry.data.takeaway}</p>
+        </a>
+      ))}
+    </div>
+
+    <h2 id="themes">Three questions these essays answer</h2>
+    <p>Every piece starts from a real client bottleneck or a live dataset we built and tested.</p>
+    <ul>
+      <li><strong>Where AI ends and Python begins:</strong> Language models read messy files. Deterministic Python checks every total against your books.</li>
+      <li><strong>What real model tests reveal:</strong> We blind-test 20 AI models on 30 real fund reports. Every answer stays locked upfront.</li>
+      <li><strong>How customer records drive revenue:</strong> Billing history and call notes turn into weekly upsell and look-alike call lists.</li>
+    </ul>
+
+    <h2 id="research">Featured benchmarks and live samples</h2>
+    <p>Prefer raw spreadsheets and verified tables over commentary? Start directly with our published work:</p>
+    <ul>
+      <li><strong><a href="/customer-cube.html">Customer and Margin Cube</a>:</strong> Inspect our 9-tab live Excel workbook built from billing exports in five days.</li>
+      <li><strong><a href="/sales-engine.html">Moneyball Revenue Engine</a>:</strong> Turn customer records into a weekly call list, starting with 10 free target accounts.</li>
+      <li><strong><a href="/benchmarks/finextractbench.html">FinExtractBench</a>:</strong> Our sealed benchmark of 20 AI models across 30 real fund reports covering 781 pages.</li>
+      <li><strong><a href="/ai-2026.html">AI 2026 Market Data</a>:</strong> Live trends across 4,030 annual filings and 2,046 US job ads.</li>
+    </ul>
+
+    <h2 id="standards">How we write and verify every piece</h2>
+    <p>We publish directly on zavient.com first so every chart, formula, and source stays easy to verify.</p>
+    <ul>
+      <li><strong>No vendor sponsorships:</strong> Zavient sells zero third-party software and takes zero referral fees.</li>
+      <li><strong>Plain English first:</strong> We skip consulting buzzwords and show the exact inputs, scripts, and outputs.</li>
+      <li><strong>Direct reply:</strong> Every email reply goes straight to Russell Miller, not an automated inbox.</li>
+    </ul>
+    <p class="byline">By <a href="/about.html" rel="author">Russell Miller</a>, Zavient &middot; updated {fmtDate(latestDate)}</p>
+  </div></article>
+
+  <ConsultingCta job="AI in finance or sales" heading="Want to test one workflow on your own data?" />
+
+  <style>
+    .essay-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 16px 0 8px;
+    }
+    .essay-row {
+      display: block;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      font-family: var(--sans);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .essay-row:hover {
+      border-color: var(--blue);
+      background: var(--blue-wash);
+    }
+    .essay-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .essay-row h3 {
+      margin: 0 0 6px;
+      font-family: var(--sans);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .essay-row p {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+  </style>
+</Base>

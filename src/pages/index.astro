@@ -6,6 +6,7 @@ import { getCollection } from 'astro:content';
 import { indexed } from '../lib/publish.mjs';
 import ConsultingCta from '../components/ConsultingCta.astro';
 import AiHostingCallout from '../components/AiHostingCallout.astro';
+import EmailSubscribe from '../components/EmailSubscribe.astro';
 
 const everyGuide = await getCollection('aiwork');
 const guideCount = everyGuide.filter((p) => indexed(p, everyGuide)).length;
@@ -67,6 +68,7 @@ const industries = [
 ];
 
 const guides = [
+  { href: '/essays.html', title: 'Essays by Russell Miller' },
   { href: '/ai-consulting/ai-strategy-consulting.html', title: 'AI strategy: where AI pays first' },
   { href: '/ai-consulting/ai-consulting-services.html', title: 'AI consulting: cost vs. software' },
   { href: '/compare/build-vs-buy-ai.html', title: 'Build vs. buy AI' },
@@ -237,6 +239,11 @@ const updated = '20 December 2026';
 
   <section class="home-directory" id="library" aria-label="Research library and guides">
     <div class="wrap">
+      <EmailSubscribe
+        compact={true}
+        heading="Get Russell's essays by email"
+        note="Short, practical notes on verified AI systems and finance math."
+      />
       <div class="dir-head">
         <div>
           <span class="dir-kicker">Research library &amp; free tools</span>

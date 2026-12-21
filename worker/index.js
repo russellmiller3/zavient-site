@@ -13,6 +13,7 @@ import { voice as askVoice } from './ask-ai-kit/voice.mjs';
 import { logSiteSearch, querySiteSearch } from './search-log.mjs';
 import { handleAgentSearch } from './agent-search.mjs';
 import { handleCustomerTwins } from './customer-twins.mjs';
+import { handleSubscribe } from './subscribe.mjs';
 
 const askRoutes = {
   '/api/ask': { method: 'POST', handler: ask, limit: 'ASK_AI_QUESTION_LIMIT' },
@@ -379,6 +380,7 @@ async function route(request, env, ctx) {
       return handler({ request, env, waitUntil: ctx?.waitUntil?.bind(ctx) });
     }
     if (url.pathname === '/api/lead') return handleLead(request, env);
+    if (url.pathname === '/api/subscribe') return handleSubscribe(request, env);
     if (url.pathname === '/api/customer-twins') return handleCustomerTwins(request, env, ctx);
     if (url.pathname.startsWith('/api/t/o/')) return handleOpenPixel(url, request, env, ctx);
     if (url.pathname.startsWith('/api/t/c/')) return handleClickRedirect(url, request, env, ctx);
@@ -388,6 +390,10 @@ async function route(request, env, ctx) {
     }
     if (url.pathname === '/sales-engine' || url.pathname === '/sales-engine/') {
       url.pathname = '/sales-engine.html';
+      return env.ASSETS.fetch(new Request(url, request));
+    }
+    if (url.pathname === '/essays' || url.pathname === '/essays/') {
+      url.pathname = '/essays.html';
       return env.ASSETS.fetch(new Request(url, request));
     }
     const assetRes = await env.ASSETS.fetch(request);
