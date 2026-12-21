@@ -17,7 +17,7 @@ const builds = [
     title: 'Customer and Margin Cube',
     problem: 'Blended revenue slides hide churn. Manual databooks burn senior hours and fail buyer tie-outs.',
     solution: 'Deterministic Python builds a 9-tab live Excel workbook from billing exports in five days.',
-    proof: '36-month tie-out at $0.00 gap. Every formula traces to raw invoices.',
+    proof: 'Every monthly total matches your accounting books down to the penny.',
   },
   {
     href: '/benchmarks/finextractbench.html',
@@ -25,7 +25,7 @@ const builds = [
     title: 'Verified Financial Extraction',
     problem: 'Standard tools misread look-alike tables in fund reports, leases, and supplier invoices.',
     solution: 'Blind-tested extraction runs in your cloud with cell-level page citations and exception flags.',
-    proof: 'Tested 20 models across 781 pages. Top model hit 0 of 90 errors.',
+    proof: 'We blind-tested 20 AI models on 30 real fund reports before picking a stack.',
   },
   {
     href: '/sales-engine.html',
@@ -33,7 +33,7 @@ const builds = [
     title: 'Sales, Upsell and Buying-Signal Engine',
     problem: 'Reps chase cold lists while real buying signals sit buried in call notes and records.',
     solution: 'Matches your best accounts to look-alike prospects and flags timely outreach signals.',
-    proof: 'Start with a free 10-account look-alike sample delivered in 24 hours.',
+    proof: 'Start with 10 matched target accounts delivered free in 24 hours.',
   },
 ];
 
@@ -112,16 +112,16 @@ const updated = '20 December 2026';
     </div>
     <div class="home-proof-strip" aria-label="Verified proof points">
       <a class="home-proof-tile" href="/benchmarks/finextractbench.html">
-        <span class="home-proof-num">0 / 90 errors</span>
-        <span class="home-proof-desc">Top score across 20 models on 781 fund pages.</span>
+        <span class="home-proof-num">20 AI models tested</span>
+        <span class="home-proof-desc">Blind-scored on real financial reports so we pick the right one.</span>
       </a>
       <a class="home-proof-tile" href="/customer-cube.html">
-        <span class="home-proof-num">$0.00 gap</span>
-        <span class="home-proof-desc">36-month tie-out in our 9-tab Excel Customer Cube.</span>
+        <span class="home-proof-num">100% tied to books</span>
+        <span class="home-proof-desc">Python checks every total so AI math errors never reach Excel.</span>
       </a>
       <a class="home-proof-tile" href="/about.html#founder">
-        <span class="home-proof-num">20+ years</span>
-        <span class="home-proof-desc">MIT math major, production ML, and former operating chief.</span>
+        <span class="home-proof-num">$20M+ revenue built</span>
+        <span class="home-proof-desc">Work directly with Russell Miller, MIT math major and former COO.</span>
       </a>
     </div>
   </div></header>
@@ -232,7 +232,7 @@ const updated = '20 December 2026';
     </div>
     <ul>
       <li><strong>Independent advice only.</strong> We sell zero third-party software and take zero vendor referral fees.</li>
-      <li><strong>Locked answers before testing.</strong> Across 20 models on 30 fund reports, the top model made zero mistakes in 90 reads<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
+      <li><strong>Locked answers before testing.</strong> We blind-tested 20 AI models on 30 real fund reports and published every score<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
       <li><strong>People stay in charge.</strong> Most firms use AI to assist staff rather than cut jobs<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup>. We always re-test on your files<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup> and count full workflow cost<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup>.</li>
     </ul>
   </div></article>
@@ -350,12 +350,13 @@ const updated = '20 December 2026';
     }
     .home-proof-num {
       display: block;
-      font-family: var(--mono);
-      font-size: 20px;
-      font-weight: 600;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--ink);
-      line-height: 1.2;
-      margin-bottom: 4px;
+      line-height: 1.25;
+      margin-bottom: 5px;
     }
     .home-proof-desc {
       display: block;
