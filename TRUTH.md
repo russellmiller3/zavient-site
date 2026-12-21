@@ -553,7 +553,7 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
-| `src/` |  |  | unknown | 161 | unknown | 161 | 2026-12-19 |
+| `src/` |  |  | unknown | 161 | unknown | 161 | 2026-12-20 |
 | `public/` |  |  | unknown | 25 | unknown | 25 | 2026-12-18 |
 | `scripts/` |  |  | unknown | 21 | unknown | 21 | 2026-12-18 |
 | `tests/` |  |  | unknown | 30 | unknown | 30 | 2026-12-18 |
@@ -577,12 +577,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 65 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 68 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 319 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 85 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 319 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 319 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 66 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 69 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 320 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 86 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 320 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 320 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
