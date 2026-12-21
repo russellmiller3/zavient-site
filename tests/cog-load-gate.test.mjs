@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkZavientPageCogLoad } from '../scripts/check-cog-load.mjs';
+import { checkZavientHtmlCogLoad, checkZavientPageCogLoad } from '../scripts/check-cog-load.mjs';
 import { SOURCE_DIR, VENDOR_DIR, FILES } from '../scripts/sync-cog-load-checker.mjs';
 
 test('CI vendor copy stays byte-identical to local ~/.claude/hooks/lib when present', () => {
@@ -51,4 +51,26 @@ test('GREEN: crisp <=18-word bullets and summary pass Zavient cog-load gate clea
   const res = checkZavientPageCogLoad(clean);
   assert.equal(res.topIssues.length, 0, JSON.stringify(res.topIssues));
   assert.equal(res.bodyIssues.length, 0, JSON.stringify(res.bodyIssues));
+});
+
+test('CARD SCANNABILITY GATE: catches stacked-prose UI cards and passes crisp bold-anchored 3-bullet cards', () => {
+  const denseHtml = `<article class="article-body"><a class="build-card" href="/customer-cube.html">
+    <span class="build-tag">Diligence</span><h3>Customer and Margin Cube</h3>
+    <div class="build-row"><p>High-level revenue summaries hide customer churn. Hand-built spreadsheets burn senior hours and often fail buyer reviews.</p></div>
+    <div class="build-row"><p>Deterministic Python builds a 9-tab live Excel workbook from your billing exports in five days.</p></div>
+    <div class="build-proof">Every monthly total matches your accounting books down to the penny.</div>
+  </a></article>`;
+  const bad = checkZavientHtmlCogLoad(denseHtml);
+  assert.ok(bad.some((i) => i.code === 'card_prose_wall' || i.code === 'card_too_wordy'), JSON.stringify(bad));
+
+  const crispHtml = `<article class="article-body"><a class="build-card" href="/customer-cube.html">
+    <span class="build-tag">Diligence</span><h3>Customer and Margin Cube</h3>
+    <ul class="build-points">
+      <li><strong>Fix:</strong> Replace error-prone diligence spreadsheets.</li>
+      <li><strong>Output:</strong> 9-tab live Excel workbook in 5 days.</li>
+      <li><strong>Proof:</strong> Python checks every total to the penny.</li>
+    </ul>
+  </a></article>`;
+  const good = checkZavientHtmlCogLoad(crispHtml);
+  assert.equal(good.length, 0, JSON.stringify(good));
 });

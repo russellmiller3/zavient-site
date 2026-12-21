@@ -15,17 +15,23 @@ const builds = [
     href: '/customer-cube.html',
     tag: 'Diligence & finance',
     title: 'Customer and Margin Cube',
-    problem: 'High-level revenue summaries hide customer churn. Hand-built spreadsheets burn senior hours and often fail buyer reviews.',
-    solution: 'Deterministic Python builds a 9-tab live Excel workbook from your billing exports in five days.',
-    proof: 'Every monthly total matches your accounting books down to the penny.',
+    points: [
+      { label: 'Problem', text: 'Manual spreadsheets hide customer churn.' },
+      { label: 'Delivery', text: '9-tab live Excel workbook in 5 days.' },
+      { label: 'Proof', text: 'Python ties every month to your books.' },
+    ],
+    cta: 'See Customer Cube sample',
   },
   {
     href: '/sales-engine.html',
     tag: 'Sales & pipeline',
     title: 'Moneyball Revenue Engine',
-    problem: 'Sales reps chase cold lists while upsell opportunities and buying signals sit buried in your records.',
-    solution: 'Turns your customer list into a weekly priority list of upsell targets and look-alike accounts.',
-    proof: 'Start with 10 matched target accounts delivered free in 24 hours.',
+    points: [
+      { label: 'Problem', text: 'Reps chase cold lists instead of warm leads.' },
+      { label: 'Delivery', text: 'Weekly upsell and look-alike call list.' },
+      { label: 'Proof', text: 'Free 10-account sample in 24 hours.' },
+    ],
+    cta: 'Get 10 free target accounts',
   },
 ];
 
@@ -126,15 +132,12 @@ const updated = '20 December 2026';
         <a class="build-card" href={b.href}>
           <span class="build-tag">{b.tag}</span>
           <h3>{b.title}</h3>
-          <div class="build-row">
-            <span class="build-label">Problem you have</span>
-            <p>{b.problem}</p>
-          </div>
-          <div class="build-row">
-            <span class="build-label">What we build for you</span>
-            <p>{b.solution}</p>
-          </div>
-          <div class="build-proof">{b.proof}</div>
+          <ul class="build-points">
+            {b.points.map((pt) => (
+              <li><strong>{pt.label}:</strong> {pt.text}</li>
+            ))}
+          </ul>
+          <span class="build-cta">{b.cta} &rarr;</span>
         </a>
       ))}
     </div>
@@ -379,11 +382,13 @@ const updated = '20 December 2026';
     .build-card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       background: var(--paper);
       border: 1px solid var(--line);
+      border-top: 3px solid var(--blue);
       border-radius: 8px;
-      padding: 18px;
+      padding: 20px;
+      font-family: var(--sans);
       text-decoration: none;
       color: inherit;
       transition: border-color 0.15s, background 0.15s;
@@ -395,8 +400,8 @@ const updated = '20 December 2026';
     .build-tag {
       align-self: flex-start;
       font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 11.5px;
+      font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--blue);
@@ -406,33 +411,43 @@ const updated = '20 December 2026';
     }
     .build-card h3 {
       margin: 0;
-      font-size: 19px;
-      line-height: 1.25;
+      font-family: var(--sans);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
       color: var(--ink);
     }
-    .build-row p {
-      margin: 3px 0 0;
-      font-size: 16px;
-      line-height: 1.45;
-      color: var(--ink-body);
+    .article-body ul.build-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
-    .build-label {
-      display: block;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .build-proof {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 12.5px;
+    .article-body ul.build-points li {
+      padding-left: 0;
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15.5px;
       line-height: 1.4;
-      color: var(--blue-dark);
+      color: var(--ink-soft);
+    }
+    .article-body ul.build-points li::before {
+      display: none;
+    }
+    .article-body ul.build-points li strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .build-cta {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--blue);
     }
     .router-box {
       background: var(--paper-alt);
@@ -505,7 +520,8 @@ const updated = '20 December 2026';
     }
     .seat-col p {
       margin: 0;
-      font-size: 16px;
+      font-family: var(--sans);
+      font-size: 15px;
       line-height: 1.45;
       color: var(--ink-body);
     }
@@ -541,7 +557,8 @@ const updated = '20 December 2026';
     }
     .step-card p {
       margin: 0;
-      font-size: 16px;
+      font-family: var(--sans);
+      font-size: 15px;
       line-height: 1.45;
       color: var(--ink-soft);
     }

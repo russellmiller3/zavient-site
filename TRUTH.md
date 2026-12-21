@@ -155,7 +155,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `plans` | 1 |  |
 | `public` | 25 |  |
 | `scripts` | 21 |  |
-| `src` | 161 |  |
+| `src` | 162 |  |
 | `tests` | 30 |  |
 | `worker` | 16 |  |
 
@@ -553,7 +553,7 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
-| `src/` |  |  | unknown | 161 | unknown | 161 | 2026-12-20 |
+| `src/` |  |  | unknown | 162 | unknown | 162 | 2026-12-20 |
 | `public/` |  |  | unknown | 25 | unknown | 25 | 2026-12-18 |
 | `scripts/` |  |  | unknown | 21 | unknown | 21 | 2026-12-18 |
 | `tests/` |  |  | unknown | 30 | unknown | 30 | 2026-12-18 |
@@ -577,12 +577,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 68 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 71 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 322 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 88 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 322 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 322 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 69 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 72 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 323 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 89 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 323 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 323 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -597,6 +597,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-20 | Focus homepage Section 1 on 2 core specialties (Customer Cube + Moneyball) with FinExtractBench  |
 | 2026-12-20 | Rewrite homepage proof tiles and build-card proof lines into plain English |
 | 2026-12-20 | Tighten Zavient homepage to 4-screen pitch with compact SEO directory below CTA |
 | 2026-12-19 | feat(finextractbench): publish Gemini Helium 3-pass consistency results (2 / 0 / 0 across 78 rea |
@@ -616,7 +617,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-14 | feat(sales-engine): add visible Buyer FAQ, FAQPage/SoftwareApplication/BreadcrumbList schemas, a |
 | 2026-12-14 | feat(sales-engine): add blurred #4-#10 email unlock, D1 `twins_lookups` logging, and custom-search |
 | 2026-12-14 | feat(sales-engine): add live grounded 3-twin finder (POST /api/customer-twins) with rate limits |
-| 2026-12-14 | feat(sales-engine): wire site-wide nav, footer, CTA, and contextual internal links to /sales-eng |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

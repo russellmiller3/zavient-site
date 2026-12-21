@@ -7,7 +7,7 @@ import { join } from 'node:path';
 
 export const SOURCE_DIR = join(homedir(), '.claude/hooks/lib');
 export const VENDOR_DIR = new URL('../src/lib/vendor/cog-load/', import.meta.url).pathname;
-export const FILES = ['sentence-cog-load.mjs', 'terse-copy-detector.mjs', 'above-fold-gate.mjs'];
+export const FILES = ['sentence-cog-load.mjs', 'card-scannability.mjs', 'terse-copy-detector.mjs', 'above-fold-gate.mjs'];
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync(VENDOR_DIR, { recursive: true });

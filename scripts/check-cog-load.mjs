@@ -26,6 +26,7 @@ if (!existsSync(ENGINE_PATH)) {
   throw new Error(`Shared sentence-cog-load engine not found at ${SHARED_ENGINE_PATH} or ${VENDOR_ENGINE_PATH}`);
 }
 const {
+  checkCardScannability,
   scoreSentenceComplexity,
   splitSentences,
   countTokens,
@@ -120,6 +121,9 @@ export function checkZavientHtmlCogLoad(html) {
       if (!t) continue;
       scanField(t, `${tag}#${idx}`, issues);
     }
+  }
+  for (const c of checkCardScannability(body)) {
+    issues.push({ where: 'card', code: c.code, words: c.words, reason: c.reason, sample: c.sample });
   }
   return issues;
 }

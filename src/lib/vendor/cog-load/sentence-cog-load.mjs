@@ -16,8 +16,9 @@
  */
 
 import { detectTerseTelegraphic, isClippedSubjectlessLead } from './terse-copy-detector.mjs';
+import { CARD_LIMITS, checkCardScannability } from './card-scannability.mjs';
 
-export { detectTerseTelegraphic, isClippedSubjectlessLead };
+export { CARD_LIMITS, checkCardScannability, detectTerseTelegraphic, isClippedSubjectlessLead };
 
 export const SENTENCE_LIMITS = Object.freeze({
   maxSentenceWords: 18,
@@ -410,6 +411,11 @@ export function checkHtmlBriefCogLoad(html, opts = {}) {
   const sentenceStats = analyzeTextCognitiveLoad(allSentences, limits);
   for (const f of sentenceStats.failures) {
     failures.push(f);
+  }
+
+  // 4. Card-level scannability check (catches stacked-prose UI cards that sneak past sentence caps)
+  for (const c of checkCardScannability(visibleHtml)) {
+    failures.push(c);
   }
 
   return {
