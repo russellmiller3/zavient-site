@@ -18,6 +18,12 @@ this page; a session-start step rebuilds and prints it; a reminder repeats it be
 
 ## Page creation & Funnel Guard (4 Dec 2026)
 
+- **Locked Core Positioning (20 Dec 2026 — Russell):** Every new page, rewrite, and CTA block on `zavient.com` MUST anchor on the New-Era Zavient thesis: **"AI is cheap. Wrong numbers are expensive."**
+  - **Core wedge:** AI reads and drafts for pennies; deterministic Python checks every calculation and tie-out against the books (`$0.00 gap`).
+  - **Primary buyers:** Private equity partners, finance chiefs/controllers, and mid-market operating leaders.
+  - **Three flagship offers:** (1) Customer & Margin Cube (`/customer-cube.html`, 9-tab live Excel in 5 days), (2) Verified Financial Extraction (`/benchmarks/finextractbench.html`, 20-model blind test, 0/90 errors), and (3) Sales, Upsell & Buying-Signal Engine (`/sales-engine.html`, free 10-twin sample in 24h).
+  - **Unified first step:** Free 30-minute diagnostic -> fixed-scope build sprint -> clean handoff you own in your cloud (zero software rent, zero vendor lock-in).
+  - **Legal entity name:** Always write **`Zavient`** (never `Zavient LLC`).
 - **Always use the `zavient-page` skill** (`~/.claude/skills/zavient-page/SKILL.md` / `~/.gemini/config/skills/zavient-page/SKILL.md`) before creating or rewriting any page.
 - **Every page must pass the Funnel Test** (`src/lib/funnel-guard.mjs`, enforced by `scripts/check-page.mjs` and `tests/funnel-guard.test.mjs`): up-funnel authority or down-funnel conversion for paid AI work. Target Systems of Record (NetSuite, Salesforce, QuickBooks, Postgres, Snowflake) as allies; never promote turnkey SaaS substitutes or build multi-vendor pricing catalogs.
 - When rewriting any legacy page listed in `LEGACY_FUNNEL_REMEDIATION`, remove its slug from that set so the build permanently locks it clean.

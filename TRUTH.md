@@ -577,12 +577,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 64 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 67 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 318 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 84 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 318 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 318 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 65 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 68 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 319 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 85 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 319 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 319 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -597,6 +597,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-19 | feat(finextractbench): publish Gemini Helium 3-pass consistency results (2 / 0 / 0 across 78 rea |
 | 2026-12-19 | feat(finextractbench): publish Gemini Helium 30-report sealed benchmark results |
 | 2026-12-19 | feat(ai-consulting): add Big 4 vs Boutique vs Independent AI consultants 2026 comparison guide |
 | 2026-12-18 | feat(mobile-ux): ship mobile hamburger nav and 390px Mobile UX Gate |
@@ -616,7 +617,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-14 | feat(sales-engine): wire site-wide nav, footer, CTA, and contextual internal links to /sales-eng |
 | 2026-12-14 | feat(sales-engine): add B2B SaaS 4th interactive sample hit-list tab |
 | 2026-12-14 | feat(sales-engine): add flagship B2B & PE Sales, Upsell & Buying-Signal Engine landing page |
-| 2026-12-14 | fix(lead): deliver POST /api/lead via `ASK_AI_EMAIL` when `LEAD_SHEET_URL` is unset |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

@@ -1,47 +1,66 @@
 ---
-// api-docs-read: static home page — no external API/protocol surface, only a booking link, mailto and optional form post.
-// Home (site architecture doc, page type 12, 26 Nov 2026): AI for all work. Route a visitor in three clicks by work,
-// industry, role or free tool. Research notes: one main button (the free diagnostic), the readiness check as the quiet
-// second door, no headline stats, firm-level operator proof + method block for trust. Russell is named only on the About page.
+// api-docs-read: static home page — no external API/protocol surface, only booking anchor, download link, and internal links.
+// Home (merged New-Era positioning + full SEO link hub, 20 Dec 2026).
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { indexed } from '../lib/publish.mjs';
-// Guide count comes from the same live list the directory shows, so it never goes stale (28 Nov 2026: it read 61 at 73).
-const everyGuide = await getCollection('aiwork');
-const guideCount = everyGuide.filter((p) => indexed(p, everyGuide)).length;
 import ConsultingCta from '../components/ConsultingCta.astro';
 import AiHostingCallout from '../components/AiHostingCallout.astro';
 
-const BOOK = 'https://calendar.app.google/2xXiMLiamRFtfFKH9';
+const everyGuide = await getCollection('aiwork');
+const guideCount = everyGuide.filter((p) => indexed(p, everyGuide)).length;
 
-// Every kind of work with a guide gets a card. Work and industries without a guide yet share one line that points to
-// the free diagnostic, which covers any workflow: no cards that jump straight to a booking page.
+const builds = [
+  {
+    href: '/customer-cube.html',
+    tag: 'Diligence & reporting',
+    title: 'Customer and Margin Cube',
+    problem: 'Blended revenue slides hide churn. Manual databooks burn senior hours and fail buyer tie-outs.',
+    solution: 'Deterministic Python builds a 9-tab live Excel workbook from billing exports in five days.',
+    proof: '36-month tie-out at $0.00 gap. Every formula traces to raw invoices.',
+  },
+  {
+    href: '/benchmarks/finextractbench.html',
+    tag: 'Documents & audit',
+    title: 'Verified Financial Extraction',
+    problem: 'Standard tools misread look-alike tables in fund reports, leases, and supplier invoices.',
+    solution: 'Blind-tested extraction runs in your cloud with cell-level page citations and exception flags.',
+    proof: 'Tested 20 models across 781 pages. Top model hit 0 of 90 errors.',
+  },
+  {
+    href: '/sales-engine.html',
+    tag: 'Revenue & pipeline',
+    title: 'Sales, Upsell and Buying-Signal Engine',
+    problem: 'Reps chase cold lists while real buying signals sit buried in call notes and records.',
+    solution: 'Matches your best accounts to look-alike prospects and flags timely outreach signals.',
+    proof: 'Start with a free 10-account look-alike sample delivered in 24 hours.',
+  },
+];
+
 const kinds = [
-  { href: '/ai-consulting/ai-automation-consulting.html', tag: 'Any team', title: 'Operations and workflows', text: 'Which handoffs, forms and approvals to automate first, and what good help looks like.' },
-  { href: '/industries/law-firms.html', tag: 'Industry', title: 'Law firms & legal teams', text: 'Discovery, legal research, contract review and reusable skills. Lawyers keep the advice and signature.' },
-  { href: '/industries/healthcare.html', tag: 'Industry', title: 'Healthcare & pharma', text: 'Clinical notes, prior authorization, EMR extraction and HIPAA-eligible isolated cloud hosting.' },
-  { href: '/industries/manufacturing.html', tag: 'Industry', title: 'Manufacturing', text: 'Quality checks, maintenance and planning, with your floor leads in charge.' },
-  { href: '/industries/supply-chain-logistics.html', tag: 'Industry', title: 'Supply chain and logistics', text: 'Forecasts, routing and the paperwork around every shipment.' },
+  { href: '/ai-consulting/ai-automation-consulting.html', tag: 'Any team', title: 'Operations and workflows', text: 'Which handoffs, forms, and approvals to automate first, and what good help looks like.' },
+  { href: '/industries/law-firms.html', tag: 'Industry', title: 'Law firms & legal teams', text: 'Discovery, legal research, contract review, and reusable skills. Lawyers keep the signature.' },
+  { href: '/industries/healthcare.html', tag: 'Industry', title: 'Healthcare & pharma', text: 'Clinical notes, prior authorization, record extraction, and isolated cloud hosting.' },
+  { href: '/industries/manufacturing.html', tag: 'Industry', title: 'Manufacturing', text: 'Quality checks, maintenance, and planning, with your floor leads in charge.' },
+  { href: '/industries/supply-chain-logistics.html', tag: 'Industry', title: 'Supply chain and logistics', text: 'Forecasts, routing, and the paperwork around every shipment.' },
   { href: '/ai-work/ai-construction-estimating.html', tag: 'Industry', title: 'Construction', text: 'Takeoffs and estimates you can check before you bid.' },
-  { href: '/industries/insurance.html', tag: 'Industry', title: 'Insurance', text: 'Underwriting, claims and the reading around every file. People keep the call.' },
+  { href: '/industries/insurance.html', tag: 'Industry', title: 'Insurance', text: 'Underwriting, claims, and the reading around every file. People keep the call.' },
   { href: '/ai-work/ai-credit-scoring.html', tag: 'Industry', title: 'Banking and lending', text: 'Credit scoring you can explain to an examiner, then underwriting.' },
-  { href: '#guides', tag: 'Any company', title: 'Finance and accounting', text: 'Invoices, month-end close, reconciliations and financial documents.' },
+  { href: '#guides', tag: 'Any company', title: 'Finance and accounting', text: 'Invoices, month-end close, reconciliations, and financial documents.' },
 ];
 const noGuideYet = 'customer service, sales, HR, purchasing, IT, or your industry';
 
-// Role cards (8 cards, symmetrical 4x2 grid), operator first, owner-CEO and division heads included.
 const roles = [
-  { href: '/ai-consulting/ai-strategy-consulting.html', tag: 'COO', title: 'Which workflow should we fix first?', text: 'Which work pays back first, and what you should walk away with from outside help.' },
+  { href: '/ai-consulting/ai-strategy-consulting.html', tag: 'Operating chief', title: 'Which workflow should we fix first?', text: 'Which work pays back first, and what you should walk away with from outside help.' },
   { href: '/ai-work/account-reconciliation-automation.html', tag: 'Head of operations', title: 'What changes for my team?', text: 'Which tasks AI takes and who checks its work. Month-end close is the worked example.' },
   { href: '#work', tag: 'General manager', title: 'Can one team pilot it first?', text: 'Pick one kind of work below. Test it on one team before you scale.' },
   { href: '/ai-readiness-assessment.html', tag: 'Owner or CEO', title: 'Are we ready for AI at all?', text: 'A 3-minute check. It names your first project and the one gap to fix first.' },
-  { href: '/industries/private-equity.html', tag: 'PE or holdco leader', title: 'Where does AI pay across portfolio firms?', text: 'Value creation plans, diligence, multi-entity close and portfolio monitoring.' },
+  { href: '/industries/private-equity.html', tag: 'Private equity partner', title: 'Where does AI pay across portfolio firms?', text: 'Value creation plans, diligence, multi-entity close, and portfolio monitoring.' },
   { href: '/ai-work/ai-credit-scoring.html', tag: 'Head of lending', title: 'Is it allowed, and does it work?', text: 'Fair credit models you can explain, the rules, and three ways to build one.' },
   { href: '/ai-work/ai-underwriting.html', tag: 'Head of underwriting', title: 'What can AI take off my team\'s desk?', text: 'The reading around a file, for lenders and insurers. The underwriter keeps the call.' },
-  { href: '/ai-work/ai-invoice-processing.html', tag: 'Head of AP or finance ops', title: 'Can AI cut invoice cost without new fraud risk?', text: 'What invoice tools cost, what needs a person, and the fraud checks to keep.' },
+  { href: '/ai-work/ai-invoice-processing.html', tag: 'Head of finance ops', title: 'Can AI cut invoice cost without new fraud risk?', text: 'What invoice tools cost, what needs a person, and the fraud checks to keep.' },
 ];
 
-// All 6 interactive tools surfaced on the homepage (clean 3x2 grid). Answers stay in the browser.
 const tools = [
   { href: '/tools/ai-roi-calculator.html', tag: 'Calculator', title: 'AI ROI calculator', text: 'See whether one workflow pays back this year, using sourced labor and tool costs.' },
   { href: '/tools/ai-use-case-finder.html', tag: 'Interactive tool', title: 'AI use case finder', text: 'Answer six plain questions and get 3 to 5 practical starting projects for your team.' },
@@ -51,7 +70,6 @@ const tools = [
   { href: '/tools/ai-training-plan.html', tag: 'Training plan', title: 'Employee AI training plan', text: 'See how many training hours each role needs, and which team should go first.' },
 ];
 
-// 8 starter guides (clean 4x2 grid).
 const finance = [
   { href: '/ai-consulting/ai-strategy-consulting.html', tag: 'Start here', title: 'AI strategy: where does AI pay first in your company?', text: 'What a good plan names, and what you should walk away with.' },
   { href: '/ai-consulting/ai-consulting-services.html', tag: 'Start here', title: 'AI consulting: is it worth it, and what does it cost?', text: 'What pays back first, and what help costs against hiring or software.' },
@@ -64,44 +82,177 @@ const finance = [
 ];
 
 const sources = [
-  { n: 1, name: 'US Census Bureau, The Microstructure of AI Diffusion, working paper CES-WP-26-25 (April 2026)', url: 'https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html', what: '66% of firms that use AI use it only to help with tasks; AI-related job cuts happened at 2% of firms.' },
-  { n: 2, name: 'Zavient FinExtractBench (November 2026)', url: '/benchmarks/finextractbench.html', what: 'Our benchmark of 30 private fund reports, 781 pages, with every answer locked before any tool ran and checked against its page.' },
-  { n: 3, name: 'APQC, total cost to process accounts payable', url: 'https://www.apqc.org/what-we-do/benchmarking/open-standards-benchmarking/measures/total-cost-perform-process-process', what: 'Median all-in cost of $6.00 per invoice, across 4,821 companies.' },
-  { n: 4, name: 'Newman, JAMA (1995), interpreting small numerators', url: 'https://jamanetwork.com/journals/jama/article-abstract/389714', what: 'With zero errors in N tries, the true error rate can still be up to about 3 in N.' },
+  { n: 1, name: 'US Census Bureau, The Microstructure of AI Diffusion, working paper CES-WP-26-25 (April 2026)', url: 'https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html', what: '66% of firms using AI use it to assist tasks. AI-related job cuts happened at 2% of firms.' },
+  { n: 2, name: 'Zavient FinExtractBench (December 2026)', url: '/benchmarks/finextractbench.html', what: 'Our benchmark of 20 AI models on 30 private fund reports covering 781 pages. Every answer was locked before any tool ran.' },
+  { n: 3, name: 'American Productivity and Quality Center (APQC), total cost to process accounts payable', url: 'https://www.apqc.org/what-we-do/benchmarking/open-standards-benchmarking/measures/total-cost-perform-process-process', what: 'Median all-in cost of $6.00 per invoice across 4,821 companies.' },
+  { n: 4, name: 'Newman, Journal of the American Medical Association (1995), interpreting small numerators', url: 'https://jamanetwork.com/journals/jama/article-abstract/389714', what: 'With zero errors in N tries, the true error rate can still reach 3 in N.' },
 ];
 const fn = (n) => `#fn-${n}`;
-const updated = '27 November 2026';
+const updated = '20 December 2026';
 ---
-<Base title="Zavient: AI Consulting, Benchmarks & Free Tools (2026)" description={`Independent AI consulting for 40-500 person firms: ${guideCount} guides, 6 free tools, and our 19-model FinExtractBench (0/90 errors at $0.12/report).`} canonical="https://zavient.com/" updated="2026-12-04" searchTask="Where should my company start with AI?">
+<Base
+  title="Zavient: AI is Cheap. Wrong Numbers Are Expensive."
+  description={`Independent AI consulting for PE, CFOs, and mid-market teams: deterministic Python math, 20-model FinExtractBench (0/90 errors), ${guideCount} guides, and 6 free tools.`}
+  canonical="https://zavient.com/"
+  updated="2026-12-20"
+  searchTask="Where should my company start with AI?"
+>
   <header class="article-hero"><div class="wrap">
-    <div class="label">Zavient &middot; AI that helps your team do more</div>
-    <h1>AI for every kind of work: where should your company <span class="hl">start?</span></h1>
-    <span class="bluf-label">Bottom line</span>
+    <div class="label">For private equity, finance chiefs, and mid-market teams</div>
+    <h1>AI is cheap. <span class="hl">Wrong numbers are expensive.</span></h1>
+    <span class="bluf-label">Who it is for &middot; what you get &middot; how it works</span>
     <div class="bluf">
       <ul>
-        <li>We help companies of 40 to 500 people put AI to work in any function and any industry.</li>
-        <li>AI does the reading, matching and first draft. Your people keep the decision.</li>
-        <li>Free 30-minute diagnostic, any kind of work: you leave knowing buy or build, what to test and rough cost.</li>
+        <li><strong>Who it is for:</strong> Private equity partners, finance chiefs, and operating leaders at mid-market firms.</li>
+        <li><strong>What Zavient delivers:</strong> Custom finance, document, and revenue systems wired into your existing data.</li>
+        <li><strong>How we prevent model errors:</strong> AI reads and drafts. Deterministic Python checks every number against your books.</li>
       </ul>
     </div>
-    <p style="margin-top:22px;"><a class="btn-gold" href="#diagnostic">Book a free 30-minute diagnostic &rarr;</a></p>
-    <p class="diag-nudge">Running a B2B or PE portfolio sales team? <a href="/sales-engine.html">See the Sales, Upsell &amp; Buying-Signal Engine</a> for a free 10-twin sample in 24 hours.</p>
-    <p class="diag-nudge">Not ready to talk? <a href="/ai-readiness-assessment.html">Take the 3-minute AI readiness check</a> or <a href="#tools">use one of our 6 free tools</a>. Your answers stay in your browser.</p>
+    <div class="home-cta-row">
+      <a class="btn-gold" href="#diagnostic">Book a free 30-minute diagnostic &rarr;</a>
+      <a class="home-btn-secondary" href="/samples/Zavient-Sample-Customer-Cube-Databook.xlsx" download>Download 9-tab Excel sample</a>
+    </div>
+    <div class="home-proof-strip" aria-label="Verified proof points">
+      <a class="home-proof-tile" href="/benchmarks/finextractbench.html">
+        <span class="home-proof-num">0 / 90 errors</span>
+        <span class="home-proof-desc">Top score across 20 models on 781 fund pages.</span>
+      </a>
+      <a class="home-proof-tile" href="/customer-cube.html">
+        <span class="home-proof-num">$0.00 gap</span>
+        <span class="home-proof-desc">36-month tie-out in our 9-tab Excel Customer Cube.</span>
+      </a>
+      <a class="home-proof-tile" href="/about.html#founder">
+        <span class="home-proof-num">20+ years</span>
+        <span class="home-proof-desc">MIT math major, production ML, and former operating chief.</span>
+      </a>
+    </div>
+    <p class="diag-nudge">Not ready to talk? <a href="/ai-readiness-assessment.html">Take the 3-minute AI readiness check</a> or <a href="#tools">try our 6 free tools</a>. Answers stay in your browser.</p>
   </div></header>
 
   <article class="article-body"><div class="wrap">
-    <h2 id="role">Start with your role</h2>
-    <p>Pick your seat. Each card answers the first question people in that seat ask.</p>
-    <div class="hub-grid">
-      {roles.map((k) => (
-        <a class="hub-card" href={k.href}>
-          <span class="hub-tag">{k.tag}</span>
-          <h3>{k.title}</h3>
-          <p>{k.text}</p>
+    <h2 id="builds">AI reads and drafts. Deterministic code checks the math.</h2>
+    <p>We build custom finance and sales systems on top of data you already own. No black-box math and no software lock-in.</p>
+    <div class="build-grid">
+      {builds.map((b) => (
+        <a class="build-card" href={b.href}>
+          <span class="build-tag">{b.tag}</span>
+          <h3>{b.title}</h3>
+          <div class="build-row">
+            <span class="build-label">Problem you have</span>
+            <p>{b.problem}</p>
+          </div>
+          <div class="build-row">
+            <span class="build-label">What we build for you</span>
+            <p>{b.solution}</p>
+          </div>
+          <div class="build-proof">{b.proof}</div>
         </a>
       ))}
     </div>
-    <p class="diag-nudge">Head of another division? <a href="#diagnostic">Bring one workflow to the free 30-minute diagnostic &rarr;</a></p>
+
+    <div class="router-box" aria-label="Pick your seat">
+      <div class="router-head">Pick your seat to see the first move</div>
+      <div class="seat-tabs" role="tablist" aria-label="Buyer situations">
+        <button type="button" class="seat-tab is-active" role="tab" id="tab-pe" aria-selected="true" aria-controls="panel-pe">Private equity partner</button>
+        <button type="button" class="seat-tab" role="tab" id="tab-cfo" aria-selected="false" aria-controls="panel-cfo">Finance chief or controller</button>
+        <button type="button" class="seat-tab" role="tab" id="tab-ops" aria-selected="false" aria-controls="panel-ops">Operating leader</button>
+      </div>
+
+      <div class="seat-panel" id="panel-pe" role="tabpanel" aria-labelledby="tab-pe">
+        <div class="seat-col">
+          <strong>What breaks</strong>
+          <p>Portfolio firms report headline growth while hiding account churn or margin leaks across entities.</p>
+        </div>
+        <div class="seat-col">
+          <strong>What we ship</strong>
+          <p>A books-tied Customer Cube and repeatable portfolio reporting pipeline in days, not quarters.</p>
+        </div>
+        <div class="seat-col">
+          <strong>First move</strong>
+          <p>Bring one portfolio export to a free 30-minute diagnostic with zero live system logins.</p>
+        </div>
+      </div>
+
+      <div class="seat-panel" id="panel-cfo" role="tabpanel" aria-labelledby="tab-cfo" hidden>
+        <div class="seat-col">
+          <strong>What breaks</strong>
+          <p>Month-end close and document reading stall on messy files and multi-entity reconciliations.</p>
+        </div>
+        <div class="seat-col">
+          <strong>What we ship</strong>
+          <p>Blind-tested extraction and reconciliation code where every number links back to its source page.</p>
+        </div>
+        <div class="seat-col">
+          <strong>First move</strong>
+          <p>Share sample files during a free 30-minute diagnostic before spending a dollar on software.</p>
+        </div>
+      </div>
+
+      <div class="seat-panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
+        <div class="seat-col">
+          <strong>What breaks</strong>
+          <p>Teams waste hours moving data between accounting, sales systems, and spreadsheets every week.</p>
+        </div>
+        <div class="seat-col">
+          <strong>What we ship</strong>
+          <p>Targeted automation wired into your databases and sales tools with human sign-off on exceptions.</p>
+        </div>
+        <div class="seat-col">
+          <strong>First move</strong>
+          <p>Bring one recurring bottleneck to a free 30-minute diagnostic for a clear buy-or-build call.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="how">Three calm steps. Fixed scope. Zero software rent.</h2>
+    <p>You never pay for a vague strategy deck or a rotating bench of junior analysts.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h3>Free 30-minute diagnostic</h3>
+        <p>Bring one workflow and real sample files. You leave knowing buy or build, what to test, and rough effort.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h3>Fixed-scope build sprint</h3>
+        <p>We blind-test models on your files and wire deterministic checks. Every output ties to your books before launch.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <h3>Clean handoff you own</h3>
+        <p>Your team owns the code, test suite, and runbook in your cloud. Zero per-seat lock-in and zero ongoing rent.</p>
+      </div>
+    </div>
+    <div class="stack-strip">
+      <strong>Works on your stack:</strong>
+      <span>NetSuite &middot; QuickBooks &middot; Salesforce &middot; Snowflake &middot; Postgres &middot; Excel &middot; AWS &middot; Azure</span>
+    </div>
+    <p>Full engagement details live on our <a href="/about.html#engagements">About page</a>.</p>
+
+    <h2 id="who">Who you work with</h2>
+    <p>You work directly with an experienced operator from scoping through handoff.</p>
+    <div class="founder-card">
+      <img src="/russell-miller.jpg" alt="Russell Miller, founder of Zavient" width="112" height="112" loading="lazy" />
+      <p><strong>Russell Miller, founder:</strong> MIT math major and former software chief operating officer. He built a machine-learning bidding system credited with over $20M in revenue. <a href="https://www.linkedin.com/in/russellmiller" rel="me noopener" target="_blank">See Russell on LinkedIn</a>.</p>
+    </div>
+    <ul>
+      <li><strong>20 years across software, production ML, and private equity.</strong> Russell has led software turnarounds and independent sponsor buyouts.</li>
+      <li><strong>Independent advice only.</strong> We sell zero third-party software and take zero vendor referral fees.</li>
+      <li><strong>Built for scrutiny.</strong> Every pipeline ships with deterministic tie-outs and source citations for auditors and buyers.</li>
+    </ul>
+    <p>Read the founder's full operating record on our <a href="/about.html#founder">About page</a>.</p>
+
+    <h2 id="proof">How we check our numbers</h2>
+    <p>AI helps people move faster while people keep the final decision.</p>
+    <ul>
+      <li><strong>Most AI use assists people.</strong> 66% of firms using AI assist staff tasks. Only 2% cut jobs<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup>.</li>
+      <li><strong>We lock answers before testing.</strong> Across 20 models on 30 fund reports, the top model made zero mistakes in 90 reads<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
+      <li><strong>We count the whole cost.</strong> The median company spends $6.00 to process one invoice all in<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup>.</li>
+      <li><strong>We always re-test on your files.</strong> Even zero errors in 30 reports leaves room for edge cases<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup>.</li>
+    </ul>
+    <p>How we source and verify every page is on our <a href="/about.html#method">About page</a>.</p>
+
+    <AiHostingCallout />
 
     <h2 id="tools">Free interactive tools</h2>
     <p>Run the numbers on your own team before talking to any vendor. Every tool runs in your browser with no signup.</p>
@@ -116,7 +267,20 @@ const updated = '27 November 2026';
     </div>
     <p class="diag-nudge">Want a quick baseline across the whole company? <a href="/ai-readiness-assessment.html">Take the 3-minute AI readiness check &rarr;</a></p>
 
-    <h2 id="work">Find your kind of work or industry</h2>
+    <h2 id="role">Explore guides by seat</h2>
+    <p>Pick your seat. Each card answers the first question leaders in that seat ask.</p>
+    <div class="hub-grid">
+      {roles.map((k) => (
+        <a class="hub-card" href={k.href}>
+          <span class="hub-tag">{k.tag}</span>
+          <h3>{k.title}</h3>
+          <p>{k.text}</p>
+        </a>
+      ))}
+    </div>
+    <p class="diag-nudge">Head of another division? <a href="#diagnostic">Bring one workflow to the free 30-minute diagnostic &rarr;</a></p>
+
+    <h2 id="work">Explore guides by industry</h2>
     <p>Pick your kind of work or your industry. Each card opens a guide.</p>
     <div class="hub-grid">
       {kinds.map((k) => (
@@ -129,8 +293,8 @@ const updated = '27 November 2026';
     </div>
     <p class="diag-nudge">No guide yet for {noGuideYet}? <a href="#diagnostic">Bring it to the free 30-minute diagnostic &rarr;</a></p>
 
-    <h2 id="guides">Guides you can read today</h2>
-    <p>Each guide answers one question about one kind of work. Each covers: who stays in the loop, cost, rules, buy or build.</p>
+    <h2 id="guides">Starter guides you can read today</h2>
+    <p>Each guide covers one workflow: who stays in the loop, real cost, rules, and buy versus build.</p>
     <div class="hub-grid">
       {finance.map((w) => (
         <a class="hub-card" href={w.href}>
@@ -142,48 +306,8 @@ const updated = '27 November 2026';
     </div>
     <p class="diag-nudge">Looking for another workflow or industry? <a href="/ai-work.html">Search all {guideCount} guides and tools &rarr;</a></p>
 
-    <AiHostingCallout />
-
-    <h2 id="how">How we work with you</h2>
-    <ol>
-      <li><strong>Free 30-minute diagnostic.</strong> Bring one workflow from any part of the business, and what it costs you today. You leave with our read on buy or build, and what to test first.</li>
-      <li><strong>A 30-day sprint on the work that pays first.</strong> Fixed scope. You get written specs, what to build and how to test it, that your team or a vendor builds from.</li>
-      <li><strong>Your team runs it.</strong> You own the specs and the results. We advise while it ships, then step back.</li>
-    </ol>
-    <p>What each step includes is on our <a href="/about.html#engagements">About page</a>.</p>
-
-    <h2 id="who">Who you work with</h2>
-    <p>You work directly with an experienced operator, not a rotating bench of junior analysts.</p>
-    <div class="founder-card">
-      <img src="/russell-miller.jpg" alt="Russell Miller, founder of Zavient" width="112" height="112" loading="lazy" />
-      <p><strong>Russell Miller, founder:</strong> MIT mathematics, a machine-learning bidding system credited with over $20M in revenue, and a software company run as COO through its sale. <a href="https://www.linkedin.com/in/russellmiller" rel="me noopener" target="_blank">See Russell on LinkedIn</a>.</p>
-    </div>
-    <ul>
-      <li><strong>20 years across B2B software, production ML and private equity.</strong> Includes COO turnaround experience and independent sponsor deals.</li>
-      <li><strong>Independent advice only.</strong> We sell no software and take no vendor referral fees.</li>
-      <li><strong>Specs your team owns.</strong> Every sprint leaves clear build specs, benchmarks and a 90-day plan with no lock-in.</li>
-    </ul>
-    <p>Read the founder's full operating record on our <a href="/about.html#founder">About page</a>.</p>
-
-    <h2 id="people">Your team stays in charge</h2>
-    <p>Our focus is AI that helps people do more, not AI that replaces them. Most firms already use it that way.</p>
-    <ul>
-      <li><strong>Most AI use is help, not replacement.</strong> 66% of firms that use AI use it only to help with tasks<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup>.</li>
-      <li><strong>Few firms cut jobs over AI.</strong> Just 2% did<sup class="fn"><a href={fn(1)} aria-label="Source 1">1</a></sup>.</li>
-      <li><strong>People keep the decision.</strong> AI reads, matches and drafts. A person approves the loan, the claim or the payment.</li>
-      <li><strong>Every answer can be checked.</strong> We pick tools that show where each answer came from.</li>
-    </ul>
-
-    <h2 id="proof">How we check our numbers</h2>
-    <ul>
-      <li><strong>We write the right answers first, then test.</strong> On 30 fund reports, the best AI model made zero mistakes in three full runs<sup class="fn"><a href={fn(2)} aria-label="Source 2">2</a></sup>.</li>
-      <li><strong>We count the whole cost.</strong> The median company spends $6.00 to process one invoice, all in<sup class="fn"><a href={fn(3)} aria-label="Source 3">3</a></sup>.</li>
-      <li><strong>30 reports is a small test.</strong> The true miss rate could still be up to 1 in 10<sup class="fn"><a href={fn(4)} aria-label="Source 4">4</a></sup>. So we re-test on your files before you buy.</li>
-    </ul>
-    <p>How we source and check every page is on our <a href="/about.html#method">About page</a>.</p>
-
     <h2 id="data-evaluation">Data evaluation before AI licensing</h2>
-    <p>Companies considering licensing internal records to AI buyers need an independent check first. We build a counted inventory and benchmark one model with and without your records.</p>
+    <p>Companies considering licensing internal records to AI buyers need an independent check first. We build a counted inventory and test one model with and without your records.</p>
     <p>You keep the written evaluation and decide whether licensing makes sense. <a href="#diagnostic">Ask about a data evaluation below &rarr;</a></p>
 
     <h2 id="sources">Sources</h2>
@@ -193,16 +317,300 @@ const updated = '27 November 2026';
     <p class="byline">By <a href="/about.html" rel="author">Russell Miller</a>, Zavient &middot; updated {updated}</p>
   </div></article>
 
-  <ConsultingCta job="AI in any part of your business" heading="Not sure where to start? Get a free diagnostic" />
+  <ConsultingCta job="AI in any part of your business" heading="Bring one process where wrong numbers cost real money" />
 
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Zavient',
-    legalName: 'Zavient LLC',
+    legalName: 'Zavient',
     url: 'https://zavient.com/',
     logo: 'https://zavient.com/favicon.svg',
-    description: 'AI consulting for companies of 40 to 500 people, across every kind of work and every industry.',
+    description: 'Independent AI consulting for private equity, finance chiefs, and mid-market teams.',
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'hello@zavient.com' },
   })} />
+
+  <style>
+    .home-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 14px;
+      margin-top: 20px;
+    }
+    .home-btn-secondary {
+      display: inline-block;
+      background: var(--paper);
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    .home-btn-secondary:hover {
+      background: var(--blue-wash);
+      color: var(--blue-dark);
+    }
+    .home-proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .home-proof-tile {
+      display: block;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .home-proof-tile:hover {
+      border-color: var(--blue);
+      background: var(--blue-wash);
+    }
+    .home-proof-num {
+      display: block;
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .home-proof-desc {
+      display: block;
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+    .build-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .build-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .build-card:hover {
+      border-color: var(--blue);
+      background: var(--blue-wash);
+    }
+    .build-tag {
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-wash);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+    .build-card h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .build-row p {
+      margin: 3px 0 0;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+    .build-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .build-proof {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--blue-dark);
+    }
+    .router-box {
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 22px 0 12px;
+    }
+    .router-head {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .seat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .seat-tab {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink-soft);
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .seat-tab:hover {
+      border-color: var(--blue);
+      background: var(--blue-wash);
+      color: var(--blue-dark);
+    }
+    .seat-tab.is-active,
+    .seat-tab[aria-selected="true"] {
+      background: var(--blue);
+      border-color: var(--blue-dark);
+      color: #FFFFFF;
+    }
+    .seat-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .seat-panel[hidden] {
+      display: none;
+    }
+    .seat-col strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .seat-col p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+    .step-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--blue-wash);
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+    .stack-strip {
+      padding: 12px 16px;
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-family: var(--sans);
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    .stack-strip strong {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-right: 8px;
+    }
+    @media (max-width: 720px) {
+      .home-proof-strip,
+      .build-grid,
+      .seat-panel,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const tabs = document.querySelectorAll('.seat-tab');
+      const panels = document.querySelectorAll('.seat-panel');
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('aria-controls');
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach((p) => {
+            p.hidden = p.id !== targetId;
+          });
+        });
+      });
+    })();
+  </script>
 </Base>
