@@ -21,7 +21,7 @@ this page; a session-start step rebuilds and prints it; a reminder repeats it be
 - **Locked Core Positioning (20 Dec 2026 — Russell):** Every new page, rewrite, and CTA block on `zavient.com` MUST anchor on the New-Era Zavient thesis: **"AI is cheap. Wrong numbers are expensive."**
   - **Core wedge:** AI reads and drafts for pennies; deterministic Python checks every calculation and tie-out against the books (`$0.00 gap`).
   - **Primary buyers:** Private equity partners, finance chiefs/controllers, and mid-market operating leaders.
-  - **Three flagship offers:** (1) Customer & Margin Cube (`/customer-cube.html`, 9-tab live Excel in 5 days), (2) Verified Financial Extraction (`/benchmarks/finextractbench.html`, 20-model blind test, 0/90 errors), and (3) Sales, Upsell & Buying-Signal Engine (`/sales-engine.html`, free 10-twin sample in 24h).
+  - **Two core specialties (+ custom workflows):** (1) **Customer & Margin Cube** (`/customer-cube.html`, 9-tab live Excel in 5 days) and (2) **Moneyball Revenue Engine** (`/sales-engine.html`, weekly rep hit list + free 10-twin sample in 24h), plus custom workflows wired into client data. Keep **FinExtractBench** (`/benchmarks/finextractbench.html`, 20-model blind test) as credibility proof, not a third service card.
   - **Unified first step:** Free 30-minute diagnostic -> fixed-scope build sprint -> clean handoff you own in your cloud (zero software rent, zero vendor lock-in).
   - **Legal entity name:** Always write **`Zavient`** (never `Zavient LLC`).
 - **Always use the `zavient-page` skill** (`~/.claude/skills/zavient-page/SKILL.md` / `~/.gemini/config/skills/zavient-page/SKILL.md`) before creating or rewriting any page.

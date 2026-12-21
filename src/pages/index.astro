@@ -13,26 +13,18 @@ const guideCount = everyGuide.filter((p) => indexed(p, everyGuide)).length;
 const builds = [
   {
     href: '/customer-cube.html',
-    tag: 'Diligence & reporting',
+    tag: 'Diligence & finance',
     title: 'Customer and Margin Cube',
-    problem: 'Blended revenue slides hide churn. Manual databooks burn senior hours and fail buyer tie-outs.',
-    solution: 'Deterministic Python builds a 9-tab live Excel workbook from billing exports in five days.',
+    problem: 'High-level revenue summaries hide customer churn. Hand-built spreadsheets burn senior hours and often fail buyer reviews.',
+    solution: 'Deterministic Python builds a 9-tab live Excel workbook from your billing exports in five days.',
     proof: 'Every monthly total matches your accounting books down to the penny.',
   },
   {
-    href: '/benchmarks/finextractbench.html',
-    tag: 'Documents & audit',
-    title: 'Verified Financial Extraction',
-    problem: 'Standard tools misread look-alike tables in fund reports, leases, and supplier invoices.',
-    solution: 'Blind-tested extraction runs in your cloud with cell-level page citations and exception flags.',
-    proof: 'We blind-tested 20 AI models on 30 real fund reports before picking a stack.',
-  },
-  {
     href: '/sales-engine.html',
-    tag: 'Revenue & pipeline',
-    title: 'Sales, Upsell and Buying-Signal Engine',
-    problem: 'Reps chase cold lists while real buying signals sit buried in call notes and records.',
-    solution: 'Matches your best accounts to look-alike prospects and flags timely outreach signals.',
+    tag: 'Sales & pipeline',
+    title: 'Moneyball Revenue Engine',
+    problem: 'Sales reps chase cold lists while upsell opportunities and buying signals sit buried in your records.',
+    solution: 'Turns your customer list into a weekly priority list of upsell targets and look-alike accounts.',
     proof: 'Start with 10 matched target accounts delivered free in 24 hours.',
   },
 ];
@@ -127,8 +119,8 @@ const updated = '20 December 2026';
   </div></header>
 
   <article class="article-body"><div class="wrap">
-    <h2 id="builds">AI reads and drafts. Deterministic code checks the math.</h2>
-    <p>We build custom finance and sales systems on top of data you already own. No black-box math and no software lock-in.</p>
+    <h2 id="builds">Two core specialties, plus custom systems on your data</h2>
+    <p>AI handles the reading and drafting while Python code checks every calculation. You own the finished system with no software lock-in.</p>
     <div class="build-grid">
       {builds.map((b) => (
         <a class="build-card" href={b.href}>
@@ -146,6 +138,7 @@ const updated = '20 December 2026';
         </a>
       ))}
     </div>
+    <p class="custom-note"><strong>Need another workflow wired into your data?</strong> We also build custom document reading, month-end close checks, and operations automation. <a href="#diagnostic">Bring one workflow to a free 30-minute diagnostic &rarr;</a></p>
 
     <div class="router-box" aria-label="Pick your seat">
       <div class="router-head">Pick your seat to see the first move</div>
@@ -201,7 +194,7 @@ const updated = '20 December 2026';
       </div>
     </div>
 
-    <h2 id="how">Three calm steps. Fixed scope. Zero software rent.</h2>
+    <h2 id="how">How we work together in three clear steps</h2>
     <p>You never pay for a vague strategy deck or a rotating bench of junior analysts.</p>
     <div class="steps-grid">
       <div class="step-card">
@@ -221,7 +214,7 @@ const updated = '20 December 2026';
       </div>
     </div>
     <div class="stack-strip">
-      <strong>Works on your stack:</strong>
+      <strong>Connects to your existing systems:</strong>
       <span>NetSuite &middot; QuickBooks &middot; Salesforce &middot; Snowflake &middot; Postgres &middot; Excel &middot; AWS &middot; Azure</span>
     </div>
 
@@ -367,9 +360,21 @@ const updated = '20 December 2026';
     }
     .build-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin: 18px 0 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0 16px;
+    }
+    .custom-note {
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 0 0 22px;
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--ink-body);
     }
     .build-card {
       display: flex;
