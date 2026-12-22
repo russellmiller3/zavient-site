@@ -32,11 +32,11 @@ test('all 3 Customer Cube pages lead above the fold with explicit ICP, JTBD offe
     const heroMatch = html.match(/<header\b[^>]*class="article-hero"[^>]*>[\s\S]*?<\/header>/i);
     assert.ok(heroMatch, `Missing hero header in ${file}`);
     const hero = heroMatch[0];
-    assert.match(hero, /Who it is for:/i, `Missing above-the-fold ICP in ${file}`);
-    assert.match(hero, /fractional CFO/i, `Missing fractional CFO ICP above the fold in ${file}`);
-    assert.match(hero, /What Zavient delivers:|What you get:/i, `Missing above-the-fold JTBD offer in ${file}`);
-    assert.match(hero, /How we prevent model errors:/i, `Missing above-the-fold HOW mechanism in ${file}`);
-    assert.match(hero, /deterministic Python/i, `Missing deterministic Python proof above the fold in ${file}`);
+    assert.match(hero, /Built for\b/i, `Missing above-the-fold ICP in ${file}`);
+    assert.match(hero, /fractional (?:CFO|finance)/i, `Missing fractional CFO/finance ICP above the fold in ${file}`);
+    assert.match(hero, /Zavient (?:delivers|gives)/i, `Missing above-the-fold JTBD offer in ${file}`);
+    assert.match(hero, /(?:Verified|Deterministic) Python/i, `Missing verified/deterministic Python HOW mechanism in ${file}`);
+    assert.match(hero, /\$0\.00/i, `Missing $0.00 tie-out proof above the fold in ${file}`);
   }
 });
 

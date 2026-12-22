@@ -16,8 +16,8 @@ test('RED: teaser glossary opener without proof or ICP/JTBD/HOW fails Zavient Ab
   assert.ok(codes.has('missing_how'));
 });
 
-test('GREEN: crisp above-the-fold ICP + JTBD + deterministic Python HOW passes with zero issues', () => {
-  const clean = `<!doctype html><html><body><header class="article-hero">
+test('RED: choppy verbless Label: noun-pile bullets fail Zavient Above-the-Fold Gate', () => {
+  const choppy = `<!doctype html><html><body><header class="article-hero">
     <h1>White-Label Customer Cube in 5 Days</h1>
     <ul>
       <li><strong>Who it is for:</strong> Fractional CFO firms running PE-backed client reporting.</li>
@@ -25,6 +25,33 @@ test('GREEN: crisp above-the-fold ICP + JTBD + deterministic Python HOW passes w
       <li><strong>How we prevent model errors:</strong> Deterministic Python runs every calculation so zero AI math errors reach the books.</li>
     </ul>
   </header></body></html>`;
+  const issues = checkZavientPageAboveTheFold(choppy, '/customer-cube.html');
+  const codes = new Set(issues.map((i) => i.code));
+  assert.ok(codes.has('hero_choppy_fragments'), JSON.stringify(issues));
+});
+
+test('GREEN: smooth flowing ICP + JTBD + verified Python HOW passes with zero issues', () => {
+  const clean = `<!doctype html><html><head>
+    <title>White-Label Customer Cube in 5 Days | Zavient</title>
+    <meta name="description" content="Built for fractional finance chiefs preparing clients for a sale. Zavient delivers a 9-tab Excel Customer Cube in five days with verified Python tied to $0.00." />
+  </head><body><header class="article-hero">
+    <h1>White-Label Customer Cube in 5 Days</h1>
+    <p><strong>Built for fractional finance chiefs preparing clients for a sale.</strong> Zavient delivers a 9-tab Excel Customer Cube in five days. Verified Python runs every calculation so all 36 months tie at $0.00.</p>
+  </header></body></html>`;
   const issues = checkZavientPageAboveTheFold(clean, '/customer-cube.html');
   assert.equal(issues.length, 0, JSON.stringify(issues));
+});
+
+test('RED: title > 60 chars or too-short/unsynced meta description fails Meta Summary Gate', () => {
+  const badMeta = `<!doctype html><html><head>
+    <title>White-Label Customer Cube Databook Delivery Service For Fractional CFO Firms | Zavient</title>
+    <meta name="description" content="Short summary." />
+  </head><body><header class="article-hero">
+    <h1>White-Label Customer Cube in 5 Days</h1>
+    <p><strong>Built for fractional finance chiefs preparing clients for a sale.</strong> Zavient delivers a 9-tab Excel Customer Cube in five days. Verified Python runs every calculation so all 36 months tie at $0.00.</p>
+  </header></body></html>`;
+  const issues = checkZavientPageAboveTheFold(badMeta, '/customer-cube.html');
+  const codes = new Set(issues.map((i) => i.code));
+  assert.ok(codes.has('meta_title_too_long'), JSON.stringify(issues));
+  assert.ok(codes.has('meta_description_too_short'), JSON.stringify(issues));
 });

@@ -9,7 +9,7 @@
  *      across all above-the-fold prose.
  *   4. Validates dated live SERP benchmarks (`serp-benchmarks.json`) proving the hero beats top Google SERP results.
  */
-import { scoreSentenceComplexity, splitSentences, countTokens, stripHtmlToText } from './sentence-cog-load.mjs';
+import { checkChoppyProse, scoreSentenceComplexity, splitSentences, countTokens, stripHtmlToText } from './sentence-cog-load.mjs';
 
 const TEASER_OPEN_RE =
   /^(?:in this (?:guide|article|post|page)\b|have you ever wondered\b|before we dive\b|welcome to\b|let'?s explore\b|today we'?ll\b|this guide explores\b)/i;
@@ -52,14 +52,95 @@ export function extractHeroProseBlocks(heroHtml) {
   return blocks;
 }
 
+const META_STOP_WORDS = new Set([
+  'that', 'this', 'with', 'from', 'your', 'their', 'have', 'will', 'what', 'when',
+  'where', 'which', 'into', 'about', 'more', 'most', 'only', 'also', 'than', 'them',
+  'then', 'they', 'some', 'such', 'over', 'under', 'each', 'every', 'before', 'after',
+  'through', 'without', 'company', 'companies', 'data', 'guide', 'page', 'learn',
+]);
+
+function extractSignificantTokens(text) {
+  return new Set(
+    String(text || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length >= 4 && !META_STOP_WORDS.has(w)),
+  );
+}
+
+export function checkMetaSummary(html, heroPlain = '') {
+  if (!/<head\b/i.test(String(html || ''))) return [];
+  const issues = [];
+  const rawTitle = (html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '';
+  const title = stripHtmlToText(rawTitle).trim();
+  const rawDesc =
+    (html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/i) ||
+      html.match(/<meta[^>]*content="([^"]*)"[^>]*name="description"/i) ||
+      html.match(/<meta[^>]*name='description'[^>]*content='([^']*)'/i) ||
+      html.match(/<meta[^>]*content='([^']*)'[^>]*name='description'/i) ||
+      [])[1] || '';
+  const desc = stripHtmlToText(rawDesc).trim();
+
+  if (!title) {
+    issues.push({ code: 'missing_meta_title', reason: 'Missing <title> tag.' });
+  } else if (title.length > 60) {
+    issues.push({
+      code: 'meta_title_too_long',
+      reason: `Meta <title> is ${title.length} chars (hard cap: <= 60 chars so Google never cuts off the headline).`,
+    });
+  }
+
+  if (!desc) {
+    issues.push({ code: 'missing_meta_description', reason: 'Missing <meta name="description"> tag.' });
+    return issues;
+  }
+  if (desc.length < 120) {
+    issues.push({
+      code: 'meta_description_too_short',
+      reason: `Meta description is ${desc.length} chars (min: 120 chars; short snippets get ignored by Google).`,
+    });
+  } else if (desc.length > 160) {
+    issues.push({
+      code: 'meta_description_too_long',
+      reason: `Meta description is ${desc.length} chars (max: 160 chars so Google never truncates the summary).`,
+    });
+  }
+
+  const choppy = checkChoppyProse(desc);
+  if (choppy.length > 0) {
+    issues.push({
+      code: 'meta_description_choppy',
+      reason: `Meta description reads choppy: ${choppy[0].reason}`,
+    });
+  }
+
+  if (heroPlain && heroPlain.length >= 40) {
+    const descTokens = extractSignificantTokens(desc);
+    const heroTokens = extractSignificantTokens(heroPlain);
+    let overlap = 0;
+    for (const t of descTokens) {
+      if (heroTokens.has(t)) overlap += 1;
+    }
+    if (descTokens.size >= 4 && overlap < 2) {
+      issues.push({
+        code: 'meta_description_not_synced_with_summary',
+        reason: `Meta description shares only ${overlap} key term(s) with the top hero summary (min: 2). Sync meta description to summarize the top box.`,
+      });
+    }
+  }
+  return issues;
+}
+
 export function checkAboveTheFoldPage(html, opts = {}) {
   const {
     path = '/',
     requireIcpJtbdHow = true,
     checkHeroReadability = true,
-    icpRe = /Who it is for:/i,
-    jtbdRe = /What (?:Zarlent|Zavient) delivers:/i,
-    howRe = /How (?:we protect you|we prevent[^:]*|it works|Zarlent|Zavient)/i,
+    checkMeta = true,
+    icpRe = /(?:Who it is for:|Built for\b|Designed for\b|For\s+(?:bankruptcy|B2B|company|AI\s+labs|founders|owners|executives|CFOs|PE\b|general counsel|restructuring|private\s+equity))/i,
+    jtbdRe = /(?:What (?:Zarlent|Zavient) delivers:|(?:Zarlent|Zavient)\s+(?:brings|delivers|connects|helps|runs|builds|gives|matches|gets|earns|sources))/i,
+    howRe = /(?:How (?:we protect you|we prevent[^:]*|it works|Zarlent|Zavient)|(?:We protect|Every deal uses|Every deal includes|de-identified|non-exclusive|blinded|mutual NDA|zero upfront|\$0 upfront|verified provenance|deterministic Python|verified Python))/i,
   } = opts;
 
   const issues = [];
@@ -105,7 +186,29 @@ export function checkAboveTheFoldPage(html, opts = {}) {
   }
 
   if (checkHeroReadability) {
+    const heroNoNav = String(heroHtml || '')
+      .replace(/<(script|style|nav|svg|form)\b[\s\S]*?<\/\1>/gi, ' ');
+    const listCount = (heroNoNav.match(/<(?:ul|ol)\b/gi) || []).length;
+    if (listCount >= 2) {
+      issues.push({
+        code: 'hero_stacked_bullet_boxes',
+        reason: `Above-the-fold hero stacks ${listCount} separate bullet lists. Merge into one crisp summary and natural flowing prose.`,
+      });
+    }
+
+    let verblessLiCount = 0;
     for (const b of blocks) {
+      const choppy = checkChoppyProse(b.text);
+      for (const ch of choppy) {
+        if (ch.code === 'verbless_label_fragment' && b.tag === 'li') {
+          verblessLiCount += 1;
+        } else if (ch.code === 'choppy_staccato_prose') {
+          issues.push({
+            code: `hero_${ch.code}`,
+            reason: `Above-the-fold <${b.tag}>: ${ch.reason} ("${b.text.slice(0, 75)}")`,
+          });
+        }
+      }
       for (const s of splitSentences(b.text)) {
         const cog = scoreSentenceComplexity(s, {
           maxSentenceWords: 18,
@@ -120,6 +223,16 @@ export function checkAboveTheFoldPage(html, opts = {}) {
         }
       }
     }
+    if (verblessLiCount >= 2) {
+      issues.push({
+        code: 'hero_choppy_fragments',
+        reason: `Above-the-fold hero has ${verblessLiCount} choppy verbless "Label: noun list" bullets. Rewrite as smooth, complete sentences.`,
+      });
+    }
+  }
+
+  if (checkMeta) {
+    issues.push(...checkMetaSummary(html, heroPlain));
   }
 
   return issues;

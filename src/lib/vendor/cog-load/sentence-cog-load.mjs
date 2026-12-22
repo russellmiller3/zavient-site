@@ -432,4 +432,57 @@ export function checkHtmlBriefCogLoad(html, opts = {}) {
   };
 }
 
+const FINITE_VERB_RE =
+  /\b(?:is|are|was|were|be|been|has|have|had|do|does|did|can|could|will|would|may|might|must|pays?|paid|helps?|gives?|gave|runs?|ran|keeps?|kept|builds?|built|protects?|carves?|lets?|let|shows?|turns?|matches?|connects?|delivers?|checks?|uses?|works?|takes?|took|starts?|covers?|earns?|needs?|gets?|got|makes?|made|sells?|sold|buys?|bought|licenses?|estimates?|requests?|submits?|finds?|found|compares?|scopes?|clears?|cleared|avoids?|replaces?|verifies?|automates?|cuts?|cut|saves?|brings?|brought|sends?|sent|holds?|held|leaves?|left|moves?|fixes?|stops?|flags?|prevents?|ensures?|handles?|tracks?|proves?|confirms?|reduces?|eliminates?|means?|stays?|remains?|comes?|came|goes?|went|tells?|told|says?|said|explains?|includes?|contains?|requires?|supports?|provides?|drives?|creates?|produces?|flows?|feeds?|pulls?|pushes?|lands?|scales?|grows?|drops?|rises?|falls?|shifts?|changes?|breaks?|stalls?|allows?|enables?|wins?|won|loses?|lost|charges?|bills?|collects?|reports?|logs?|alerts?|triggers?|blocks?|writes?|reads?|opens?|closes?|signs?|signed|ships?|packs?|strips?|routes?|filters?|ranks?|scores?|excludes?|solves?|raises?|lowers?|offers?|accepts?|qualifies?|applies?|depends?|follows?|wants?|knows?|sees?|reviews?|reviewed|approved|agreed|sued|filed|launched|owns?|ties?|tied|shares?|books?|maps?|transfers?|completes?|promises?|promised|sets?|set|sources?|inspects?|specify|specifies|audits?|measures?|adds?|calls?|called|posts?|posted|spends?|spent|faces?|faced|beats?|beat|advises?|advised|improves?|improved|regulates?|regulated|hallucinates?|hallucinated|piles?|piled|expects?|expected|hurts?|hurt|matters?|mattered|tops?|topped|averages?|averaged)\b/i;
+
+const IMPERATIVE_PREFIX_RE = /^(?:Start|Run|Keep|Never|Let|Subtract|Count|Expect|Focus|Use|Book|Pick|Select|Check|Audit|Verify|Match|Review|Build|Compare|Estimate|Request|Share|Assign|Note|Map|Confirm)\b/;
+
+/**
+ * Detect choppy staccato bursts (3+ consecutive <=7-word sentences in a single block)
+ * and verbless "Label: noun list" telegraph fragments.
+ */
+export function checkChoppyProse(text) {
+  const cleaned = String(text || '').replace(/\*{1,2}|__/g, '').replace(/\s+/g, ' ').trim();
+  if (!cleaned) return [];
+  const issues = [];
+
+  // 1. Verbless "Label: noun pile" fragment (e.g. "Who it is for: Bankruptcy trustees, lawyers, CROs.")
+  const labelMatch = cleaned.match(/^([^.!?]{2,45}):\s+(.+)$/);
+  if (labelMatch) {
+    const label = labelMatch[1].trim();
+    const body = labelMatch[2].trim();
+    const bodyWords = countTokens(body).length;
+    if (bodyWords >= 4 && !IMPERATIVE_PREFIX_RE.test(label) && !FINITE_VERB_RE.test(body)) {
+      issues.push({
+        code: 'verbless_label_fragment',
+        words: bodyWords,
+        reason: `Label bullet "${label}:" is a verbless noun fragment (${bodyWords} words). Write a smooth, complete sentence instead.`,
+        sample: cleaned.slice(0, 100),
+      });
+    }
+  }
+
+  // 2. Staccato burst: 3+ consecutive sentences all <= 7 words in one paragraph
+  const sents = splitSentences(cleaned);
+  let shortRun = 0;
+  for (const s of sents) {
+    const w = countTokens(s).length;
+    if (w > 0 && w <= 7) {
+      shortRun += 1;
+      if (shortRun === 3) {
+        issues.push({
+          code: 'choppy_staccato_prose',
+          words: w,
+          reason: 'Three or more consecutive ultra-short sentences (<= 7 words each) read choppy. Combine related ideas for natural rhythm.',
+          sample: sents.slice(0, 3).join(' ').slice(0, 110),
+        });
+        break;
+      }
+    } else {
+      shortRun = 0;
+    }
+  }
+  return issues;
+}
+
 export { checkReadabilityAdhd, checkGeneralCopyCogLoad } from './readability-adhd.mjs';

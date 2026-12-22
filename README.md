@@ -200,3 +200,9 @@ Fast sub-5ms client-side site search with autocomplete suggestions and D1 query 
   - Combined (`78` completed reads): `2 / 0 / 0` wrong values (`77/78` clean), `0` wrong numbers, `0` invented traps, `661 of 682` stated facts right (`96.9%`), published honestly in `src/data/finextractbench-results.json` as `2 / 0 / 0 (78 of 90 reads)`.
 - **Usage & deploy:** `npm run build` validates all page, cognitive-load, above-the-fold, mobile UX, and unit test gates; `npm run deploy` deploys committed + pushed `master` to Cloudflare Workers and runs `web-page-indexer.py`.
 - **Gotcha:** `~/Desktop/code/Servo/.env` OpenRouter key returned `401` (expired); the live funded key in `~/Desktop/code/Macher/.env` was used via `OPENROUTER_API_KEY`.
+
+## Anti-Choppy Readability & Meta Summary Gate (2026-12-22)
+
+- **Shared engine:** `~/.claude/hooks/lib/sentence-cog-load.mjs` and `~/.claude/hooks/lib/above-fold-gate.mjs` (synced into `src/lib/vendor/cog-load/` via `node scripts/sync-cog-load-checker.mjs`).
+- **What it enforces:** Blocks stacked bullet boxes, verbless label piles, choppy staccato bursts, `<title>` over `60` characters, and unsynced/choppy `<meta name="description">` outside `120–160` characters.
+- **Verification:** `npm run build` runs `scripts/check-cog-load.mjs` (`116` pages, `0` regressions), `scripts/check-above-fold-gate.mjs` (`112` pages, `0` failures), `scripts/check-mobile-ux.mjs`, and `node --test tests/*.mjs` (`266/266` passing).

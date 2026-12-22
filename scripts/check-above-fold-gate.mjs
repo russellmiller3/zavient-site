@@ -49,9 +49,6 @@ export function checkZavientPageAboveTheFold(html, path = '/') {
     path,
     requireIcpJtbdHow: STRICT_ICP_PATHS.has(path),
     checkHeroReadability: true,
-    icpRe: /Who it is for:/i,
-    jtbdRe: /What (?:Zavient delivers|you get):/i,
-    howRe: /How we prevent[^:]*:|How it works:/i,
   });
 }
 

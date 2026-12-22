@@ -23,9 +23,9 @@ Every number below is recounted at session start.
 - `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo,
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: Add Zavient Essays hub (/essays.html), RSS feed, and D1-backed 1-field email signup (/api/subscribe)
 - changed: Add structural Card Scannability Gate and redesign homepage cards into crisp sans-serif bullets
-- changed: feat(mobile-ux): ship mobile hamburger nav and 390px Mobile UX Gate
-- and 23 more: run the card script with `--all`
+- and 24 more: run the card script with `--all`
 
 ## Missing: the only open work
 

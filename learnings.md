@@ -1,0 +1,2 @@
+
+- **2026-12-22 — Global Anti-Choppy & Summary-Synced Meta Gate:** Upgraded `~/.claude/hooks/lib/sentence-cog-load.mjs` and `~/.claude/hooks/lib/above-fold-gate.mjs` (synced to `src/lib/vendor/cog-load/`) to block stacked bullet boxes, verbless label fragments, choppy staccato bursts, `<title>` > 60 chars, and unsynced/choppy `<meta name="description">` (120–160 chars). Smoothed `customer-cube.astro`, `revenue-bridge.astro`, `arr-waterfall.astro`, `src/lib/page-types.mjs`, and 4 JSON descriptions (`266/266` tests pass, deployed live).

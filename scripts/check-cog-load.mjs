@@ -27,6 +27,7 @@ if (!existsSync(ENGINE_PATH)) {
 }
 const {
   checkCardScannability,
+  checkChoppyProse,
   scoreSentenceComplexity,
   splitSentences,
   countTokens,
@@ -51,6 +52,11 @@ function cleanText(str) {
 function scanField(text, where, out) {
   const cleaned = cleanText(text);
   if (!cleaned) return;
+  for (const ch of checkChoppyProse(cleaned)) {
+    if (ch.code === 'choppy_staccato_prose') {
+      out.push({ where, code: ch.code, words: ch.words, reason: ch.reason, sample: ch.sample });
+    }
+  }
   for (const s of splitSentences(cleaned)) {
     const issue = scoreSentenceComplexity(s, {
       maxSentenceWords: ZAVIENT_COG_LIMITS.maxSentenceWords,
