@@ -23,9 +23,9 @@ Every number below is recounted at session start.
 - `scripts/sync-cog-load-checker.mjs`: Copies Russell's shared low-cognitive-load sentence engine (~/.claude/hooks/lib) into this repo,
 - `src/lib/build-search-index.mjs`: import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 - `src/lib/funnel-guard.mjs`: Consulting-site Funnel Guard (4 Dec 2026).
+- changed: Add two-layer deterministic + Workers AI spam filter to /api/lead
 - changed: Enforce global anti-choppy and summary-synced meta description gate across Zavient
-- changed: Add Zavient Essays hub (/essays.html), RSS feed, and D1-backed 1-field email signup (/api/subscribe)
-- and 25 more: run the card script with `--all`
+- and 26 more: run the card script with `--all`
 
 ## Missing: the only open work
 

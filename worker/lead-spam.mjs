@@ -4,8 +4,8 @@
 
 const SAFE_SENDER_DOMAINS = new Set(['zavient.com', 'zarlent.com']);
 const SAFE_SOURCES = new Set(['playbook-monthly-alert', 'sales-engine-live-twin-tool']);
-const SPAM_AI_MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
-const SPAM_AI_TIMEOUT_MS = 3500;
+const SPAM_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const SPAM_AI_TIMEOUT_MS = 5000;
 const SPAM_AI_MIN_CONFIDENCE = 0.85;
 
 const SYSTEM_PROMPT = [
@@ -74,21 +74,25 @@ export function detectVendorPitchSpam(data = {}) {
 }
 
 function parseAiVerdict(raw) {
-  const text = typeof raw === 'string'
-    ? raw
-    : String(raw?.response || raw?.result?.response || raw?.choices?.[0]?.message?.content || '');
-  const match = text.match(/\{[\s\S]*\}/);
-  if (!match) return null;
-  try {
-    const parsed = JSON.parse(match[0]);
-    const verdict = String(parsed?.verdict || '').trim().toLowerCase();
-    const confidence = Number(parsed?.confidence);
-    const reason = String(parsed?.reason || '').trim().slice(0, 160);
-    if ((verdict !== 'spam' && verdict !== 'real_lead') || !Number.isFinite(confidence)) return null;
-    return { verdict, confidence, reason };
-  } catch {
-    return null;
+  const payload = raw?.response ?? raw?.result?.response ?? raw?.choices?.[0]?.message?.content ?? raw;
+  let parsed = null;
+  if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+    parsed = payload;
+  } else {
+    const text = String(payload || '');
+    const match = text.match(/\{[\s\S]*\}/);
+    if (!match) return null;
+    try {
+      parsed = JSON.parse(match[0]);
+    } catch {
+      return null;
+    }
   }
+  const verdict = String(parsed?.verdict || '').trim().toLowerCase();
+  const confidence = Number(parsed?.confidence);
+  const reason = String(parsed?.reason || '').trim().slice(0, 160);
+  if ((verdict !== 'spam' && verdict !== 'real_lead') || !Number.isFinite(confidence)) return null;
+  return { verdict, confidence, reason };
 }
 
 export async function classifyLeadSpam(data = {}, env = {}) {
@@ -119,8 +123,9 @@ export async function classifyLeadSpam(data = {}, env = {}) {
           { role: 'system', content: SYSTEM_PROMPT },
           { role: 'user', content: userPrompt },
         ],
-        max_tokens: 120,
+        max_tokens: 140,
         temperature: 0,
+        response_format: { type: 'json_object' },
       }),
       new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error('ai_timeout')), SPAM_AI_TIMEOUT_MS);
