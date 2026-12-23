@@ -602,12 +602,12 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 73 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 76 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 327 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 93 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 327 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 327 | Polish homepage CTAs and visual details |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 74 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 77 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 328 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 94 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 328 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 328 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -622,6 +622,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-23 | Fix Workers AI JSON-object response parsing and use Llama 3.3 70B fast for /api/lead spam filter |
 | 2026-12-23 | Add two-layer deterministic + Workers AI spam filter to /api/lead |
 | 2026-12-22 | Enforce global anti-choppy and summary-synced meta description gate across Zavient |
 | 2026-12-20 | Add Zavient Essays hub (/essays.html), RSS feed, and D1-backed 1-field email signup (/api/subscr |
@@ -641,7 +642,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-18 | feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries |
 | 2026-12-15 | chore(deploy): auto-log Zavient site deploys into Search Radar changelog |
 | 2026-12-14 | chore(deploy): enforce fail-closed pre-deploy git clean guard and IndexNow sitemap diff diagnost |
-| 2026-12-14 | fix(ci): commit live AI 2026 pages and Dec 8 updates for IndexNow sitemap parity |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

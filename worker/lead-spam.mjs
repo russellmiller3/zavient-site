@@ -124,8 +124,19 @@ export async function classifyLeadSpam(data = {}, env = {}) {
           { role: 'user', content: userPrompt },
         ],
         max_tokens: 140,
-        temperature: 0,
-        response_format: { type: 'json_object' },
+        temperature: 0.1,
+        response_format: {
+          type: 'json_schema',
+          json_schema: {
+            type: 'object',
+            properties: {
+              verdict: { type: 'string', enum: ['spam', 'real_lead'] },
+              confidence: { type: 'number' },
+              reason: { type: 'string' },
+            },
+            required: ['verdict', 'confidence', 'reason'],
+          },
+        },
       }),
       new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error('ai_timeout')), SPAM_AI_TIMEOUT_MS);
@@ -136,8 +147,9 @@ export async function classifyLeadSpam(data = {}, env = {}) {
 
     const parsed = parseAiVerdict(result);
     if (!parsed) {
-      const warning = 'AI spam classifier returned unparseable output — delivered fail-open for review';
-      console.error(JSON.stringify({ type: 'zavient_lead_spam_ai_unparseable', email: data.email }));
+      const sample = JSON.stringify(result).slice(0, 140);
+      const warning = `AI spam classifier returned unparseable output (${sample}) — delivered fail-open for review`;
+      console.error(JSON.stringify({ type: 'zavient_lead_spam_ai_unparseable', email: data.email, sample }));
       return { spam: false, layer: 'ai_fallback', confidence: 0, reason: 'unparseable ai response', warning };
     }
     if (parsed.verdict === 'spam' && parsed.confidence >= SPAM_AI_MIN_CONFIDENCE) {
