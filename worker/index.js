@@ -14,6 +14,7 @@ import { logSiteSearch, querySiteSearch } from './search-log.mjs';
 import { handleAgentSearch } from './agent-search.mjs';
 import { handleCustomerTwins } from './customer-twins.mjs';
 import { handleSubscribe } from './subscribe.mjs';
+import { classifyLeadSpam } from './lead-spam.mjs';
 
 const askRoutes = {
   '/api/ask': { method: 'POST', handler: ask, limit: 'ASK_AI_QUESTION_LIMIT' },
@@ -66,7 +67,7 @@ async function parseLeadPayload(request) {
   return (key) => form.get(key);
 }
 
-function buildLeadEmail(lead, env) {
+function buildLeadEmail(lead, env, spamWarning = '') {
   const { data } = lead;
   const fromEmail = String(env.ASK_AI_EMAIL_FROM || 'tracking@alerts.zavient.com').trim();
   const subjectName = data.name || data.email;
@@ -79,6 +80,7 @@ function buildLeadEmail(lead, env) {
     data.page ? `Page: ${data.page}` : null,
     data.source ? `Source: ${data.source}` : null,
     data.industry ? `Industry: ${data.industry}` : null,
+    spamWarning ? `Spam Filter Warning: ${spamWarning}` : null,
   ].filter(Boolean);
   const text = [
     'New lead submitted on zavient.com',
@@ -126,6 +128,24 @@ async function handleLead(request, env) {
   const hasEmail = Boolean(env.ASK_AI_EMAIL && typeof env.ASK_AI_EMAIL.send === 'function');
   if (!hasSheet && !hasEmail) return new Response('lead receiver not configured', { status: 503 });
 
+  const spamCheck = await classifyLeadSpam(data, env);
+  if (spamCheck.spam) {
+    console.log(JSON.stringify({
+      type: 'zavient_lead_spam_blocked',
+      lead_id: crypto.randomUUID(),
+      created_at: new Date().toISOString(),
+      layer: spamCheck.layer,
+      reason: spamCheck.reason,
+      confidence: spamCheck.confidence ?? null,
+      name: data.name,
+      email: data.email,
+      company: data.company,
+      page: data.page,
+      snippet: data.workflow.slice(0, 240),
+    }));
+    return Response.json({ ok: true, filtered: true });
+  }
+
   const lead = { form_name: 'zavient-diagnostic', id: crypto.randomUUID(), created_at: new Date().toISOString(), data };
   const delivered = [];
   const errors = [];
@@ -150,7 +170,7 @@ async function handleLead(request, env) {
 
   if (hasEmail) {
     try {
-      await env.ASK_AI_EMAIL.send(buildLeadEmail(lead, env));
+      await env.ASK_AI_EMAIL.send(buildLeadEmail(lead, env, spamCheck.warning || ''));
       delivered.push('email');
     } catch (err) {
       errors.push(`email:${String(err?.message || err || 'send failed')}`);
