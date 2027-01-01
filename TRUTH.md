@@ -578,12 +578,12 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
+| `docs/` |  |  | unknown | 393 | unknown | 393 | 2027-01-01 |
+| `src/` |  |  | unknown | 167 | unknown | 167 | 2027-01-01 |
 | `tests/` |  |  | unknown | 31 | unknown | 31 | 2026-12-23 |
 | `worker/` |  |  | unknown | 18 | unknown | 18 | 2026-12-23 |
 | `scripts/` |  |  | unknown | 21 | unknown | 21 | 2026-12-22 |
-| `src/` |  |  | unknown | 167 | unknown | 167 | 2026-12-22 |
 | `public/` |  |  | unknown | 25 | unknown | 25 | 2026-12-18 |
-| `docs/` |  |  | unknown | 393 | unknown | 393 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
@@ -602,17 +602,17 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `feat/search-radar-2027-01-01` | 2026-12-23 | 0 | 0 | Use `json_schema` constrained decoding for Workers AI /api/lead spam classifier |
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 75 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 78 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 329 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 95 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 329 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 329 | Polish homepage CTAs and visual details |
+| `fix/ci-tool-offer-and-sitemap-diff` | 2027-01-01 | 0 | 0 | Merge feat/search-radar-2027-01-01 into master |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 77 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 80 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 331 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 97 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 331 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 331 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
-- `/private/tmp/claude-501/-Users-russellmiller-Desktop-Personal-Health/6b4e7492-7964-4299-b42d-47fbaccbdc87/scratchpad/zavient-deploy`
+- `/Users/russellmiller/.gemini/antigravity/scratch/zavient-ci-fix`
 <!-- truth:generated:branches END -->
 
 ## Recent work
@@ -623,6 +623,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2027-01-01 | feat(seo): apply 2027-01-01 Search Radar upgrades and sync visibility runs |
 | 2026-12-23 | Use `json_schema` constrained decoding for Workers AI /api/lead spam classifier |
 | 2026-12-23 | Fix Workers AI JSON-object response parsing and use Llama 3.3 70B fast for /api/lead spam filter |
 | 2026-12-23 | Add two-layer deterministic + Workers AI spam filter to /api/lead |
@@ -642,7 +643,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-18 | feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold |
 | 2026-12-18 | chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds |
 | 2026-12-18 | feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries |
-| 2026-12-15 | chore(deploy): auto-log Zavient site deploys into Search Radar changelog |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

@@ -16,6 +16,16 @@ export const CARD_LIMITS = Object.freeze({
   maxCardProseWords: 24,
 });
 
+export const BRIEF_CARD_LIMITS = Object.freeze({
+  maxCardBodyWords: 130,
+  maxCardProseParagraphs: 2,
+  maxCardProseWords: 40,
+});
+
+const CALL_BRIEF_PATH_RE = /(?:^|\/)Calls\/|[-_]brief\.html?$|host[-_]?sheet/i;
+const MARKETING_TILE_CLASS_RE =
+  /\b(?:build-card|hub-card|step-card|offer-card|feature-card|pillar-card|service-card|role-card|proof-tile|home-proof-tile)\b/i;
+
 const CARD_CLASS_RE =
   /\b(?:build-card|hub-card|step-card|offer-card|feature-card|pillar-card|service-card|role-card|proof-tile|home-proof-tile|card)\b/i;
 
@@ -100,11 +110,15 @@ function extractCardElements(html) {
  * Scan HTML for cards that are too wordy or stack multiple prose paragraphs.
  */
 export function checkCardScannability(html, opts = {}) {
-  const limits = { ...CARD_LIMITS, ...opts };
+  const isBrief = Boolean(opts.isBrief || CALL_BRIEF_PATH_RE.test(String(opts.filePath || '').replace(/\\/g, '/')));
+  const defaultLimits = { ...CARD_LIMITS, ...opts };
+  const briefLimits = { ...BRIEF_CARD_LIMITS, ...opts };
   const cards = extractCardElements(html);
   const violations = [];
 
   for (const card of cards) {
+    const useBriefLimits = isBrief && !MARKETING_TILE_CLASS_RE.test(card.classVal);
+    const limits = useBriefLimits ? briefLimits : defaultLimits;
     const headingMatch = card.inner.match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i);
     const title = headingMatch ? stripTags(headingMatch[1]).slice(0, 60) : card.classVal.trim();
 

@@ -223,4 +223,26 @@ describe('indexnow sitemap diff diagnostics', () => {
     assert.equal(diff.onlyLive.length, 0);
     assert.equal(diff.onlyBuild.length, 0);
   });
+
+  it('surfaces stale <lastmod> URLs and Cloudflare build hint when URL sets match but dates differ', () => {
+    const liveXml =
+      '<urlset><url><loc>https://zavient.com/ai-consulting/ai-consulting-services.html</loc><lastmod>2026-12-04</lastmod></url></urlset>';
+    const buildXml =
+      '<urlset><url><loc>https://zavient.com/ai-consulting/ai-consulting-services.html</loc><lastmod>2027-01-01</lastmod></url></urlset>';
+    const diff = diffSitemaps(liveXml, buildXml);
+    assert.equal(diff.exactMatch, false);
+    assert.equal(diff.onlyLive.length, 0);
+    assert.equal(diff.onlyBuild.length, 0);
+    assert.deepEqual(diff.lastmodDiffs, [
+      {
+        url: 'https://zavient.com/ai-consulting/ai-consulting-services.html',
+        liveLastmod: '2026-12-04',
+        buildLastmod: '2027-01-01',
+      },
+    ]);
+    const text = formatSitemapDiff(diff);
+    assert.match(text, /stale-lastmod=1/);
+    assert.match(text, /2026-12-04 -> 2027-01-01/);
+    assert.match(text, /Cloudflare Workers Builds/i);
+  });
 });

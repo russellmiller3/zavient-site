@@ -14,9 +14,17 @@ const SITE = 'https://zavient.com';
 
 export const locs = (xml) => [...String(xml || '').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
+function urlLastmods(xml) {
+  const out = new Map();
+  for (const m of String(xml || '').matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)) {
+    out.set(m[1], m[2] || '');
+  }
+  return out;
+}
+
 /**
- * Compare live sitemap XML against the newly built sitemap XML and report exact URL differences.
- * Used during `--wait` so deploy drift (e.g. untracked local deploy) is surfaced immediately in logs.
+ * Compare live sitemap XML against the newly built sitemap XML and report exact URL and lastmod differences.
+ * Used during `--wait` so deploy drift or failed Cloudflare Workers Builds are surfaced immediately in logs.
  */
 export function diffSitemaps(liveXml, buildXml) {
   const liveUrls = locs(liveXml);
@@ -25,20 +33,33 @@ export function diffSitemaps(liveXml, buildXml) {
   const buildSet = new Set(buildUrls);
   const onlyLive = liveUrls.filter((u) => !buildSet.has(u));
   const onlyBuild = buildUrls.filter((u) => !liveSet.has(u));
+  const liveMods = urlLastmods(liveXml);
+  const buildMods = urlLastmods(buildXml);
+  const lastmodDiffs = [];
+  for (const u of buildUrls) {
+    if (!liveSet.has(u)) continue;
+    const liveLastmod = liveMods.get(u) || '';
+    const buildLastmod = buildMods.get(u) || '';
+    if (liveLastmod !== buildLastmod) {
+      lastmodDiffs.push({ url: u, liveLastmod, buildLastmod });
+    }
+  }
   return {
     exactMatch: String(liveXml || '') === String(buildXml || ''),
     liveCount: liveUrls.length,
     buildCount: buildUrls.length,
     onlyLive,
     onlyBuild,
+    lastmodDiffs,
   };
 }
 
 /** Format a concise, actionable sitemap mismatch summary for CI logs and GITHUB_STEP_SUMMARY. */
 export function formatSitemapDiff(diff, maxPerSide = 20) {
+  const lastmodDiffs = Array.isArray(diff.lastmodDiffs) ? diff.lastmodDiffs : [];
   const lines = [
     `Live sitemap mismatch: live=${diff.liveCount} URL(s), git build=${diff.buildCount} URL(s) ` +
-      `(only-live=${diff.onlyLive.length}, only-build=${diff.onlyBuild.length}).`,
+      `(only-live=${diff.onlyLive.length}, only-build=${diff.onlyBuild.length}, stale-lastmod=${lastmodDiffs.length}).`,
   ];
   if (diff.onlyLive.length > 0) {
     lines.push(`URLs on live site missing from this git build (${diff.onlyLive.length}):`);
@@ -50,10 +71,22 @@ export function formatSitemapDiff(diff, maxPerSide = 20) {
     for (const u of diff.onlyBuild.slice(0, maxPerSide)) lines.push(`  +build ${u}`);
     if (diff.onlyBuild.length > maxPerSide) lines.push(`  ... and ${diff.onlyBuild.length - maxPerSide} more`);
   }
+  if (lastmodDiffs.length > 0) {
+    lines.push(`URLs with stale <lastmod> on live site (${lastmodDiffs.length}):`);
+    for (const d of lastmodDiffs.slice(0, maxPerSide)) {
+      lines.push(`  ~lastmod ${d.url} (${d.liveLastmod || 'none'} -> ${d.buildLastmod || 'none'})`);
+    }
+    if (lastmodDiffs.length > maxPerSide) lines.push(`  ... and ${lastmodDiffs.length - maxPerSide} more`);
+  }
   if (diff.onlyLive.length > 0 && diff.onlyBuild.length === 0) {
     lines.push(
       'HINT: Live site has extra URL(s) absent from git. If this commit did not delete those pages, ' +
         'an uncommitted/untracked local deploy likely drifted live production ahead of git.'
+    );
+  }
+  if (diff.onlyLive.length === 0 && diff.onlyBuild.length === 0 && lastmodDiffs.length > 0) {
+    lines.push(
+      'HINT: Live and git URL sets match, but <lastmod> dates are stale on live — check whether Cloudflare Workers Builds failed on this commit.'
     );
   }
   return lines.join('\n');
@@ -107,7 +140,7 @@ async function main() {
       if (!fetchError && diff.exactMatch) break;
       const sig = fetchError
         ? `ERR:${fetchError}`
-        : `${diff.liveCount}:${diff.buildCount}:${diff.onlyLive.join(',')}|${diff.onlyBuild.join(',')}`;
+        : `${diff.liveCount}:${diff.buildCount}:${diff.onlyLive.join(',')}|${diff.onlyBuild.join(',')}|${diff.lastmodDiffs.map((d) => `${d.url}=${d.liveLastmod}`).join(',')}`;
       if (sig !== lastSig) {
         if (fetchError) {
           console.error(`Live sitemap fetch error while waiting: ${fetchError}`);

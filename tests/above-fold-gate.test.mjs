@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkZavientPageAboveTheFold } from '../scripts/check-above-fold-gate.mjs';
+import { TYPES } from '../src/lib/page-types.mjs';
 
 test('RED: teaser glossary opener without proof or ICP/JTBD/HOW fails Zavient Above-the-Fold Gate', () => {
   const dry = `<!doctype html><html><body><header class="article-hero">
@@ -54,4 +55,21 @@ test('RED: title > 60 chars or too-short/unsynced meta description fails Meta Su
   const codes = new Set(issues.map((i) => i.code));
   assert.ok(codes.has('meta_title_too_long'), JSON.stringify(issues));
   assert.ok(codes.has('meta_description_too_short'), JSON.stringify(issues));
+});
+
+test('GREEN: every page-type hero diagnostic nudge (TYPES[*].offer) passes without choppy staccato bursts', () => {
+  for (const [typeName, def] of Object.entries(TYPES)) {
+    if (!def?.offer) continue;
+    const hero = `<!doctype html><html><head>
+      <title>Free AI Agent Cost Estimator: First-Year Run Cost (2027)</title>
+      <meta name="description" content="Estimate one AI workflow's setup, monthly fees ($0.99/chat to $21/seat) and team review hours at $46.89/hr. Low-to-high year-one total, no email needed." />
+    </head><body><header class="article-hero">
+      <h1>AI workflow cost estimator for ${typeName}</h1>
+      <ul><li>Ready-made tools charge $0.99 to $2 for each item they handle.</li></ul>
+      <p class="diag-nudge">${def.offer} <a href="#diagnostic">Get the free 30-minute diagnostic</a></p>
+    </header></body></html>`;
+    const issues = checkZavientPageAboveTheFold(hero, `/tools/${typeName}.html`);
+    const codes = new Set(issues.map((i) => i.code));
+    assert.equal(codes.has('hero_choppy_staccato_prose'), false, `${typeName}: ${JSON.stringify(issues)}`);
+  }
 });
