@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { checkZavientHtmlCogLoad, checkZavientPageCogLoad } from '../scripts/check-cog-load.mjs';
-import { SOURCE_DIR, VENDOR_DIR, FILES } from '../scripts/sync-cog-load-checker.mjs';
+import { SOURCE_DIR, VENDOR_DIR, FILES, transformForVendor } from '../scripts/sync-cog-load-checker.mjs';
 
 test('CI vendor copy stays byte-identical to local ~/.claude/hooks/lib when present', () => {
   for (const name of FILES) {
@@ -11,8 +12,20 @@ test('CI vendor copy stays byte-identical to local ~/.claude/hooks/lib when pres
     assert.ok(existsSync(vendored), `missing vendored CI fallback: ${vendored}`);
     const local = join(SOURCE_DIR, name);
     if (existsSync(local)) {
-      assert.equal(readFileSync(vendored, 'utf8'), readFileSync(local, 'utf8'), `run node scripts/sync-cog-load-checker.mjs to sync ${name}`);
+      assert.equal(
+        readFileSync(vendored, 'utf8'),
+        transformForVendor(name, readFileSync(local, 'utf8')),
+        `run node scripts/sync-cog-load-checker.mjs to sync ${name}`,
+      );
     }
+  }
+});
+
+test('CI vendor modules are self-contained and import cleanly without ~/.claude', async () => {
+  for (const name of [...FILES, 'mobile-ux-gate.mjs']) {
+    const vendored = join(VENDOR_DIR, name);
+    const mod = await import(`${pathToFileURL(vendored).href}?t=${Date.now()}`);
+    assert.ok(mod && Object.keys(mod).length > 0, `vendored module exported nothing: ${name}`);
   }
 });
 

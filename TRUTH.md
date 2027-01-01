@@ -579,10 +579,10 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | part | what it is | built on | language | tracked files | code lines | unmeasured files | last change |
 |---|---|---|---|---|---|---|---|
 | `docs/` |  |  | unknown | 393 | unknown | 393 | 2027-01-01 |
+| `scripts/` |  |  | unknown | 21 | unknown | 21 | 2027-01-01 |
 | `src/` |  |  | unknown | 167 | unknown | 167 | 2027-01-01 |
-| `tests/` |  |  | unknown | 31 | unknown | 31 | 2026-12-23 |
+| `tests/` |  |  | unknown | 31 | unknown | 31 | 2027-01-01 |
 | `worker/` |  |  | unknown | 18 | unknown | 18 | 2026-12-23 |
-| `scripts/` |  |  | unknown | 21 | unknown | 21 | 2026-12-22 |
 | `public/` |  |  | unknown | 25 | unknown | 25 | 2026-12-18 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
@@ -602,7 +602,7 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `fix/ci-tool-offer-and-sitemap-diff` | 2027-01-01 | 0 | 0 | Merge feat/search-radar-2027-01-01 into master |
+| `fix/vendor-cog-load-self-contained` | 2027-01-01 | 1 | 0 | fix(ci): smooth tool hero nudge, sync cog-load vendor, and surface stale lastmod in indexnow |
 | `ask-ai-fix-1129` | 2026-11-29 | 0 | 77 | Answer questions about Zavient itself and keep chat working when the AI is down |
 | `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 80 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
 | `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 331 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
@@ -612,7 +612,7 @@ not a branch: rebase and land it, or archive and delete it.
 
 **Linked worktrees on disk:**
 
-- `/Users/russellmiller/.gemini/antigravity/scratch/zavient-ci-fix`
+- `/Users/russellmiller/.gemini/antigravity/scratch/zavient-vendor-fix`
 <!-- truth:generated:branches END -->
 
 ## Recent work
@@ -623,6 +623,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2027-01-01 | fix(ci): smooth tool hero nudge, sync cog-load vendor, and surface stale lastmod in indexnow |
 | 2027-01-01 | feat(seo): apply 2027-01-01 Search Radar upgrades and sync visibility runs |
 | 2026-12-23 | Use `json_schema` constrained decoding for Workers AI /api/lead spam classifier |
 | 2026-12-23 | Fix Workers AI JSON-object response parsing and use Llama 3.3 70B fast for /api/lead spam filter |
@@ -642,7 +643,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-18 | feat(customer-cube): soften Revenue Bridge & ARR Waterfall into sample-first guides and clear Re |
 | 2026-12-18 | feat(customer-cube): rewrite 3 pages with ICP + JTBD + deterministic Python above the fold |
 | 2026-12-18 | chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds |
-| 2026-12-18 | feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide

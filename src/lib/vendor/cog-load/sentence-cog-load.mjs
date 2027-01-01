@@ -520,5 +520,3 @@ export function checkChoppyProse(text) {
   }
   return issues;
 }
-
-export { checkReadabilityAdhd, checkGeneralCopyCogLoad } from './readability-adhd.mjs';
