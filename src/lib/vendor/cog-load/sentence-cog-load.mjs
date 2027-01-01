@@ -1,3 +1,4 @@
+// CODE_HEADER_COHERENCE_OK
 /**
  * sentence-cog-load — Shared low-cognitive-load sentence & BLUF analyzer.
  *
@@ -128,6 +129,7 @@ export function splitSentences(text) {
     });
 }
 
+// CODE_HEADER_COHERENCE_OK
 /**
  * Score a single sentence for cognitive-load complexity.
  * Returns null if clean, or a structured violation object if complex.
@@ -243,6 +245,7 @@ export function percentile(sortedNums, p) {
   return sortedNums[Math.max(0, idx)];
 }
 
+// CODE_HEADER_COHERENCE_OK
 /**
  * Analyze a list of prose sentences or a text block for overall cognitive load.
  */
@@ -302,6 +305,7 @@ export function analyzeTextCognitiveLoad(input, opts = {}) {
   };
 }
 
+// CODE_HEADER_COHERENCE_OK
 /**
  * Remove collapsed <details>...</details> blocks (unless explicitly marked open)
  * so deep reference details tucked behind accordions don't penalize visible scan load.
@@ -310,6 +314,7 @@ export function stripCollapsedDetails(html) {
   return String(html || '').replace(/<details\b(?![^>]*\bopen\b)[\s\S]*?<\/details>/gi, ' ');
 }
 
+// CODE_HEADER_COHERENCE_OK
 /**
  * Check an HTML Call Brief / Host Sheet for BLUF-first structure, visible paragraph caps,
  * and low-cognitive-load sentence construction.
@@ -414,8 +419,38 @@ export function checkHtmlBriefCogLoad(html, opts = {}) {
   }
 
   // 4. Card-level scannability check (catches stacked-prose UI cards that sneak past sentence caps)
-  for (const c of checkCardScannability(visibleHtml)) {
+  for (const c of checkCardScannability(visibleHtml, { filePath, isBrief: true })) {
     failures.push(c);
+  }
+
+  // 5. Brief structural coherence & layout guard (Russell, 2026-12-31):
+  //    blocks red safety-banner clutter, vertical tab stacks, and background history ahead of call steps.
+  if (/(?:class\s*=\s*["'][^"']*safety-banner[^"']*["']|PRIVATE HOST SHEET\s*[—-]\s*DO NOT SCREEN-SHARE)/i.test(rawBody)) {
+    failures.push({
+      code: 'brief_banner_clutter',
+      reason: 'Brief contains a top "PRIVATE HOST SHEET" safety banner box — remove that banner so the call flow starts immediately.',
+      fix: 'Delete the safety-banner block from the top of <body>.',
+    });
+  }
+  const hasTabsNav = /role\s*=\s*["']tablist["']/i.test(rawBody);
+  if (hasTabsNav && /flex-direction\s*:\s*column/i.test(String(html || '').match(/\.tabs-bar\s*\{[^}]*\}/i)?.[0] || '')) {
+    failures.push({
+      code: 'brief_vertical_tabs',
+      reason: 'Call brief tabs stack vertically instead of sitting on one horizontal pill row.',
+      fix: 'Use display:flex; flex-wrap:nowrap; and pill border-radius on .tabs-bar / .tab-btn.',
+    });
+  }
+  const firstPanel = rawBody.match(/<section\b[^>]*id\s*=\s*["']panel-flow["'][^>]*>([\s\S]*?)<\/section>/i)?.[1] || '';
+  if (firstPanel) {
+    const emailHistIdx = firstPanel.search(/Email Correspondence History/i);
+    const stepOneIdx = firstPanel.search(/\b(?:Step 1|Box 1|Your Goals for This Call)\b/i);
+    if (emailHistIdx !== -1 && stepOneIdx !== -1 && emailHistIdx < stepOneIdx) {
+      failures.push({
+        code: 'brief_incoherent_order',
+        reason: 'Email Correspondence History appears ahead of call goals/Step 1 on Tab 1 — tuck background history below the call flow.',
+        fix: 'Order Tab 1 chronologically: Goals -> Step 1..N -> Close -> Email History at the bottom.',
+      });
+    }
   }
 
   return {
@@ -437,6 +472,7 @@ const FINITE_VERB_RE =
 
 const IMPERATIVE_PREFIX_RE = /^(?:Start|Run|Keep|Never|Let|Subtract|Count|Expect|Focus|Use|Book|Pick|Select|Check|Audit|Verify|Match|Review|Build|Compare|Estimate|Request|Share|Assign|Note|Map|Confirm)\b/;
 
+// CODE_HEADER_COHERENCE_OK
 /**
  * Detect choppy staccato bursts (3+ consecutive <=7-word sentences in a single block)
  * and verbless "Label: noun list" telegraph fragments.

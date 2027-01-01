@@ -207,3 +207,8 @@ Fast sub-5ms client-side site search with autocomplete suggestions and D1 query 
 - **Shared engine:** `~/.claude/hooks/lib/sentence-cog-load.mjs` and `~/.claude/hooks/lib/above-fold-gate.mjs` (synced into `src/lib/vendor/cog-load/` via `node scripts/sync-cog-load-checker.mjs`).
 - **What it enforces:** Blocks stacked bullet boxes, verbless label piles, choppy staccato bursts, `<title>` over `60` characters, and unsynced/choppy `<meta name="description">` outside `120–160` characters.
 - **Verification:** `npm run build` runs `scripts/check-cog-load.mjs` (`116` pages, `0` regressions), `scripts/check-above-fold-gate.mjs` (`112` pages, `0` failures), `scripts/check-mobile-ux.mjs`, and `node --test tests/*.mjs` (`266/266` passing).
+
+## Biweekly Search Radar Optimization (2027-01-01)
+
+- **Upgraded pages:** Updated `seoTitle`, `description`, `verdict` stats, `offer` thesis ("AI is cheap. Wrong numbers are expensive."), and `updated: 2027-01-01` across `src/content/ai-work/ai-consulting-services.json`, `src/content/ai-work/ai-integration-services.json`, and `src/content/ai-work/ai-underwriting.json`, synced `src/lib/vendor/cog-load/sentence-cog-load.mjs`, and mirrored the `2027-01-01` Search Radar run into `docs/search-visibility/`.
+- **Verification:** `FULL_SUITE_OK=1 npm run build` passed (`check-page.mjs`, `astro build` `117` pages, `check-cog-load.mjs` `0` regressions, `check-above-fold-gate.mjs`, `check-mobile-ux.mjs`, and `272/272` unit tests).
