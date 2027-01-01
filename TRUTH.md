@@ -151,7 +151,7 @@ Each one is either part of a capability above that does not list it yet, or a ca
 | `.github` | 3 |  |
 | `archive` | 45 |  |
 | `ask-ai-migrations` | 4 |  |
-| `docs` | 379 |  |
+| `docs` | 393 |  |
 | `drafts` | 2 |  |
 | `plans` | 1 |  |
 | `public` | 25 |  |
@@ -285,7 +285,7 @@ Tests are found by file name and by import lines; a test that reaches a file ano
 - `origin/preview-family-office-dist`: 2 commits not on master, last 2026-11-28: Preview: relative asset paths. Files: none.
 - `origin/preview-template-fixes-dist`: 1 commits not on master, last 2026-11-28: Preview build of feature/template-fixes 789d298 for screenshots (not production). Files: none.
 - `origin/preview-tools`: 1 commits not on master, last 2026-11-26: Preview build of feature/tools 480a45f (noindex). Files: none.
-30 other branch(es) hold nothing master lacks.
+36 other branch(es) hold nothing master lacks.
 <!-- truth:generated:repo-guide END -->
 
 
@@ -583,7 +583,7 @@ Untracked and ignored-only files are excluded. Missing measurements are unknown;
 | `scripts/` |  |  | unknown | 21 | unknown | 21 | 2026-12-22 |
 | `src/` |  |  | unknown | 167 | unknown | 167 | 2026-12-22 |
 | `public/` |  |  | unknown | 25 | unknown | 25 | 2026-12-18 |
-| `docs/` |  |  | unknown | 379 | unknown | 379 | 2026-12-14 |
+| `docs/` |  |  | unknown | 393 | unknown | 393 | 2026-12-14 |
 | `ask-ai-migrations/` |  |  | unknown | 4 | unknown | 4 | 2026-12-10 |
 | `plans/` |  |  | unknown | 1 | unknown | 1 | 2026-12-04 |
 | `archive/` |  |  | unknown | 45 | unknown | 45 | 2026-11-26 |
@@ -602,12 +602,13 @@ not a branch: rebase and land it, or archive and delete it.
 
 | branch | last commit | ahead | behind | subject |
 |---|---|---|---|---|
-| `ask-ai-fix-1129` | 2026-11-29 | 0 | 74 | Answer questions about Zavient itself and keep chat working when the AI is down |
-| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 77 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
-| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 328 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
-| `feature/ask-ai-widget` | 2026-11-28 | 0 | 94 | Enable hosted Ask AI voice on Zavient |
-| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 328 | Add MatchRate audit mock |
-| `archive/may-2026-master` | 2026-05-09 | 0 | 328 | Polish homepage CTAs and visual details |
+| `feat/search-radar-2027-01-01` | 2026-12-23 | 0 | 0 | Use `json_schema` constrained decoding for Workers AI /api/lead spam classifier |
+| `ask-ai-fix-1129` | 2026-11-29 | 0 | 75 | Answer questions about Zavient itself and keep chat working when the AI is down |
+| `feature/benchmark-and-training-pages` | 2026-11-28 | 0 | 78 | Cross-link the 3 offer pages; link the benchmark page to the LLM evaluation page |
+| `archive/may-2026-revenue-home-folder` | 2026-11-28 | 2 | 329 | Archive: the zavient-revenue-home folder as it stood on 28 Nov 2026 |
+| `feature/ask-ai-widget` | 2026-11-28 | 0 | 95 | Enable hosted Ask AI voice on Zavient |
+| `archive/may-2026-matchrate-mock` | 2026-05-09 | 1 | 329 | Add MatchRate audit mock |
+| `archive/may-2026-master` | 2026-05-09 | 0 | 329 | Polish homepage CTAs and visual details |
 
 **Linked worktrees on disk:**
 
@@ -622,6 +623,7 @@ Read straight from git, so this can never become someone's recollection.
 
 | date | what shipped |
 |---|---|
+| 2026-12-23 | Use `json_schema` constrained decoding for Workers AI /api/lead spam classifier |
 | 2026-12-23 | Fix Workers AI JSON-object response parsing and use Llama 3.3 70B fast for /api/lead spam filter |
 | 2026-12-23 | Add two-layer deterministic + Workers AI spam filter to /api/lead |
 | 2026-12-22 | Enforce global anti-choppy and summary-synced meta description gate across Zavient |
@@ -641,7 +643,6 @@ Read straight from git, so this can never become someone's recollection.
 | 2026-12-18 | chore(ci): vendor cog-load sentence engine fallback for Cloudflare Workers Builds |
 | 2026-12-18 | feat(copy-gate): install shared cog-load gate and upgrade all 91 indexed top verdicts/summaries |
 | 2026-12-15 | chore(deploy): auto-log Zavient site deploys into Search Radar changelog |
-| 2026-12-14 | chore(deploy): enforce fail-closed pre-deploy git clean guard and IndexNow sitemap diff diagnost |
 <!-- truth:generated:recent-work END -->
 
 ## Maintaining this guide
